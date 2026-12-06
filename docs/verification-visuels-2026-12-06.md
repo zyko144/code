@@ -32,3 +32,7 @@ node --check public/sw.js
 ```
 
 Le build contrôle les empreintes des panneaux, les références SVG locales, les images manquantes, les doublons, les bonnes réponses et la couverture des sous-thèmes par les cours. Les scènes ne contiennent ni dépendance distante ni réponse indiquée comme telle. Le service worker inclut les bibliothèques de scènes pour leur disponibilité hors connexion.
+
+## Détourage des fonds extérieurs
+
+Les 20 reproductions sur planche conservent leurs pixels et leurs parties blanches internes ; un clip SVG retire le fond extérieur selon la forme du panneau (triangle, disque ou rectangle à coins arrondis). AB7 est désormais un dessin vectoriel transparent, sa barre noire reste contenue dans le losange. Les familles ont été inspectées sur le thème sombre. Les scènes utilisant ces panneaux et leurs empreintes ont été régénérées.

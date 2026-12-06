@@ -394,7 +394,7 @@
       430.0,
       269.0
     ],
-    "sha256": "96cba5fd907a80569d7d0a536746570c0d73a6ae80edfbe88eaa176b38078925",
+    "sha256": "67b92723f8b51eaae39066e5d7c06d3142ab2940524d1337f4751e6098fa55af",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -404,7 +404,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "stop": {
     "code": "AB4",
@@ -469,11 +470,11 @@
   "fin_prio": {
     "code": "AB7",
     "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
-    "source": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf#page=23",
-    "author": "Ministère chargé des transports / Sécurité routière",
-    "license": "Modèle réglementaire reproduit (IISR)",
+    "source": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "author": "CodeRoute",
+    "license": "Dessin original de l’application",
     "licenseUrl": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
-    "kind": "Extrait fidèle de la planche réglementaire",
+    "kind": "Tracé vectoriel original AB7",
     "page": 23,
     "clip": [
       424.0,
@@ -481,7 +482,7 @@
       526.0,
       461.0
     ],
-    "sha256": "f0f47723c764593f4592b40479ba7bce6d0778f3591d0443b5d2d18ed6a3cf56",
+    "sha256": "310e194dcffa6f11bb096145a006f166936c1cd318dc926fb16abe0354afd629",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -491,7 +492,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Remplacement du scan par une géométrie SVG transparente, losange blanc et jaune barré de noir."
   },
   "prio_inter": {
     "code": "AB2",
@@ -528,7 +530,7 @@
       426.6000061035156,
       462.6999816894531
     ],
-    "sha256": "00c7e37c7f6eaadc69d7d36e338abe36406efa8d4a518c71eeef3764439abf80",
+    "sha256": "b79cfd5684c8efff29c981050c6bb69c2aafb764fbca536259d419554f5d8c14",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -538,7 +540,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "cedez_sens": {
     "code": "B15",
@@ -575,7 +578,7 @@
       239.76898193359375,
       209.26995849609375
     ],
-    "sha256": "342cc0e39ed60dcae2202ff19346b4860c22ae3df773f7c7e1f47e4591b37df0",
+    "sha256": "adbdf0b961675fea27cebf99e7446531350d882dbd09b0124e5d3f8cc07c28cf",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -585,7 +588,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "interdit_tous": {
     "code": "B0",
@@ -782,7 +786,7 @@
       430.66900634765625,
       209.26995849609375
     ],
-    "sha256": "a0ec11b75bdd9c386cf6c9cf0eeea0f64f663a05b87aca97ccf5152658004f0e",
+    "sha256": "024dad1565cea7b7ffdafa0e7a9ed47b01b7e82bae185b749831c0faa6b5b32e",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -792,7 +796,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "tourner_d_interdit": {
     "code": "B2b",
@@ -809,7 +814,7 @@
       530.6190185546875,
       209.26995849609375
     ],
-    "sha256": "b3f40524d3184eb07af3d5f3220bb5764845720066fbb0d368f1e449647a551a",
+    "sha256": "fb18b987f2abc0ca760a50feff5c8d829beec6be1c4702954e1f15a2a2c9d2a2",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -819,7 +824,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "demitour_interdit": {
     "code": "B2c",
@@ -836,7 +842,7 @@
       144.218994140625,
       308.01995849609375
     ],
-    "sha256": "a8394343b03f4e1acd527bfc9546ecc9641b831b1689ac1837d3b15558c018af",
+    "sha256": "97431442946233db3c10f8a873bde3031ee1cdd5d20c2f5e6bad9cabda705cc0",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -846,7 +852,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "stat_interdit": {
     "code": "B6a1",
@@ -863,7 +870,7 @@
       335.1689758300781,
       396.8199768066406
     ],
-    "sha256": "b22c8740298e7d3334179b6447fe60fd20126c82b2e7691bfb9735a7452b5d61",
+    "sha256": "1febdfe7882eb135eadf026c932b5a459771648cc69c6878bc0d54ec0c0c4835",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -873,7 +880,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "arret_stat_interdit": {
     "code": "B6d",
@@ -910,7 +918,7 @@
       144.218994140625,
       153.719970703125
     ],
-    "sha256": "7c24336dfd2324f82426b75dfe90b41fa1f96176e6d4e9a4f3106693fd5e9163",
+    "sha256": "4e157697fd4ccc904ae2b7764ddb91289c276286d8eeb4fd3b03d0085356fd59",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -920,7 +928,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "interdit_pl": {
     "code": "B8",
@@ -957,7 +966,7 @@
       530.6190185546875,
       485.5199890136719
     ],
-    "sha256": "78f9fa82658217d63fa4a6b96db4db2246fba0c43be45361ac58058ffabbdd63",
+    "sha256": "b2fbb10a91269a30347cd04560ecd7c89b39cba26d2f43ff3e564ffd6ca5b531",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -967,7 +976,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "fin_vit": {
     "code": "B33 (70)",
@@ -1004,7 +1014,7 @@
       156.0,
       210.0
     ],
-    "sha256": "d8699489aaab1c1cc41d656b956c5e0ed1a65c7849736c286f0f2b36c201bab1",
+    "sha256": "ad2080db38595676ae37ecc22a21cf257e3a27c79105f93b3c06431615b08552",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1014,7 +1024,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "oblig_droite": {
     "code": "B21c1",
@@ -1031,7 +1042,7 @@
       166.0,
       281.0
     ],
-    "sha256": "a040e15e322801898224d25a98577b21abd48027b54f15f510eff2add83c3c80",
+    "sha256": "e778383229a682d483f37bb4af321dc9f9b9690c4a093aaa7bfe76cf0e590a7c",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1041,7 +1052,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "oblig_gauche": {
     "code": "B21c2",
@@ -1058,7 +1070,7 @@
       256.0,
       281.0
     ],
-    "sha256": "ff9dde988a75a3938e2d010e6d4acc7f1d04478ca10f5f5141495cea9a9e914e",
+    "sha256": "5afeadb25c0aba102154dd09a6d3ee17ff4b63a0d4e52f76bc8c9490b9b6cfb8",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1068,7 +1080,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "oblig_tout_droit": {
     "code": "B21b",
@@ -1085,7 +1098,7 @@
       527.0,
       183.0
     ],
-    "sha256": "fdcf7a31b46100259d8b73ce8cf35c2e2cfce689fa8eaf5ea9c700d159f32e88",
+    "sha256": "2f9ddbf7188040af6671498a51092c045edbb3fa1f79c57a2be20dd9d28bce02",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1095,7 +1108,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "contourner_d": {
     "code": "B21a1",
@@ -1112,7 +1126,7 @@
       346.0,
       183.0
     ],
-    "sha256": "7b9200cd3caf8ced0a487d582ac9313693c054a2174a3358874530f111d83809",
+    "sha256": "664223a548a9004945eeb21ad2d9987149e533dc91fffc236f58846eed22444e",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1122,7 +1136,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "piste_cyclable": {
     "code": "B22a",
@@ -1199,7 +1214,7 @@
       141.6999969482422,
       207.3499755859375
     ],
-    "sha256": "106d4155a6a1b62dce27974d4f1e5f44e80adb6fd981d595d1a2fe21caacb34e",
+    "sha256": "1a1ddd6e1f6f43959ed11f384f45a51d67a3fee257e202a398f1a473f337d15b",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1209,7 +1224,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "impasse": {
     "code": "C13a",
@@ -1286,7 +1302,7 @@
       289.2309875488281,
       396.28997802734375
     ],
-    "sha256": "4438c635b8d774109ecc0bf7460424b935c5f3f89d6d5a085cb71f4d01952c9b",
+    "sha256": "90932b3d6fb7f7f2d84954f946653f2bf5c2d41c9150ec5fe34f15df687457aa",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1296,7 +1312,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "zone_rencontre": {
     "code": "B52",
@@ -1313,7 +1330,7 @@
       406.23101806640625,
       396.28997802734375
     ],
-    "sha256": "b74466ca65dd5fd26aa02ecd4bf3b5a7067eaf7df2f14b6571c2370e7dda3d27",
+    "sha256": "278e01f3ddeef3076bc8ee0e123bf25db9c99114a812fc8806a01d68ef926265",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1323,7 +1340,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "autoroute": {
     "code": "C207",
@@ -1340,7 +1358,7 @@
       133.45001220703125,
       747.5
     ],
-    "sha256": "c0852feb980bd10eb464af7c73ae6b3f9433735c7487ce8d6ab2cb70614ecae4",
+    "sha256": "ebb83971d8caf3c54ff6db22c25409060e039b502d64d013d9c1b00d32ff7e0c",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1350,7 +1368,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "fin_autoroute": {
     "code": "C208",
@@ -1367,7 +1386,7 @@
       232.54998779296875,
       747.5
     ],
-    "sha256": "aaf463783a1d775282e0624e2c7a22f99a51328a55173c01f54655afaa375817",
+    "sha256": "a18eae860fe7cd13e7e3eae79337ca4d73cc21533ee46b14818fd0dbbec9b77a",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1377,7 +1396,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "route_auto": {
     "code": "C107",
@@ -1454,7 +1474,7 @@
       133.45001220703125,
       161.89996337890625
     ],
-    "sha256": "09094c64d1f61d3c064e23897f91697716204f616c384b7ed800c0bf04af4521",
+    "sha256": "90bcb51107fe3f24c32027c5e5b9c1fdcce8481ea493b1a852e54dff27b35ed2",
     "reviewDate": "2026-12-06",
     "reviewStatus": "visually-reviewed",
     "reviewChecks": [
@@ -1464,7 +1484,8 @@
       "orientation",
       "correspondance code et sens"
     ],
-    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés."
+    "reviewMethod": "Inspection des 67 rendus dans le navigateur, comparaison aux modèles IISR référencés.",
+    "transformation": "Détourage extérieur par clip SVG ; pixels et parties blanches internes conservés."
   },
   "voie_detresse": {
     "code": "C26a",
