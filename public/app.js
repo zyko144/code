@@ -73,7 +73,7 @@ const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose:
 const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
 
 /* ===== Stockage local ===== */
-const def = () => ({ lessons: {}, lquiz: {}, badges: {}, remind: { on: false, hour: 18 }, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ lessons: {}, lquiz: {}, badges: {}, fixed: {}, remind: { on: false, hour: 18 }, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 /* Les séries de thème sont passées de 20 à 10 questions : les anciens scores ne correspondent plus aux nouvelles séries */
@@ -183,6 +183,7 @@ function isRight(q, sel) { return [...sel].sort().join() === [...q.c].sort().joi
 function record(q, sel, ms) {
   const ok = isRight(q, sel);
   const a = S.att[q.id] || (S.att[q.id] = { n: 0, ok: 0, ko: 0, cerr: 0, box: 0, due: 0, last: 0, t: 0 });
+  if (ok && a.lastOk === false) { S.fixed = S.fixed || {}; S.fixed[today()] = (S.fixed[today()] || 0) + 1; }
   a.n++; a.last = Date.now(); a.t += ms || 0; a.lastOk = ok; a.lastSel = sel.slice();
   if (ok) { a.ok++; a.cerr = 0; a.box = Math.min(a.box + 1, 5); a.due = Date.now() + INTERVALS[a.box] * DAY; }
   else { a.ko++; a.cerr++; a.box = 0; a.due = Date.now() + 10 * 6e4; }
@@ -856,14 +857,54 @@ function revision() {
 }
 function erreurs() {
   const all = errorsList();
-  V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Mes erreurs', plural(all.length, 'question') + ' dont la dernière réponse était fausse.', all.length ? `<button class="btn pri" id="er-go">Réviser mes erreurs</button>` : '')}
-  ${all.length ? `<div class="tabs" id="er-c"><a href="#" class="on" data-v="0">Tous les thèmes</a>${CATS.filter(c => all.some(q => q.cat === c.id)).map(c => `<a href="#" data-v="${c.id}">${esc(c.name)}</a>`).join('')}</div><div class="rev stagger" id="er-l"></div>` : `<div class="card empty">${ico('check')}<div>Aucune erreur enregistrée pour l’instant.</div></div>`}`;
-  if (!all.length) return;
-  const cur = () => { const c = +$('#er-c .on').dataset.v; return all.filter(q => !c || q.cat === c).sort((a, b) => S.att[b.id].last - S.att[a.id].last); };
-  const draw = () => { $('#er-l').innerHTML = cur().map(q => { const a = S.att[q.id]; return `<div><div class="muted small" style="margin:0 0 4px 2px">${new Date(a.last).toLocaleDateString('fr-FR')} · ${plural(a.n, 'tentative')} · ${esc(CATS.find(c => c.id === q.cat).name)}</div>${reviewItem(q, a.lastSel || [], false)}</div>`; }).join('') || '<div class="empty">Aucune erreur avec ces filtres.</div>'; animate($('#er-l').parentNode); };
-  $('#er-c').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); $('#er-c .on').classList.remove('on'); a.classList.add('on'); draw(); });
+  const fixedWeek = Object.entries(S.fixed || {}).filter(([d]) => (Date.now() - new Date(d)) / DAY < 7).reduce((n, [, v]) => n + v, 0);
+  if (!all.length) {
+    V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Mes erreurs', 'Les questions dont ta dernière réponse était fausse.')}
+    <div class="card empty">${ico('check')}<div><b>Aucune erreur à retravailler.</b><br>${fixedWeek ? `Tu as corrigé ${plural(fixedWeek, 'erreur')} cette semaine, bravo.` : 'Tes erreurs apparaîtront ici après un entraînement ou un examen.'}</div></div>`;
+    return;
+  }
+  const tough = all.filter(q => S.att[q.id].ko >= 2);
+  const bySub = {}; all.forEach(q => { const k = q.cat + '|' + q.sub; (bySub[k] = bySub[k] || { cat: q.cat, sub: q.sub, qs: [] }).qs.push(q); });
+  const subs = Object.values(bySub).sort((x, y) => y.qs.length - x.qs.length);
+  const st = { cat: 0, sort: 'recent' };
+  V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Mes erreurs', 'Une question sort de la liste dès que tu y réponds juste.')}
+  <div class="stagger">
+  <section class="hero aurora errhero" style="--g1:#f43f5e;--g2:#8b5cf6">
+    <div class="ehs"><div><b data-count="${all.length}">${all.length}</b><span>à retravailler</span></div><div><b data-count="${tough.length}">${tough.length}</b><span>ratées plusieurs fois</span></div><div><b data-count="${fixedWeek}">${fixedWeek}</b><span>corrigées en 7 jours</span></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" id="er-go">Réviser mes erreurs${ico('arrow', 'arr')}</button>${tough.length ? `<button class="btn ghost" id="er-tough">Les plus tenaces (${tough.length})</button>` : ''}</div>
+  </section>
+  <div><h3 class="sec">Là où tu te trompes le plus</h3>
+  <div class="list">${subs.slice(0, 4).map(o => { const h = lessonHref(o.cat, o.sub); return `<div class="li errsub" style="--c:${cc(o.cat)}"><span class="lic">${o.qs.length}</span><span class="lit"><b>${esc(o.sub)}</b><span>${esc(CATS.find(c => c.id === o.cat).name)}</span></span><span class="errsub-a">${h ? `<a class="btn sm ghost" href="${h}">Leçon</a>` : ''}<button class="btn sm" data-sub="${esc(o.cat + '|' + o.sub)}">Réviser</button></span></div>`; }).join('')}</div></div>
+  <div>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:6px"><h3 class="sec" style="margin:0">Toutes mes erreurs</h3>
+      <div class="seg" id="er-s"><button class="on" data-v="recent">Récentes</button><button data-v="tough">Les plus ratées</button></div></div>
+    <div class="chips scrollx" id="er-c" style="margin-top:10px"><button class="chip on" data-v="0">Tous (${all.length})</button>${CATS.filter(c => all.some(q => q.cat === c.id)).map(c => `<button class="chip" data-v="${c.id}">${esc(c.name)} (${all.filter(q => q.cat === c.id).length})</button>`).join('')}</div>
+    <div class="errlist" id="er-l"></div>
+  </div>
+  </div>`;
+  const cur = () => all.filter(q => !st.cat || q.cat === st.cat).sort((a, b) => st.sort === 'tough' ? (S.att[b.id].ko - S.att[a.id].ko) || (S.att[b.id].last - S.att[a.id].last) : S.att[b.id].last - S.att[a.id].last);
+  const ago = t => { const d = Math.round((new Date(today()) - new Date(today(new Date(t)))) / DAY); return d <= 0 ? 'aujourd’hui' : d === 1 ? 'hier' : `il y a ${d} jours`; };
+  const item = q => {
+    const a = S.att[q.id], sel = a.lastSel || [];
+    const mine = sel.length ? sel.map(i => esc(q.a[i])).join(' · ') : '<i>Sans réponse</i>';
+    return `<details class="erritem" style="--c:${cc(q.cat)}"><summary>
+      <div class="eitop"><span class="eitag">${esc(q.sub)}</span>${a.ko >= 2 ? `<span class="eitough">Ratée ${a.ko} fois</span>` : ''}<span class="eiago">${ago(a.last)}</span></div>
+      <div class="eiq">${esc(q.q)}</div>
+      <div class="eians ko">${ico('close')}<span><em>Ta réponse</em>${mine}</span></div>
+      <div class="eians ok">${ico('check')}<span><em>${q.c.length > 1 ? 'Bonnes réponses' : 'Bonne réponse'}</em>${q.c.map(i => esc(q.a[i])).join(' · ')}</span></div>
+      <span class="eimore">Voir l’explication</span></summary>
+      <div class="eibody">${reviewItem(q, sel, false)}<button class="btn sm pri" data-one="${q.id}">Retenter cette question</button></div></details>`;
+  };
+  const draw = () => { const l = cur(); $('#er-l').innerHTML = l.map(item).join('') || '<div class="empty">Aucune erreur dans ce thème.</div>'; animate($('#er-l').parentNode); };
+  chipGroup($('#er-c')); $('#er-c').addEventListener('change', () => { st.cat = +$('#er-c .on').dataset.v; draw(); });
+  $('#er-s').querySelectorAll('button').forEach(b => b.onclick = () => { $('#er-s .on').classList.remove('on'); b.classList.add('on'); st.sort = b.dataset.v; draw(); });
+  V().querySelector('.stagger').addEventListener('click', e => {
+    const one = e.target.closest('[data-one]'); if (one) return newSession({ kind: 'train', title: 'Retenter une erreur', qs: [byId[one.dataset.one]], immediate: true });
+    const sb = e.target.closest('[data-sub]'); if (sb) { const o = bySub[sb.dataset.sub]; return newSession({ kind: 'train', title: `Erreurs · ${o.sub}`, qs: shuffle(o.qs), immediate: true }); }
+  });
+  $('#er-go').onclick = () => newSession({ kind: 'train', title: 'Mes erreurs', qs: shuffle(cur()).slice(0, 20), immediate: true });
+  if (tough.length) $('#er-tough').onclick = () => newSession({ kind: 'train', title: 'Erreurs tenaces', qs: shuffle(tough).slice(0, 20), immediate: true });
   draw();
-  $('#er-go').onclick = () => newSession({ kind: 'train', title: 'Mes erreurs', qs: shuffle(cur()), immediate: true });
 }
 function favoris() {
   const fav = S.fav.map(id => byId[id]).filter(Boolean);
@@ -1253,6 +1294,7 @@ function merge(a, b) {
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.lessons = Object.assign({}, b.lessons, a.lessons);
   out.badges = Object.assign({}, b.badges, a.badges);
+  out.fixed = Object.assign({}, b.fixed); for (const k in (a.fixed || {})) out.fixed[k] = Math.max(a.fixed[k], out.fixed[k] || 0);
   out.lquiz = Object.assign({}, b.lquiz); for (const k in (a.lquiz || {})) out.lquiz[k] = Math.max(a.lquiz[k], out.lquiz[k] || 0);
   out.session = a.session;
   return dropOldTheme(out);
