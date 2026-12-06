@@ -121,7 +121,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
 - [x] Table `question_reports` (migration 0002, exécutée le 06/12/2026) + bouton « Signaler » (questions et corrections). Insertion seule pour anon/authenticated, aucune lecture depuis l'appli : les signalements se lisent dans Supabase › Table Editor. File d'attente locale `S.pendingReports` si hors connexion.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
-- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 481 questions (fichiers `data/cz1…cz7`), 20 % à plusieurs réponses. Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
+- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 565 questions (dont `data/czz1…czz7`, triés après `cz_scenes_verifiees.txt`), 19 % à plusieurs réponses. Tout nouveau fichier doit se trier après `czz7_multi.txt` (ex. `czz8_…`). Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
 - [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
 - [x] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
 
