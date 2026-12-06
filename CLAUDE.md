@@ -66,11 +66,13 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 ### Logique d'apprentissage (déjà en place)
 
 - **Séries numérotées**, comme dans les applis d'auto-école. Le contenu de chaque série est fixe (tirage pseudo-aléatoire à graine) et les séries font tourner toute la banque :
-  - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel). Par thème : 3 questions « type examen » (`examLike` : difficulté 3, plusieurs réponses ou « situation ») + 1 question de difficulté ≥ 2. Même logique pour l'examen aléatoire ;
+  - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel). Par thème : 3 questions « type examen » (`examLike` : difficulté 3, plusieurs réponses ou « situation ») + 1 question de difficulté ≥ 2. Même logique pour l'examen aléatoire. Option « 20 secondes par question » (`session.perQ`, `S.perQ`) : passage automatique, pas de retour arrière, mode officiel forcé ;
   - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
   - 60 séries de 10 questions par thème (correction immédiate). Passées de 20 à 10 le 06/12/2026 : les anciens scores de thème sont effacés au chargement (`dropOldTheme`).
   Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
 - Tirage 100 % aléatoire partout (examen aléatoire, séries aléatoires, thèmes) : pas de choix de difficulté ni de nombre de questions (demandé par le propriétaire).
+- Chaque question affiche « Une seule bonne réponse » ou « Plusieurs réponses possibles ». Pour une question à réponse unique, cocher une autre réponse remplace la première.
+- Corrections (bilan et examens revus) : filtre « Mes erreurs » par défaut, légende, chaque réponse étiquetée (juste, fausse, bonne réponse oubliée), explication et lien vers la leçon.
 - Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.
 - Répétition espacée (boîtes 0 à 5 : 0, 1, 3, 7, 15, 30 jours), pages Mes erreurs, Mes favoris, Révision du jour.
 - Progrès : résumé avec courbe animée (examens / séries / réussite par jour), « À revoir » (plan du jour, sous-thèmes sous 75 %, questions ratées plusieurs fois, sous-thèmes jamais travaillés), thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.

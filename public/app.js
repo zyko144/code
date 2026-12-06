@@ -23,6 +23,7 @@ const fmtDur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ICON = {
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -242,17 +243,17 @@ function seriesGrid(kind, total, cat, pass) {
     return `<button class="sn ${st}${nx}" data-n="${n}"><b>${n}</b><span>${r ? r.best + '/' + r.total : '—'}</span></button>`;
   }).join('')}</div>`;
 }
-function startSeries(kind, n, cat, immediate) {
+function startSeries(kind, n, cat, immediate, perQ) {
   const qs = seriesQs(kind, n, cat);
   const title = kind === 'exam' ? `Examen blanc n°${n}` : kind === 'mix' ? `Série de 40 n°${n}` : `${CATS.find(c => c.id === cat).name} · série ${n}`;
-  newSession({ kind: kind === 'exam' ? 'exam' : 'train', title, qs, immediate, cat, key: skey(kind, n, cat), limit: kind === 'exam' ? EXAM.minutes * 6e4 : 0 });
+  newSession({ kind: kind === 'exam' ? 'exam' : 'train', title, qs, immediate, cat, key: skey(kind, n, cat), limit: kind === 'exam' ? EXAM.minutes * 6e4 : 0, perQ: kind === 'exam' ? perQ || 0 : 0 });
 }
 
 /* ===== Sessions ===== */
 function newSession(o) {
   if (!o.qs.length) return toast('Aucune question disponible');
   const orders = {}; o.qs.forEach(q => orders[q.id] = shuffle(q.a.map((_, i) => i)));
-  S.session = { key: o.key || null, kind: o.kind, title: o.title, ids: o.qs.map(q => q.id), orders, answers: {}, checked: {}, idx: 0, immediate: o.immediate, start: Date.now(), limit: o.limit || 0, qStart: Date.now() };
+  S.session = { key: o.key || null, kind: o.kind, title: o.title, ids: o.qs.map(q => q.id), orders, answers: {}, checked: {}, idx: 0, immediate: o.perQ ? false : o.immediate, start: Date.now(), limit: o.limit || 0, qStart: Date.now(), perQ: o.perQ || 0, qDl: o.perQ ? Date.now() + o.perQ : 0 };
   if (o.cat) S.recentCat = o.cat;
   save(); play();
 }
@@ -552,6 +553,7 @@ function examSetup(arg) {
   <section class="hero aurora" style="--c:#a78bfa;--g1:#4f7cff;--g2:#8b5cf6">
     <div class="examfacts"><div><b>${EXAM.n}</b><span>questions</span></div><div><b>${EXAM.minutes}</b><span>minutes</span></div><div><b>${EXAM.pass}/${EXAM.n}</b><span>pour réussir</span></div></div>
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
+    <div class="toggle"><span><b>20 secondes par question</b><span class="muted small">Comme le jour J : passage automatique, sans retour en arrière</span></span><button class="sw ${S.perQ ? 'on' : ''}" id="e-pq" aria-label="20 secondes par question"></button></div>
     <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
     <p class="muted small" style="margin:12px 0 0">Comme à l’examen, la plupart des questions sont des situations ou des questions à plusieurs réponses. L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
@@ -566,9 +568,11 @@ function examSetup(arg) {
   <div><h3 class="sec">Mes résultats</h3>
   ${ex.length ? `<div class="list stagger">${ex.slice().reverse().slice(0, 30).map(e => e.items ? row({ href: '#examen-r' + e.d, i: e.passed ? 'check' : 'close', c: e.passed ? 'var(--ok)' : 'var(--ko)', t: `${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}`, s: `${esc(e.title || 'Examen blanc')} · ${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}`, r: 'Revoir' }) : `<div class="li static" style="--c:${e.passed ? 'var(--ok)' : 'var(--ko)'}"><span class="lic">${ico(e.passed ? 'check' : 'close')}</span><span class="lit"><b>${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}</b><span>${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}</span></span></div>`).join('')}</div>` : `<div class="card empty">${ico('timer')}<div>Tes examens apparaîtront ici.</div></div>`}</div>
   </div>`;
-  const sw = $('#e-off'); sw.onclick = () => sw.classList.toggle('on');
-  $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc aléatoire', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4 });
-  V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('exam', +b.dataset.n, null, !sw.classList.contains('on')));
+  const sw = $('#e-off'), pq = $('#e-pq'); sw.onclick = () => sw.classList.toggle('on');
+  pq.onclick = () => { pq.classList.toggle('on'); S.perQ = pq.classList.contains('on'); if (S.perQ) sw.classList.add('on'); save(); };
+  const perQ = () => pq.classList.contains('on') ? 20000 : 0;
+  $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc aléatoire', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4, perQ: perQ() });
+  V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('exam', +b.dataset.n, null, !sw.classList.contains('on'), perQ()));
   mountChart('ch2', [['exam']]);
 }
 function examReview(d) {
@@ -577,7 +581,8 @@ function examReview(d) {
   const res = e.items.map(([id, sel]) => ({ q: byId[id], sel })).filter(r => r.q).map(r => Object.assign(r, { ok: isRight(r.q, r.sel) }));
   const wrong = res.filter(r => !r.ok);
   V().innerHTML = `${back('examen', 'Examens')}${header(`${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}`, `${esc(e.title || 'Examen blanc')} · ${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}`, wrong.length ? `<button class="btn pri" id="xr-err">Retravailler mes ${wrong.length} erreur${wrong.length > 1 ? 's' : ''}</button>` : '')}
-  <div class="row" style="justify-content:flex-end"><div class="chips" id="xr-f"><button class="chip on" data-v="ko">Erreurs</button><button class="chip" data-v="all">Toutes</button></div></div>
+  <div class="row" style="justify-content:flex-end"><div class="chips" id="xr-f"><button class="chip on" data-v="ko">Mes erreurs (${wrong.length})</button><button class="chip" data-v="all">Toutes (${res.length})</button></div></div>
+  ${REV_LEGEND}
   <div class="rev stagger" id="xr-l"></div>`;
   const list = f => { $('#xr-l').innerHTML = res.map((r, i) => (f === 'all' || !r.ok) ? reviewItem(r.q, r.sel, r.ok, i + 1) : '').join('') || '<div class="empty">Aucune erreur dans cet examen.</div>'; animate($('#xr-l').parentNode); };
   list('ko'); chipGroup($('#xr-f')); $('#xr-f').addEventListener('change', () => list($('#xr-f .on').dataset.v));
@@ -648,7 +653,7 @@ function play() {
   if (location.hash !== '#jouer') history.replaceState(null, '', '#jouer');
   const id = ss.ids[ss.idx], q = byId[id];
   if (!q) { S.session = null; save(); return go('accueil'); }
-  if (ss.cur !== id) { if (ss.cur) { ss.qt = ss.qt || {}; ss.qt[ss.cur] = (ss.qt[ss.cur] || 0) + Math.min(Date.now() - ss.qStart, 180000); } ss.cur = id; ss.qStart = Date.now(); save(); }
+  if (ss.cur !== id) { if (ss.cur) { ss.qt = ss.qt || {}; ss.qt[ss.cur] = (ss.qt[ss.cur] || 0) + Math.min(Date.now() - ss.qStart, 180000); } ss.cur = id; ss.qStart = Date.now(); if (ss.perQ) ss.qDl = Date.now() + ss.perQ; save(); }
   const sel = ss.answers[id] || [], checked = !!ss.checked[id], ord = ss.orders[id], linear = ss.immediate;
   const n = ss.ids.length, answered = ss.ids.filter(i => (ss.answers[i] || []).length).length, isFav = S.fav.includes(id);
   const cls = i => { const on = sel.includes(i); if (!checked) return on ? 'sel' : ''; if (q.c.includes(i)) return on ? 'good' : 'miss'; return on ? 'bad' : ''; };
@@ -662,24 +667,25 @@ function play() {
     <button class="icon ${isFav ? 'on' : ''}" id="fav" aria-label="Favori">${ico('star')}</button>
   </div>
   <div class="bar qprog" style="--c:var(--ink)"><i style="width:${(ss.idx + (checked || !linear && sel.length ? 1 : 0)) / n * 100}%"></i></div>
+  ${ss.perQ ? `<div class="qclock" id="qclock"><div class="qcbar"><i id="qcb"></i></div><b id="qcs">20</b></div>` : ''}
   <div class="qcard ${fresh ? 'anim' : ''}" id="qc">
     ${imgHTML(q)}
     <div class="qbody">
       <p class="qtext">${esc(q.q)}</p>
-      <div class="hint">Une ou plusieurs bonnes réponses</div>
+      <div class="qtype ${q.c.length > 1 ? 'multi' : ''}">${ico(q.c.length > 1 ? 'list' : 'check')}${q.c.length > 1 ? 'Plusieurs réponses possibles : coche toutes les bonnes' : 'Une seule bonne réponse'}</div>
       <div class="ans">${ord.map((i, k) => `<button class="a ${cls(i)}" data-i="${i}" style="--i:${k}" ${checked ? 'disabled' : ''}><span class="k">${'ABCDEF'[k]}</span><span>${esc(q.a[i])}</span></button>`).join('')}</div>
       ${checked ? verdictHTML(q, ok) : ''}
       <div class="qfoot" id="qf"></div>
     </div>
   </div>
-  ${!linear ? `<div class="navgrid">${ss.ids.map((x, i) => `<button data-j="${i}" class="${(ss.answers[x] || []).length ? 'done' : ''} ${i === ss.idx ? 'cur' : ''}">${i + 1}</button>`).join('')}</div>` : ''}
+  ${!linear && !ss.perQ ? `<div class="navgrid">${ss.ids.map((x, i) => `<button data-j="${i}" class="${(ss.answers[x] || []).length ? 'done' : ''} ${i === ss.idx ? 'cur' : ''}">${i + 1}</button>`).join('')}</div>` : ''}
   <p class="small" style="margin-top:16px;text-align:center"><a href="#" id="report" style="color:var(--ink3)">Signaler une erreur dans cette question</a></p>`;
   if (fresh) window.scrollTo(0, 0);
   play.last = id;
 
   V().querySelectorAll('.a').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, cur = ss.answers[id] || [];
-    ss.answers[id] = cur.includes(i) ? cur.filter(x => x !== i) : [...cur, i];
+    ss.answers[id] = cur.includes(i) ? cur.filter(x => x !== i) : q.c.length > 1 ? [...cur, i] : [i];
     save(); play();
   });
   $('#fav').onclick = () => { S.fav = isFav ? S.fav.filter(x => x !== id) : [...S.fav, id]; save(); play(); toast(isFav ? 'Retirée des favoris' : 'Ajoutée aux favoris'); };
@@ -701,6 +707,9 @@ function play() {
       f.innerHTML = `<button class="btn pri" id="next">${last ? 'Voir le bilan' : 'Question suivante'}${ico('arrow', 'arr')}</button>`;
       $('#next').onclick = () => { if (last) finish(); else { ss.idx++; save(); play(); } };
     }
+  } else if (ss.perQ) {
+    f.innerHTML = `<button class="btn pri" id="pq-next">${last ? 'Rendre la copie' : 'Valider et continuer'}${ico('arrow', 'arr')}</button>`;
+    $('#pq-next').onclick = () => { if (last) finish(); else { ss.idx++; save(); play(); } };
   } else {
     f.innerHTML = `<button class="btn" id="prev" ${ss.idx ? '' : 'disabled'}>Précédente</button>${last ? '' : `<button class="btn ${sel.length ? 'pri' : ''}" id="nx">Suivante</button>`}<button class="btn ${last ? 'pri' : 'ghost'}" id="end">${ss.kind === 'exam' ? 'Rendre la copie' : 'Terminer la série'}</button>`;
     $('#prev').onclick = () => { ss.idx--; save(); play(); };
@@ -710,10 +719,17 @@ function play() {
       dialog(`<h3>${ss.kind === 'exam' ? 'Rendre la copie ?' : 'Terminer la série ?'}</h3><p class="muted small">${miss ? `<b style="color:var(--warn)">${plural(miss, 'question')} sans réponse</b>, comptée${miss > 1 ? 's' : ''} fausse${miss > 1 ? 's' : ''}.` : 'Toutes les questions ont une réponse.'} Les corrections s’afficheront ensuite.</p><div class="row" style="margin-top:16px"><button class="btn ghost" data-close>Revenir</button><button class="btn pri" id="dok" style="flex:1">Valider</button></div>`, d => d.querySelector('#dok').onclick = () => { closeDialog(); finish(); });
     };
   }
-  if (ss.limit) {
-    const tm = $('#tm');
-    const upd = () => { const left = (ss.start + ss.limit - Date.now()) / 1000; tm.textContent = fmtTime(left); tm.classList.toggle('low', left < 120); if (left <= 0) { clearInterval(timerId); finish(true); } };
-    upd(); timerId = setInterval(upd, 1000);
+  if (ss.limit || ss.perQ) {
+    const tm = $('#tm'), qcb = $('#qcb'), qcs = $('#qcs'), qc = $('#qclock');
+    const upd = () => {
+      if (ss.limit) { const left = (ss.start + ss.limit - Date.now()) / 1000; tm.textContent = fmtTime(left); tm.classList.toggle('low', left < 120); if (left <= 0) { clearInterval(timerId); return finish(true); } }
+      if (ss.perQ) {
+        const ql = Math.max(0, ss.qDl - Date.now());
+        qcb.style.width = (ql / ss.perQ * 100) + '%'; qcs.textContent = Math.ceil(ql / 1000); qc.classList.toggle('low', ql < 5000);
+        if (ql <= 0) { clearInterval(timerId); if (last) finish(); else { ss.idx++; save(); play(); } }
+      }
+    };
+    upd(); timerId = setInterval(upd, ss.perQ ? 200 : 1000);
   }
 }
 function verdictHTML(q, ok) {
@@ -794,19 +810,33 @@ function renderResult(R) {
   </div>
   ${R.kind === 'exam' ? `<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Résultats par thème</h3>${catsSorted.map(x => `<div class="catrow"><span>${esc(x.c.name)}</span><span class="v">${x.v[0]}/${x.v[1]}</span>${bar(pct(x.v[0], x.v[1]), `style="--c:${x.v[0] === x.v[1] ? 'var(--ok)' : x.v[0] / x.v[1] < .5 ? 'var(--ko)' : 'var(--ink)'}"`)}</div>`).join('')}</div>
   <div class="card"><h3>Points forts</h3><p class="muted small">${catsSorted.filter(x => x.v[0] === x.v[1]).map(x => esc(x.c.name)).join(' · ') || '—'}</p><h3 style="margin-top:16px">Points faibles</h3><p class="muted small">${catsSorted.filter(x => x.v[0] < x.v[1]).reverse().slice(0, 4).map(x => esc(x.c.name)).join(' · ') || 'Aucun'}</p></div></div>` : ''}
-  <div class="row" style="margin-top:26px;justify-content:space-between"><h2 style="font-size:19px">Corrections</h2><div class="chips" id="r-f"><button class="chip on" data-v="all">Toutes</button><button class="chip" data-v="ko">Erreurs</button></div></div>
+  <div class="row" style="margin-top:26px;justify-content:space-between"><h2 style="font-size:19px">Corrections</h2><div class="chips" id="r-f"><button class="chip ${wrong.length ? 'on' : ''}" data-v="ko">Mes erreurs (${wrong.length})</button><button class="chip ${wrong.length ? '' : 'on'}" data-v="all">Toutes (${R.n})</button></div></div>
+  ${REV_LEGEND}
   <div class="rev stagger" id="r-list"></div>`;
-  const list = f => { $('#r-list').innerHTML = R.res.filter(r => f === 'all' || !r.ok).map(r => reviewItem(r.q, r.sel, r.ok, R.res.indexOf(r) + 1)).join('') || '<div class="empty">Aucune erreur.</div>'; animate($('#r-list').parentNode); };
-  list('all'); chipGroup($('#r-f')); $('#r-f').addEventListener('change', () => list($('#r-f .on').dataset.v));
+  const list = f => { $('#r-list').innerHTML = R.res.filter(r => f === 'all' || !r.ok).map(r => reviewItem(r.q, r.sel, r.ok, R.res.indexOf(r) + 1)).join('') || '<div class="empty">Aucune erreur, bravo !</div>'; animate($('#r-list').parentNode); };
+  list(wrong.length ? 'ko' : 'all'); chipGroup($('#r-f')); $('#r-f').addEventListener('change', () => list($('#r-f .on').dataset.v));
   if (wrong.length) $('#r-err').onclick = () => newSession({ kind: 'train', title: 'Revoir mes erreurs', qs: wrong.map(r => r.q), immediate: true });
   $('#r-again').onclick = () => go(R.kind === 'exam' ? 'examen' : S.recentCat ? 'theme-' + S.recentCat : 'entrainement');
   V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); window.scrollTo(0, 0);
   if (good) { confetti(true); confTimer = setTimeout(() => confetti(true), 500); } else if (R.kind === 'exam') fail(V().querySelector('.score'));
 }
 function reviewItem(q, sel, ok, n) {
-  const t = thumb(q);
-  return `<div class="revi ${ok ? 'ok' : 'ko'}">${t ? `<div class="im">${t}</div>` : ''}<div class="q">${n ? n + '. ' : ''}${esc(q.q)}</div><ul>${q.a.map((a, i) => `<li class="${q.c.includes(i) ? 'c' : sel && sel.includes(i) ? 'w' : ''}">${esc(a)}${sel && sel.includes(i) ? ' <span class="muted">(ton choix)</span>' : ''}</li>`).join('')}</ul>${sel && !sel.length ? '<p style="color:var(--warn)">Sans réponse</p>' : ''}<p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}<button class="replink" data-report="${q.id}">${ico('flag')}Signaler une erreur</button></div>`;
+  const t = thumb(q), none = sel && !sel.length, multi = q.c.length > 1;
+  const status = ok ? ['ok', 'check', 'Juste'] : none ? ['none', 'timer', 'Sans réponse'] : ['ko', 'close', 'Faux'];
+  const row = (a, i) => {
+    const good = q.c.includes(i), mine = sel && sel.includes(i);
+    const st = good && mine ? 'gm' : good ? 'gx' : mine ? 'wm' : '';
+    const lab = good && mine ? 'Ta réponse · juste' : good ? (sel ? 'Bonne réponse oubliée' : 'Bonne réponse') : mine ? 'Ta réponse · fausse' : '';
+    return `<li class="${st}"><span class="ri">${good ? ico('check') : mine ? ico('close') : ''}</span><span class="rt">${esc(a)}${lab ? `<em>${lab}</em>` : ''}</span></li>`;
+  };
+  return `<div class="revi ${status[0]}">
+    <div class="rh"><span class="rn">${n || ''}</span><span class="rs ${status[0]}">${ico(status[1])}${status[2]}</span><span class="rty">${multi ? 'Plusieurs réponses' : 'Une seule réponse'}</span></div>
+    ${t ? `<div class="im">${t}</div>` : ''}<div class="q">${esc(q.q)}</div>
+    <ul>${q.a.map(row).join('')}</ul>
+    <div class="rexp"><b>Explication</b><p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}${lessonLink(q)}</div>
+    <button class="replink" data-report="${q.id}">${ico('flag')}Signaler une erreur</button></div>`;
 }
+const REV_LEGEND = `<div class="rlegend"><span><i class="gm"></i>Ta réponse juste</span><span><i class="wm"></i>Ta réponse fausse</span><span><i class="gx"></i>Bonne réponse oubliée</span></div>`;
 
 /* ===== Révisions ===== */
 function revision() {

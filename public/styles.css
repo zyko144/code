@@ -225,16 +225,6 @@ main { padding: clamp(18px, 3.4vw, 44px); padding-bottom: 120px; max-width: 1060
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: 14px; margin-top: 14px; animation: fadeUp .4s .2s var(--ease) both }
 .badge.ok { background: rgba(67, 181, 129, .14); color: var(--ok) } .badge.ko { background: rgba(224, 91, 91, .14); color: var(--ko) }
 .rev { display: grid; gap: 10px; margin-top: 14px }
-.revi { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line2); border-radius: 12px; padding: 14px }
-.revi.ok { border-left-color: var(--ok) } .revi.ko { border-left-color: var(--ko) }
-.revi .q { font-weight: 700; margin-bottom: 8px }
-.revi .im { float: right; width: 84px; margin: 0 0 6px 10px } .revi .im svg, .revi .im img { width: 100%; height: auto; border-radius: 6px }
-.revi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px }
-.revi li { padding-left: 22px; position: relative; color: var(--ink2) }
-.revi li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink3) }
-.revi li.c { color: var(--ok) } .revi li.c::before { background: var(--ok); border-color: var(--ok) }
-.revi li.w { color: var(--ko) } .revi li.w::before { background: var(--ko); border-color: var(--ko) }
-.revi p { margin: 8px 0 0; font-size: 13.5px; color: #cfcfd3; clear: both }
 .catrow { display: grid; grid-template-columns: minmax(0, 1fr) 54px; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px }
 .catrow:last-child { border: 0 } .catrow .bar { grid-column: 1/-1 } .catrow .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums }
 .hist { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 18px }
@@ -475,3 +465,44 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .psteps span.on { color: var(--ok) } .psteps svg { width: 13px; height: 13px }
 .pbody .btn.sm { margin-top: 10px; min-height: 44px; padding: 0 14px; font-size: 13.5px }
 @media (prefers-reduced-motion: reduce) { .pnode, .pnode.cur .pbadge { animation: none } }
+
+/* ===== Corrections lisibles ===== */
+.rlegend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 4px 0 12px; font-size: 12.5px; color: var(--ink2) }
+.rlegend span { display: inline-flex; align-items: center; gap: 6px }
+.rlegend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block }
+.rlegend i.gm, .revi li.gm { --rc: var(--ok) } .rlegend i.wm, .revi li.wm { --rc: var(--ko) } .rlegend i.gx { --rc: var(--ok) }
+.rlegend i.gm, .rlegend i.wm { background: color-mix(in srgb, var(--rc) 22%, transparent); border: 1.5px solid var(--rc) }
+.rlegend i.gx { border: 1.5px dashed var(--ok) }
+.revi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px }
+.revi.ko { border-color: color-mix(in srgb, var(--ko) 45%, var(--line)) } .revi.none { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)) }
+.revi .rh { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap }
+.revi .rn { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--card2); color: var(--ink2) }
+.revi .rs { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 12.5px; padding: 4px 9px; border-radius: 99px }
+.revi .rs svg { width: 13px; height: 13px }
+.revi .rs.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent) }
+.revi .rs.ko { color: var(--ko); background: color-mix(in srgb, var(--ko) 15%, transparent) }
+.revi .rs.none { color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, transparent) }
+.revi .rty { margin-left: auto; font-size: 12px; color: var(--ink3); font-weight: 600 }
+.revi .q { font-weight: 700; margin-bottom: 10px; line-height: 1.4 }
+.revi .im { float: right; width: 92px; margin: 0 0 8px 10px } .revi .im svg, .revi .im img { width: 100%; height: auto; border-radius: 8px }
+.revi ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; clear: both }
+.revi li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 14px; color: var(--ink2) }
+.revi li .ri { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px }
+.revi li .ri svg { width: 13px; height: 13px }
+.revi li .rt { flex: 1; min-width: 0 } .revi li em { display: block; font-style: normal; font-size: 11.5px; font-weight: 700; margin-top: 2px }
+.revi li.gm, .revi li.wm { background: color-mix(in srgb, var(--rc) 13%, transparent); border-color: var(--rc); color: var(--ink) }
+.revi li.gm .ri, .revi li.wm .ri { background: var(--rc); color: #fff } .revi li.gm em, .revi li.wm em { color: var(--rc) }
+.revi li.gx { border: 1.5px dashed var(--ok); color: var(--ink) } .revi li.gx .ri { color: var(--ok); border: 1.5px solid var(--ok) } .revi li.gx em { color: var(--ok) }
+.revi .rexp { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: var(--card2) }
+.revi .rexp b { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink3) }
+.revi .rexp p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink2) }
+
+/* Type de question + chrono par question */
+.qtype { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 12px; padding: 5px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: var(--card2); color: var(--ink2) }
+.qtype svg { width: 14px; height: 14px }
+.qtype.multi { color: #fff; background: linear-gradient(135deg, #4f7cff, #8b5cf6) }
+.qclock { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px }
+.qclock .qcbar { flex: 1; height: 8px; border-radius: 99px; background: var(--card2); overflow: hidden }
+.qclock .qcbar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #4f7cff, #8b5cf6); transition: width .2s linear }
+.qclock b { min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; font-size: 15px }
+.qclock.low .qcbar i { background: var(--ko) } .qclock.low b { color: var(--ko) }
