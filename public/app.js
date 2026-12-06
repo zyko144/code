@@ -885,15 +885,28 @@ function erreurs() {
   const cur = () => all.filter(q => !st.cat || q.cat === st.cat).sort((a, b) => st.sort === 'tough' ? (S.att[b.id].ko - S.att[a.id].ko) || (S.att[b.id].last - S.att[a.id].last) : S.att[b.id].last - S.att[a.id].last);
   const ago = t => { const d = Math.round((new Date(today()) - new Date(today(new Date(t)))) / DAY); return d <= 0 ? 'aujourd’hui' : d === 1 ? 'hier' : `il y a ${d} jours`; };
   const item = q => {
-    const a = S.att[q.id], sel = a.lastSel || [];
-    const mine = sel.length ? sel.map(i => esc(q.a[i])).join(' · ') : '<i>Sans réponse</i>';
-    return `<details class="erritem" style="--c:${cc(q.cat)}"><summary>
+    const a = S.att[q.id], sel = a.lastSel || [], t = thumb(q);
+    const wrongPicked = sel.filter(i => !q.c.includes(i)), missed = q.c.filter(i => !sel.includes(i));
+    const why = !sel.length ? ['Tu n’as pas répondu à cette question.']
+      : [...wrongPicked.map(i => `Tu as coché « ${esc(q.a[i])} » : cette réponse est fausse.`),
+         ...(!missed.length ? [] : sel.some(i => q.c.includes(i)) ? [`Il fallait aussi cocher ${missed.map(i => `« ${esc(q.a[i])} »`).join(' et ')}.`]
+           : q.c.length > 1 ? [`Les bonnes réponses étaient ${q.c.map(i => `« ${esc(q.a[i])} »`).join(' et ')}.`] : [`La bonne réponse était « ${esc(q.a[q.c[0]])} ».`])];
+    const whyAll = !sel.length ? why : [...why, ...(q.c.length > 1 ? ['Rappel : il faut cocher toutes les bonnes réponses, et elles seules.'] : [])];
+    const li = (txt, i) => {
+      const good = q.c.includes(i), mine = sel.includes(i);
+      const cls = good && mine ? 'gm' : good ? 'gx' : mine ? 'wm' : '';
+      const lab = good && mine ? 'Ta réponse · juste' : good ? 'Bonne réponse' + (sel.length ? ' que tu n’as pas cochée' : '') : mine ? 'Ta réponse · fausse' : '';
+      return `<li class="${cls}"><span class="ri">${good ? ico('check') : mine ? ico('close') : ''}</span><span class="rt">${esc(txt)}${lab ? `<em>${lab}</em>` : ''}</span></li>`;
+    };
+    return `<div class="revi erritem2" style="--c:${cc(q.cat)}">
       <div class="eitop"><span class="eitag">${esc(q.sub)}</span>${a.ko >= 2 ? `<span class="eitough">Ratée ${a.ko} fois</span>` : ''}<span class="eiago">${ago(a.last)}</span></div>
-      <div class="eiq">${esc(q.q)}</div>
-      <div class="eians ko">${ico('close')}<span><em>Ta réponse</em>${mine}</span></div>
-      <div class="eians ok">${ico('check')}<span><em>${q.c.length > 1 ? 'Bonnes réponses' : 'Bonne réponse'}</em>${q.c.map(i => esc(q.a[i])).join(' · ')}</span></div>
-      <span class="eimore">Voir l’explication</span></summary>
-      <div class="eibody">${reviewItem(q, sel, false)}<button class="btn sm pri" data-one="${q.id}">Retenter cette question</button></div></details>`;
+      ${t ? `<div class="im">${t}</div>` : ''}<div class="q">${esc(q.q)}</div>
+      <div class="rty2">${q.c.length > 1 ? 'Plusieurs réponses possibles' : 'Une seule bonne réponse'}</div>
+      <ul>${q.a.map(li).join('')}</ul>
+      <div class="ewhy"><b>${ico('close')}Pourquoi c’est faux</b>${whyAll.map(w => `<p>${w}</p>`).join('')}</div>
+      <div class="rexp"><b>Explication</b><p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}${lessonLink(q)}</div>
+      <div class="eiact"><button class="btn sm pri" data-one="${q.id}">Retenter cette question</button><button class="replink" data-report="${q.id}">${ico('flag')}Signaler</button></div>
+    </div>`;
   };
   const draw = () => { const l = cur(); $('#er-l').innerHTML = l.map(item).join('') || '<div class="empty">Aucune erreur dans ce thème.</div>'; animate($('#er-l').parentNode); };
   chipGroup($('#er-c')); $('#er-c').addEventListener('change', () => { st.cat = +$('#er-c .on').dataset.v; draw(); });

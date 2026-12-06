@@ -537,3 +537,12 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .eibody { padding: 0 14px 14px; display: grid; gap: 10px } .eibody .revi { border: 0; padding: 0; background: none } .eibody .revi .q, .eibody .revi .rh, .eibody .revi .im { display: none }
 .eibody .btn.sm { min-height: 44px; justify-self: start }
 :root[data-theme="light"] .eimore { color: #4f5fd6 }
+.erritem2 { border-color: color-mix(in srgb, var(--ko) 35%, var(--line)) }
+.erritem2 .eitop { margin-bottom: 10px }
+.erritem2 .rty2 { font-size: 12px; font-weight: 700; color: var(--ink3); margin: -4px 0 8px }
+.ewhy { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: color-mix(in srgb, var(--ko) 11%, transparent); border: 1px solid color-mix(in srgb, var(--ko) 30%, transparent) }
+.ewhy b { display: flex; align-items: center; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ko) }
+.ewhy b svg { width: 14px; height: 14px }
+.ewhy p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink) }
+.eiact { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap }
+.eiact .btn.sm { min-height: 44px } .eiact .replink { margin-top: 0 }
