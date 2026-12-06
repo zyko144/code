@@ -1,0 +1,159 @@
+C 5
+L Signalisation
+I Les panneaux se reconnaissent d'abord à leur forme et à leur couleur.
+R Danger : triangle à bordure rouge. Interdiction : cercle à bordure rouge. Obligation : cercle bleu. Indication : carré ou rectangle.
+R Hors agglomération, un panneau de danger est placé à environ 150 m du danger ; en agglomération, à environ 50 m.
+R La signalisation temporaire (jaune) passe avant la permanente.
+R Les ordres d'un agent passent avant les feux et les panneaux.
+V danger
+X Un agent me fait signe de passer alors que le feu est rouge : j'obéis à l'agent.
+! Le panneau « fin de toutes les interdictions » ne concerne que les véhicules en mouvement.
+S Forme + couleur = famille du panneau. Agent > feux > panneaux.
+
+L Priorités
+I Les panneaux de priorité indiquent qui passe en premier aux intersections.
+R Losange jaune : route prioritaire. Losange barré : fin de route prioritaire.
+R Triangle avec une barre verticale : je suis prioritaire à la prochaine intersection seulement.
+R Triangle avec une croix : intersection où s'applique la priorité à droite.
+R Sur une route prioritaire, on reste attentif : un autre conducteur peut faire une erreur.
+V prio_route
+X Je circule sur une route au losange jaune : une voiture arrive de droite, je suis prioritaire.
+! Une voiture qui sort d'un parking ou d'un chemin de terre n'est jamais prioritaire.
+S Losange = je suis prioritaire. Croix = priorité à droite.
+
+L Priorité à droite
+I Sans panneau ni feu, la règle de base est la priorité à droite.
+R Je cède le passage à tout véhicule qui arrive de ma droite, y compris un vélo.
+R Un véhicule qui vient de ma gauche doit me céder le passage, mais je vérifie qu'il le fait.
+R Les sorties de parking, de propriété ou de chemin de terre ne bénéficient pas de la priorité à droite.
+R Feux éteints et aucun panneau : la priorité à droite s'applique.
+V sc_carrefour
+X Carrefour sans panneau, une voiture arrive par la droite : je la laisse passer.
+! La largeur de la route ne donne aucune priorité.
+S Rien n'est indiqué = la droite passe.
+
+L Cédez-le-passage
+I Au cédez-le-passage, on laisse passer les véhicules de la route abordée, sans arrêt obligatoire.
+R Si la voie est libre, je peux passer sans m'arrêter.
+R Je cède le passage aux véhicules venant de gauche comme de droite.
+R La ligne transversale discontinue au sol marque la limite où céder le passage.
+R Dans la plupart des ronds-points, l'entrée est un cédez-le-passage : les véhicules dans l'anneau sont prioritaires.
+V cedez
+X Une moto arrive à droite sur la route principale : je la laisse passer.
+! Panneau rond « cédez le passage à la circulation en sens inverse » : dans un passage étroit, je laisse passer ceux d'en face.
+S Je ralentis, je regarde des deux côtés, je m'arrête si nécessaire.
+
+L Stop
+I Au stop, l'arrêt est obligatoire, même si personne n'arrive.
+R Je m'arrête à la ligne continue, roues immobiles.
+R Je cède ensuite le passage aux véhicules venant de gauche et de droite.
+R Ne pas marquer l'arrêt : 135 € et 4 points.
+V stop
+X Route déserte au stop : je m'arrête quand même complètement.
+! Ralentir fortement sans s'arrêter, ce n'est pas marquer l'arrêt.
+S Arrêt complet à la ligne, puis priorité à tous.
+
+L Feux tricolores
+I Les feux règlent la priorité aux intersections les plus chargées.
+R Rouge fixe : arrêt absolu (4 points si on le franchit). Rouge clignotant : arrêt absolu aussi.
+R Orange fixe : arrêt, sauf si s'arrêter serait dangereux.
+R Orange clignotant : prudence, avec les règles de priorité normales.
+R Au vert, je ne m'engage que si je peux dégager l'intersection.
+V feu_orange
+X Je tourne à gauche au vert : je laisse passer les véhicules d'en face et les piétons.
+! Une flèche verte clignotante autorise le mouvement indiqué en cédant le passage.
+S Rouge = stop. Orange = stop si possible. Vert = je passe si c'est libre.
+
+L Intersections
+I Les intersections concentrent une grande partie des accidents en ville.
+R Pour tourner à droite, je serre à droite ; pour tourner à gauche, je me rapproche de l'axe central.
+R Dans un rond-point, je mets le clignotant à droite avant de sortir.
+R Pour une sortie lointaine dans un giratoire à plusieurs voies, je prends la voie intérieure puis je me replace à droite.
+R Je ne m'engage pas si je risque de bloquer l'intersection.
+V sc_rondpoint
+X Je prends la deuxième sortie : clignotant à droite et coup d'œil à l'angle mort avant de sortir.
+! En tournant, je vérifie toujours la présence de cyclistes et de piétons.
+S Bon placement, clignotant, contrôles.
+
+L Dépassements
+I Le dépassement est l'une des manœuvres les plus dangereuses.
+R On dépasse par la gauche. Exceptions : véhicule qui tourne à gauche, files ininterrompues.
+R Avant de dépasser : rétroviseur, angle mort, visibilité suffisante, place pour se rabattre.
+R Interdit : au sommet d'une côte ou dans un virage sans visibilité, à une intersection non prioritaire, devant un véhicule arrêté pour un piéton.
+R Le véhicule dépassé serre à droite et n'accélère pas.
+V depasser_interdit
+X Le panneau d'interdiction de dépasser n'empêche pas de dépasser un cycliste.
+! Si un véhicule arrive en face plus vite que prévu, j'abandonne et je me rabats.
+S Visibilité + place + contrôles. Au moindre doute, je ne dépasse pas.
+
+L Croisements
+I Sur une route étroite, croiser un autre véhicule demande de la coopération.
+R Chacun serre à droite autant que nécessaire, et ralentit voire s'arrête.
+R En principe, le véhicule le moins encombrant facilite le passage du plus lourd.
+R En montagne, c'est en principe le véhicule qui descend qui manœuvre.
+X Une voiture arrive en face sur une petite route : je serre à droite et je ralentis.
+! Garder sa trajectoire au milieu de la route provoque des accidents frontaux.
+S Serrer à droite, ralentir, coopérer.
+
+L Vitesses réglementaires
+I La vitesse maximale dépend du type de route, de la météo et de l'expérience du conducteur.
+R Agglomération : 50. Route à double sens : 80 (90 si indiqué). Route à chaussées séparées : 110. Autoroute : 130.
+R Par temps de pluie : 70, 80, 100 et 110 km/h.
+R Visibilité inférieure à 50 m : 50 km/h partout.
+R Un panneau de limitation s'impose, même sur une route où la vitesse générale est plus élevée.
+V v80
+X Il pleut sur l'autoroute : je roule au maximum à 110 km/h, même si le panneau indique 130.
+! La vitesse maximale est un plafond, pas un objectif.
+S 50 / 80 / 110 / 130, réduites par la pluie.
+
+L Distances de sécurité
+I La distance de sécurité laisse le temps de réagir si le véhicule devant freine.
+R Je garde au moins 2 secondes avec le véhicule devant : environ 50 m à 90 km/h, 72 m à 130 km/h.
+R Distance d'arrêt = distance de réaction + distance de freinage.
+R Sur route sèche, distance d'arrêt ≈ chiffre des dizaines au carré : 25 m à 50 km/h, 81 m à 90 km/h.
+R Si la vitesse double, la distance de freinage est environ multipliée par 4.
+V sc_distance
+X Un véhicule se rabat devant moi : je ralentis pour retrouver 2 secondes.
+! Ne pas respecter les distances : 135 € et 3 points.
+S 2 secondes minimum, davantage par mauvais temps.
+T Repère : quand le véhicule devant passe un poteau, je dois compter 2 secondes avant d'y arriver.
+
+L Circulation en agglomération
+I En ville, les usagers sont nombreux et variés.
+R Le klaxon est réservé au danger immédiat.
+R Sur plusieurs voies dans le même sens, je choisis la voie la plus adaptée à ma direction.
+R Je contourne prudemment un véhicule arrêté en double file.
+X Un livreur bloque ma voie : je le contourne lentement en surveillant les piétons.
+! Klaxonner pour presser quelqu'un est interdit en agglomération.
+S Ville = vitesse modérée et vigilance permanente.
+
+L Circulation sur autoroute
+I L'autoroute a ses propres règles d'entrée, de circulation et de sortie.
+R Interdite aux piétons, cyclistes, cyclomoteurs et véhicules agricoles ; la conduite accompagnée y est autorisée.
+R La bande d'arrêt d'urgence est réservée aux urgences et aux secours.
+R Pour sortir, je me place à droite à l'avance, je signale et je ralentis sur la voie de décélération.
+R Ralentissement brusque devant : les feux de détresse préviennent ceux qui suivent.
+V sc_autoroute
+X Après un dépassement, je me rabats sur la voie de droite.
+! Rester sur la voie de gauche sans raison est sanctionné.
+S Voie de droite, sortie anticipée, bande d'arrêt d'urgence seulement en cas d'urgence.
+
+L Voies réservées
+I Certaines voies sont réservées à des usagers précis.
+R Les voies de bus sont interdites aux voitures, sauf exception indiquée par un panonceau.
+R Les voies de covoiturage, signalées par un losange, sont réservées aux véhicules avec le nombre minimal d'occupants indiqué.
+R Les pistes cyclables sont réservées aux cycles (et aux trottinettes électriques).
+X Le couloir de bus est vide dans un bouchon : je reste dans ma file.
+! Stationner ou s'arrêter sur une voie réservée est interdit.
+S Voie réservée = pas pour moi, sauf panneau qui m'y autorise.
+
+L Marquages au sol
+I Les lignes au sol indiquent où l'on peut dépasser, s'arrêter ou stationner.
+R Ligne continue : ni franchir ni chevaucher. Ligne discontinue : franchissable si c'est sans danger.
+R Traits longs et intervalles courts : une ligne continue arrive, je ne commence plus de dépassement.
+R Ligne mixte : je respecte la ligne de mon côté.
+R Ligne jaune discontinue le long du trottoir : stationnement interdit. Ligne jaune continue : arrêt et stationnement interdits.
+V sc_ligne_annonce
+X Une flèche de rabattement apparaît : je regagne la voie de droite.
+! Ligne transversale continue = stop ; discontinue = cédez-le-passage.
+S Continue = interdit. Discontinue = possible. Jaune = stationnement réglementé.

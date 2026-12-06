@@ -122,3 +122,53 @@ print("OK -> images-a-generer.csv")
 # Conserve les associations de visuels lors d'une reconstruction de la banque.
 from build_illustrations import build as build_illustrations
 build_illustrations()
+
+# ---------- Cours et fiches de révision ----------
+lessons, lerr = [], []
+for path in sorted(glob.glob("data/lessons/l*.txt")):
+    cat = None; cur = None
+    for ln, raw in enumerate(open(path, encoding="utf-8"), 1):
+        line = raw.rstrip("\n")
+        if not line.strip(): continue
+        tag, rest = line[:1], line[2:].strip()
+        if tag == "C": cat = int(rest); continue
+        if tag == "L":
+            cur = {"cat": cat, "sub": rest, "intro": "", "rules": [], "ex": [], "trap": [], "sum": ""}; lessons.append(cur); continue
+        if cur is None: lerr.append(f"{path}:{ln} hors leçon"); continue
+        if tag == "I": cur["intro"] = rest
+        elif tag == "R": cur["rules"].append(rest)
+        elif tag == "X": cur["ex"].append(rest)
+        elif tag == "!": cur["trap"].append(rest)
+        elif tag == "S": cur["sum"] = rest
+        elif tag == "T": cur["tip"] = rest
+        elif tag == "V":
+            if rest not in keys: lerr.append(f"{path}:{ln} visuel inconnu {rest}")
+            cur["img"] = rest
+        else: lerr.append(f"{path}:{ln} tag inconnu {tag!r}")
+have = {(l["cat"], l["sub"]) for l in lessons}
+for c, _, _ in CATS:
+    for sub in sorted({q["sub"] for q in qs if q["cat"] == c}):
+        if (c, sub) not in have: lerr.append(f"cours manquant : thème {c} / {sub}")
+for l in lessons:
+    if not (l["intro"] and l["rules"] and l["sum"]): lerr.append(f"cours incomplet : {l['sub']}")
+fiches = []
+cur = None
+for ln, raw in enumerate(open("data/fiches.txt", encoding="utf-8"), 1):
+    line = raw.rstrip("\n")
+    if not line.strip(): continue
+    tag, rest = line[:1], line[2:].strip()
+    if tag == "F":
+        slug, title, sub = rest.split("|", 2); cur = {"slug": slug, "title": title, "sub": sub, "blocks": []}; fiches.append(cur); continue
+    if tag == "T":
+        cells = rest.split("|")
+        if cur["blocks"] and cur["blocks"][-1]["t"] == "table": cur["blocks"][-1]["rows"].append(cells)
+        else: cur["blocks"].append({"t": "table", "head": cells, "rows": []})
+    elif tag == "-":
+        if cur["blocks"] and cur["blocks"][-1]["t"] == "list": cur["blocks"][-1]["items"].append(rest)
+        else: cur["blocks"].append({"t": "list", "items": [rest]})
+    elif tag == "N": cur["blocks"].append({"t": "note", "text": rest})
+    else: lerr.append(f"data/fiches.txt:{ln} tag inconnu {tag!r}")
+if lerr:
+    print("\n".join(lerr)); sys.exit(1)
+json.dump({"version": out["version"], "lessons": lessons, "fiches": fiches}, open("public/lessons.json", "w", encoding="utf-8"), ensure_ascii=False)
+print(f"OK -> public/lessons.json ({len(lessons)} cours, {len(fiches)} fiches)")

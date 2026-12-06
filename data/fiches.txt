@@ -1,0 +1,109 @@
+F vitesses|Les limitations de vitesse|Toutes les vitesses maximales à connaître
+T Route|Temps sec|Pluie|Jeune conducteur
+T Agglomération|50|50|50
+T Route à double sens|80 (90 si indiqué)|70 (80)|80
+T Chaussées séparées|110|100|100
+T Autoroute|130|110|110
+N Visibilité inférieure à 50 m : 50 km/h sur toutes les routes, autoroute comprise.
+- Zone 30 : 30 km/h. Zone de rencontre : 20 km/h. Aire piétonne : allure du pas.
+- Chaînes à neige : 50 km/h au maximum.
+- Sur autoroute, voie de gauche : 80 km/h minimum quand la circulation est fluide.
+
+F distances|Distances de sécurité et d'arrêt|Les calculs rapides de l'examen
+T Vitesse|1 seconde de réaction|Distance d'arrêt (sec)|Distance d'arrêt (mouillé)
+T 50 km/h|≈ 15 m|≈ 25 m|≈ 37 m
+T 90 km/h|≈ 27 m|≈ 81 m|≈ 120 m
+T 130 km/h|≈ 39 m|≈ 169 m|≈ 250 m
+- Distance de sécurité : au moins 2 secondes avec le véhicule devant.
+- 1 seconde de réaction ≈ chiffre des dizaines × 3 (en mètres).
+- Distance d'arrêt sur sol sec ≈ chiffre des dizaines au carré ; sur sol mouillé, on ajoute la moitié.
+- Si la vitesse double, la distance de freinage est environ multipliée par 4.
+- Sur autoroute : au moins 2 traits de la ligne de rive entre deux véhicules.
+N Ces règles de calcul donnent des ordres de grandeur, pas des valeurs exactes.
+
+F alcool|Alcool, stupéfiants, médicaments|Les seuils et les sanctions
+T Situation|Seuil|Sanction
+T Conducteur confirmé|0,5 g/L de sang (0,25 mg/L d'air)|135 € et 6 points de 0,5 à 0,8 g/L
+T Permis probatoire, transport en commun|0,2 g/L de sang (0,10 mg/L d'air)|135 € et 6 points (le permis probatoire peut tomber)
+T 0,8 g/L ou plus|Délit|Jusqu'à 2 ans de prison, 4 500 €, 6 points
+T Stupéfiants|Aucun seuil|Délit, 6 points
+- Un verre standard ≈ 10 g d'alcool ≈ 0,20 à 0,25 g/L.
+- Élimination : 0,10 à 0,15 g/L par heure. Seul le temps agit.
+- Médicaments : jaune = prudence, orange = avis médical, rouge = ne pas conduire.
+
+F points|Permis à points et sanctions|Ce que coûtent les infractions principales
+T Infraction|Points|Amende forfaitaire
+T Excès de vitesse de moins de 5 km/h|0|Amende seule
+T Excès de 5 à 19 km/h|1|68 € hors agglomération, 135 € en agglomération
+T Excès de 20 à 29 km/h|2|135 €
+T Excès de 30 à 39 km/h|3|135 €
+T Excès de 40 à 49 km/h|4|135 €
+T Excès de 50 km/h et plus|6|Contravention de 5e classe
+T Téléphone tenu en main, écouteurs|3|135 €
+T Ceinture non attachée|3|135 €
+T Feu rouge, stop|4|135 €
+T Refus de priorité à un piéton|6|135 €
+T Franchir une ligne continue|3|135 €
+- 12 points au maximum ; 6 au début du permis probatoire.
+- Au maximum 6 points par infraction, 8 pour plusieurs infractions en même temps.
+- Stage volontaire : jusqu'à 4 points, une fois par an au maximum.
+
+F priorites|Les règles de priorité|Qui passe en premier
+- Aucun panneau ni feu : priorité à droite.
+- Losange jaune : route prioritaire. Losange barré : fin de la priorité.
+- Triangle avec barre : je suis prioritaire à la prochaine intersection.
+- Triangle avec croix : priorité à droite.
+- Cédez-le-passage : je laisse passer, arrêt seulement si nécessaire.
+- Stop : arrêt complet obligatoire, puis je laisse passer.
+- Rond-point avec cédez-le-passage : ceux qui sont dans l'anneau passent.
+- Sortie de parking, de chemin de terre ou de propriété : jamais prioritaire.
+- Véhicules d'intérêt général avec feux bleus et sirène : je facilite leur passage.
+- Piéton engagé ou qui montre qu'il veut traverser : prioritaire.
+
+F stationnement|Arrêt et stationnement|Où je peux m'arrêter, où je peux me garer
+T Marquage ou panneau|Arrêt|Stationnement
+T Ligne jaune discontinue|Autorisé|Interdit
+T Ligne jaune continue|Interdit|Interdit
+T Panneau bleu à barre rouge|Autorisé|Interdit
+T Panneau bleu à croix rouge|Interdit|Interdit
+- Très gênant (135 €) : trottoir, passage piéton, piste cyclable, arrêt de bus, place réservée.
+- Abusif : plus de 7 jours au même endroit.
+- En pente : descente = marche arrière + roues vers le trottoir ; montée = 1re vitesse.
+- Avant d'ouvrir : rétroviseur et tête tournée, main opposée sur la poignée.
+
+F voyants|Les voyants du tableau de bord|Couleur et réaction
+T Couleur|Signification|Réaction
+T Rouge|Danger|Je m'arrête dès que possible
+T Orange|Anomalie|Je fais vérifier rapidement
+T Vert ou bleu|Information|Aucune
+- Huile (rouge) : arrêt et moteur coupé tout de suite.
+- Température (rouge) : arrêt, je laisse refroidir, je n'ouvre pas le circuit chaud.
+- Freins (rouge, frein à main desserré) : arrêt.
+- ABS (orange) : freinage classique toujours assuré.
+- Vert = feux de croisement ; bleu = feux de route ; orange = feu de brouillard arrière.
+
+F depassement|Le dépassement|Quand, comment, et quand c'est interdit
+- On dépasse par la gauche ; par la droite seulement un véhicule qui tourne à gauche, ou en files ininterrompues.
+- Avant : rétroviseur, angle mort, clignotant, visibilité, place pour se rabattre.
+- Interdit : sommet de côte ou virage sans visibilité, intersection non prioritaire, ligne continue, véhicule arrêté pour un piéton.
+- Ligne continue : on peut la chevaucher pour dépasser un cycliste si la visibilité le permet.
+- Écart latéral : 1 m en agglomération, 1,50 m hors agglomération (piétons, cyclistes).
+- Le véhicule dépassé serre à droite et n'accélère pas.
+
+F secours|Premiers secours|Les gestes qui comptent
+- Protéger, Alerter, Secourir : toujours dans cet ordre.
+- 15 SAMU · 17 police · 18 pompiers · 112 Europe · 114 par SMS.
+- Inconscient qui respire : position latérale de sécurité et surveillance.
+- Inconscient qui ne respire pas : alerte, massage cardiaque, défibrillateur.
+- Hémorragie : compression forte et continue de la plaie.
+- Jamais : donner à boire, déplacer sans danger immédiat, retirer le casque d'un motard sans nécessité.
+N Ces repères ne remplacent pas une formation aux premiers secours (PSC1 par exemple).
+
+F equipements|Équipements obligatoires|Ce qu'il faut avoir et porter
+- Dans le véhicule : gilet de haute visibilité (à portée de main) et triangle homologué.
+- Ceinture : à toutes les places, conducteur responsable des passagers mineurs.
+- Enfants : siège ou rehausseur adapté jusqu'à 10 ans ; dos à la route au moins jusqu'à 15 mois (i-Size).
+- Siège bébé dos à la route à l'avant : airbag passager désactivé.
+- Moto : casque attaché et gants certifiés.
+- Vélo : casque avant 12 ans ; gilet rétroréfléchissant hors agglomération la nuit.
+- Pneus : 1,6 mm minimum de profondeur de rainures.

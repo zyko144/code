@@ -1,0 +1,101 @@
+C 1
+L Documents obligatoires
+I Lors d'un contrôle, le conducteur doit pouvoir justifier qu'il a le droit de conduire ce véhicule.
+R Il présente son permis de conduire et le certificat d'immatriculation (ex-carte grise) du véhicule.
+R Depuis le 1er avril 2024, la vignette verte d'assurance et la carte verte sont supprimées : les forces de l'ordre consultent le Fichier des véhicules assurés.
+R Un document oublié doit être présenté dans les 5 jours au service de police ou de gendarmerie indiqué.
+R En conduite accompagnée, le livret d'apprentissage doit être à bord.
+X Contrôle au bord de la route : je présente mon permis et le certificat d'immatriculation, pas la facture d'achat.
+! La suppression de la vignette verte ne supprime pas l'obligation d'être assuré.
+S Permis + certificat d'immatriculation à bord. L'assurance reste obligatoire, mais la vignette a disparu.
+
+L Permis de conduire
+I Le permis B est le permis des voitures. Il s'obtient après un examen théorique (le Code) et un examen pratique.
+R Le permis B autorise les véhicules de 3,5 t de PTAC au maximum et de 9 places au maximum, conducteur compris.
+R Depuis 2024, il peut être obtenu dès 17 ans. La conduite accompagnée (AAC) peut commencer dès 15 ans.
+R Après la réussite à l'examen pratique, le certificat provisoire (CEPC) permet de conduire pendant 4 mois en attendant le titre.
+R Le titre au format carte est valable 15 ans : on renouvelle le document, sans repasser l'examen.
+X Je viens de réussir l'examen pratique : je peux conduire seul avec mon CEPC.
+! Conduire un véhicule qui demande une autre catégorie de permis revient à conduire sans permis.
+S Permis B : 3,5 t et 9 places au maximum, dès 17 ans, titre à renouveler tous les 15 ans.
+
+L Assurance automobile
+I Tout véhicule terrestre à moteur doit être assuré, même s'il ne roule pas.
+R L'assurance minimale obligatoire est la responsabilité civile, dite « au tiers » : elle indemnise les dommages causés aux autres.
+R Les dommages subis par son propre véhicule nécessitent des garanties en plus (tous risques, vol, incendie…).
+R Rouler sans assurance est un délit.
+R Le Fonds de garantie (FGAO) indemnise les victimes d'un conducteur non assuré ou en fuite.
+X Je prête ma voiture : je vérifie que mon contrat couvre un conducteur occasionnel.
+! Une voiture garée dans un garage et qui ne roule jamais doit quand même être assurée.
+S Responsabilité civile obligatoire pour tout véhicule. Sans assurance, c'est un délit.
+
+L Contrôle technique
+I Le contrôle technique vérifie les organes de sécurité et la pollution du véhicule.
+R Premier contrôle dans les 6 mois avant le 4e anniversaire de la première immatriculation, puis tous les 2 ans.
+R En cas de défaillance majeure, la contre-visite doit avoir lieu dans les 2 mois.
+R En cas de défaillance critique, le véhicule ne peut circuler que jusqu'à minuit le jour du contrôle.
+R Pour vendre un véhicule de plus de 4 ans, il faut un contrôle technique de moins de 6 mois.
+X Ma voiture a 4 ans le mois prochain : je dois passer le contrôle technique.
+! Le contrôle technique tous les 2 ans ne remplace pas les vérifications régulières du conducteur.
+S 4 ans puis tous les 2 ans. Contre-visite : 2 mois. Défaillance critique : jusqu'à minuit.
+
+L Infractions
+I Une infraction peut être une contravention (5 classes) ou un délit, plus grave.
+R Chevaucher une ligne continue retire 1 point ; la franchir en retire 3.
+R Le téléphone tenu en main, les écouteurs ou un casque audio au volant : 135 € et 3 points.
+R Le détecteur de radar est interdit ; les avertisseurs de zones de danger sont autorisés.
+R Le délit de fuite consiste à ne pas s'arrêter après un accident que l'on a causé ou auquel on a participé.
+X Je stationne sur un passage piéton : c'est un stationnement très gênant, à 135 €.
+! Un stationnement de plus de 7 jours au même endroit sur la voie publique est abusif.
+S Les infractions graves au comportement (téléphone, lignes continues, fuite) coûtent cher en points.
+
+L Sanctions
+I Les sanctions peuvent cumuler amende, retrait de points, suspension du permis et peines pénales.
+R Amendes forfaitaires : 1re classe 11 €, 2e classe 35 €, 3e classe 68 €, 4e classe 135 €.
+R L'amende de 135 € peut être minorée à 90 € si elle est payée vite, et majorée à 375 € faute de paiement.
+R Le préfet peut suspendre le permis avant tout jugement, après une rétention de 72 heures (120 h en cas d'analyses).
+R L'alcoolémie de 0,8 g/L ou plus est un délit : jusqu'à 2 ans de prison et 4 500 € d'amende.
+X Après un grand excès de vitesse, mon permis est retenu sur place, puis le préfet peut le suspendre.
+! Refuser le dépistage d'alcool est puni comme une conduite en état alcoolique.
+S 135 € = 4e classe. Rétention 72 h, puis suspension possible par le préfet.
+
+L Responsabilité du conducteur
+I Le conducteur est responsable de sa conduite et de la sécurité de ses passagers mineurs.
+R Un passager majeur non attaché est sanctionné lui-même ; pour un passager mineur, c'est le conducteur.
+R Si un radar flashe mon véhicule alors qu'un ami conduisait, je peux désigner le conducteur.
+R En cas d'accident sans blessé, un constat amiable suffit ; il est envoyé à l'assureur sous 5 jours ouvrés.
+R Une fois signé par les deux conducteurs, le constat ne doit plus être modifié.
+X Mon passager de 12 ans n'est pas attaché : c'est moi qui suis sanctionné.
+! Le constat amiable sert aux assureurs, il ne fixe pas les sanctions pénales.
+S Conducteur responsable des mineurs. Constat : signé, non modifiable, envoyé sous 5 jours ouvrés.
+
+L Réglementation administrative
+I Le certificat d'immatriculation doit toujours être à jour.
+R Après un déménagement, l'adresse doit être changée dans le mois.
+R L'acheteur d'un véhicule d'occasion a un mois pour faire établir le certificat à son nom.
+R Le vendeur remet un certificat de cession, le certificat d'immatriculation barré et un contrôle technique de moins de 6 mois.
+R Le certificat de situation administrative indique si le véhicule est gagé ou non.
+X J'achète une voiture d'occasion : je demande le certificat de situation administrative avant de payer.
+! Une plaque illisible ou absente à l'avant comme à l'arrière est sanctionnée.
+S Délai d'un mois pour un changement d'adresse ou de propriétaire.
+
+L Perte de points
+I Le permis à points compte 12 points au maximum (6 au début du permis probatoire).
+R Une infraction retire au maximum 6 points, plusieurs infractions en même temps au maximum 8.
+R Excès de vitesse : moins de 5 km/h, 0 point (amende seule) ; 5 à 19 km/h, 1 point ; 20 à 29, 2 points ; 30 à 39, 3 points ; 40 à 49, 4 points ; 50 et plus, 6 points.
+R Feu rouge ou stop : 4 points. Refus de priorité à un piéton : 6 points. Alcool à partir de 0,5 g/L : 6 points.
+R Un point perdu revient au bout de 6 mois sans nouvelle infraction. Un stage volontaire rend jusqu'à 4 points, une fois par an au maximum.
+X J'ai perdu 1 point pour un petit excès de vitesse : il revient au bout de 6 mois sans autre infraction.
+! Avec 0 point, le permis est invalidé : il faut attendre un délai avant de le repasser.
+S 12 points maximum. 6 au plus par infraction, 8 au plus en même temps. Stage : jusqu'à 4 points par an.
+
+L Jeune conducteur
+I Les nouveaux titulaires du permis sont en période probatoire, avec des règles plus strictes.
+R La période probatoire dure 3 ans, ou 2 ans après une conduite accompagnée.
+R Capital de départ : 6 points, plus 2 points par an sans infraction (3 points par an après l'AAC), jusqu'à 12.
+R Taux d'alcool maximal : 0,2 g/L de sang, soit en pratique aucun verre.
+R Vitesses maximales : 110 km/h sur autoroute, 100 km/h sur les routes à 110, 80 km/h sur les autres routes hors agglomération.
+R Le disque « A » à l'arrière est obligatoire pendant toute la période probatoire.
+X Une infraction me fait perdre 3 points ou plus : je dois suivre un stage dans les 4 mois.
+! Sur une route limitée à 80 km/h, la limite reste 80 km/h pour un jeune conducteur.
+S 0,2 g/L, disque A, 110 / 100 / 80 km/h, 6 points au départ.

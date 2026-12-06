@@ -1,0 +1,112 @@
+C 10
+L Accident de la route
+I Face à un accident, l'ordre des actions est toujours le même : Protéger, Alerter, Secourir.
+R Je me gare en sécurité, si possible après l'accident, feux de détresse allumés et gilet enfilé.
+R Si les secours sont déjà là, je continue prudemment sans ralentir pour regarder.
+R Accident léger sans blessé : on dégage la chaussée après avoir marqué la position des véhicules, puis on remplit un constat.
+R Camion de matières dangereuses : je m'éloigne et je communique les numéros de la plaque orange.
+V sc_accident
+X Accident juste après un virage : je fais signaler le danger avant le virage.
+! Les premières minutes sont décisives : alerter vite peut sauver une vie.
+S P.A.S. : Protéger, Alerter, Secourir.
+T Retiens « PAS » : on avance pas à pas, dans cet ordre.
+
+L Protéger
+I Protéger, c'est éviter un deuxième accident, pour les victimes, les témoins et soi-même.
+R Feux de détresse, gilet, triangle ou témoins placés en amont, à environ 150 à 200 m quand c'est possible.
+R Couper le contact des véhicules accidentés et interdire de fumer.
+R De nuit, les phares d'un véhicule bien placé peuvent éclairer la zone.
+R Un sauveteur ne s'expose jamais à un danger : il deviendrait une victime de plus.
+X Les témoins font ralentir les usagers depuis le bas-côté, pas depuis la chaussée.
+! Se placer au milieu de la route dans un virage est extrêmement dangereux.
+S Baliser loin en amont, sans se mettre en danger.
+
+L Alerter
+I Une alerte précise permet d'envoyer les bons moyens au bon endroit.
+R J'indique le lieu précis, le nombre de victimes, leur état et les risques (incendie, matières dangereuses).
+R Je donne mon numéro et je ne raccroche que lorsque l'opérateur me le dit.
+R Sur autoroute, les bornes d'appel localisent automatiquement l'appelant ; le point kilométrique aide aussi.
+R S'il y a plusieurs témoins, on désigne clairement une personne pour alerter.
+X Pas de réseau : j'essaie le 112, qui peut passer par un autre opérateur.
+! Supposer que « quelqu'un a déjà appelé » retarde souvent l'alerte.
+S Où, combien, quel état, quels risques. Je raccroche en dernier.
+
+L Numéros d'urgence
+I Chaque numéro correspond à un service, et le 112 fonctionne partout dans l'Union européenne.
+R 15 : SAMU. 17 : police ou gendarmerie. 18 : sapeurs-pompiers.
+R 112 : numéro d'urgence européen, gratuit, accessible depuis un mobile.
+R 114 : pour les personnes sourdes ou malentendantes (SMS, tchat, visio).
+X Je suis en vacances en Espagne : j'appelle le 112.
+! Le 114 sert aussi à toute personne qui ne peut pas parler.
+S 15 SAMU, 17 police, 18 pompiers, 112 Europe, 114 par écrit.
+
+L Secourir
+I Secourir, c'est faire les gestes utiles en attendant les secours, sans aggraver l'état de la victime.
+R Une victime ne se déplace qu'en cas de danger réel et immédiat (incendie, explosion).
+R Je couvre la victime, je lui parle et je la surveille.
+R Je ne lui donne jamais à boire ni à manger.
+R On n'essaie jamais de remettre en place un membre douloureux.
+X Une victime coincée sans danger immédiat : je ne la sors pas, j'attends les secours.
+! Ne pas porter assistance à une personne en danger est un délit : au minimum, j'alerte.
+S Ne pas déplacer, couvrir, parler, surveiller.
+
+L Victime inconsciente
+I Une victime qui ne répond pas doit être évaluée très vite : respire-t-elle ?
+R Je vérifie la conscience en lui parlant et en lui demandant de serrer ma main.
+R Je bascule doucement sa tête en arrière et j'observe sa respiration pendant 10 secondes au plus.
+R Elle respire : position latérale de sécurité, en la tournant d'un bloc, puis surveillance.
+R Elle ne respire pas : alerte, massage cardiaque (100 à 120 compressions par minute au centre de la poitrine) et défibrillateur.
+X Le défibrillateur guide vocalement : n'importe qui peut l'utiliser.
+! On ne retire pas le casque d'un motard, sauf si c'est indispensable pour libérer ses voies respiratoires.
+S Respire = PLS. Ne respire pas = alerte + massage + défibrillateur.
+
+L Hémorragies
+I Une hémorragie est un saignement abondant qui ne s'arrête pas tout seul : elle menace la vie.
+R J'appuie fortement sur la plaie, avec la main protégée ou un tissu propre.
+R Je maintiens la compression jusqu'à l'arrivée des secours.
+R La victime est allongée pour limiter le risque de malaise.
+R Le garrot est un dernier recours, si la compression est impossible ou inefficace.
+X Un objet planté dans une plaie ne se retire pas : il peut limiter le saignement.
+! Relâcher la pression pour vérifier fait repartir le saignement.
+S Comprimer fort, ne pas relâcher, alerter.
+
+L Position d'attente
+I La position de la victime dépend de son état.
+R Gêne pour respirer : position assise ou demi-assise.
+R Malaise, pâleur, sueurs : allongée.
+R Douleur au dos : on ne la bouge pas.
+R Une perte de connaissance, même brève, doit être examinée par les secours.
+X Une victime a très mal au dos : je l'aide à rester immobile.
+! Faire marcher une victime après un choc important peut aggraver des lésions.
+S La position la plus confortable, sans mouvement inutile.
+
+L Gestes à éviter
+I Certains réflexes, pourtant bien intentionnés, aggravent l'état des victimes.
+R Ne pas donner à boire, ne pas déplacer sans nécessité, ne pas retirer le casque d'un motard.
+R Ne pas retirer un objet planté dans une plaie.
+R Brûlure : refroidir à l'eau tempérée, ne pas retirer ce qui colle à la peau, pas de pommade.
+R Ne pas laisser seule une victime en état de choc.
+X Une victime brûlée : je refroidis la zone à l'eau et j'alerte.
+! Laisser une victime inconsciente sur le dos peut boucher ses voies respiratoires.
+S Dans le doute, ne pas agir à la place des secours, mais alerter et rassurer.
+
+L Comportement face aux victimes
+I La présence et la parole comptent beaucoup pour une victime.
+R Je lui parle calmement pour la rassurer et surveiller son état.
+R Je reste auprès d'elle jusqu'à l'arrivée des secours, si c'est sans danger.
+R J'éloigne les curieux ; filmer les victimes est irrespectueux et peut être sanctionné.
+R Je fais seulement les gestes que je connais et je suis les consignes des secours.
+X Une victime agitée veut partir : j'essaie de la convaincre de rester allongée.
+! Après un accident, si je suis choqué, je ne reprends pas le volant.
+S Rassurer, rester, protéger son intimité.
+
+L Sécurisation d'un accident
+I Sécuriser, c'est empêcher que la situation s'aggrave.
+R Sur autoroute, toutes les personnes valides se mettent derrière la glissière.
+R Fumée sous le capot : on éloigne tout le monde et on alerte les pompiers.
+R Véhicule électrique accidenté : je le signale aux secours (batterie haute tension).
+R À l'arrivée des secours, je leur transmets les informations et je suis leurs consignes.
+V sc_accident
+X Mon véhicule est immobilisé sur une voie d'autoroute : feux de détresse, puis tout le monde derrière la glissière.
+! Rester dans un véhicule immobilisé sur une voie d'autoroute est extrêmement dangereux.
+S Mettre tout le monde à l'abri, éloigner les risques, informer les secours.

@@ -1,0 +1,111 @@
+C 8
+L Ceinture de sécurité
+I La ceinture évite l'éjection et réduit fortement le risque de décès en cas de choc.
+R Obligatoire à toutes les places, devant et derrière, même pour un trajet très court.
+R Sangle abdominale sur le bassin, le plus bas possible ; sangle diagonale sur l'épaule, ni sur le cou ni sous le bras.
+R Une femme enceinte la porte, sangle abdominale sous le ventre.
+R Un passager arrière non attaché peut blesser les occupants avant lors d'un choc.
+V v_ceinture
+X À 50 km/h, un choc sans ceinture équivaut à une chute d'environ 3 étages.
+! Un manteau épais réduit l'efficacité de la ceinture.
+S Bouclée à chaque trajet, à plat, bien ajustée.
+
+L Airbags
+I L'airbag complète la ceinture, il ne la remplace pas.
+R Un siège bébé dos à la route à l'avant impose de désactiver l'airbag passager.
+R Le conducteur garde une distance suffisante avec le volant.
+R On ne pose pas les pieds sur le tableau de bord côté passager.
+R Après un déploiement, le système doit être remplacé par un professionnel.
+V v_airbag
+X Voyant airbag allumé en roulant : je fais contrôler le système rapidement.
+! Sans ceinture, l'airbag peut aggraver les blessures.
+S Airbag + ceinture. Siège bébé devant = airbag désactivé.
+
+L Appuie-têtes
+I L'appuie-tête protège les vertèbres du cou lors d'un choc arrière (« coup du lapin »).
+R Bien réglé, son sommet est au niveau du haut de la tête.
+R Trop bas, il peut aggraver les blessures.
+R Il se règle avant de partir, pour chaque occupant, y compris à l'arrière.
+X Un passager plus grand monte : il remonte son appuie-tête avant le départ.
+! Retirer un appuie-tête pour mieux voir derrière est dangereux.
+S Sommet de l'appuie-tête au niveau du haut de la tête.
+
+L Sièges enfants
+I Un enfant doit voyager dans un système adapté à sa taille et à son poids.
+R Siège ou rehausseur obligatoire jusqu'à 10 ans.
+R La norme i-Size (R129) impose de voyager dos à la route au moins jusqu'à 15 mois.
+R Un enfant de moins de 10 ans voyage à l'arrière, sauf exceptions.
+R L'Isofix fixe le siège directement à la structure du véhicule et limite les erreurs.
+X Bébé dans les bras d'un adulte : interdit, il serait projeté en cas de choc.
+! Un siège accidenté ou d'occasion douteuse doit être remplacé.
+S Siège adapté jusqu'à 10 ans, de préférence à l'arrière.
+
+L ESP
+I L'ESP corrige la trajectoire quand le véhicule commence à déraper.
+R Il freine une ou plusieurs roues pour limiter le sous-virage et le survirage.
+R Obligatoire sur les voitures neuves dans l'Union européenne depuis 2014.
+R Son voyant orange clignote quand il intervient : l'adhérence est limitée, je ralentis.
+R L'antipatinage évite que les roues motrices patinent à l'accélération.
+V v_esp
+X En virage sur route mouillée, le voyant ESP clignote : je réduis ma vitesse.
+! L'ESP ne permet pas de rouler plus vite que les lois physiques ne l'autorisent.
+S ESP = aide à garder la trajectoire, pas une assurance tous risques.
+
+L Aides au freinage
+I Plusieurs systèmes assistent le conducteur au freinage.
+R L'AFU augmente la force de freinage quand le conducteur appuie vite mais pas assez fort.
+R Le freinage d'urgence automatique peut freiner seul s'il détecte un obstacle.
+R Ces systèmes ne détectent pas tout (brouillard, capteurs sales, obstacles particuliers).
+X Je reste concentré : le freinage automatique est un filet de sécurité.
+! Ils ne dispensent jamais de surveiller la route.
+S Assistance utile, vigilance obligatoire.
+
+L Aides à la conduite
+I Les aides à la conduite assistent, mais le conducteur reste responsable.
+R Alerte de franchissement de ligne, détecteur d'angle mort, régulateur adaptatif, alerte de somnolence.
+R L'aide intelligente à la vitesse signale la limitation en vigueur ; en cas d'erreur, c'est le panneau qui compte.
+R Les mains restent sur le volant et l'attention sur la route.
+R Caméras et radars de recul facilitent les manœuvres mais ne voient pas tout.
+X L'alerte de somnolence s'allume : je fais une pause.
+! Le détecteur d'angle mort ne remplace pas le coup d'œil par-dessus l'épaule.
+S Les aides aident ; le conducteur conduit.
+
+L ABS
+I Le système antiblocage empêche les roues de se bloquer au freinage.
+R Il est surtout utile en freinage d'urgence sur sol glissant.
+R Il permet de contourner un obstacle tout en freinant.
+R Avec ABS : appui fort et maintenu sur la pédale.
+V v_abs
+X Freinage d'urgence sur route mouillée : je freine fort et je contourne l'obstacle.
+! L'ABS n'agit pas à l'accélération : c'est le rôle de l'antipatinage.
+S ABS = freinage d'urgence sans perdre la direction.
+
+L Gilet de sécurité
+I Le gilet de haute visibilité rend un piéton visible de loin.
+R Il est obligatoire dans le véhicule : 135 € s'il manque.
+R Le conducteur l'enfile avant de sortir d'un véhicule immobilisé après un arrêt d'urgence.
+R Il doit être rangé à portée de main, pas dans le coffre.
+R Avec un gilet, un piéton est vu bien plus loin la nuit.
+X Il est conseillé d'avoir un gilet par occupant.
+! Hors agglomération, la nuit, le cycliste doit aussi porter un gilet rétroréfléchissant.
+S À portée de main, enfilé avant de sortir.
+
+L Triangle de présignalisation
+I Le triangle prévient les usagers qu'un véhicule est immobilisé.
+R Il est obligatoire dans le véhicule et doit être homologué.
+R Il se place à au moins 30 m en amont, après avoir mis son gilet.
+R Il peut ne pas être posé si cela met le conducteur en danger, notamment sur autoroute.
+R Dans un virage, on le place avant le virage pour qu'il soit vu à temps.
+X Panne sur une route de campagne : feux de détresse, gilet, puis triangle 30 m avant.
+! La sécurité des personnes passe avant la pose du triangle.
+S Gilet d'abord, triangle à 30 m si c'est sans danger.
+
+L Équipements de protection
+I Les usagers de deux-roues doivent se protéger eux-mêmes.
+R Moto : casque homologué et attaché, avec éléments rétroréfléchissants, et gants certifiés obligatoires.
+R Blouson, pantalon renforcé, bottes et gilet airbag sont fortement recommandés.
+R Vélo : casque obligatoire avant 12 ans.
+R Un enfant transporté à moto doit être équipé et correctement installé.
+X Je pars à moto : casque attaché et gants, même pour 2 km.
+! Un casque non attaché peut être perdu lors d'une chute.
+S Casque attaché + gants à moto. Casque à vélo avant 12 ans.

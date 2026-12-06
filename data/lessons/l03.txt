@@ -1,0 +1,145 @@
+C 3
+L Routes en agglomération
+I L'agglomération commence au panneau d'entrée portant le nom de la commune, et non à la première maison.
+R Vitesse maximale : 50 km/h, sauf indication contraire (30 ou 70 km/h par exemple).
+R Zone 30 : 30 km/h, cyclistes souvent autorisés à double sens.
+R Zone de rencontre : 20 km/h, piétons prioritaires et autorisés sur la chaussée.
+R Aire piétonne : seuls quelques véhicules autorisés, à l'allure du pas.
+V agglo
+X Je passe le panneau blanc bordé de rouge : je ralentis à 50 km/h.
+! Le panneau de sortie (barré de rouge) remet les règles hors agglomération.
+S 50 en ville, 30 en zone 30, 20 en zone de rencontre, au pas en aire piétonne.
+
+L Routes hors agglomération
+I Hors agglomération, les vitesses sont plus élevées, mais les dangers aussi (virages, carrefours, animaux).
+R Route à double sens sans séparateur central : 80 km/h, ou 90 km/h si un panneau l'indique sur certaines sections.
+R Par temps de pluie : 80 devient 70 km/h, 90 devient 80 km/h.
+R Avec une visibilité inférieure à 50 m : 50 km/h au maximum.
+X Je sors d'une ville sans panneau de limitation : je roule au maximum à 80 km/h.
+! La vitesse maximale n'est pas un objectif : on l'adapte toujours aux conditions.
+S 80 km/h par défaut, 70 km/h par temps de pluie.
+
+L Autoroutes
+I L'autoroute est la route la plus sûre, à condition d'en respecter les règles précises.
+R Vitesse maximale : 130 km/h par temps sec, 110 km/h par temps de pluie ; 110 km/h pour un jeune conducteur.
+R Sur la voie de gauche, la vitesse minimale est de 80 km/h quand la circulation est fluide.
+R On circule sur la voie de droite ; les autres voies servent à dépasser.
+R Demi-tour, marche arrière et arrêt sur la bande d'arrêt d'urgence sans nécessité sont interdits.
+R Sur la voie d'accélération, on prend de la vitesse et on cède le passage pour s'insérer.
+V autoroute
+X J'ai manqué ma sortie : je continue jusqu'à la sortie suivante.
+! Garder au moins 2 traits de la ligne de rive entre soi et le véhicule devant, sur les sections équipées.
+S 130 / 110, voie de droite, jamais de marche arrière.
+
+L Routes à chaussées séparées
+I Une route à 2 × 2 voies séparées par un terre-plein central est plus sûre qu'une route à double sens.
+R Vitesse maximale : 110 km/h (100 km/h par temps de pluie et pour un jeune conducteur).
+R La route pour automobiles (panneau voiture blanche sur fond bleu) est interdite aux piétons, cyclistes et tracteurs.
+V route_auto
+X Sur une 2 × 2 voies hors agglomération, je roule au maximum à 110 km/h.
+! Une route à chaussées séparées n'est pas forcément une autoroute.
+S 110 km/h, 100 par temps de pluie.
+
+L Virages
+I La plupart des sorties de route ont lieu dans les virages, à cause d'une vitesse trop élevée.
+R Je ralentis avant le virage, en ligne droite, jamais au milieu.
+R Dans un virage sans visibilité, je reste bien à droite.
+R La force qui pousse vers l'extérieur du virage (force centrifuge) est multipliée par 4 quand la vitesse double.
+V virage_d
+X Panneau virage dangereux : je réduis ma vitesse avant d'entrer dans la courbe.
+! Freiner fort dans le virage peut faire perdre l'adhérence.
+S Freiner avant, garder la droite, ressortir en douceur.
+
+L Pentes
+I En descente, le poids du véhicule augmente la distance de freinage et fatigue les freins.
+R Dans une longue descente, on rétrograde pour utiliser le frein moteur.
+R Freiner en permanence fait chauffer les freins, qui perdent leur efficacité.
+R Rouler au point mort est dangereux et n'économise pas de carburant.
+R Sur une route de montagne étroite, c'est en principe le véhicule qui descend qui manœuvre pour laisser passer.
+V descente
+X Je sens une odeur de brûlé dans une descente : je rétrograde pour soulager les freins.
+! Cassis (creux) et dos-d'âne (bosse) imposent aussi de ralentir.
+S Descente : frein moteur. Montagne étroite : celui qui descend cède en principe.
+
+L Conditions météorologiques
+I La météo change l'adhérence, la visibilité et la stabilité du véhicule.
+R Vent latéral : je tiens fermement le volant et je ralentis, surtout sur les ponts et en sortie de tunnel.
+R En dépassant un poids lourd par vent fort, je peux être déporté en sortant de sa zone d'abri.
+R Chaussée glissante annoncée : je ralentis et j'évite les gestes brusques.
+V vent
+X Sur un viaduc venteux, je garde les deux mains sur le volant.
+! Une route sèche peut cacher des plaques humides à l'ombre.
+S Mauvais temps = vitesse réduite et distances allongées.
+
+L Pluie
+I La pluie réduit l'adhérence et la visibilité, et allonge la distance de freinage.
+R Vitesses abaissées : 130 → 110, 110 → 100, 90 → 80, 80 → 70 km/h.
+R Les premières gouttes après une période sèche rendent la route très glissante.
+R Aquaplaning : je lève le pied, je tiens le volant droit, je ne freine pas brusquement.
+R Distance d'arrêt sur route mouillée : environ le carré des dizaines, plus la moitié.
+V sc_pluie
+X À 50 km/h sous la pluie, ma distance d'arrêt passe d'environ 25 m à près de 37 m.
+! Le feu de brouillard arrière est interdit sous la pluie.
+S Pluie : −20 km/h sur autoroute, −10 ailleurs, distances doublées.
+
+L Neige
+I Sur la neige ou le verglas, la distance de freinage peut être multipliée.
+R Avec des chaînes, la vitesse est limitée à 50 km/h.
+R Le panneau « chaînes obligatoires » impose les équipements sur au moins deux roues motrices.
+R En zone de montagne désignée, du 1er novembre au 31 mars : pneus hiver, ou chaînes ou chaussettes à bord.
+R Ponts, zones ombragées et abords des cours d'eau gèlent en premier.
+V chaines
+X Sur une route enneigée, je freine tôt et doucement.
+! Sans l'équipement imposé par le panneau, je ne dois pas continuer.
+S Douceur, anticipation, chaînes à 50 km/h au maximum.
+
+L Brouillard
+I Le brouillard trompe sur les distances et peut provoquer des carambolages.
+R Visibilité inférieure à 50 m : 50 km/h au maximum sur toutes les routes, autoroute comprise.
+R Feux de brouillard avant et arrière autorisés ; jamais les feux de route, qui éblouissent dans le brouillard.
+R On augmente fortement la distance de sécurité.
+V sc_brouillard
+X Brouillard épais sur l'autoroute : je ralentis à 50 km/h et j'allume les feux de brouillard.
+! On éteint le feu de brouillard arrière dès que la visibilité revient.
+S Moins de 50 m de visibilité = 50 km/h et feux de brouillard.
+
+L Travaux
+I Les zones de travaux exposent les ouvriers et changent la configuration de la route.
+R La signalisation temporaire est jaune et passe avant la signalisation permanente.
+R Un marquage jaune au sol l'emporte sur le marquage blanc.
+R Un piquet présenté face rouge (K10) impose l'arrêt ; face verte, le passage est autorisé.
+V travaux
+X Les lignes jaunes contredisent les blanches : je suis les jaunes.
+! Accélérer pour « gêner moins longtemps » met les ouvriers en danger.
+S Jaune = temporaire = prioritaire sur le blanc.
+
+L Visibilité
+I Voir et être vu sont indispensables, surtout la nuit et dans les tunnels.
+R Feux de route hors agglomération sur route non éclairée, si personne n'est devant ou en face.
+R Je passe en feux de croisement dès que je croise ou suis un véhicule.
+R Feux de croisement obligatoires dans les tunnels.
+R Au sommet d'une côte sans visibilité, il est interdit de dépasser ou de faire demi-tour.
+V sc_nuit
+X Une voiture arrive en face de nuit : je repasse immédiatement en feux de croisement.
+! Ébloui par le soleil rasant, je baisse le pare-soleil et je ralentis.
+S Feux de route seul sur la route, feux de croisement dès qu'il y a quelqu'un.
+
+L Chaussées glissantes
+I Feuilles mortes, gravillons, peinture mouillée ou verglas réduisent fortement l'adhérence.
+R Les marquages peints deviennent glissants sous la pluie, surtout pour les deux-roues.
+R Sur gravillons, je ralentis et j'augmente la distance pour ne pas les projeter.
+R L'ESP aide à garder la trajectoire, mais ne supprime pas les lois physiques.
+V glissant
+X Une couche de feuilles mortes mouillées : je roule comme sur une route verglacée.
+! L'aide électronique ne permet jamais de rouler aussi vite que sur route sèche.
+S Route glissante = douceur sur toutes les commandes.
+
+L Zones dangereuses
+I Certains endroits demandent une vigilance particulière : passages à niveau, chutes de pierres, passages d'animaux.
+R Passage à niveau : je ne m'engage que si je peux le dégager. Les feux rouges clignotants imposent l'arrêt.
+R En panne sur les voies : faire évacuer tout le monde immédiatement, puis alerter.
+R Animal sauvage devant moi : je freine fort en gardant ma trajectoire, sans coup de volant.
+V pn_barrieres
+X Une file bloque la sortie du passage à niveau : j'attends avant les voies.
+! Le panneau « autres dangers » (point d'exclamation) est souvent précisé par un panonceau.
+S Passage à niveau : jamais d'arrêt sur les voies.

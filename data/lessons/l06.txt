@@ -1,0 +1,92 @@
+C 6
+L Arrêt
+I L'arrêt est une immobilisation courte, le conducteur restant au volant ou tout près.
+R Déposer un passager ou charger un objet rapidement : c'est un arrêt.
+R L'arrêt est interdit sur les passages piétons, les voies de bus, dans les tunnels et partout où il crée un danger.
+R Sur une ligne jaune discontinue, l'arrêt est possible ; sur une ligne jaune continue, il est interdit.
+R Panneau bleu à croix rouge : arrêt et stationnement interdits.
+V arret_stat_interdit
+X Je dépose un ami : je choisis un endroit où l'arrêt est autorisé et sans danger.
+! Les feux de détresse ne rendent pas un arrêt interdit autorisé.
+S Arrêt bref, conducteur à proximité, sans gêne.
+
+L Stationnement
+I Au-delà d'un arrêt, le véhicule est en stationnement : il ne doit ni gêner ni mettre en danger.
+R Sur une chaussée à double sens, je stationne à droite ; en sens unique, des deux côtés sauf interdiction.
+R En zone bleue, le disque indique mon heure d'arrivée, bien visible derrière le pare-brise.
+R Hors agglomération, je stationne hors de la chaussée si c'est possible, et de nuit je signale mon véhicule avec les feux de position.
+R Panneau bleu à barre rouge : stationnement interdit, arrêt autorisé.
+V stat_interdit
+X Je me gare en créneau au plus près du trottoir, sans le toucher.
+! Le stationnement payant non réglé donne lieu à un forfait post-stationnement, sans retrait de points.
+S À droite, sans gêner, disque visible en zone bleue.
+
+L Stationnement interdit
+I Certains stationnements sont dangereux ou très gênants et peuvent mener à la fourrière.
+R Très gênants (135 €) : trottoirs, passages piétons, pistes cyclables, arrêts de bus, places réservées aux personnes handicapées.
+R Dangereux : près d'une intersection, d'un virage ou d'un sommet de côte sans visibilité.
+R Devant une entrée de garage, une bouche d'incendie ou à côté d'une ligne continue que les autres devraient franchir : interdit.
+R Plus de 7 jours au même endroit : stationnement abusif.
+X Il reste une place juste avant un passage piéton : je ne la prends pas, je cacherais les piétons.
+! Une place de recharge électrique est réservée aux véhicules en charge.
+S Trottoir, passage piéton, piste cyclable, arrêt de bus = jamais.
+
+L Ouverture des portières
+I Une portière ouverte sans regarder peut faire chuter un cycliste ou un motard.
+R Avant d'ouvrir côté chaussée, je regarde dans le rétroviseur et je tourne la tête.
+R Ouverture « à la hollandaise » : j'ouvre avec la main opposée, ce qui me fait pivoter vers l'arrière.
+R Les passagers descendent de préférence côté trottoir.
+R Pour les enfants à l'arrière, j'active la sécurité enfant des portières.
+V sc_portiere
+X Un cycliste approche : j'attends qu'il soit passé avant d'ouvrir.
+! Une portière entrouverte « pour prévenir » est déjà dangereuse.
+S Rétroviseur + tête tournée + main opposée.
+
+L Vérification des angles morts
+I Les angles morts sont les zones que les rétroviseurs ne montrent pas, de chaque côté, un peu en arrière.
+R Avant de quitter une place : rétroviseurs, coup d'œil par-dessus l'épaule, clignotant.
+R Le clignotant ne donne aucune priorité : je m'insère quand la voie est libre.
+R Le contrôle de l'angle mort se fait en tournant brièvement la tête.
+X Je repars d'un créneau : je vérifie mon angle mort, un cycliste peut arriver.
+! Le rétroviseur intérieur seul ne suffit jamais.
+S Rétroviseurs + tête tournée avant chaque déplacement latéral.
+
+L Sécurisation du véhicule
+I Avant de quitter son véhicule, on l'immobilise et on le protège contre le vol.
+R Moteur coupé, frein de stationnement serré, clé ou badge retirés, portières verrouillées.
+R Aucun objet de valeur visible, vitres et toit ouvrant fermés.
+R Laisser un moteur tourner à l'arrêt sans raison est interdit et polluant.
+R Ne jamais laisser un enfant ou un animal seul dans un véhicule au soleil.
+X Je m'arrête 2 minutes pour acheter du pain : je coupe le moteur et je verrouille.
+! L'habitacle peut dépasser 50 °C en quelques minutes en plein soleil.
+S Moteur coupé, frein serré, clé retirée, véhicule fermé.
+
+L Stationnement en pente
+I En pente, on immobilise le véhicule de façon à ce qu'il ne parte pas si le frein lâche.
+R En descente : marche arrière engagée, roues braquées vers le trottoir, frein serré.
+R En montée avec trottoir : première vitesse, roues braquées vers la chaussée, frein serré.
+R Boîte automatique : levier sur P et frein de stationnement serré.
+V sc_pente
+X Je me gare dans une rue qui descend : marche arrière et roues vers le trottoir.
+! Laisser le levier au point mort en pente est dangereux.
+S Descente : marche arrière + roues vers le trottoir. Montée : 1re vitesse.
+
+L Protection des passagers
+I En cas de panne ou d'arrêt d'urgence, il faut mettre les occupants à l'abri.
+R Sur autoroute, on sort côté droit et on se met derrière la glissière de sécurité.
+R Le gilet se met avant de sortir : il doit être à portée de main dans l'habitacle.
+R Le triangle se pose à au moins 30 m en amont, seulement si c'est sans danger.
+R Les enfants descendent côté trottoir.
+X Panne sur l'autoroute : tout le monde sort côté droit et attend derrière la glissière.
+! Rester dans un véhicule sur la bande d'arrêt d'urgence est très dangereux.
+S Gilet, sortie côté droit, abri derrière la glissière.
+
+L Précautions avant de quitter son véhicule
+I Quelques réflexes évitent pannes, vols et accidents.
+R En panne sur la chaussée : feux de détresse, gilet avant de sortir, triangle si possible.
+R J'éteins les phares pour ne pas décharger la batterie.
+R Je vérifie qu'aucun enfant ni animal ne reste à bord.
+R Si j'abîme un véhicule en stationnement, je laisse mes coordonnées : partir serait un délit de fuite.
+X Panne dans un tunnel : feux de détresse, moteur coupé, je rejoins un abri ou une issue de secours.
+! Pour consulter son téléphone, on s'arrête là où c'est autorisé, jamais sur la bande d'arrêt d'urgence.
+S Feux de détresse, gilet, triangle, et personne d'oublié à bord.

@@ -1,0 +1,126 @@
+C 7
+L Pneumatiques
+I Les pneus sont le seul contact entre la voiture et la route.
+R Profondeur minimale des rainures : 1,6 mm, repérée par les témoins d'usure au fond des rainures.
+R Pneus usés : aquaplaning plus fréquent et freinage plus long sur sol mouillé.
+R Sur un même essieu, pneus de même dimension et de même type.
+R Une hernie sur le flanc : le pneu doit être remplacé.
+X Les pneus hiver (marquage montagne et flocon) sont plus efficaces sous environ 7 °C.
+! Une roue de secours « galette » est limitée en vitesse et réservée à un usage temporaire.
+S 1,6 mm minimum, pas de pneus différents sur un même essieu.
+
+L Pression des pneus
+I Une mauvaise pression dégrade le freinage, la tenue de route et la consommation.
+R La pression se vérifie à froid, environ une fois par mois et avant un long trajet.
+R Les valeurs du constructeur sont sur une étiquette (portière ou trappe à carburant).
+R Sous-gonflage : consommation en hausse, usure rapide, risque d'éclatement.
+R Véhicule chargé : pression souvent augmentée, selon le constructeur.
+V v_pneus
+X Avant les vacances, j'adapte la pression à la charge du véhicule.
+! Mesurer après un long trajet donne une valeur faussée par la chaleur.
+S À froid, chaque mois, selon l'étiquette du constructeur.
+
+L Freinage
+I Un freinage en bon état est vital : il faut le surveiller.
+R Voyant de frein rouge allumé (frein à main desserré) : je m'arrête, il peut s'agir d'un niveau bas ou d'une panne.
+R Une pédale molle ou qui s'enfonce trop doit être contrôlée sans attendre.
+R Un bruit métallique signale souvent des plaquettes usées.
+R Dans une longue descente, le frein moteur évite que les freins chauffent.
+V v_frein
+X Après une grande flaque profonde, je freine légèrement plusieurs fois pour sécher les freins.
+! Le liquide de frein vieillit : il se remplace selon le carnet d'entretien.
+S Voyant rouge, pédale molle ou bruit : contrôle immédiat.
+
+L ABS
+I L'ABS empêche les roues de se bloquer lors d'un freinage d'urgence.
+R Il permet de continuer à diriger le véhicule en freinant fort.
+R Il ne réduit pas toujours la distance de freinage.
+R Avec ABS, on appuie fort et on maintient l'appui ; les vibrations dans la pédale sont normales.
+R Voyant ABS orange allumé : l'ABS ne marche plus, mais le freinage classique reste assuré.
+V v_abs
+X Obstacle soudain : je freine à fond et je peux contourner l'obstacle grâce à l'ABS.
+! On ne « pompe » pas sur la pédale avec un ABS.
+S ABS = je freine fort et je garde la direction.
+
+L Direction
+I La direction doit être précise et sans jeu.
+R Le volant vibre à vitesse élevée : roues à équilibrer.
+R Le véhicule tire d'un côté : pression des pneus inégale ou parallélisme à régler.
+R Si la direction assistée tombe en panne, on peut toujours tourner, mais avec beaucoup plus d'effort.
+R Une usure irrégulière des pneus avant peut signaler un problème de parallélisme.
+X Un pneu avant crève : je tiens fermement le volant et je ralentis progressivement.
+! Freiner brutalement avec un pneu crevé peut faire perdre le contrôle.
+S Vibration, tirage ou usure bizarre : contrôle chez un professionnel.
+
+L Éclairage
+I L'éclairage sert à voir et à être vu.
+R Feux de croisement : voyant vert, éclairent environ 30 m sans éblouir.
+R Feux de route : voyant bleu, éclairent au moins 100 m, à couper face à d'autres usagers.
+R Feu de brouillard arrière : voyant orange, réservé au brouillard et à la neige.
+R Véhicule chargé : on abaisse les feux avec le correcteur de hauteur.
+V v_croisement
+X Forte pluie de jour : j'allume les feux de croisement pour être vu.
+! Un clignotant qui clignote très vite signale souvent une ampoule grillée.
+S Vert = croisement, bleu = route, orange = brouillard arrière.
+
+L Voyants du tableau de bord
+I La couleur d'un voyant indique son urgence.
+R Rouge : danger, il faut s'arrêter dès que possible (huile, température, batterie, freins).
+R Orange : anomalie à faire vérifier rapidement (moteur, ABS, pneus).
+R Vert ou bleu : simple information sur un système en marche.
+R Voyant d'huile rouge : arrêt et moteur coupé tout de suite ; voyant de température : arrêt et refroidissement.
+V v_huile
+X Le voyant de température s'allume : je m'arrête et j'attends que le moteur refroidisse.
+! On n'ouvre jamais le circuit de refroidissement moteur chaud.
+S Rouge = stop. Orange = garage. Vert/bleu = info.
+
+L Niveaux des liquides
+I Huile, liquide de refroidissement, liquide de frein et lave-glace doivent être surveillés.
+R Huile : moteur froid, véhicule à plat, niveau entre les repères mini et maxi de la jauge.
+R Liquide de refroidissement : jamais ouvrir moteur chaud, risque de brûlure.
+R Liquide de frein : réservoir gradué, une baisse rapide doit alerter.
+R Lave-glace : antigel en hiver.
+X Je contrôle l'huile un matin, voiture garée à plat.
+! Trop d'huile peut aussi abîmer le moteur.
+S Moteur froid, sol plat, entre mini et maxi.
+
+L Entretien
+I Un véhicule bien entretenu est plus sûr, plus économe et moins polluant.
+R Suivre le carnet d'entretien du constructeur.
+R Balais d'essuie-glace usés et pare-brise fissuré réduisent la visibilité.
+R La courroie de distribution se change à la périodicité prévue : sa rupture peut casser le moteur.
+R Rétroviseurs, siège et appuie-tête se règlent avant de partir.
+X Une fissure dans mon champ de vision : je fais réparer le pare-brise.
+! Le contrôle technique tous les 2 ans ne suffit pas à garantir le bon état.
+S Carnet d'entretien + vérifications régulières par le conducteur.
+
+L Amortisseurs
+I Les amortisseurs gardent les roues en contact avec la route.
+R Usés, ils allongent la distance de freinage et dégradent la tenue de route.
+R Signe d'usure : la caisse rebondit plusieurs fois après une bosse.
+R Ils augmentent le risque d'aquaplaning quand ils sont usés.
+R Ils se contrôlent lors de l'entretien et au contrôle technique.
+X Ma voiture « flotte » dans les virages : je fais vérifier les amortisseurs.
+! Leur usure est progressive et passe souvent inaperçue.
+S Amortisseurs usés = freinage et adhérence dégradés.
+
+L Batterie
+I La batterie fait démarrer le moteur et alimente les équipements à l'arrêt.
+R Une batterie faible se manifeste par un démarrage difficile, surtout par temps froid.
+R Voyant de batterie rouge en roulant : l'alternateur ne recharge plus.
+R Feux laissés allumés moteur coupé : la batterie se décharge.
+R Démarrage avec câbles : + sur +, et − sur une masse métallique du véhicule en panne.
+V v_batterie
+X Le voyant de charge s'allume en roulant : je fais vérifier rapidement le circuit.
+! Le froid réduit les performances de la batterie.
+S Démarrage difficile ou voyant rouge = batterie ou alternateur à contrôler.
+
+L Équipements mécaniques
+I Plusieurs équipements aident à conduire en sécurité, s'ils sont bien utilisés.
+R Frein moteur : on relâche l'accélérateur avec une vitesse engagée, sans user les freins.
+R Régulateur : maintient une vitesse choisie. Limiteur : empêche de dépasser une vitesse choisie.
+R Régulateur déconseillé sur route glissante et en circulation dense.
+R Rouler au point mort en descente supprime le frein moteur.
+X Sur autoroute dégagée par temps sec, j'utilise le régulateur en restant attentif.
+! Un échappement percé est bruyant et peut laisser entrer des gaz dans l'habitacle.
+S Régulateur = vitesse maintenue. Limiteur = vitesse plafonnée.

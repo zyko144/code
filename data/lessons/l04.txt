@@ -1,0 +1,122 @@
+C 4
+L Piétons
+I Le piéton n'a aucune protection : au moindre choc, c'est lui qui est blessé.
+R Le piéton engagé sur un passage, ou qui montre clairement qu'il veut traverser, est prioritaire. Refuser la priorité coûte 6 points.
+R En tournant, je cède le passage aux piétons qui traversent la rue dans laquelle je m'engage.
+R Pour dépasser un piéton : au moins 1 m d'écart en agglomération, 1,50 m hors agglomération.
+R Un véhicule arrêté devant un passage peut cacher un piéton qui traverse.
+V sc_pieton
+X Un piéton attend au bord du passage en regardant la route : je m'arrête.
+! La nuit, un piéton habillé en sombre n'est visible qu'à une trentaine de mètres.
+S Piéton engagé ou qui veut traverser = je m'arrête.
+
+L Enfants
+I Les enfants sont petits, peu visibles et imprévisibles. Ils évaluent mal les distances et les vitesses.
+R Un ballon qui roule sur la chaussée annonce souvent un enfant qui court derrière.
+R Près d'un car scolaire à l'arrêt, feux de détresse allumés, je ralentis fortement.
+R Le casque est obligatoire à vélo pour les moins de 12 ans, conducteurs ou passagers.
+R Les enfants de moins de 8 ans peuvent rouler à vélo sur le trottoir, à l'allure du pas.
+V enfants
+X Sortie d'école : je roule lentement, prêt à m'arrêter à tout moment.
+! Klaxonner peut surprendre un enfant et le faire réagir de travers.
+S Enfants = vitesse réduite et anticipation maximale.
+
+L Cyclistes
+I Le cycliste est vulnérable et peut faire des écarts pour éviter un obstacle ou une portière.
+R Pour dépasser un cycliste : au moins 1 m en agglomération, 1,50 m hors agglomération. On peut chevaucher une ligne continue si la visibilité le permet.
+R Le sas vélo devant un feu est réservé aux cyclistes : je m'arrête à la première ligne.
+R En zone 30, les rues à sens unique sont en principe à double sens pour les cyclistes.
+R Avant de tourner à droite, je vérifie mon rétroviseur et mon angle mort.
+V sc_velo
+X Panonceau « cédez-le-passage cycliste » sous un feu : les cyclistes peuvent passer au rouge dans le sens indiqué, en cédant le passage.
+! Hors agglomération, la nuit, un cycliste doit porter un gilet rétroréfléchissant.
+S 1 m en ville, 1,50 m hors ville. Angle mort avant de tourner.
+
+L Motocyclistes
+I Les motos sont étroites, rapides et difficiles à repérer.
+R Leur vitesse et leur distance sont souvent sous-estimées, surtout quand je tourne à gauche.
+R Les motocyclistes doivent porter un casque attaché et des gants certifiés.
+R Ils roulent de jour avec les feux de croisement allumés.
+R Avant de changer de file dans un bouchon, je vérifie mon angle mort : une moto peut remonter entre les files.
+X Une moto arrive en face, je veux tourner à gauche : je la laisse passer.
+! Par temps de pluie, les deux-roues perdent plus vite l'adhérence.
+S Moto = je regarde deux fois avant de tourner ou de changer de file.
+
+L Trottinettes
+I Les trottinettes électriques (EDPM) obéissent à des règles précises.
+R Vitesse limitée à 25 km/h, âge minimum 14 ans, un seul utilisateur.
+R Elles sont interdites sur les trottoirs, sauf autorisation locale, et utilisent les aménagements cyclables quand ils existent.
+R Hors agglomération, elles sont en principe limitées aux voies vertes et pistes cyclables.
+R Leur utilisateur doit être assuré.
+X Une trottinette roule sur la piste cyclable que je vais couper : je la laisse passer.
+! Les trottinettes sont silencieuses et peuvent surgir rapidement.
+S 25 km/h, 14 ans, seul, pas sur le trottoir.
+
+L Personnes âgées
+I Avec l'âge, la vue, l'ouïe et la mobilité peuvent diminuer.
+R Je leur laisse le temps de traverser, même si mon feu passe au vert.
+R Je ne klaxonne pas pour presser un piéton âgé.
+R Un conducteur âgé peut avoir des réactions plus lentes : je reste tolérant.
+X Une personne âgée traverse lentement hors du passage : je ralentis et je la laisse passer.
+! Un piéton engagé doit toujours pouvoir finir sa traversée.
+S Patience et anticipation.
+
+L Personnes à mobilité réduite
+I Les personnes en fauteuil ou malvoyantes ont besoin d'espace et de temps.
+R La canne blanche signale une personne aveugle ou malvoyante : je m'arrête et je la laisse traverser sans klaxonner.
+R Stationner sur une place réservée sans carte : 135 € et fourrière possible.
+R Un fauteuil peut circuler sur la chaussée si le trottoir est inaccessible : je le dépasse avec un écart suffisant.
+X Une personne avec une canne blanche s'arrête au bord du trottoir : je m'arrête.
+! Le stationnement sur trottoir oblige les fauteuils à descendre sur la chaussée.
+S Canne blanche = arrêt. Places réservées = jamais sans carte.
+
+L Véhicules prioritaires
+I Pompiers, police, gendarmerie et SAMU sont prioritaires quand ils utilisent leurs feux bleus et leur sirène deux tons.
+R Je facilite leur passage en me rangeant dès que possible, sans danger pour les autres.
+R Un gyrophare orange (dépanneuse, chasse-neige) signale un danger, mais le véhicule n'est pas prioritaire.
+R Sur autoroute en bouchon, laisser un couloir entre les voies aide les secours à passer.
+R Sans feux ni sirène, un véhicule de police suit les mêmes règles que tout le monde.
+X Une ambulance sirène hurlante dans mon rétroviseur : je me range pour la laisser passer.
+! Je ne m'arrête pas brusquement au milieu de la voie.
+S Feux bleus + sirène = priorité absolue. Orange = prudence.
+
+L Transports en commun
+I Bus et tramways transportent beaucoup de passagers et manœuvrent difficilement.
+R En agglomération, je laisse partir un bus qui signale qu'il quitte son arrêt.
+R Je me méfie des piétons qui traversent devant un bus arrêté.
+R Les voies de bus sont interdites aux voitures, sauf exception signalée.
+R Le tramway ne peut ni dévier ni s'arrêter rapidement : il est en principe prioritaire.
+V sc_bus
+X Le bus met son clignotant pour repartir : je ralentis et je le laisse s'insérer.
+! Dans un bouchon, même un couloir de bus vide reste interdit.
+S Bus qui repart = je le laisse passer. Tramway = prioritaire.
+
+L Véhicules agricoles
+I Les engins agricoles sont lents, larges et parfois boueux.
+R Je ne dépasse qu'avec une bonne visibilité et assez de place.
+R Sur une route étroite, je serre à droite, voire je m'arrête pour croiser.
+R Un tracteur qui tourne à gauche vers un champ ne se dépasse pas.
+R De la boue sur la chaussée la rend glissante.
+X Un tracteur roule devant moi dans un virage : j'attends une ligne droite dégagée.
+! Leur largeur peut dépasser celle d'une voie.
+S Patience : je dépasse seulement si je vois loin.
+
+L Véhicules de livraison
+I Camionnettes et poids lourds s'arrêtent souvent et ont de grands angles morts.
+R Avant de contourner un véhicule arrêté en double file, je vérifie qu'aucun piéton ne surgit.
+R Un poids lourd peut se déporter à gauche avant de tourner à droite : je ne me place pas à sa droite.
+R Un autocollant « angles morts » est obligatoire sur les véhicules lourds.
+V sc_pl_angle
+X Un camion met son clignotant à droite : je reste derrière lui.
+! Si je ne vois pas les rétroviseurs du camion, son conducteur ne me voit pas.
+S Jamais dans l'angle mort d'un poids lourd.
+
+L Usagers vulnérables
+I Piétons, cyclistes et motocyclistes ne sont protégés par aucune carrosserie.
+R À leur approche, je ralentis et j'anticipe leurs réactions.
+R Un piéton percuté à 50 km/h a un risque de décès bien plus élevé qu'à 30 km/h.
+R Avant d'ouvrir ma portière, je regarde si un deux-roues arrive.
+R Dans un rond-point, je ne dépasse pas un cycliste qui peut changer de trajectoire.
+X Je rattrape un cycliste dans un rond-point : je reste derrière lui.
+! On ne suppose jamais qu'un piéton nous a vus.
+S Plus l'usager est fragile, plus je ralentis.

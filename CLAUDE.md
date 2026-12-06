@@ -37,6 +37,8 @@ public/                    servi tel quel par Vercel (vercel.json → outputDire
   sw.js, manifest.webmanifest   PWA : installable, cache hors connexion
 data/c01.txt … c10.txt     questions par thème (format DSL ci-dessous)
 data/csituations.txt       questions « Dans cette situation… » (plusieurs thèmes, en-têtes C)
+data/lessons/lXX.txt       cours : L sous-thème, I intro, R règle, X exemple, ! piège, S résumé, T astuce, V visuel
+data/fiches.txt            fiches : F slug|titre|sous-titre, T ligne de tableau (1re = en-tête), - puce, N note
 scripts/build.py           contrôle qualité + questions.json + supabase/seed.sql + images-a-generer.csv
 supabase/migrations/       schéma SQL et règles RLS
 supabase/seed.sql          import de la banque dans la table questions
@@ -106,14 +108,14 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 ## 7. Feuille de route pour une application publiable
 
 **P0 : indispensable avant d'ouvrir au public**
-- [ ] Supabase : migration, seed et URLs d'authentification (§5), puis test de bout en bout des comptes.
+- [x] Supabase : migration exécutée et URLs d'authentification réglées le 06/12/2026 (via le navigateur du propriétaire). Reste : test de bout en bout avec un vrai compte ; seed facultatif.
 - [ ] Compléter les mentions légales et la page confidentialité : les champs entre crochets ne doivent pas rester vides (éditeur, contact).
 - [ ] Relecture humaine de la banque, idéalement par un enseignant de la conduite. Ajouter un statut par question (`validation_status`) et n'utiliser dans les examens blancs que les questions vérifiées.
 - [ ] Vérifier et intégrer les images générées (§6).
 - [ ] Choisir le nom définitif (`config.js`, `manifest.webmanifest`, `index.html`) et un domaine.
 
 **P1 : parité avec Code Rousseau / Stych / En Voiture Simone**
-- [ ] **Cours et fiches de révision** pour chaque thème et sous-thème : titre, règles essentielles, exemples, schémas, pièges, résumé, mini-quiz. C'est le plus gros manque actuel.
+- [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
 - [ ] Table `question_reports` + bouton « Signaler » qui enregistre réellement le signalement.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
 - [ ] Atteindre 1 500 questions, en priorité des situations illustrées par photo (« Dans cette situation, je dois… »), avec au moins 30 % de questions à plusieurs réponses.

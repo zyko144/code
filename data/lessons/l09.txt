@@ -1,0 +1,89 @@
+C 9
+L Écoconduite
+I L'écoconduite réduit la consommation, l'usure et le stress, sans perdre de temps.
+R J'anticipe pour éviter les freinages et accélérations inutiles.
+R Je passe les rapports assez tôt, vers 2 000 à 2 500 tours par minute.
+R En décélération, une vitesse engagée et le pied levé, un moteur moderne ne consomme presque rien.
+R Le moteur chauffe plus vite en roulant doucement qu'au ralenti à l'arrêt.
+X Feu rouge au loin : je lève le pied tôt et je laisse le frein moteur ralentir.
+! Les démarrages brusques consomment beaucoup pour un gain de temps faible.
+S Anticiper, passer les rapports tôt, rouler en souplesse.
+
+L Consommation
+I De nombreux facteurs font grimper la consommation.
+R Vitesse élevée : la résistance de l'air augmente fortement.
+R Climatisation, galerie ou coffre de toit, vitres ouvertes à vitesse élevée et charges inutiles augmentent la consommation.
+R Des pneus sous-gonflés augmentent la résistance au roulement.
+R Le Stop & Start coupe le moteur aux arrêts.
+X Je retire le coffre de toit dès que je n'en ai plus besoin.
+! Les petits trajets en ville, moteur froid, sont les plus gourmands.
+S Moins vite, moins chargé, pneus bien gonflés.
+
+L Pollution
+I Les gaz d'échappement nuisent au climat et à la santé.
+R Le CO2 contribue à l'effet de serre ; les oxydes d'azote et les particules fines abîment la santé respiratoire.
+R Le pot catalytique et le filtre à particules réduisent une partie des émissions.
+R Lors d'un pic de pollution, les autorités peuvent abaisser les vitesses ou restreindre la circulation.
+R La vignette Crit'Air classe les véhicules selon leurs émissions.
+X Le monoxyde de carbone est toxique : on ne fait jamais tourner un moteur dans un garage fermé.
+! Le bruit routier est aussi une pollution, qui nuit à la santé des riverains.
+S Moins consommer = moins polluer.
+
+L Véhicules électriques
+I Le véhicule électrique n'a pas d'échappement, mais demande quelques réflexes.
+R Très silencieux à basse vitesse : il faut être particulièrement attentif aux piétons.
+R Le freinage régénératif récupère de l'énergie en décélération.
+R L'autonomie baisse par temps froid et à vitesse élevée.
+R Le couple est immédiat : on dose l'accélérateur, surtout sur sol glissant.
+X En hiver, je préchauffe l'habitacle pendant que la voiture est encore branchée.
+! Le câble de recharge ne doit pas créer de danger pour les piétons.
+S Silencieux, réactif, autonomie sensible au froid.
+
+L Entretien écologique
+I Les déchets automobiles se recyclent dans des filières dédiées.
+R Huiles de vidange, batteries et pneus usagés : garage, déchetterie ou point de collecte.
+R Un filtre à air encrassé augmente la consommation.
+R Une fumée noire à l'échappement signale une pollution anormale à faire contrôler.
+X Je dépose l'huile de vidange en déchetterie, jamais dans le caniveau.
+! Laver sa voiture dans la rue peut être interdit : les eaux sales polluent.
+S Rien dans la nature : tout passe par la filière de recyclage.
+
+L Conduite économique
+I Bien préparer ses trajets fait économiser du carburant.
+R Préparer son itinéraire évite les détours.
+R Regrouper plusieurs petits trajets en un seul, moteur chaud.
+R Le covoiturage partage les frais et réduit le trafic.
+R Pour moins de 1 km en ville, la marche ou le vélo sont plus écologiques.
+X Je pars en avance : moins de stress, conduite plus calme et plus économe.
+! Rouler en sous-régime (moteur qui broute) n'est pas économique.
+S Préparer, regrouper, partager.
+
+L Émissions polluantes
+I Les émissions dépendent du véhicule et de la façon de conduire.
+R Plus un véhicule consomme, plus il émet de CO2.
+R L'étiquette énergie indique les émissions de CO2 d'un véhicule neuf.
+R Les embouteillages et les arrêts fréquents augmentent les émissions.
+R Un diesel ancien sans filtre à particules émet davantage de particules fines.
+X Je choisis mes horaires pour éviter les bouchons quand c'est possible.
+! Les zones à faibles émissions, quand elles existent, s'appuient sur la vignette Crit'Air.
+S Consommation = émissions.
+
+L Réduction de la consommation
+I Quelques gestes simples réduisent nettement la consommation.
+R Couper le moteur lors d'un arrêt prolongé.
+R Utiliser le rapport le plus élevé possible à vitesse stabilisée.
+R Préférer le frein moteur à la pédale de frein.
+R Éteindre les équipements électriques inutiles.
+X J'attends un passager 5 minutes : je coupe le moteur.
+! Rouler à 80 au lieu de 90 km/h réduit la consommation.
+S Moteur coupé à l'arrêt, rapports longs, frein moteur.
+
+L Comportement responsable
+I Conduire, c'est partager l'espace avec les autres.
+R Respecter les limitations réduit aussi le bruit et la pollution.
+R Les échappements modifiés pour faire plus de bruit sont interdits.
+R Jeter des déchets par la fenêtre est sanctionné.
+R Les parkings relais permettent de combiner voiture et transports en commun.
+X J'adapte ma conduite aux conditions et aux autres usagers.
+! La vitesse maximale n'est pas un objectif.
+S Respect des autres, de la loi et de l'environnement.

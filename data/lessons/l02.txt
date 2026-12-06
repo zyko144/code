@@ -1,0 +1,116 @@
+C 2
+L Alcool au volant
+I L'alcool est l'une des premières causes d'accidents mortels. Ses effets commencent dès le premier verre.
+R Taux maximal : 0,5 g/L de sang (0,25 mg/L d'air expiré) ; 0,2 g/L pour les permis probatoires et les conducteurs de transport en commun.
+R Un verre standard (demi, verre de vin, whisky servi au bar) contient environ 10 g d'alcool et fait monter le taux d'environ 0,20 à 0,25 g/L.
+R Le corps élimine seulement 0,10 à 0,15 g/L par heure. Café, douche froide ou repas n'accélèrent rien.
+R L'alcool ralentit les réflexes, rétrécit le champ visuel et pousse à surestimer ses capacités.
+X Après trois verres à une fête, je confie le volant à quelqu'un qui n'a pas bu ou je prends un autre moyen de transport.
+! Le lendemain d'une soirée, on peut encore être au-dessus du seuil : le sommeil n'élimine pas l'alcool.
+S 0,5 g/L (0,2 en probatoire). Seul le temps fait baisser le taux.
+
+L Stupéfiants
+I Il n'existe aucun seuil de tolérance : la présence de stupéfiants dans l'organisme suffit pour un délit.
+R Conduire après avoir consommé des stupéfiants : délit, 6 points, jusqu'à 2 ans de prison et 4 500 € d'amende.
+R Le dépistage se fait par test salivaire, confirmé par une analyse.
+R Le cannabis perturbe l'attention, la coordination et allonge le temps de réaction pendant plusieurs heures.
+R Associé à l'alcool, il multiplie le risque d'accident mortel par environ 29.
+X Le protoxyde d'azote provoque aussi des pertes de vigilance : il est incompatible avec la conduite.
+! « Une petite quantité » ne change rien : c'est un délit quelle que soit la dose détectée.
+S Aucun seuil autorisé. Alcool + cannabis : le risque explose.
+
+L Fatigue
+I La fatigue réduit la vigilance bien avant que l'on s'endorme.
+R Une pause d'au moins 15 à 20 minutes toutes les 2 heures est recommandée.
+R Signes d'alerte : bâillements, paupières lourdes, raideurs dans la nuque, difficulté à tenir sa trajectoire.
+R Le risque est le plus élevé entre 2 h et 5 h du matin et en début d'après-midi.
+R La fatigue peut doubler le temps de réaction (d'environ 1 à 2 secondes).
+X Avant un long départ, je dors bien la nuit précédente et je prévois mes pauses.
+! Ouvrir la fenêtre ou monter le son ne fait gagner que quelques minutes : seul le repos est efficace.
+S Pause toutes les 2 heures. Au premier signe de fatigue, je m'arrête.
+
+L Somnolence
+I La somnolence provoque des micro-sommeils de quelques secondes pendant lesquels plus personne ne conduit.
+R À 130 km/h, 4 secondes de micro-sommeil représentent plus de 140 mètres parcourus sans contrôle.
+R La somnolence est l'une des premières causes d'accidents mortels sur autoroute.
+R La bonne réponse : s'arrêter dans un endroit sûr et faire une sieste de 15 à 20 minutes.
+X Je ne me souviens plus des derniers kilomètres : je m'arrête à la prochaine aire pour dormir.
+! Mâcher un chewing-gum ou boire un café ne remplace pas le sommeil.
+S Somnolence = arrêt immédiat et sieste de 15 à 20 minutes.
+
+L Médicaments
+I Certains médicaments font somnoler, troublent la vue ou baissent la vigilance.
+R Pictogramme jaune (niveau 1) : soyez prudent, lisez la notice.
+R Pictogramme orange (niveau 2) : soyez très prudent, ne conduisez pas sans l'avis d'un médecin ou d'un pharmacien.
+R Pictogramme rouge (niveau 3) : attention danger, ne conduisez pas.
+R Mélanger alcool et médicaments peut renforcer les effets des deux.
+X Un nouveau traitement me rend somnolent : je ne conduis pas et j'en parle à mon médecin.
+! Un médicament pris pour la première fois peut avoir des effets inattendus.
+S Jaune : prudence. Orange : avis médical. Rouge : pas de conduite.
+
+L Vision
+I La vue fournit environ 90 % des informations utiles à la conduite.
+R Si le permis porte la mention « verres correcteurs », il faut les porter à chaque fois que l'on conduit.
+R Après un éblouissement, il faut plusieurs secondes pour retrouver une vision normale.
+R Ébloui la nuit : je regarde le bord droit de la chaussée et je ralentis.
+R Des lunettes de soleil foncées sont à proscrire la nuit.
+X Un véhicule en face garde ses feux de route : je regarde à droite et je réduis ma vitesse.
+! Une baisse de vue s'installe souvent sans qu'on la remarque : un contrôle régulier est conseillé.
+S Lunettes obligatoires si mentionnées. Ébloui : regard à droite et vitesse réduite.
+
+L Champ visuel
+I Plus on roule vite, plus le champ visuel se rétrécit : c'est l'effet tunnel.
+R Champ visuel d'environ 180° à l'arrêt, 100° à 40 km/h, 75° à 70 km/h, 45° à 100 km/h et 30° à 130 km/h.
+R Les angles morts ne sont pas couverts par les rétroviseurs : il faut tourner la tête.
+R Réduire sa vitesse près des écoles et des intersections permet de voir les dangers sur les côtés.
+X À 130 km/h, je ne vois presque plus ce qui se passe sur les côtés de la route.
+! L'effet tunnel n'a rien à voir avec la conduite dans un tunnel.
+S Vitesse élevée = vision étroite. Je ralentis là où les dangers viennent des côtés.
+
+L Temps de réaction
+I Le temps de réaction va de la perception du danger au début de l'action, avant même de freiner.
+R Il dure environ 1 seconde chez un conducteur reposé et attentif.
+R En 1 seconde, on parcourt environ le chiffre des dizaines × 3 en mètres : 15 m à 50 km/h, 27 m à 90 km/h, 39 m à 130 km/h.
+R Fatigue, alcool, médicaments et téléphone allongent fortement ce temps.
+X À 90 km/h, si je mets 2 secondes à réagir, j'ai parcouru environ 50 mètres sans freiner.
+! Le temps de réaction ne comprend pas le freinage : la distance d'arrêt est encore plus longue.
+S 1 seconde = dizaines × 3 mètres. Tout ce qui distrait l'allonge.
+T Astuce de calcul : 50 km/h → 5 × 3 = 15 mètres par seconde.
+
+L Attention
+I Tout ce qui détourne le regard, les mains ou l'esprit de la route augmente le risque d'accident.
+R Le téléphone tenu en main est interdit ; écrire un message multiplie le risque d'accident par environ 23.
+R Une conversation, même avec un système intégré au véhicule, réduit l'attention portée à la route.
+R Le GPS se programme avant de partir, à l'arrêt.
+R Un écran qui diffuse une vidéo est interdit dans le champ de vision du conducteur.
+X Mon téléphone sonne : je laisse sonner et je rappelle une fois garé dans un endroit autorisé.
+! À 90 km/h, 2 secondes les yeux sur l'écran, c'est 50 mètres parcourus à l'aveugle.
+S Les yeux sur la route, les mains sur le volant, l'esprit à la conduite.
+
+L Concentration
+I Rester concentré demande un effort, surtout sur un trajet connu ou long.
+R La routine fait baisser la vigilance : beaucoup d'accidents ont lieu près du domicile.
+R Une conversation animée peut réduire la concentration : on la met en pause dans les situations délicates.
+R Les aides à la conduite ne dispensent jamais de rester attentif.
+X Sur mon trajet quotidien, je reste aussi attentif qu'ailleurs.
+! Un repas copieux juste avant de partir favorise la somnolence.
+S Trajet connu ne veut pas dire trajet sans danger.
+
+L Comportements dangereux
+I Certains comportements créent des accidents même sans infraction visible.
+R Suivre de trop près est dangereux et sanctionné : 135 € et 3 points.
+R Face à un conducteur agressif, je garde mon calme et je facilite son dépassement.
+R Rouler plus vite fait gagner très peu de temps : environ 6 minutes sur 100 km entre 130 et 150 km/h.
+R Les rodéos motorisés sont un délit.
+X Je suis en retard : j'accepte le retard plutôt que de prendre des risques.
+! La bande d'arrêt d'urgence n'est jamais une voie pour dépasser.
+S Calme, distances et vitesse adaptée : le gain de temps ne vaut jamais le risque.
+
+L Émotions et conduite
+I Colère, stress ou tristesse perturbent le jugement et poussent à prendre des risques.
+R Un conducteur stressé anticipe moins et réagit de manière brusque.
+R Après une dispute ou une mauvaise nouvelle, je prends le temps de me calmer avant de conduire.
+R Je ne réponds jamais à une provocation (klaxon, queue de poisson).
+X On me fait une queue de poisson : je laisse de la distance et je continue calmement.
+! Conduire « pour se défouler » est une très mauvaise idée.
+S Émotion forte = je me calme avant de prendre le volant.

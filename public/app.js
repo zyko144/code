@@ -44,6 +44,8 @@ const ICON = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6"/>',
+  note: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
   cloud: '<path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/>',
 };
 const ico = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
@@ -67,7 +69,7 @@ const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose:
 const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
 
 /* ===== Stockage local ===== */
-const def = () => ({ sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ lessons: {}, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 function save() {
@@ -76,6 +78,7 @@ function save() {
   Cloud.schedule();
 }
 
+let LESSONS = { lessons: [], fiches: [] };
 let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {};
 
 /* ===== Données ===== */
@@ -90,6 +93,7 @@ async function loadData() {
   }
   Q = DB.questions; CATS = DB.categories;
   Q.forEach(q => byId[q.id] = q);
+  try { const l = await fetch('lessons.json'); if (l.ok) LESSONS = await l.json(); } catch (e) { }
   try { const m = await fetch('images/manifest.json'); if (m.ok) (await m.json()).forEach(id => PHOTOS.add(id)); } catch (e) { }
   try { const m = await fetch('images/signs/manifest.json'); if (m.ok) (await m.json()).forEach(k => SIGN_FILES.add(k)); } catch (e) { }
   try { const m = await fetch('images/illustrations.json'); if (m.ok) ILLUSTRATIONS = await m.json(); } catch (e) { }
@@ -271,14 +275,14 @@ document.addEventListener('pointerdown', e => {
 
 /* ===== Navigation ===== */
 const NAV = [
-  ['', [['accueil', 'Accueil', 'home'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens blancs', 'timer'], ['panneaux', 'Panneaux', 'sign']]],
+  ['', [['accueil', 'Accueil', 'home'], ['cours', 'Cours', 'cap'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens blancs', 'timer'], ['panneaux', 'Panneaux', 'sign']]],
   ['Révisions', [['revision', 'Révision du jour', 'repeat', () => dueList().length], ['erreurs', 'Mes erreurs', 'x', () => errorsList().length], ['favoris', 'Mes favoris', 'star', () => S.fav.length]]],
   ['Suivi', [['progres', 'Mes progrès', 'chart']]],
 ];
-const BNAV = [['accueil', 'Accueil', 'home'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens', 'timer'], ['panneaux', 'Panneaux', 'sign'], ['progres', 'Progrès', 'chart']];
-const PARENT = { theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
+const BNAV = [['accueil', 'Accueil', 'home'], ['cours', 'Cours', 'cap'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens', 'timer'], ['progres', 'Progrès', 'chart']];
+const PARENT = { lecon: 'cours', fiche: 'cours', panneaux: 'cours', theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
 function renderNav(cur) {
-  const side = cur in PARENT && PARENT[cur] && !['revision', 'erreurs', 'favoris'].includes(cur) ? PARENT[cur] : cur;
+  const side = cur in PARENT && PARENT[cur] && !['revision', 'erreurs', 'favoris', 'panneaux'].includes(cur) ? PARENT[cur] : cur;
   $('#sidenav').innerHTML = '<div class="pill" id="pill"></div>' + NAV.map(([sec, items]) => (sec ? `<div class="navsec">${sec}</div>` : '') + items.map(([k, t, i, cnt]) => {
     const n = cnt && DB ? cnt() : 0;
     return `<a href="#${k}" data-k="${k}" class="${side === k ? 'on' : ''}">${ico(i)}<span>${t}</span>${n ? `<span class="cnt">${n}</span>` : ''}</a>`;
@@ -306,7 +310,7 @@ function route() {
   let [v, arg] = h.split(/-(.+)/);
   if (v === 'themes') v = 'entrainement';
   if (v === 'stats') v = 'progres';
-  const views = { accueil: home, entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
+  const views = { accueil: home, cours: () => coursPage(arg), lecon: () => lessonPage(arg), fiche: () => fichePage(arg), entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
   if (!views[v]) v = 'accueil';
   V().style.removeProperty('--c');
   renderNav(v);
@@ -377,7 +381,7 @@ function home() {
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
       ${tile({ href: '#revision', i: 'repeat', g: 'teal', t: 'Révision du jour', s: 'Les questions à revoir', r: dueList().length })}
       ${tile({ href: '#erreurs', i: 'x', g: 'rose', t: 'Mes erreurs', s: 'Retravaille ce qui coince', r: errorsList().length })}
-      ${tile({ href: '#panneaux', i: 'sign', g: 'amber', t: 'Panneaux', s: 'Familles et quiz' })}
+      ${tile({ href: '#cours', i: 'cap', g: 'amber', t: 'Cours', s: `${Object.keys(S.lessons || {}).length}/${LESSONS.lessons.length} leçons lues` })}
     </div></div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
@@ -666,7 +670,7 @@ function play() {
 function verdictHTML(q, ok) {
   return `<div class="verdict ${ok ? 'ok' : 'ko'}"><h4>${ico(ok ? 'check' : 'close')}${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</h4>
   ${ok ? '' : `<p><b>Réponse${q.c.length > 1 ? 's' : ''} attendue${q.c.length > 1 ? 's' : ''} :</b> ${q.c.map(i => esc(q.a[i])).join(' · ')}</p>`}
-  <p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}</div>`;
+  <p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}${lessonLink(q)}</div>`;
 }
 function report(q) {
   const txt = `Signalement ${q.id} — ${q.q}`;
@@ -752,6 +756,94 @@ function favoris() {
   if (!fav.length) return;
   $('#fv-go').onclick = () => newSession({ kind: 'train', title: 'Mes favoris', qs: shuffle(fav), immediate: true });
   V().querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.fav = S.fav.filter(x => x !== b.dataset.rm); save(); route(); });
+}
+
+/* ===== Cours et fiches ===== */
+const lessonsOf = cat => LESSONS.lessons.filter(l => l.cat === cat);
+const lkey = l => l.cat + '|' + l.sub;
+const isRead = l => !!(S.lessons || {})[lkey(l)];
+function lessonLink(q) {
+  const list = lessonsOf(q.cat), i = list.findIndex(l => l.sub === q.sub);
+  return i < 0 ? '' : `<a class="lessonlink" href="#lecon-${q.cat}-${i}">${ico('cap')}Revoir le cours « ${esc(q.sub)} »</a>`;
+}
+function nextLesson() {
+  for (const c of CATS) { const list = lessonsOf(c.id), i = list.findIndex(l => !isRead(l)); if (i >= 0) return { c, i, l: list[i] }; }
+  return null;
+}
+function coursPage(arg = '') {
+  if (/^\d+$/.test(arg)) return coursTheme(+arg);
+  const tab = arg === 'fiches' ? 'fiches' : '';
+  const total = LESSONS.lessons.length, read = LESSONS.lessons.filter(isRead).length, nx = nextLesson();
+  let body;
+  if (tab === 'fiches') body = `<div class="tiles stagger">${LESSONS.fiches.map((f, i) => tile({ href: '#fiche-' + f.slug, i: 'note', g: ['violet', 'teal', 'rose', 'amber', 'sky', 'pink', 'orange', 'gold'][i % 8], t: esc(f.title), s: esc(f.sub) })).join('')}</div>`;
+  else body = `${nx ? `<section class="hero aurora" style="--g1:${cc(nx.c.id)};--g2:#8b5cf6;margin-bottom:12px"><span class="eyebrow"><span class="dot" style="background:${cc(nx.c.id)}"></span>${read ? 'Continuer' : 'Commencer'} · ${esc(nx.c.name)}</span><h2>${esc(nx.l.sub)}</h2><p>${esc(nx.l.intro)}</p><a class="btn pri" href="#lecon-${nx.c.id}-${nx.i}">Lire la leçon${ico('arrow', 'arr')}</a></section>` : `<div class="card" style="margin-bottom:12px"><h3>Toutes les leçons sont lues</h3><p class="muted small" style="margin:6px 0 0">Révise avec les fiches ou passe un examen blanc.</p></div>`}
+    <div class="list stagger">${CATS.map(c => { const list = lessonsOf(c.id), r = list.filter(isRead).length; return row({ href: '#cours-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${r}/${list.length} leçons lues`, p: pct(r, list.length), r: pct(r, list.length) + ' %' }); }).join('')}</div>`;
+  V().innerHTML = `${header('Cours', tab ? 'Les fiches pour réviser en quelques minutes.' : `${read}/${total} leçons lues · un cours par sous-thème, avec un mini-quiz.`, `<a class="btn" href="#panneaux">${ico('sign')}Panneaux</a>`)}
+  ${tabs('cours', tab, [['', 'Leçons'], ['fiches', 'Fiches de révision']])}${body}`;
+}
+function coursTheme(id) {
+  const c = CATS.find(x => x.id === id); if (!c) return coursPage();
+  const list = lessonsOf(id), r = list.filter(isRead).length;
+  V().style.setProperty('--c', cc(id));
+  V().innerHTML = `${back('cours', 'Cours')}
+  <div class="card themehead aurora" style="--g1:${cc(id)};--g2:#8b5cf6"><div style="flex:1"><span class="tag">Thème ${id}</span><h1 style="font-size:clamp(22px,3vw,30px);margin-top:6px">${esc(c.name)}</h1><p class="muted small" style="margin:6px 0 10px">${r}/${list.length} leçons lues</p>${bar(pct(r, list.length), `style="--c:${cc(id)}"`)}</div></div>
+  <div class="list stagger" style="margin-top:12px">${list.map((l, i) => row({ href: `#lecon-${id}-${i}`, n: isRead(l) ? ico('check') : String(i + 1).padStart(2, '0'), c: isRead(l) ? 'var(--ok)' : cc(id), t: esc(l.sub), s: esc(l.sum) })).join('')}</div>
+  <a class="btn full" style="margin-top:12px" href="#theme-${id}">S’entraîner sur ce thème${ico('arrow', 'arr')}</a>`;
+}
+function lessonPage(arg) {
+  const [cs, is] = String(arg).split('-'), cat = +cs, i = +is, list = lessonsOf(cat), l = list[i], c = CATS.find(x => x.id === cat);
+  if (!l || !c) return coursPage();
+  V().style.setProperty('--c', cc(cat));
+  const pool = Q.filter(q => q.cat === cat && q.sub === l.sub);
+  const quiz = seeded(pool, hash('lesson' + lkey(l))).slice(0, 3);
+  const next = list[i + 1] ? `#lecon-${cat}-${i + 1}` : null;
+  V().innerHTML = `${back('cours-' + cat, c.name)}
+  <article class="lesson">
+    <span class="tag">Thème ${cat} · Leçon ${i + 1} sur ${list.length}</span>
+    <h1 class="words" style="font-size:clamp(26px,3.6vw,38px);margin:8px 0 12px">${words(esc(l.sub))}</h1>
+    <p class="lead">${esc(l.intro)}</p>
+    ${l.img && window.SIGNS[l.img] ? `<div class="qimg ${isWide(l.img) ? '' : 'sq'} lessonimg">${sg(l.img)}</div>` : ''}
+    <div class="stagger">
+      <section class="card"><h3>L’essentiel</h3><ol class="rules">${l.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+      ${l.ex.length ? `<section class="card exc"><h3>Exemple</h3>${l.ex.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
+      ${l.trap.length ? `<section class="card trapc"><h3>Piège à éviter</h3>${l.trap.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
+      ${l.tip ? `<div class="tip">${esc(l.tip)}</div>` : ''}
+      <section class="card aurora sumc" style="--g1:${cc(cat)};--g2:#8b5cf6"><h3>À retenir</h3><p>${esc(l.sum)}</p></section>
+      ${quiz.length ? `<section><h3 class="sec">Mini-quiz · ${quiz.length} question${quiz.length > 1 ? 's' : ''}</h3><div id="lq"></div></section>` : ''}
+      <div class="row" style="margin-top:6px">
+        <button class="btn ${isRead(l) ? '' : 'pri'}" id="l-read">${isRead(l) ? ico('check') + 'Leçon lue' : 'J’ai compris'}</button>
+        ${pool.length ? `<button class="btn" id="l-train">S’entraîner (${Math.min(10, pool.length)} questions)</button>` : ''}
+        ${next ? `<a class="btn ghost" href="${next}">Leçon suivante${ico('arrow', 'arr')}</a>` : `<a class="btn ghost" href="#cours-${cat}">Fin du thème</a>`}
+      </div>
+    </div>
+  </article>`;
+  const markRead = () => { if (!isRead(l)) { S.lessons = S.lessons || {}; S.lessons[lkey(l)] = Date.now(); save(); } const b = $('#l-read'); if (b) { b.classList.remove('pri'); b.innerHTML = ico('check') + 'Leçon lue'; } };
+  $('#l-read').onclick = () => { markRead(); toast('Leçon marquée comme lue'); };
+  const tr = $('#l-train'); if (tr) tr.onclick = () => { markRead(); newSession({ kind: 'train', title: l.sub, qs: weightedPick(pool, 10), immediate: true, cat }); };
+  // mini-quiz en ligne
+  let k = 0, score = 0;
+  const drawQ = () => {
+    const box = $('#lq'); if (!box) return;
+    if (k >= quiz.length) { box.innerHTML = `<div class="card" style="text-align:center"><div class="big2">${score}/${quiz.length}</div><p class="muted small" style="margin:6px 0 0">${score === quiz.length ? 'Parfait, tu as compris l’essentiel.' : 'Relis les points qui coincent, puis entraîne-toi.'}</p></div>`; markRead(); if (score === quiz.length) confetti(false); return; }
+    const q = quiz[k], ord = seeded(q.a.map((a, j) => ({ id: String(j), j })), hash(q.id)).map(o => o.j); let sel = [];
+    box.innerHTML = `<div class="qcard anim" id="lqc">${imgHTML(q)}<div class="qbody"><div class="hint">Question ${k + 1} sur ${quiz.length} · une ou plusieurs réponses</div><p class="qtext">${esc(q.q)}</p><div class="ans">${ord.map((j, n) => `<button class="a" data-j="${j}" style="--i:${n}"><span class="k">${'ABCDEF'[n]}</span><span>${esc(q.a[j])}</span></button>`).join('')}</div><div class="qfoot"><button class="btn pri" id="lq-v" disabled>Valider</button></div></div></div>`;
+    box.querySelectorAll('.a').forEach(b => b.onclick = () => { const j = +b.dataset.j; sel = sel.includes(j) ? sel.filter(x => x !== j) : [...sel, j]; b.classList.toggle('sel'); $('#lq-v').disabled = !sel.length; });
+    $('#lq-v').onclick = () => {
+      const ok = isRight(q, sel); if (ok) score++;
+      box.querySelectorAll('.a').forEach(b => { const j = +b.dataset.j; b.disabled = true; b.classList.remove('sel'); if (q.c.includes(j)) b.classList.add(sel.includes(j) ? 'good' : 'miss'); else if (sel.includes(j)) b.classList.add('bad'); });
+      $('#lqc .qfoot').insertAdjacentHTML('beforebegin', `<div class="verdict ${ok ? 'ok' : 'ko'}"><h4>${ico(ok ? 'check' : 'close')}${ok ? 'Bonne réponse' : 'Mauvaise réponse'}</h4><p>${esc(q.e)}</p></div>`);
+      $('#lqc .qfoot').innerHTML = `<button class="btn pri" id="lq-n">${k === quiz.length - 1 ? 'Voir mon score' : 'Question suivante'}${ico('arrow', 'arr')}</button>`;
+      $('#lq-n').onclick = () => { k++; drawQ(); };
+      if (ok) confetti(false); else fail($('#lqc'));
+    };
+  };
+  drawQ();
+}
+function fichePage(slug) {
+  const f = LESSONS.fiches.find(x => x.slug === slug); if (!f) return coursPage('fiches');
+  V().innerHTML = `${back('cours-fiches', 'Fiches de révision')}${header(esc(f.title), esc(f.sub))}
+  <div class="stagger fiche">${f.blocks.map(b => b.t === 'table' ? `<div class="card ftable-wrap"><table class="ftable stack"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(b.head[i] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    : b.t === 'list' ? `<div class="card"><ul class="flist">${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : `<p class="notice" style="margin-top:4px">${esc(b.text)}</p>`).join('')}</div>`;
 }
 
 /* ===== Courbe des scores ===== */
@@ -948,6 +1040,7 @@ function merge(a, b) {
   out.dayok = Object.assign({}, b.dayok); for (const k in (a.dayok || {})) { const x = a.dayok[k], y = out.dayok[k]; if (!y || x[1] > y[1]) out.dayok[k] = x; }
   out.time = Math.max(a.time || 0, b.time || 0); out.series = Math.max(a.series || 0, b.series || 0);
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
+  out.lessons = Object.assign({}, b.lessons, a.lessons);
   out.session = a.session;
   return out;
 }
