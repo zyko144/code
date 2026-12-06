@@ -449,3 +449,26 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .advlist { display: grid; gap: 8px }
 .advlist div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card2); font-weight: 600; font-size: 14px }
 .advlist svg { width: 18px; height: 18px; color: #8b9cff } .advlist .ok svg { color: var(--ok) }
+.replink { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; padding: 0; border: 0; background: none; color: var(--ink3); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer }
+.replink:hover { color: var(--ink2) } .replink svg { width: 14px; height: 14px }
+
+/* ===== Parcours guidé ===== */
+.path { position: relative; display: grid; gap: 10px; padding-left: 4px }
+.path::before { content: ""; position: absolute; left: 25px; top: 24px; bottom: 24px; width: 2px; background: linear-gradient(var(--line2), var(--line2)); border-radius: 2px }
+.pnode { position: relative; display: flex; gap: 14px; align-items: flex-start; animation: fadeUp .45s var(--ease) both; animation-delay: calc(var(--i) * 40ms) }
+.pbadge { position: relative; z-index: 1; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; text-decoration: none; color: var(--ink3); background: var(--card); border: 2px solid var(--line2) }
+.pbadge svg { width: 20px; height: 20px }
+.pnode.wip .pbadge { color: var(--c); border-color: color-mix(in srgb, var(--c) 60%, transparent) }
+.pnode.cur .pbadge { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--c), #8b5cf6); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent), 0 0 22px color-mix(in srgb, var(--c) 50%, transparent); animation: nextglow 2.4s ease-in-out infinite }
+.pnode.done .pbadge { color: #fff; border-color: transparent; background: linear-gradient(135deg, #22c55e, #10b981) }
+.pnode.locked .pbadge { opacity: .55 }
+.pbody { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line) }
+.pnode.cur .pbody { border-color: color-mix(in srgb, var(--c) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 12%, var(--card)), var(--card)) }
+.ptitle { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--ink); text-decoration: none } .ptitle b { font-size: 15px }
+.pchip { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--card2); color: var(--ink2) }
+.pchip.ok { background: rgba(34, 197, 94, .15); color: var(--ok) } .pchip.cur { background: linear-gradient(135deg, #4f7cff, #8b5cf6); color: #fff }
+.psteps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.psteps span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink3); padding: 4px 8px; border-radius: 8px; background: var(--card2) }
+.psteps span.on { color: var(--ok) } .psteps svg { width: 13px; height: 13px }
+.pbody .btn.sm { margin-top: 10px; min-height: 44px; padding: 0 14px; font-size: 13.5px }
+@media (prefers-reduced-motion: reduce) { .pnode, .pnode.cur .pbadge { animation: none } }

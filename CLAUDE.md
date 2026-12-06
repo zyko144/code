@@ -74,6 +74,9 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.
 - Répétition espacée (boîtes 0 à 5 : 0, 1, 3, 7, 15, 30 jours), pages Mes erreurs, Mes favoris, Révision du jour.
 - Progrès : résumé avec courbe animée (examens / séries / réussite par jour), « À revoir » (plan du jour, sous-thèmes sous 75 %, questions ratées plusieurs fois, sous-thèmes jamais travaillés), thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.
+- Parcours guidé (Cours › Parcours) : un thème est validé quand ses leçons sont lues, leurs mini-quiz faits (`S.lquiz`) et une série de 10 réussie à 8/10 au moins. Badges dans `S.badges`. L'examen blanc final se débloque après les 10 thèmes (les examens blancs restent accessibles).
+- Analyse des 5 derniers examens (page Examens) : temps par question (`exam.qt`, en secondes, plafonné à 180 s), erreurs fréquentes par sous-thème avec lien vers la leçon.
+- Rappel quotidien (Progrès › Réglages) : `S.remind`, état copié dans le cache `coderoute-state`, notification envoyée par `sw.js` via la synchronisation périodique (Android + appli installée seulement). Pas de serveur de notifications push pour l'instant.
 - Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
 - Mode invité (localStorage `coderoute_v1`). Avec un compte Supabase, la progression est synchronisée dans `user_progress`, et la fusion avec la progression locale se fait toujours après confirmation.
 - Effets : confettis si juste, tremblement + flash rouge + vibration si faux, transitions, compteurs animés. Tout est coupé si `prefers-reduced-motion` est activé.
@@ -116,7 +119,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 
 **P1 : parité avec Code Rousseau / Stych / En Voiture Simone**
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
-- [ ] Table `question_reports` + bouton « Signaler » qui enregistre réellement le signalement.
+- [x] Table `question_reports` (migration 0002, exécutée le 06/12/2026) + bouton « Signaler » (questions et corrections). Insertion seule pour anon/authenticated, aucune lecture depuis l'appli : les signalements se lisent dans Supabase › Table Editor. File d'attente locale `S.pendingReports` si hors connexion.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
 - [ ] Atteindre 1 500 questions, en priorité des situations illustrées par photo (« Dans cette situation, je dois… »), avec au moins 30 % de questions à plusieurs réponses.
 - [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.

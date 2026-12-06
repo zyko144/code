@@ -23,6 +23,7 @@ const fmtDur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ICON = {
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H19"/>',
@@ -71,7 +72,7 @@ const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose:
 const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
 
 /* ===== Stockage local ===== */
-const def = () => ({ lessons: {}, lquiz: {}, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ lessons: {}, lquiz: {}, badges: {}, remind: { on: false, hour: 18 }, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 /* Les séries de thème sont passées de 20 à 10 questions : les anciens scores ne correspondent plus aux nouvelles séries */
@@ -81,8 +82,42 @@ function save() {
   S.rev = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
   Cloud.schedule();
+  if (S.remind && S.remind.on) { clearTimeout(remindTimer); remindTimer = setTimeout(() => Remind.writeState(), 1500); }
 }
 
+
+/* ===== Rappel quotidien (notification de l'appli installée) =====
+   Le service worker lit un petit état (jour travaillé, questions à revoir, heure choisie)
+   rangé dans le cache "coderoute-state" et affiche la notification via la synchronisation périodique. */
+const Remind = {
+  periodic: () => 'serviceWorker' in navigator && 'periodicSync' in (window.ServiceWorkerRegistration ? ServiceWorkerRegistration.prototype : {}),
+  notif: () => 'Notification' in window,
+  standalone: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+  async writeState() {
+    if (!('caches' in window)) return;
+    const r = S.remind || {};
+    const st = { on: !!r.on, hour: r.hour ?? 18, practiced: (S.days[today()] || 0) > 0, day: today(), due: DB ? dueList().length : 0, goal: S.goal };
+    try { const c = await caches.open('coderoute-state'); const prev = await c.match('/__state').then(r => r ? r.json() : {}).catch(() => ({})); if (prev.lastNotified) st.lastNotified = prev.lastNotified; await c.put('/__state', new Response(JSON.stringify(st), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }
+  },
+  async enable(hour) {
+    if (!this.notif()) return 'unsupported';
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return 'denied';
+    S.remind = { on: true, hour }; save(); await this.writeState();
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if (reg.periodicSync) { const st = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => ({ state: 'granted' })); if (st.state === 'granted') await reg.periodicSync.register('daily-reminder', { minInterval: 6 * 3600e3 }); else return 'nosync'; }
+      else return 'nosync';
+    } catch (e) { return 'nosync'; }
+    return 'ok';
+  },
+  async disable() {
+    S.remind = Object.assign({}, S.remind, { on: false }); save(); await this.writeState();
+    try { const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) await reg.periodicSync.unregister('daily-reminder'); } catch (e) { }
+  },
+  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('CodeRoute', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon.svg', tag: 'coderoute-test' }); } catch (e) { new Notification('CodeRoute', { body: 'Les rappels sont activés.' }); } }
+};
+let remindTimer = 0;
 let LESSONS = { lessons: [], fiches: [] };
 let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {};
 
@@ -397,7 +432,7 @@ function home() {
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
       ${tile({ href: '#revision', i: 'repeat', g: 'teal', t: 'Révision du jour', s: 'Les questions à revoir', r: dueList().length })}
       ${tile({ href: '#erreurs', i: 'x', g: 'rose', t: 'Mes erreurs', s: 'Retravaille ce qui coince', r: errorsList().length })}
-      ${tile({ href: '#cours', i: 'cap', g: 'amber', t: 'Cours', s: `${Object.keys(S.lessons || {}).length}/${LESSONS.lessons.length} leçons lues` })}
+      ${tile({ href: '#cours', i: 'cap', g: 'amber', t: 'Mon parcours', s: `${CATS.filter(c => themePath(c.id).done).length}/${CATS.length} thèmes validés` })}
     </div></div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
@@ -461,6 +496,39 @@ function theme(id) {
   V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('theme', +b.dataset.n, id, true));
 }
 /* ===== Examens ===== */
+/* Analyse des derniers examens : temps par question et erreurs les plus fréquentes */
+function lessonHref(cat, sub) { const i = lessonsOf(cat).findIndex(l => l.sub === sub); return i < 0 ? null : `#lecon-${cat}-${i}`; }
+function examStats() {
+  const ex = S.exams.filter(e => e.items).slice(-5);
+  if (!ex.length) return '';
+  let tSum = 0, tN = 0; const subs = {}, cats = {};
+  ex.forEach(e => {
+    const hasT = Array.isArray(e.qt) && e.qt.some(x => x > 0);
+    if (!hasT) { tSum += e.dur / 1000; tN += e.total; }
+    e.items.forEach(([id, sel], k) => {
+      const q = byId[id]; if (!q) return;
+      const ok = isRight(q, sel), t = hasT ? e.qt[k] || 0 : null;
+      if (hasT) { tSum += t; tN++; }
+      const key = q.cat + '|' + q.sub, o = subs[key] || (subs[key] = { cat: q.cat, sub: q.sub, n: 0, ko: 0, t: 0, tn: 0 });
+      o.n++; if (!ok) o.ko++; if (t != null) { o.t += t; o.tn++; }
+      const c = cats[q.cat] || (cats[q.cat] = [0, 0]); c[1]++; if (ok) c[0]++;
+    });
+  });
+  const avg = tN ? Math.round(tSum / tN) : 0;
+  const worst = Object.values(subs).filter(o => o.ko).sort((a, b) => b.ko - a.ko || b.ko / b.n - a.ko / a.n).slice(0, 5);
+  const slow = Object.values(subs).filter(o => o.tn >= 2).map(o => Object.assign({}, o, { avg: Math.round(o.t / o.tn) })).sort((a, b) => b.avg - a.avg).slice(0, 3);
+  const weakCat = Object.entries(cats).map(([id, [ok, n]]) => ({ id: +id, r: pct(ok, n) })).sort((a, b) => a.r - b.r)[0];
+  const fmt = sec => sec >= 60 ? `${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, '0')}` : `${sec} s`;
+  return `<div><h3 class="sec">Analyse de ${ex.length > 1 ? `tes ${ex.length} derniers examens` : 'ton dernier examen'}</h3>
+  <div class="grid g2 kpis">
+    <div class="card kpi"><span>Temps par question</span><b>${fmt(avg)}</b><span class="muted small" style="margin-top:4px">20 s à l’examen</span></div>
+    <div class="card kpi"><span>Erreurs</span><b>${num(ex.reduce((a, e) => a + (e.total - e.score), 0))}<small> / ${ex.reduce((a, e) => a + e.total, 0)}</small></b><span class="muted small" style="margin-top:4px">questions</span></div>
+  </div>
+  ${weakCat ? `<div class="list" style="margin-top:10px">${row({ href: '#cours-' + weakCat.id, n: weakCat.r + '%', c: weakCat.r < 60 ? 'var(--ko)' : 'var(--warn)', t: 'Thème le plus faible : ' + esc(CATS.find(c => c.id === weakCat.id).name), s: 'Bonnes réponses sur ce thème · revoir le cours', p: weakCat.r })}</div>` : ''}
+  ${worst.length ? `<h3 class="sec" style="margin-top:16px">Erreurs les plus fréquentes</h3><div class="list">${worst.map(o => row({ href: lessonHref(o.cat, o.sub) || '#theme-' + o.cat, n: o.ko + '×', c: o.ko / o.n >= .5 ? 'var(--ko)' : 'var(--warn)', t: esc(o.sub), s: `${esc(CATS.find(c => c.id === o.cat).name)} · ${o.ko} erreur${o.ko > 1 ? 's' : ''} sur ${o.n} · revoir la leçon`, p: pct(o.n - o.ko, o.n) })).join('')}</div>` : ''}
+  ${slow.length ? `<h3 class="sec" style="margin-top:16px">Là où tu hésites le plus</h3><div class="list">${slow.map(o => row({ href: lessonHref(o.cat, o.sub) || '#theme-' + o.cat, n: fmt(o.avg).replace(' min ', ':'), c: o.avg > 30 ? 'var(--warn)' : 'var(--ink2)', t: esc(o.sub), s: `${esc(CATS.find(c => c.id === o.cat).name)} · temps moyen par question` })).join('')}</div>` : ''}
+  </div>`;
+}
 function examSetup(arg) {
   if (arg && arg.startsWith('r')) return examReview(+arg.slice(1));
   const ex = S.exams, best = ex.length ? Math.max(...ex.map(e => e.score)) : 0, last5 = ex.slice(-5);
@@ -479,6 +547,7 @@ function examSetup(arg) {
   </div>
   <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">${SERIES.exam} examens blancs</h3><span class="muted small" style="margin-bottom:10px">${Object.keys(S.sres || {}).filter(k => k.startsWith('exam-')).length}/${SERIES.exam} faits · vert = réussi</span></div>${seriesGrid('exam', SERIES.exam, null, EXAM.pass)}</div>
   ${ex.length >= 1 ? `<div style="margin-top:12px">${chartCard('ch2', [['exam', 'Examens']])}</div>` : ''}
+  ${examStats()}
   <div><h3 class="sec">Mes résultats</h3>
   ${ex.length ? `<div class="list stagger">${ex.slice().reverse().slice(0, 30).map(e => e.items ? row({ href: '#examen-r' + e.d, i: e.passed ? 'check' : 'close', c: e.passed ? 'var(--ok)' : 'var(--ko)', t: `${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}`, s: `${esc(e.title || 'Examen blanc')} · ${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}`, r: 'Revoir' }) : `<div class="li static" style="--c:${e.passed ? 'var(--ok)' : 'var(--ko)'}"><span class="lic">${ico(e.passed ? 'check' : 'close')}</span><span class="lit"><b>${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}</b><span>${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}</span></span></div>`).join('')}</div>` : `<div class="card empty">${ico('timer')}<div>Tes examens apparaîtront ici.</div></div>`}</div>
   </div>`;
@@ -564,6 +633,7 @@ function play() {
   if (location.hash !== '#jouer') history.replaceState(null, '', '#jouer');
   const id = ss.ids[ss.idx], q = byId[id];
   if (!q) { S.session = null; save(); return go('accueil'); }
+  if (ss.cur !== id) { if (ss.cur) { ss.qt = ss.qt || {}; ss.qt[ss.cur] = (ss.qt[ss.cur] || 0) + Math.min(Date.now() - ss.qStart, 180000); } ss.cur = id; ss.qStart = Date.now(); save(); }
   const sel = ss.answers[id] || [], checked = !!ss.checked[id], ord = ss.orders[id], linear = ss.immediate;
   const n = ss.ids.length, answered = ss.ids.filter(i => (ss.answers[i] || []).length).length, isFav = S.fav.includes(id);
   const cls = i => { const on = sel.includes(i); if (!checked) return on ? 'sel' : ''; if (q.c.includes(i)) return on ? 'good' : 'miss'; return on ? 'bad' : ''; };
@@ -614,7 +684,7 @@ function play() {
       };
     } else {
       f.innerHTML = `<button class="btn pri" id="next">${last ? 'Voir le bilan' : 'Question suivante'}${ico('arrow', 'arr')}</button>`;
-      $('#next').onclick = () => { if (last) finish(); else { ss.idx++; ss.qStart = Date.now(); save(); play(); } };
+      $('#next').onclick = () => { if (last) finish(); else { ss.idx++; save(); play(); } };
     }
   } else {
     f.innerHTML = `<button class="btn" id="prev" ${ss.idx ? '' : 'disabled'}>Précédente</button>${last ? '' : `<button class="btn ${sel.length ? 'pri' : ''}" id="nx">Suivante</button>`}<button class="btn ${last ? 'pri' : 'ghost'}" id="end">${ss.kind === 'exam' ? 'Rendre la copie' : 'Terminer la série'}</button>`;
@@ -636,9 +706,37 @@ function verdictHTML(q, ok) {
   ${ok ? '' : `<p><b>Réponse${q.c.length > 1 ? 's' : ''} attendue${q.c.length > 1 ? 's' : ''} :</b> ${q.c.map(i => esc(q.a[i])).join(' · ')}</p>`}
   <p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}${lessonLink(q)}</div>`;
 }
+const REASONS = [['wrong_answer', 'La bonne réponse est fausse'], ['unclear', 'Question pas claire'], ['image', 'Problème d’image'], ['outdated', 'Règle plus à jour'], ['typo', 'Faute d’orthographe'], ['other', 'Autre']];
+async function sendReport(r) {
+  if (!Cloud.sb) return false;
+  const { error } = await Cloud.sb.from('question_reports').insert({ question_id: r.id, reason: r.reason, message: r.message || null, user_id: Cloud.user ? Cloud.user.id : null, bank_version: DB.version });
+  return !error;
+}
+async function flushReports() {
+  const list = S.pendingReports || []; if (!list.length || !Cloud.sb) return;
+  const left = [];
+  for (const r of list) if (!(await sendReport(r))) left.push(r);
+  S.pendingReports = left; save();
+}
 function report(q) {
-  const txt = `Signalement ${q.id} — ${q.q}`;
-  dialog(`<h3>Signaler la question ${q.id}</h3><p class="muted small">Copie cette référence et envoie-la avec ta remarque. La question reste utilisable en attendant sa vérification.</p><div class="card" style="background:var(--bg2);font-size:13px;margin:12px 0">${esc(txt)}</div><div class="row"><button class="btn ghost" data-close>Fermer</button><button class="btn pri" id="cp" style="flex:1">Copier la référence</button></div>`, d => d.querySelector('#cp').onclick = async e => { try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copié'; } catch (_) { e.target.textContent = 'Copie impossible'; } });
+  const done = (S.reported || []).includes(q.id);
+  dialog(`<h3>Signaler la question ${q.id}</h3>
+    <p class="muted small" style="margin:6px 0 12px">${done ? 'Tu as déjà signalé cette question. Tu peux ajouter une autre remarque.' : 'Ton signalement est envoyé à l’équipe, qui vérifie la question. Merci !'}</p>
+    <div class="lbl">Quel est le problème ?</div><div class="chips" id="rp-r">${REASONS.map(([k, t], i) => `<button class="chip ${i ? '' : 'on'}" data-v="${k}">${t}</button>`).join('')}</div>
+    <div class="lbl">Précise si tu veux (facultatif)</div>
+    <textarea id="rp-m" class="sel" rows="3" maxlength="1000" placeholder="Ex. : la réponse B est aussi juste parce que…" style="width:100%;resize:vertical;font:inherit"></textarea>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="rp-go" style="flex:1">Envoyer</button></div>`, d => {
+    chipGroup(d.querySelector('#rp-r'));
+    d.querySelector('#rp-go').onclick = async e => {
+      const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Envoi…';
+      const r = { id: q.id, reason: d.querySelector('#rp-r .on').dataset.v, message: d.querySelector('#rp-m').value.trim().slice(0, 1000) };
+      const ok = await sendReport(r).catch(() => false);
+      S.reported = [...new Set([...(S.reported || []), q.id])];
+      if (!ok) S.pendingReports = [...(S.pendingReports || []), r];
+      save(); closeDialog();
+      toast(ok ? 'Signalement envoyé, merci !' : 'Pas de connexion : le signalement partira automatiquement plus tard');
+    };
+  });
 }
 
 /* ===== Bilan ===== */
@@ -646,12 +744,14 @@ function finish(timeout) {
   clearInterval(timerId);
   const ss = S.session; if (!ss) return go('accueil');
   const dur = Date.now() - ss.start, per = Math.round(dur / ss.ids.length);
+  if (ss.cur) { ss.qt = ss.qt || {}; ss.qt[ss.cur] = (ss.qt[ss.cur] || 0) + Math.min(Date.now() - ss.qStart, 180000); ss.cur = null; }
   const res = ss.ids.map(id => { const q = byId[id], sel = ss.answers[id] || []; const ok = ss.kind === 'train' && ss.checked[id] ? isRight(q, sel) : record(q, sel, per); return { q, sel, ok }; });
   const score = res.filter(r => r.ok).length, n = res.length;
   const cats = {}; res.forEach(r => { const c = cats[r.q.cat] || (cats[r.q.cat] = [0, 0]); c[1]++; if (r.ok) c[0]++; });
   let passed = null;
-  if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats, title: ss.title, items: res.map(r => [r.q.id, r.sel]) }); }
+  if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats, title: ss.title, items: res.map(r => [r.q.id, r.sel]), qt: ss.ids.map(id => Math.round(((ss.qt || {})[id] || 0) / 1000)) }); }
   if (ss.key) { S.sres = S.sres || {}; const r = S.sres[ss.key] || { best: 0, n: 0, total: n }; S.sres[ss.key] = { best: Math.max(r.best, score), last: score, n: r.n + 1, total: n, d: Date.now() }; }
+  checkBadges();
   S.series++; S.session = null; save();
   renderResult({ title: ss.title, kind: ss.kind, res, score, n, dur, passed, cats, timeout });
 }
@@ -690,7 +790,7 @@ function renderResult(R) {
 }
 function reviewItem(q, sel, ok, n) {
   const t = thumb(q);
-  return `<div class="revi ${ok ? 'ok' : 'ko'}">${t ? `<div class="im">${t}</div>` : ''}<div class="q">${n ? n + '. ' : ''}${esc(q.q)}</div><ul>${q.a.map((a, i) => `<li class="${q.c.includes(i) ? 'c' : sel && sel.includes(i) ? 'w' : ''}">${esc(a)}${sel && sel.includes(i) ? ' <span class="muted">(ton choix)</span>' : ''}</li>`).join('')}</ul>${sel && !sel.length ? '<p style="color:var(--warn)">Sans réponse</p>' : ''}<p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}</div>`;
+  return `<div class="revi ${ok ? 'ok' : 'ko'}">${t ? `<div class="im">${t}</div>` : ''}<div class="q">${n ? n + '. ' : ''}${esc(q.q)}</div><ul>${q.a.map((a, i) => `<li class="${q.c.includes(i) ? 'c' : sel && sel.includes(i) ? 'w' : ''}">${esc(a)}${sel && sel.includes(i) ? ' <span class="muted">(ton choix)</span>' : ''}</li>`).join('')}</ul>${sel && !sel.length ? '<p style="color:var(--warn)">Sans réponse</p>' : ''}<p>${esc(q.e)}</p>${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ''}<button class="replink" data-report="${q.id}">${ico('flag')}Signaler une erreur</button></div>`;
 }
 
 /* ===== Révisions ===== */
@@ -735,16 +835,74 @@ function nextLesson() {
   for (const c of CATS) { const list = lessonsOf(c.id), i = list.findIndex(l => !isRead(l)); if (i >= 0) return { c, i, l: list[i] }; }
   return null;
 }
+/* ===== Parcours guidé : leçons → mini-quiz → série de 10 réussie → thème validé → examen ===== */
+const SERIES_OK = 8; // une série de thème est validée à 8/10
+function themePath(id) {
+  const list = lessonsOf(id), read = list.filter(isRead).length, quiz = list.filter(quizDone).length;
+  const best = Math.max(0, ...Object.entries(S.sres || {}).filter(([k]) => k.startsWith('theme-' + id + '-')).map(([, r]) => r.best));
+  const steps = [read === list.length, quiz === list.length, best >= SERIES_OK];
+  return { id, list, read, quiz, best, steps, done: steps.every(Boolean), started: read || quiz || best };
+}
+function pathNext(p) {
+  const i = p.list.findIndex(l => !isRead(l) || !quizDone(l));
+  if (i >= 0) return { href: `#lecon-${p.id}-${i}`, label: isRead(p.list[i]) ? 'Faire le mini-quiz' : 'Lire la leçon', sub: p.list[i].sub };
+  return { href: '#theme-' + p.id, label: 'Réussir une série de 10', sub: `Au moins ${SERIES_OK}/10 sur une série du thème` };
+}
+function parcoursHTML() {
+  const P = CATS.map(c => themePath(c.id)), nDone = P.filter(p => p.done).length, cur = P.find(p => !p.done);
+  const allDone = !cur, nx = cur && pathNext(cur);
+  const node = (p, k) => {
+    const c = CATS.find(x => x.id === p.id), state = p.done ? 'done' : p === cur ? 'cur' : p.started ? 'wip' : '';
+    return `<div class="pnode ${state}" style="--c:${cc(p.id)};--i:${k}">
+      <a class="pbadge" href="#cours-${p.id}" aria-label="${esc(c.name)}">${p.done ? ico('check') : p.id}</a>
+      <div class="pbody">
+        <a href="#cours-${p.id}" class="ptitle"><b>${esc(c.name)}</b>${p.done ? '<span class="pchip ok">Validé</span>' : p === cur ? '<span class="pchip cur">En cours</span>' : ''}</a>
+        <div class="psteps">
+          <span class="${p.steps[0] ? 'on' : ''}">${ico(p.steps[0] ? 'check' : 'cap')}Leçons ${p.read}/${p.list.length}</span>
+          <span class="${p.steps[1] ? 'on' : ''}">${ico(p.steps[1] ? 'check' : 'note')}Quiz ${p.quiz}/${p.list.length}</span>
+          <span class="${p.steps[2] ? 'on' : ''}">${ico(p.steps[2] ? 'check' : 'book')}Série ${p.best ? p.best + '/10' : '—'}</span>
+        </div>
+        ${p === cur ? `<a class="btn pri sm" href="${nx.href}">${nx.label}${ico('arrow', 'arr')}</a>` : ''}
+      </div>
+    </div>`;
+  };
+  return `<section class="hero aurora" style="--g1:#4f7cff;--g2:#8b5cf6;margin-bottom:14px">
+      <span class="eyebrow"><span class="dot"></span>Mon parcours · ${nDone}/${CATS.length} thèmes validés</span>
+      <h2>${allDone ? 'Parcours terminé : place aux examens blancs' : nDone ? 'Continue sur ta lancée' : 'Commence ton parcours'}</h2>
+      <p>${allDone ? 'Tu as validé les 10 thèmes. Enchaîne les examens blancs jusqu’à réussir régulièrement 35/40.' : `Pour valider un thème : lis ses leçons, fais leurs mini-quiz, puis réussis une série de 10 avec au moins ${SERIES_OK}/10.`}</p>
+      ${bar(pct(nDone, CATS.length), 'style="--c:#fff"')}
+      <div class="row" style="margin-top:14px"><a class="btn pri" href="${allDone ? '#examen' : nx.href}">${allDone ? 'Passer un examen blanc' : `${esc(CATS.find(c => c.id === cur.id).name)} · ${nx.label}`}${ico('arrow', 'arr')}</a></div>
+    </section>
+    <div class="path">${P.map(node).join('')}
+      <div class="pnode final ${allDone ? 'cur' : 'locked'}" style="--c:#8b5cf6;--i:10">
+        <span class="pbadge">${ico(allDone ? 'timer' : 'lock')}</span>
+        <div class="pbody"><span class="ptitle"><b>Examen blanc final</b>${allDone ? '<span class="pchip cur">Débloqué</span>' : ''}</span>
+        <p class="muted small" style="margin:4px 0 0">${allDone ? 'Objectif : 35/40 ou plus, plusieurs fois de suite.' : `Se débloque quand les 10 thèmes sont validés. Tu peux déjà t’entraîner avec les examens blancs.`}</p>
+        ${allDone ? '<a class="btn pri sm" href="#examen">C’est parti' + ico('arrow', 'arr') + '</a>' : ''}</div>
+      </div>
+    </div>`;
+}
+function bindParcours() {}
+function checkBadges() {
+  S.badges = S.badges || {};
+  const fresh = CATS.filter(c => !S.badges[c.id] && themePath(c.id).done);
+  fresh.forEach(c => S.badges[c.id] = Date.now());
+  if (!fresh.length) return;
+  save();
+  setTimeout(() => { confetti(true); toast(`Thème validé : ${fresh.map(c => c.name).join(', ')}`); }, 700);
+}
 function coursPage(arg = '') {
   if (/^\d+$/.test(arg)) return coursTheme(+arg);
-  const tab = arg === 'fiches' ? 'fiches' : '';
+  const tab = ['fiches', 'lecons'].includes(arg) ? arg : '';
   const total = LESSONS.lessons.length, read = LESSONS.lessons.filter(isRead).length, nx = nextLesson();
   let body;
-  if (tab === 'fiches') body = `<div class="tiles stagger">${LESSONS.fiches.map((f, i) => tile({ href: '#fiche-' + f.slug, i: 'note', g: ['violet', 'teal', 'rose', 'amber', 'sky', 'pink', 'orange', 'gold'][i % 8], t: esc(f.title), s: esc(f.sub) })).join('')}</div>`;
+  if (!tab) body = parcoursHTML();
+  else if (tab === 'fiches') body = `<div class="tiles stagger">${LESSONS.fiches.map((f, i) => tile({ href: '#fiche-' + f.slug, i: 'note', g: ['violet', 'teal', 'rose', 'amber', 'sky', 'pink', 'orange', 'gold'][i % 8], t: esc(f.title), s: esc(f.sub) })).join('')}</div>`;
   else body = `${nx ? `<section class="hero aurora" style="--g1:${cc(nx.c.id)};--g2:#8b5cf6;margin-bottom:12px"><span class="eyebrow"><span class="dot" style="background:${cc(nx.c.id)}"></span>${read ? 'Continuer' : 'Commencer'} · ${esc(nx.c.name)}</span><h2>${esc(nx.l.sub)}</h2><p>${esc(nx.l.intro)}</p><a class="btn pri" href="#lecon-${nx.c.id}-${nx.i}">Lire la leçon${ico('arrow', 'arr')}</a></section>` : `<div class="card" style="margin-bottom:12px"><h3>Toutes les leçons sont lues</h3><p class="muted small" style="margin:6px 0 0">Révise avec les fiches ou passe un examen blanc.</p></div>`}
     <div class="list stagger">${CATS.map(c => { const list = lessonsOf(c.id), r = list.filter(isRead).length; return row({ href: '#cours-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${r}/${list.length} leçons lues`, p: pct(r, list.length), r: pct(r, list.length) + ' %' }); }).join('')}</div>`;
-  V().innerHTML = `${header('Cours', tab ? 'Les fiches pour réviser en quelques minutes.' : `${read}/${total} leçons lues · un cours par sous-thème, avec un mini-quiz.`, `<a class="btn" href="#panneaux">${ico('sign')}Panneaux</a>`)}
-  ${tabs('cours', tab, [['', 'Leçons'], ['fiches', 'Fiches de révision']])}${body}`;
+  V().innerHTML = `${header('Cours', tab === 'fiches' ? 'Les fiches pour réviser en quelques minutes.' : !tab ? 'Ton chemin vers l’examen, thème par thème.' : `${read}/${total} leçons lues · un cours par sous-thème, avec un mini-quiz.`, `<a class="btn" href="#panneaux">${ico('sign')}Panneaux</a>`)}
+  ${tabs('cours', tab, [['', 'Parcours'], ['lecons', 'Leçons'], ['fiches', 'Fiches']])}${body}`;
+  if (!tab) bindParcours();
 }
 function coursTheme(id) {
   const c = CATS.find(x => x.id === id); if (!c) return coursPage();
@@ -810,7 +968,7 @@ function lessonPage(arg) {
   let k = 0, score = 0;
   const drawQ = () => {
     const box = $('#lq'); if (!box) return;
-    if (k >= quiz.length) { S.lquiz = S.lquiz || {}; S.lquiz[lkey(l)] = Math.max(score, S.lquiz[lkey(l)] || 0); save(); box.innerHTML = `<div class="card" style="text-align:center"><div class="big2">${score}/${quiz.length}</div><p class="muted small" style="margin:6px 0 0">${score === quiz.length ? 'Parfait, tu as compris l’essentiel.' : 'Relis les points qui coincent, puis entraîne-toi.'}</p></div>`; markRead(); if (score === quiz.length) confetti(false); return; }
+    if (k >= quiz.length) { S.lquiz = S.lquiz || {}; S.lquiz[lkey(l)] = Math.max(score, S.lquiz[lkey(l)] || 0); save(); checkBadges(); box.innerHTML = `<div class="card" style="text-align:center"><div class="big2">${score}/${quiz.length}</div><p class="muted small" style="margin:6px 0 0">${score === quiz.length ? 'Parfait, tu as compris l’essentiel.' : 'Relis les points qui coincent, puis entraîne-toi.'}</p></div>`; markRead(); if (score === quiz.length) confetti(false); return; }
     const q = quiz[k], ord = seeded(q.a.map((a, j) => ({ id: String(j), j })), hash(q.id)).map(o => o.j); let sel = [];
     box.innerHTML = `<div class="qcard anim" id="lqc">${imgHTML(q)}<div class="qbody"><div class="hint">Question ${k + 1} sur ${quiz.length} · une ou plusieurs réponses</div><p class="qtext">${esc(q.q)}</p><div class="ans">${ord.map((j, n) => `<button class="a" data-j="${j}" style="--i:${n}"><span class="k">${'ABCDEF'[n]}</span><span>${esc(q.a[j])}</span></button>`).join('')}</div><div class="qfoot"><button class="btn pri" id="lq-v" disabled>Valider</button></div></div></div>`;
     box.querySelectorAll('.a').forEach(b => b.onclick = () => { const j = +b.dataset.j; sel = sel.includes(j) ? sel.filter(x => x !== j) : [...sel, j]; b.classList.toggle('sel'); $('#lq-v').disabled = !sel.length; });
@@ -934,6 +1092,11 @@ function progress(tab = '') {
     body = `<div class="stagger" style="display:grid;gap:12px">
       <div class="card"><h3>Apparence</h3><p class="muted small" style="margin:4px 0 12px">Choisis le thème de l’application.</p><div class="seg" id="thm">${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([k, l]) => `<button data-t="${k}" class="${t === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="card"><h3>Objectif quotidien</h3><p class="muted small" style="margin:4px 0 12px">Nombre de questions à faire chaque jour.</p><div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n} par jour</button>`).join('')}</div></div>
+      <div class="card"><h3>Rappel quotidien</h3><p class="muted small" style="margin:4px 0 12px">Une notification si tu n’as pas encore révisé dans la journée.</p>
+        <div class="toggle" style="margin:0"><span><b>Me rappeler de réviser</b><span class="muted small" id="rm-st">${S.remind && S.remind.on ? 'Activé' : 'Désactivé'}</span></span><button class="sw ${S.remind && S.remind.on ? 'on' : ''}" id="rm-sw" aria-label="Rappel quotidien"></button></div>
+        <div class="lbl">À partir de</div><div class="chips" id="rm-h">${[8, 12, 18, 20].map(h => `<button class="chip ${((S.remind || {}).hour ?? 18) === h ? 'on' : ''}" data-v="${h}">${h} h</button>`).join('')}</div>
+        <p class="muted small" style="margin:12px 0 0">${Remind.periodic() ? (Remind.standalone() ? 'Le téléphone choisit le moment exact : le rappel peut arriver un peu après l’heure choisie.' : 'Installe l’appli sur ton écran d’accueil pour recevoir les rappels.') : 'Sur cet appareil, les rappels automatiques ne sont pas encore pris en charge (ils marchent sur Android avec l’appli installée depuis Chrome). Ton objectif du jour reste affiché sur l’accueil.'}</p>
+      </div>
       <div class="card"><h3>Compte</h3><p class="muted small" style="margin:4px 0 12px">${Cloud.user ? 'Connecté : ' + esc(Cloud.user.email) : Cloud.enabled() ? 'Crée un compte gratuit pour sauvegarder ta progression et la retrouver sur tous tes appareils.' : 'Mode invité : ta progression reste sur cet appareil.'}</p>${Cloud.enabled() ? `<button class="btn" id="mac2">${ico('user')}${Cloud.user ? 'Gérer mon compte' : 'Se connecter / créer un compte'}</button>` : ''}</div>
       <div class="card"><h3>Données</h3><p class="muted small" style="margin:4px 0 12px">Efface toutes tes réponses, examens et favoris.</p><button class="btn danger" id="st-reset">Réinitialiser ma progression</button></div>
       <p class="small muted"><a href="#confidentialite" style="color:inherit">Confidentialité</a> · <a href="#mentions" style="color:inherit">Mentions légales</a> · Banque de questions version ${DB.version.split('-').reverse().join('/')}</p>
@@ -952,6 +1115,15 @@ function progress(tab = '') {
   ${tabs('progres', tab, [['', 'Résumé'], ['revoir', 'À revoir'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['reglages', 'Réglages']])}${body}`;
   if (!tab) mountChart('ch1', [['exam'], ['series'], ['day']]);
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
+  const rmh = $('#rm-h'); if (rmh) { chipGroup(rmh); rmh.addEventListener('change', () => { S.remind = Object.assign({ on: false }, S.remind, { hour: +$('#rm-h .on').dataset.v }); save(); Remind.writeState(); }); }
+  const rms = $('#rm-sw'); if (rms) rms.onclick = async () => {
+    if (S.remind && S.remind.on) { await Remind.disable(); toast('Rappel désactivé'); return route(); }
+    const res = await Remind.enable(+$('#rm-h .on').dataset.v);
+    if (res === 'unsupported') toast('Les notifications ne sont pas disponibles sur ce navigateur');
+    else if (res === 'denied') toast('Notifications refusées : autorise-les dans les réglages du navigateur');
+    else { Remind.test(); toast(res === 'ok' ? 'Rappel activé' : 'Rappel activé : installe l’appli pour le recevoir automatiquement'); }
+    route();
+  };
   const mac = $('#mac'); if (mac) mac.onclick = accountDialog;
   const mac2 = $('#mac2'); if (mac2) mac2.onclick = accountDialog;
   V().querySelectorAll('#thm [data-t]').forEach(b => b.onclick = () => { Theme.set(b.dataset.t); route(); });
@@ -989,7 +1161,8 @@ const Cloud = {
       if (this.user) await this.pull(false);
     } catch (e) { this.state = 'err'; }
     renderAccount();
-    addEventListener('online', () => this.pending && this.push());
+    addEventListener('online', () => { if (this.pending) this.push(); flushReports(); });
+    flushReports();
   },
   schedule() { if (!this.user) return; this.pending = true; this.state = 'wait'; clearTimeout(this.timer); this.timer = setTimeout(() => this.push(), 1500); renderAccount(); },
   async push() {
@@ -1027,6 +1200,7 @@ function merge(a, b) {
   out.time = Math.max(a.time || 0, b.time || 0); out.series = Math.max(a.series || 0, b.series || 0);
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.lessons = Object.assign({}, b.lessons, a.lessons);
+  out.badges = Object.assign({}, b.badges, a.badges);
   out.lquiz = Object.assign({}, b.lquiz); for (const k in (a.lquiz || {})) out.lquiz[k] = Math.max(a.lquiz[k], out.lquiz[k] || 0);
   out.session = a.session;
   return dropOldTheme(out);
@@ -1075,6 +1249,7 @@ function dialog(html, bind) {
   d.onclick = e => { if (e.target === d || e.target.closest('[data-close]')) closeDialog(); };
   document.body.appendChild(d); bind && bind(d);
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-report]'); if (b && byId[b.dataset.report]) { e.preventDefault(); report(byId[b.dataset.report]); } });
 function closeDialog() { const d = $('#dlg'); if (d) d.remove(); }
 addEventListener('keydown', e => {
   if (e.key === 'Escape') closeDialog();
@@ -1092,5 +1267,5 @@ Theme.apply();
 document.querySelectorAll('.appname').forEach(e => e.textContent = CFG.appName);
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
 renderNav('accueil');
-loadData();
+loadData().then(() => { if (S.remind && S.remind.on) Remind.writeState(); });
 }
