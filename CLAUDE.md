@@ -70,7 +70,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
   - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
   - 60 séries de 20 questions par thème (correction immédiate).
   Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
-- Examen aléatoire « intelligent » : privilégie les questions jamais vues, ratées et les thèmes faibles.
+- Tirage 100 % aléatoire partout (examen aléatoire, séries aléatoires, thèmes) : pas de choix de difficulté ni de nombre de questions (demandé par le propriétaire).
 - Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.
 - Répétition espacée (boîtes 0 à 5 : 0, 1, 3, 7, 15, 30 jours), pages Mes erreurs, Mes favoris, Révision du jour.
 - Progrès : résumé avec courbe animée (examens / séries / réussite par jour), « À revoir » (plan du jour, sous-thèmes sous 75 %, questions ratées plusieurs fois, sous-thèmes jamais travaillés), thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.

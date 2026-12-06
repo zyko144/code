@@ -16,6 +16,7 @@ const today = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 
 const DAY = 864e5;
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const plural = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+const randPick = (pool, n) => shuffle(pool).slice(0, n); /* tirage 100 % aléatoire */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmtTime = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
 const fmtDur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
@@ -154,21 +155,11 @@ function record(q, sel, ms) {
 }
 
 /* ===== Sélection des questions ===== */
-function weight(q) {
-  const a = S.att[q.id];
-  if (!a) return 3;
-  let w = 1;
-  if (a.lastOk === false) w += 3;
-  if (a.box <= 1) w += 1;
-  if (Date.now() - a.last > 7 * DAY) w += 1;
-  return w;
-}
-const weightedPick = (pool, n) => pool.map(q => ({ q, k: Math.pow(Math.random(), 1 / weight(q)) })).sort((x, y) => y.k - x.k).slice(0, n).map(x => x.q);
 function pickExam() {
   const per = Math.floor(EXAM.n / CATS.length);
   const out = [];
-  CATS.forEach(c => out.push(...weightedPick(Q.filter(q => q.cat === c.id), per)));
-  if (out.length < EXAM.n) out.push(...weightedPick(Q.filter(q => !out.includes(q)), EXAM.n - out.length));
+  CATS.forEach(c => out.push(...randPick(Q.filter(q => q.cat === c.id), per)));
+  if (out.length < EXAM.n) out.push(...randPick(Q.filter(q => !out.includes(q)), EXAM.n - out.length));
   return shuffle(out);
 }
 
@@ -407,7 +398,7 @@ function home() {
     </div></div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
-  $('#ns-go').onclick = () => ({ resume: play, rev: () => go('revision'), exam: () => go('examen'), cat: () => newSession({ kind: 'train', title: CATS.find(c => c.id === ns.id).name, qs: weightedPick(Q.filter(q => q.cat === ns.id), 20), immediate: true, cat: ns.id }) })[ns.k]();
+  $('#ns-go').onclick = () => ({ resume: play, rev: () => go('revision'), exam: () => go('examen'), cat: () => newSession({ kind: 'train', title: CATS.find(c => c.id === ns.id).name, qs: randPick(Q.filter(q => q.cat === ns.id), 20), immediate: true, cat: ns.id }) })[ns.k]();
   if (ns.k === 'resume') $('#drop').onclick = () => { S.session = null; save(); route(); };
 }
 
@@ -433,40 +424,18 @@ function train(tab = '') {
   if (tab === 'modes') body = `<div class="tiles stagger">
       ${tile({ id: 'm-img', i: 'image', g: 'pink', t: 'Questions en images', s: 'Panneaux, situations, voyants' })}
       ${tile({ id: 'm-rand', i: 'shuffle', g: 'sky', t: 'Série aléatoire', s: '20 questions mélangées' })}
-      ${tile({ id: 'm-hard', i: 'flag', g: 'orange', t: 'Questions difficiles', s: 'Les plus piégeuses' })}
-      ${tile({ id: 'm-int', i: 'zap', g: 'amber', t: 'Mode intensif', s: '50, 100 ou 200 questions' })}
     </div>`;
   V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', series: 'Entraîne-toi sur des séries complètes de 40 questions.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
   ${tabs('entrainement', tab, [['', 'Thèmes'], ['series', 'Séries de 40'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
   if (tab === 'series') { const sw = $('#mx-imm'); sw.onclick = () => sw.classList.toggle('on'); V().querySelectorAll('.sn').forEach(b => b.onclick = () => { const n = +b.dataset.n; if (seriesLocked('mix', n)) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return toast(`Termine d’abord la série n°${n - 1}`); } startSeries('mix', n, null, sw.classList.contains('on')); }); }
   const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
   on('m-weak', () => go('theme-' + $('#m-weak').dataset.c));
-  on('m-img', () => newSession({ kind: 'train', title: 'Questions en images', qs: weightedPick(Q.filter(q => q.img || PHOTOS.has(q.id) || illustrationFor(q)), 20), immediate: true }));
-  on('m-rand', () => newSession({ kind: 'train', title: 'Série aléatoire', qs: weightedPick(Q, 20), immediate: true }));
-  on('m-hard', () => newSession({ kind: 'train', title: 'Questions difficiles', qs: weightedPick(Q.filter(q => q.diff === 3), 20), immediate: true }));
-  on('m-int', intensive);
+  on('m-img', () => newSession({ kind: 'train', title: 'Questions en images', qs: randPick(Q.filter(q => q.img || PHOTOS.has(q.id) || illustrationFor(q)), 20), immediate: true }));
+  on('m-rand', () => newSession({ kind: 'train', title: 'Série aléatoire', qs: randPick(Q, 20), immediate: true }));
 }
 function chipGroup(el) {
   el.querySelectorAll('.chip').forEach(b => b.onclick = () => { el.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); b.classList.add('on'); el.dispatchEvent(new Event('change')); });
 }
-function intensive() {
-  dialog(`<h3>Mode intensif</h3><p class="muted small">Questions de tous les thèmes. Tes réponses sont enregistrées au fur et à mesure : tu peux quitter et reprendre.</p>
-  <div class="lbl">Nombre de questions</div><div class="chips" id="in-n">${[50, 100, 200].map((n, i) => `<button class="chip ${i ? '' : 'on'}" data-v="${n}">${n}</button>`).join('')}</div>
-  <div class="lbl">Contenu</div><div class="chips" id="in-s"><button class="chip on" data-v="all">Tout</button><button class="chip" data-v="hard">Difficiles</button><button class="chip" data-v="weak">Thèmes faibles</button></div>
-  <div class="toggle"><span><b>Correction après chaque question</b></span><button class="sw on" id="in-imm" aria-label="Correction immédiate"></button></div>
-  <div class="row" style="margin-top:18px"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="in-go" style="flex:1">Commencer</button></div>`, d => {
-    chipGroup(d.querySelector('#in-n')); chipGroup(d.querySelector('#in-s'));
-    const sw = d.querySelector('#in-imm'); sw.onclick = () => sw.classList.toggle('on');
-    d.querySelector('#in-go').onclick = () => {
-      const n = +d.querySelector('#in-n .on').dataset.v, s = d.querySelector('#in-s .on').dataset.v;
-      let pool = Q;
-      if (s === 'hard') pool = Q.filter(q => q.diff === 3);
-      if (s === 'weak') { const w = CATS.map(c => ({ id: c.id, r: catStats(c.id) })).sort((a, b) => (a.r.attempts ? a.r.rate : 101) - (b.r.attempts ? b.r.rate : 101)).slice(0, 3).map(x => x.id); pool = Q.filter(q => w.includes(q.cat)); }
-      closeDialog(); newSession({ kind: 'train', title: 'Mode intensif', qs: weightedPick(pool, n), immediate: sw.classList.contains('on') });
-    };
-  });
-}
-
 /* ===== Page d'un thème ===== */
 function theme(id) {
   const c = CATS.find(x => x.id === id); if (!c) return train();
@@ -478,46 +447,16 @@ function theme(id) {
     <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" stroke="var(--card2)" stroke-width="7" fill="none"/><circle class="fg" cx="40" cy="40" r="${R}" stroke="var(--c)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - s.cover / 100)}"/></svg><b>${num(s.cover, '%')}</b></div>
     <div style="flex:1"><span class="tag">Thème ${c.id}</span><h1 style="font-size:clamp(22px,3vw,30px);margin-top:6px">${esc(c.name)}</h1><p class="muted small" style="margin:6px 0 0">${s.total} questions · ${s.seen} vues · ${s.mastered} maîtrisées${s.attempts ? ' · ' + s.rate + ' % de réussite' : ''}</p></div>
   </div>
-  <div class="grid g2" style="margin-top:12px"><button class="btn pri" id="t-20">Série de 20 questions${ico('arrow', 'arr')}</button><button class="btn" id="t-opt">Personnaliser la série</button></div>
+  <button class="btn pri" id="t-20" style="margin-top:12px;width:100%">Série aléatoire${ico('shuffle', 'arr')}</button>
   <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">Séries du thème · ${SERIES.theme} séries de ${SERIES.themeSize} questions</h3><span class="muted small" style="margin-bottom:10px">${Object.keys(S.sres || {}).filter(k => k.startsWith('theme-' + id + '-')).length}/${SERIES.theme} faites</span></div>${seriesGrid('theme', SERIES.theme, id)}</div>
   <div><h3 class="sec">Sous-thèmes</h3>
   <div class="list stagger">${c.subs.map((sb, i) => { const qs = Q.filter(q => q.cat === id && q.sub === sb), seen = qs.filter(q => S.att[q.id]).length; return row({ data: `data-sub="${i}"`, n: String(i + 1).padStart(2, '0'), t: esc(sb), s: `${seen}/${qs.length} vues`, p: pct(seen, qs.length), c: cc(id) }); }).join('')}</div></div>
   </div>`;
   const start = (qs, imm, title) => newSession({ kind: 'train', title: title || c.name, qs, immediate: imm, cat: id });
-  $('#t-20').onclick = () => start(weightedPick(Q.filter(q => q.cat === id), 20), true);
-  V().querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const sb = c.subs[+b.dataset.sub]; start(weightedPick(Q.filter(q => q.cat === id && q.sub === sb), 10), true, c.name + ' · ' + sb); });
-  $('#t-opt').onclick = () => themeOptions(c);
+  $('#t-20').onclick = () => start(randPick(Q.filter(q => q.cat === id), 20), true);
+  V().querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const sb = c.subs[+b.dataset.sub]; start(randPick(Q.filter(q => q.cat === id && q.sub === sb), 10), true, c.name + ' · ' + sb); });
   V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('theme', +b.dataset.n, id, true));
 }
-function themeOptions(c) {
-  const id = c.id;
-  dialog(`<h3>Personnaliser la série</h3>
-    <div class="lbl">Sous-thème</div><select id="t-sub" class="sel"><option value="">Tous les sous-thèmes</option>${c.subs.map(x => `<option>${esc(x)}</option>`).join('')}</select>
-    <div class="lbl">Difficulté</div><div class="chips" id="t-diff"><button class="chip on" data-v="0">Toutes</button><button class="chip" data-v="1">Facile</button><button class="chip" data-v="2">Moyenne</button><button class="chip" data-v="3">Difficile</button></div>
-    <div class="lbl">Questions</div><div class="chips" id="t-src"><button class="chip on" data-v="all">Toutes</button><button class="chip" data-v="new">Non faites</button><button class="chip" data-v="err">Ratées</button><button class="chip" data-v="fav">Favorites</button></div>
-    <div class="lbl">Nombre</div><div class="chips" id="t-n"><button class="chip on" data-v="10">10</button><button class="chip" data-v="20">20</button><button class="chip" data-v="40">40</button><button class="chip" data-v="999">Toutes</button></div>
-    <div class="toggle"><span><b>Correction après chaque question</b><span class="muted small" id="t-immhint"></span></span><button class="sw" id="t-imm" aria-label="Correction immédiate"></button></div>
-    <p class="muted small" id="t-info" style="margin:12px 0"></p>
-    <div class="row"><button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="t-go" style="flex:1">Commencer</button></div>`, d => {
-    const q$ = k => d.querySelector(k);
-    ['#t-diff', '#t-src', '#t-n'].forEach(k => chipGroup(q$(k)));
-    const sw = q$('#t-imm'); let touched = false;
-    sw.onclick = () => { touched = true; sw.classList.toggle('on'); upd(); };
-    const val = k => q$(k + ' .on').dataset.v;
-    const pool = () => Q.filter(q => q.cat === id && (!q$('#t-sub').value || q.sub === q$('#t-sub').value) && (val('#t-diff') === '0' || q.diff === +val('#t-diff')) && (
-      val('#t-src') === 'all' || (val('#t-src') === 'new' && !S.att[q.id]) || (val('#t-src') === 'err' && S.att[q.id] && S.att[q.id].lastOk === false) || (val('#t-src') === 'fav' && S.fav.includes(q.id))));
-    function upd() {
-      const n = Math.min(+val('#t-n'), pool().length);
-      if (!touched) sw.classList.toggle('on', +val('#t-n') < 40);
-      q$('#t-immhint').textContent = sw.classList.contains('on') ? 'La bonne réponse s’affiche dès que tu valides.' : 'Toutes les corrections à la fin.';
-      q$('#t-info').textContent = n ? `${plural(n, 'question')} · environ ${Math.max(1, Math.round(n * .5))} min` : 'Aucune question ne correspond à ces filtres.';
-      q$('#t-go').disabled = !n;
-    }
-    ['#t-diff', '#t-src', '#t-n'].forEach(k => q$(k).addEventListener('change', upd)); q$('#t-sub').onchange = upd; upd();
-    q$('#t-go').onclick = () => { const p = pool(); closeDialog(); newSession({ kind: 'train', title: c.name, qs: weightedPick(p, Math.min(+val('#t-n'), p.length)), immediate: sw.classList.contains('on'), cat: id }); };
-  });
-}
-
 /* ===== Examens ===== */
 function examSetup(arg) {
   if (arg && arg.startsWith('r')) return examReview(+arg.slice(1));
@@ -528,7 +467,7 @@ function examSetup(arg) {
     <div class="examfacts"><div><b>${EXAM.n}</b><span>questions</span></div><div><b>${EXAM.minutes}</b><span>minutes</span></div><div><b>${EXAM.pass}/${EXAM.n}</b><span>pour réussir</span></div></div>
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
     <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
-    <p class="muted small" style="margin:12px 0 0">L’examen aléatoire privilégie les questions jamais vues et tes points faibles. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
+    <p class="muted small" style="margin:12px 0 0">L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
   <div class="grid g3 kpis" style="margin-top:12px">
     <div class="card kpi"><span>Réussis</span><b>${num(ex.filter(e => e.passed).length)}<small> / ${ex.length}</small></b></div>
@@ -639,7 +578,7 @@ function play() {
     ${imgHTML(q)}
     <div class="qbody">
       <p class="qtext">${esc(q.q)}</p>
-      <div class="hint">Une ou plusieurs bonnes réponses${ss.kind !== 'exam' ? ' · ' + ['', 'facile', 'intermédiaire', 'difficile'][q.diff] : ''}</div>
+      <div class="hint">Une ou plusieurs bonnes réponses</div>
       <div class="ans">${ord.map((i, k) => `<button class="a ${cls(i)}" data-i="${i}" style="--i:${k}" ${checked ? 'disabled' : ''}><span class="k">${'ABCDEF'[k]}</span><span>${esc(q.a[i])}</span></button>`).join('')}</div>
       ${checked ? verdictHTML(q, ok) : ''}
       <div class="qfoot" id="qf"></div>
@@ -763,12 +702,12 @@ function revision() {
 function erreurs() {
   const all = errorsList();
   V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Mes erreurs', plural(all.length, 'question') + ' dont la dernière réponse était fausse.', all.length ? `<button class="btn pri" id="er-go">Réviser mes erreurs</button>` : '')}
-  ${all.length ? `<div class="tabs" id="er-c"><a href="#" class="on" data-v="0">Tous les thèmes</a>${CATS.filter(c => all.some(q => q.cat === c.id)).map(c => `<a href="#" data-v="${c.id}">${esc(c.name)}</a>`).join('')}</div><div class="chips" id="er-d"><button class="chip on" data-v="0">Toutes difficultés</button><button class="chip" data-v="1">Facile</button><button class="chip" data-v="2">Moyenne</button><button class="chip" data-v="3">Difficile</button></div><div class="rev stagger" id="er-l"></div>` : `<div class="card empty">${ico('check')}<div>Aucune erreur enregistrée pour l’instant.</div></div>`}`;
+  ${all.length ? `<div class="tabs" id="er-c"><a href="#" class="on" data-v="0">Tous les thèmes</a>${CATS.filter(c => all.some(q => q.cat === c.id)).map(c => `<a href="#" data-v="${c.id}">${esc(c.name)}</a>`).join('')}</div><div class="rev stagger" id="er-l"></div>` : `<div class="card empty">${ico('check')}<div>Aucune erreur enregistrée pour l’instant.</div></div>`}`;
   if (!all.length) return;
-  const cur = () => { const c = +$('#er-c .on').dataset.v, d = +$('#er-d .on').dataset.v; return all.filter(q => (!c || q.cat === c) && (!d || q.diff === d)).sort((a, b) => S.att[b.id].last - S.att[a.id].last); };
+  const cur = () => { const c = +$('#er-c .on').dataset.v; return all.filter(q => !c || q.cat === c).sort((a, b) => S.att[b.id].last - S.att[a.id].last); };
   const draw = () => { $('#er-l').innerHTML = cur().map(q => { const a = S.att[q.id]; return `<div><div class="muted small" style="margin:0 0 4px 2px">${new Date(a.last).toLocaleDateString('fr-FR')} · ${plural(a.n, 'tentative')} · ${esc(CATS.find(c => c.id === q.cat).name)}</div>${reviewItem(q, a.lastSel || [], false)}</div>`; }).join('') || '<div class="empty">Aucune erreur avec ces filtres.</div>'; animate($('#er-l').parentNode); };
   $('#er-c').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); $('#er-c .on').classList.remove('on'); a.classList.add('on'); draw(); });
-  chipGroup($('#er-d')); $('#er-d').addEventListener('change', draw); draw();
+  draw();
   $('#er-go').onclick = () => newSession({ kind: 'train', title: 'Mes erreurs', qs: shuffle(cur()), immediate: true });
 }
 function favoris() {
@@ -841,7 +780,7 @@ function lessonPage(arg) {
   </article>`;
   const markRead = () => { if (!isRead(l)) { S.lessons = S.lessons || {}; S.lessons[lkey(l)] = Date.now(); save(); } const b = $('#l-read'); if (b) { b.classList.remove('pri'); b.innerHTML = ico('check') + 'Leçon lue'; } };
   $('#l-read').onclick = () => { markRead(); toast('Leçon marquée comme lue'); };
-  const tr = $('#l-train'); if (tr) tr.onclick = () => { markRead(); newSession({ kind: 'train', title: l.sub, qs: weightedPick(pool, 10), immediate: true, cat }); };
+  const tr = $('#l-train'); if (tr) tr.onclick = () => { markRead(); newSession({ kind: 'train', title: l.sub, qs: randPick(pool, 10), immediate: true, cat }); };
   // mini-quiz en ligne
   let k = 0, score = 0;
   const drawQ = () => {
@@ -958,7 +897,7 @@ function progress(tab = '') {
       ${r.never.length ? `<div><h3 class="sec">Jamais travaillés · ${r.never.length} sous-thèmes</h3><div class="list">${r.never.slice(0, 8).map((o, i) => row({ data: `data-nv="${i}"`, n: o.qs.length, c: cc(o.cat), t: esc(o.sub), s: `${esc(cname(o.cat))} · ${o.qs.length} questions` })).join('')}</div></div>` : ''}
     </div>`;
     setTimeout(() => {
-      const go10 = (o) => newSession({ kind: 'train', title: o.sub, qs: weightedPick(o.qs, 10), immediate: true, cat: o.cat });
+      const go10 = (o) => newSession({ kind: 'train', title: o.sub, qs: randPick(o.qs, 10), immediate: true, cat: o.cat });
       V().querySelectorAll('[data-w]').forEach(b => b.onclick = () => go10(r.weak[+b.dataset.w]));
       V().querySelectorAll('[data-nv]').forEach(b => b.onclick = () => go10(r.never[+b.dataset.nv]));
       V().querySelectorAll('[data-plan]').forEach(b => b.onclick = () => go10(b.dataset.plan === 'w0' ? r.weak[0] : r.never[0]));
