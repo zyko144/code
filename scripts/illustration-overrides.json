@@ -141,7 +141,7 @@
     "scene": "rest"
   },
   "Un conducteur me dépasse de manière agressive. Je dois :": {
-    "scene": "calm"
+    "scene": "town"
   },
   "Les rodéos motorisés sur la voie publique sont :": {
     "scene": "calm"
@@ -474,10 +474,10 @@
     "scene": "shelter"
   },
   "En cas de panne, je dois enfiler mon gilet de haute visibilité :": {
-    "scene": "vest"
+    "scene": "triangle"
   },
   "Le gilet de haute visibilité doit être rangé :": {
-    "scene": "vest"
+    "scene": "triangle"
   },
   "Le triangle de présignalisation doit être placé :": {
     "scene": "triangle"
@@ -1095,22 +1095,22 @@
     "scene": "firstaid"
   },
   "Une victime consciente se plaint de froid. Je peux :": {
-    "scene": "firstaid"
+    "scene": "accident"
   },
   "Une victime me demande à boire. Je dois :": {
     "scene": "firstaid"
   },
   "Une victime consciente doit être :": {
-    "scene": "firstaid"
+    "scene": "accident"
   },
   "Une victime ne répond pas et ne réagit pas, mais respire normalement. Je la place :": {
-    "scene": "recovery"
+    "scene": "accident"
   },
   "Pour savoir si une victime respire, je :": {
     "scene": "training"
   },
   "Une victime ne répond pas et ne respire pas. Je dois :": {
-    "scene": "training"
+    "scene": "accident"
   },
   "Pour un massage cardiaque chez l'adulte, je comprime le thorax :": {
     "scene": "training"
@@ -1167,10 +1167,10 @@
     "scene": "firstaid"
   },
   "Face à une victime en état de choc, il est déconseillé de :": {
-    "scene": "firstaid"
+    "scene": "accident"
   },
   "Je parle à une victime consciente pour :": {
-    "scene": "firstaid"
+    "scene": "accident"
   },
   "Je me présente comme secouriste alors que je ne le suis pas :": {
     "scene": "firstaid"
@@ -1215,7 +1215,7 @@
     "scene": "firstaid"
   },
   "Une victime inconsciente sur le dos qui respire. La laisser sur le dos présente le risque :": {
-    "scene": "recovery"
+    "scene": "accident"
   },
   "Après un accident, je suis choqué. Je peux :": {
     "scene": "firstaid"
@@ -1269,7 +1269,7 @@
     "scene": "call"
   },
   "Chez une victime inconsciente qui respire, la position latérale de sécurité se fait :": {
-    "scene": "recovery"
+    "scene": "accident"
   },
   "Après avoir comprimé la plaie, je dois :": {
     "scene": "dressing"
@@ -1341,13 +1341,13 @@
     "scene": "bus"
   },
   "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :": {
-    "scene": "bus"
+    "scene": "children"
   },
   "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois :": {
     "scene": "mountain"
   },
   "Je me gare en montée le long d'un trottoir. Dans cette situation :": {
-    "scene": "mountain"
+    "scene": "parking"
   },
   "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois :": {
     "scene": "pedestrian"
@@ -1422,31 +1422,31 @@
     "scene": "motorway"
   },
   "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :": {
-    "scene": "vest"
+    "scene": "triangle"
   },
   "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :": {
-    "scene": "vest"
+    "scene": "triangle"
   },
   "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer :": {
     "scene": "call"
   },
   "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :": {
-    "scene": "recovery"
+    "scene": "accident"
   },
   "Une victime saigne abondamment du bras. Dans cette situation, je dois :": {
     "scene": "dressing"
   },
   "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :": {
-    "scene": "motorcycle"
+    "scene": "accident"
   },
   "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation :": {
     "scene": "motorcycle"
   },
   "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :": {
-    "scene": "rest"
+    "scene": "night"
   },
   "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :": {
-    "scene": "rest"
+    "scene": "motorway"
   },
   "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je :": {
     "scene": "phone"
@@ -1455,7 +1455,7 @@
     "scene": "alcohol"
   },
   "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :": {
-    "scene": "calm"
+    "scene": "town"
   },
   "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois :": {
     "scene": "tyre"
@@ -1482,16 +1482,16 @@
     "scene": "tunnel"
   },
   "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :": {
-    "scene": "lock"
+    "scene": "parking"
   },
   "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :": {
     "scene": "accident"
   },
   "Une victime consciente a froid et tremble. Dans cette situation :": {
-    "scene": "firstaid"
+    "scene": "accident"
   },
   "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :": {
-    "scene": "training"
+    "scene": "accident"
   },
   "Mon médicament porte un pictogramme rouge de niveau 3. Je dois aller travailler en voiture. Dans cette situation :": {
     "scene": "medicine"
@@ -1522,5 +1522,32 @@
   },
   "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :": {
     "scene": "country"
+  },
+  "L'appuie-tête est bien réglé quand :": {
+    "scene": "steering"
+  },
+  "L'appuie-tête protège surtout :": {
+    "scene": "headrest"
+  },
+  "Un appuie-tête trop bas :": {
+    "scene": "headrest"
+  },
+  "Je sens que je somnole. Je dois :": {
+    "scene": "night"
+  },
+  "Pour lutter contre la fatigue au volant, le plus efficace est :": {
+    "scene": "motorway"
+  },
+  "Un conducteur me klaxonne de manière insistante. Je réagis :": {
+    "scene": "town"
+  },
+  "Après une dispute, je me sens très énervé. Avant de conduire :": {
+    "scene": "town"
+  },
+  "Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :": {
+    "scene": "town"
+  },
+  "Je m'absente 2 minutes pour acheter du pain. Je peux laisser :": {
+    "scene": "parking"
   }
 }

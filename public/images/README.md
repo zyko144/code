@@ -17,3 +17,11 @@ Le navigateur dispose aussi d'index par énoncé et par sous-thème. Une nouvell
 Après une modification de la banque : `python scripts/build.py`. Pour reconstruire seulement les associations : `python scripts/build_illustrations.py`. Pour vérifier la couverture, les chemins locaux et le rendu de toute la banque : `node scripts/check_illustrations.cjs`.
 
 Les images sont servies localement, sans hotlink, et mises en cache par le service worker lors de leur consultation. Les descriptions ne reprennent aucune donnée personnelle réelle.
+
+## Vérification du 06/12/2026
+
+Les 85 scènes ont été contrôlées une par une (conduite à droite, cohérence avec les questions, absence de texte lisible donnant la réponse, absence de marque).
+
+- Logos de constructeurs floutés sur `phone.webp`, `pollution.webp` et `lock.webp`.
+- 33 questions réassociées à une scène neutre parce que l'image montrait la bonne réponse (position latérale de sécurité, victime couverte et rassurée, massage cardiaque, gilet à portée de main, conducteur qui se calme, pause sur une aire, véhicule qu'on verrouille…) ou ne correspondait pas à la situation (car scolaire, stationnement en montée, flèche verte au feu, motard au sol). Ces choix sont dans `scripts/illustration-overrides.json`.
+- Point d'attention restant : `suspension.webp` est une vue en coupe stylisée, compréhensible mais moins réaliste que les autres scènes.

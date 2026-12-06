@@ -495,8 +495,8 @@
     "question": "Les signes de fatigue au volant sont :"
   },
   "Q0105": {
-    "src": "images/scenes/rest.webp",
-    "alt": "Pause sur une aire de repos",
+    "src": "images/scenes/motorway.webp",
+    "alt": "Circulation sur autoroute",
     "question": "Pour lutter contre la fatigue au volant, le plus efficace est :"
   },
   "Q0106": {
@@ -515,8 +515,8 @@
     "question": "La somnolence au volant se caractérise par :"
   },
   "Q0109": {
-    "src": "images/scenes/rest.webp",
-    "alt": "Pause sur une aire de repos",
+    "src": "images/scenes/night.webp",
+    "alt": "Visibilité et éclairage de nuit",
     "question": "Je sens que je somnole. Je dois :"
   },
   "Q0110": {
@@ -660,8 +660,8 @@
     "question": "Pour rester concentré pendant un long trajet, je dois :"
   },
   "Q0140": {
-    "src": "images/scenes/calm.webp",
-    "alt": "Concentration et état émotionnel",
+    "src": "images/scenes/town.webp",
+    "alt": "Circulation en ville",
     "question": "Un conducteur me dépasse de manière agressive. Je dois :"
   },
   "Q0141": {
@@ -685,8 +685,8 @@
     "question": "La colère au volant peut :"
   },
   "Q0145": {
-    "src": "images/scenes/calm.webp",
-    "alt": "Concentration et état émotionnel",
+    "src": "images/scenes/town.webp",
+    "alt": "Circulation en ville",
     "question": "Après une dispute, je me sens très énervé. Avant de conduire :"
   },
   "Q0146": {
@@ -695,8 +695,8 @@
     "question": "Un conducteur stressé a tendance à :"
   },
   "Q0147": {
-    "src": "images/scenes/calm.webp",
-    "alt": "Concentration et état émotionnel",
+    "src": "images/scenes/town.webp",
+    "alt": "Circulation en ville",
     "question": "Un conducteur me klaxonne de manière insistante. Je réagis :"
   },
   "Q0148": {
@@ -1650,8 +1650,8 @@
     "question": "Avant de quitter mon véhicule, je dois :"
   },
   "Q0459": {
-    "src": "images/scenes/lock.webp",
-    "alt": "Sécuriser le véhicule à l’arrêt",
+    "src": "images/scenes/parking.webp",
+    "alt": "Stationnement dans un emplacement",
     "question": "Je m'absente 2 minutes pour acheter du pain. Je peux laisser :"
   },
   "Q0460": {
@@ -1690,13 +1690,13 @@
     "question": "En cas de panne sur autoroute, les passagers doivent :"
   },
   "Q0469": {
-    "src": "images/scenes/vest.webp",
-    "alt": "Gilet de haute visibilité",
+    "src": "images/scenes/triangle.webp",
+    "alt": "Triangle de présignalisation",
     "question": "En cas de panne, je dois enfiler mon gilet de haute visibilité :"
   },
   "Q0470": {
-    "src": "images/scenes/vest.webp",
-    "alt": "Gilet de haute visibilité",
+    "src": "images/scenes/triangle.webp",
+    "alt": "Triangle de présignalisation",
     "question": "Le gilet de haute visibilité doit être rangé :"
   },
   "Q0471": {
@@ -2325,8 +2325,8 @@
     "question": "Après le déploiement d'un airbag, il faut :"
   },
   "Q0612": {
-    "src": "images/scenes/headrest.webp",
-    "alt": "Réglage de l’appuie-tête",
+    "src": "images/scenes/steering.webp",
+    "alt": "Volant et direction",
     "question": "L'appuie-tête est bien réglé quand :"
   },
   "Q0613": {
@@ -3155,8 +3155,8 @@
     "question": "On déplace une victime uniquement :"
   },
   "Q0784": {
-    "src": "images/scenes/firstaid.webp",
-    "alt": "Assistance et réconfort d’une victime",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime consciente se plaint de froid. Je peux :"
   },
   "Q0785": {
@@ -3165,13 +3165,13 @@
     "question": "Une victime me demande à boire. Je dois :"
   },
   "Q0786": {
-    "src": "images/scenes/firstaid.webp",
-    "alt": "Assistance et réconfort d’une victime",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime consciente doit être :"
   },
   "Q0787": {
-    "src": "images/scenes/recovery.webp",
-    "alt": "Surveillance d’une victime dans un espace sûr",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime ne répond pas et ne réagit pas, mais respire normalement. Je la place :"
   },
   "Q0788": {
@@ -3180,8 +3180,8 @@
     "question": "Pour savoir si une victime respire, je :"
   },
   "Q0789": {
-    "src": "images/scenes/training.webp",
-    "alt": "Apprentissage des gestes de premiers secours",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime ne répond pas et ne respire pas. Je dois :"
   },
   "Q0790": {
@@ -3275,13 +3275,13 @@
     "question": "Une victime brûlée : je dois éviter :"
   },
   "Q0808": {
-    "src": "images/scenes/firstaid.webp",
-    "alt": "Assistance et réconfort d’une victime",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Face à une victime en état de choc, il est déconseillé de :"
   },
   "Q0809": {
-    "src": "images/scenes/firstaid.webp",
-    "alt": "Assistance et réconfort d’une victime",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Je parle à une victime consciente pour :"
   },
   "Q0810": {
@@ -3355,8 +3355,8 @@
     "question": "Une victime saigne du nez après un choc à la tête. Cela peut être :"
   },
   "Q0824": {
-    "src": "images/scenes/recovery.webp",
-    "alt": "Surveillance d’une victime dans un espace sûr",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime inconsciente sur le dos qui respire. La laisser sur le dos présente le risque :"
   },
   "Q0825": {
@@ -3445,8 +3445,8 @@
     "question": "En appelant les secours, je donne aussi :"
   },
   "Q0842": {
-    "src": "images/scenes/recovery.webp",
-    "alt": "Surveillance d’une victime dans un espace sûr",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Chez une victime inconsciente qui respire, la position latérale de sécurité se fait :"
   },
   "Q0843": {
@@ -3525,8 +3525,8 @@
     "question": "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois :"
   },
   "Q0874": {
-    "src": "images/scenes/bus.webp",
-    "alt": "Transports en commun",
+    "src": "images/scenes/children.webp",
+    "alt": "Enfants près de la chaussée",
     "question": "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :"
   },
   "Q0876": {
@@ -3600,8 +3600,8 @@
     "question": "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation :"
   },
   "Q0906": {
-    "src": "images/scenes/vest.webp",
-    "alt": "Gilet de haute visibilité",
+    "src": "images/scenes/triangle.webp",
+    "alt": "Triangle de présignalisation",
     "question": "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :"
   },
   "Q0908": {
@@ -3615,8 +3615,8 @@
     "question": "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer :"
   },
   "Q0911": {
-    "src": "images/scenes/recovery.webp",
-    "alt": "Surveillance d’une victime dans un espace sûr",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :"
   },
   "Q0912": {
@@ -3625,13 +3625,13 @@
     "question": "Une victime saigne abondamment du bras. Dans cette situation, je dois :"
   },
   "Q0913": {
-    "src": "images/scenes/motorcycle.webp",
-    "alt": "Motocycliste équipé",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :"
   },
   "Q0915": {
-    "src": "images/scenes/rest.webp",
-    "alt": "Pause sur une aire de repos",
+    "src": "images/scenes/night.webp",
+    "alt": "Visibilité et éclairage de nuit",
     "question": "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :"
   },
   "Q0916": {
@@ -3645,8 +3645,8 @@
     "question": "J'ai bu trois verres à une fête et je dois rentrer en voiture. Dans cette situation :"
   },
   "Q0918": {
-    "src": "images/scenes/calm.webp",
-    "alt": "Concentration et état émotionnel",
+    "src": "images/scenes/town.webp",
+    "alt": "Circulation en ville",
     "question": "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :"
   },
   "Q0921": {
@@ -3660,8 +3660,8 @@
     "question": "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois :"
   },
   "Q0924": {
-    "src": "images/scenes/vest.webp",
-    "alt": "Gilet de haute visibilité",
+    "src": "images/scenes/triangle.webp",
+    "alt": "Triangle de présignalisation",
     "question": "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :"
   },
   "Q0926": {
@@ -3675,8 +3675,8 @@
     "question": "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :"
   },
   "Q0930": {
-    "src": "images/scenes/intersection.webp",
-    "alt": "Observation d’une intersection",
+    "src": "images/scenes/town.webp",
+    "alt": "Circulation en ville",
     "question": "Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :"
   },
   "Q0931": {
@@ -3755,13 +3755,13 @@
     "question": "J'entre dans un tunnel en plein jour. Dans cette situation, je dois :"
   },
   "Q0951": {
-    "src": "images/scenes/mountain.webp",
-    "alt": "Route de montagne et pente",
+    "src": "images/scenes/parking.webp",
+    "alt": "Stationnement dans un emplacement",
     "question": "Je me gare en montée le long d'un trottoir. Dans cette situation :"
   },
   "Q0952": {
-    "src": "images/scenes/lock.webp",
-    "alt": "Sécuriser le véhicule à l’arrêt",
+    "src": "images/scenes/parking.webp",
+    "alt": "Stationnement dans un emplacement",
     "question": "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :"
   },
   "Q0953": {
@@ -3770,18 +3770,18 @@
     "question": "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :"
   },
   "Q0954": {
-    "src": "images/scenes/firstaid.webp",
-    "alt": "Assistance et réconfort d’une victime",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime consciente a froid et tremble. Dans cette situation :"
   },
   "Q0955": {
-    "src": "images/scenes/training.webp",
-    "alt": "Apprentissage des gestes de premiers secours",
+    "src": "images/scenes/accident.webp",
+    "alt": "Secours sur les lieux d’un accident",
     "question": "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :"
   },
   "Q0956": {
-    "src": "images/scenes/rest.webp",
-    "alt": "Pause sur une aire de repos",
+    "src": "images/scenes/motorway.webp",
+    "alt": "Circulation sur autoroute",
     "question": "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :"
   },
   "Q0957": {
@@ -4409,6 +4409,14 @@
       "src": "images/scenes/breathalyser.webp",
       "alt": "Dépistage de l’alcoolémie"
     },
+    "Pour lutter contre la fatigue au volant, le plus efficace est :": {
+      "src": "images/scenes/motorway.webp",
+      "alt": "Circulation sur autoroute"
+    },
+    "Je sens que je somnole. Je dois :": {
+      "src": "images/scenes/night.webp",
+      "alt": "Visibilité et éclairage de nuit"
+    },
     "Les angles morts sont des zones :": {
       "src": "images/scenes/blindspot.webp",
       "alt": "Contrôle du rétroviseur et de l’angle mort"
@@ -4438,8 +4446,8 @@
       "alt": "Pause sur une aire de repos"
     },
     "Un conducteur me dépasse de manière agressive. Je dois :": {
-      "src": "images/scenes/calm.webp",
-      "alt": "Concentration et état émotionnel"
+      "src": "images/scenes/town.webp",
+      "alt": "Circulation en ville"
     },
     "Les rodéos motorisés sur la voie publique sont :": {
       "src": "images/scenes/calm.webp",
@@ -4452,6 +4460,14 @@
     "Sur 100 km d'autoroute, rouler à 150 km/h au lieu de 130 km/h fait gagner environ :": {
       "src": "images/scenes/motorway.webp",
       "alt": "Circulation sur autoroute"
+    },
+    "Après une dispute, je me sens très énervé. Avant de conduire :": {
+      "src": "images/scenes/town.webp",
+      "alt": "Circulation en ville"
+    },
+    "Un conducteur me klaxonne de manière insistante. Je réagis :": {
+      "src": "images/scenes/town.webp",
+      "alt": "Circulation en ville"
     },
     "Un conducteur a bu trois verres. Le passager le plus sobre et titulaire du permis propose de conduire. C'est :": {
       "src": "images/scenes/alcohol.webp",
@@ -4913,6 +4929,10 @@
       "src": "images/scenes/children.webp",
       "alt": "Enfants près de la chaussée"
     },
+    "Je m'absente 2 minutes pour acheter du pain. Je peux laisser :": {
+      "src": "images/scenes/parking.webp",
+      "alt": "Stationnement dans un emplacement"
+    },
     "Laisser un enfant seul dans une voiture en plein soleil :": {
       "src": "images/scenes/children.webp",
       "alt": "Enfants près de la chaussée"
@@ -4926,12 +4946,12 @@
       "alt": "Personnes à l’abri derrière la glissière"
     },
     "En cas de panne, je dois enfiler mon gilet de haute visibilité :": {
-      "src": "images/scenes/vest.webp",
-      "alt": "Gilet de haute visibilité"
+      "src": "images/scenes/triangle.webp",
+      "alt": "Triangle de présignalisation"
     },
     "Le gilet de haute visibilité doit être rangé :": {
-      "src": "images/scenes/vest.webp",
-      "alt": "Gilet de haute visibilité"
+      "src": "images/scenes/triangle.webp",
+      "alt": "Triangle de présignalisation"
     },
     "Le triangle de présignalisation doit être placé :": {
       "src": "images/scenes/triangle.webp",
@@ -5228,6 +5248,18 @@
     "Un siège enfant dos à la route à l'avant impose :": {
       "src": "images/scenes/airbag.webp",
       "alt": "Protection par les airbags"
+    },
+    "L'appuie-tête est bien réglé quand :": {
+      "src": "images/scenes/steering.webp",
+      "alt": "Volant et direction"
+    },
+    "L'appuie-tête protège surtout :": {
+      "src": "images/scenes/headrest.webp",
+      "alt": "Réglage de l’appuie-tête"
+    },
+    "Un appuie-tête trop bas :": {
+      "src": "images/scenes/headrest.webp",
+      "alt": "Réglage de l’appuie-tête"
     },
     "Les sièges enfants « dos à la route » sont recommandés pour les tout-petits car :": {
       "svg": "sc_siege_dos_route",
@@ -5770,28 +5802,28 @@
       "alt": "Assistance et réconfort d’une victime"
     },
     "Une victime consciente se plaint de froid. Je peux :": {
-      "src": "images/scenes/firstaid.webp",
-      "alt": "Assistance et réconfort d’une victime"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Une victime me demande à boire. Je dois :": {
       "src": "images/scenes/firstaid.webp",
       "alt": "Assistance et réconfort d’une victime"
     },
     "Une victime consciente doit être :": {
-      "src": "images/scenes/firstaid.webp",
-      "alt": "Assistance et réconfort d’une victime"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Une victime ne répond pas et ne réagit pas, mais respire normalement. Je la place :": {
-      "src": "images/scenes/recovery.webp",
-      "alt": "Surveillance d’une victime dans un espace sûr"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Pour savoir si une victime respire, je :": {
       "src": "images/scenes/training.webp",
       "alt": "Apprentissage des gestes de premiers secours"
     },
     "Une victime ne répond pas et ne respire pas. Je dois :": {
-      "src": "images/scenes/training.webp",
-      "alt": "Apprentissage des gestes de premiers secours"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Pour un massage cardiaque chez l'adulte, je comprime le thorax :": {
       "src": "images/scenes/training.webp",
@@ -5866,12 +5898,12 @@
       "alt": "Assistance et réconfort d’une victime"
     },
     "Face à une victime en état de choc, il est déconseillé de :": {
-      "src": "images/scenes/firstaid.webp",
-      "alt": "Assistance et réconfort d’une victime"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Je parle à une victime consciente pour :": {
-      "src": "images/scenes/firstaid.webp",
-      "alt": "Assistance et réconfort d’une victime"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Je me présente comme secouriste alors que je ne le suis pas :": {
       "src": "images/scenes/firstaid.webp",
@@ -5930,8 +5962,8 @@
       "alt": "Assistance et réconfort d’une victime"
     },
     "Une victime inconsciente sur le dos qui respire. La laisser sur le dos présente le risque :": {
-      "src": "images/scenes/recovery.webp",
-      "alt": "Surveillance d’une victime dans un espace sûr"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Après un accident, je suis choqué. Je peux :": {
       "src": "images/scenes/firstaid.webp",
@@ -6002,8 +6034,8 @@
       "alt": "Appel aux secours depuis un lieu sûr"
     },
     "Chez une victime inconsciente qui respire, la position latérale de sécurité se fait :": {
-      "src": "images/scenes/recovery.webp",
-      "alt": "Surveillance d’une victime dans un espace sûr"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Après avoir comprimé la plaie, je dois :": {
       "src": "images/scenes/dressing.webp",
@@ -6066,8 +6098,8 @@
       "alt": "Enfants près de la chaussée"
     },
     "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :": {
-      "src": "images/scenes/bus.webp",
-      "alt": "Transports en commun"
+      "src": "images/scenes/children.webp",
+      "alt": "Enfants près de la chaussée"
     },
     "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois :": {
       "svg": "sc_sas_velo",
@@ -6126,8 +6158,8 @@
       "alt": "Piéton à proximité d’un passage piéton"
     },
     "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :": {
-      "src": "images/scenes/vest.webp",
-      "alt": "Gilet de haute visibilité"
+      "src": "images/scenes/triangle.webp",
+      "alt": "Triangle de présignalisation"
     },
     "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation :": {
       "svg": "sc_jaune_continue",
@@ -6138,20 +6170,20 @@
       "alt": "Appel aux secours depuis un lieu sûr"
     },
     "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :": {
-      "src": "images/scenes/recovery.webp",
-      "alt": "Surveillance d’une victime dans un espace sûr"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Une victime saigne abondamment du bras. Dans cette situation, je dois :": {
       "src": "images/scenes/dressing.webp",
       "alt": "Matériel de protection et de premiers secours"
     },
     "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :": {
-      "src": "images/scenes/motorcycle.webp",
-      "alt": "Motocycliste équipé"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :": {
-      "src": "images/scenes/rest.webp",
-      "alt": "Pause sur une aire de repos"
+      "src": "images/scenes/night.webp",
+      "alt": "Visibilité et éclairage de nuit"
     },
     "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je :": {
       "src": "images/scenes/phone.webp",
@@ -6162,8 +6194,8 @@
       "alt": "Alcool et conduite"
     },
     "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :": {
-      "src": "images/scenes/calm.webp",
-      "alt": "Concentration et état émotionnel"
+      "src": "images/scenes/town.webp",
+      "alt": "Circulation en ville"
     },
     "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois :": {
       "src": "images/scenes/tyre.webp",
@@ -6174,8 +6206,8 @@
       "alt": "Protection par les airbags"
     },
     "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :": {
-      "src": "images/scenes/vest.webp",
-      "alt": "Gilet de haute visibilité"
+      "src": "images/scenes/triangle.webp",
+      "alt": "Triangle de présignalisation"
     },
     "J'attends un passager devant chez lui pendant 5 minutes. Dans cette situation :": {
       "src": "images/scenes/eco.webp",
@@ -6184,6 +6216,10 @@
     "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :": {
       "src": "images/scenes/blindspot.webp",
       "alt": "Contrôle du rétroviseur et de l’angle mort"
+    },
+    "Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :": {
+      "src": "images/scenes/town.webp",
+      "alt": "Circulation en ville"
     },
     "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :": {
       "svg": "sc_feux_eteints",
@@ -6246,28 +6282,28 @@
       "alt": "Circulation dans un tunnel"
     },
     "Je me gare en montée le long d'un trottoir. Dans cette situation :": {
-      "src": "images/scenes/mountain.webp",
-      "alt": "Route de montagne et pente"
+      "src": "images/scenes/parking.webp",
+      "alt": "Stationnement dans un emplacement"
     },
     "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :": {
-      "src": "images/scenes/lock.webp",
-      "alt": "Sécuriser le véhicule à l’arrêt"
+      "src": "images/scenes/parking.webp",
+      "alt": "Stationnement dans un emplacement"
     },
     "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :": {
       "src": "images/scenes/accident.webp",
       "alt": "Secours sur les lieux d’un accident"
     },
     "Une victime consciente a froid et tremble. Dans cette situation :": {
-      "src": "images/scenes/firstaid.webp",
-      "alt": "Assistance et réconfort d’une victime"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :": {
-      "src": "images/scenes/training.webp",
-      "alt": "Apprentissage des gestes de premiers secours"
+      "src": "images/scenes/accident.webp",
+      "alt": "Secours sur les lieux d’un accident"
     },
     "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :": {
-      "src": "images/scenes/rest.webp",
-      "alt": "Pause sur une aire de repos"
+      "src": "images/scenes/motorway.webp",
+      "alt": "Circulation sur autoroute"
     },
     "Mon médicament porte un pictogramme rouge de niveau 3. Je dois aller travailler en voiture. Dans cette situation :": {
       "src": "images/scenes/medicine.webp",
