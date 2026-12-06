@@ -68,7 +68,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - **Séries numérotées**, comme dans les applis d'auto-école. Le contenu de chaque série est fixe (tirage pseudo-aléatoire à graine) et les séries font tourner toute la banque :
   - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel) ;
   - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
-  - 60 séries de 20 questions par thème (correction immédiate).
+  - 60 séries de 10 questions par thème (correction immédiate). Passées de 20 à 10 le 06/12/2026 : les anciens scores de thème sont effacés au chargement (`dropOldTheme`).
   Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
 - Tirage 100 % aléatoire partout (examen aléatoire, séries aléatoires, thèmes) : pas de choix de difficulté ni de nombre de questions (demandé par le propriétaire).
 - Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.

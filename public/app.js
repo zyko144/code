@@ -74,6 +74,9 @@ const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile
 const def = () => ({ lessons: {}, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
+/* Les séries de thème sont passées de 20 à 10 questions : les anciens scores ne correspondent plus aux nouvelles séries */
+const dropOldTheme = st => { Object.keys(st.sres || {}).forEach(k => { if (k.startsWith('theme-') && st.sres[k].total !== 10) delete st.sres[k]; }); return st; };
+dropOldTheme(S);
 function save() {
   S.rev = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -166,7 +169,7 @@ function pickExam() {
 /* ===== Séries numérotées (comme les applis d'auto-école) =====
    Contenu fixe et reproductible : chaque série n a toujours les mêmes questions
    (tant que la banque ne change pas), et les séries couvrent toute la banque à tour de rôle. */
-const SERIES = { exam: 30, mix: 70, theme: 60, themeSize: 20 };
+const SERIES = { exam: 30, mix: 70, theme: 60, themeSize: 10 };
 const hash = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const seeded = (arr, seed) => { const r = rng(seed), a = arr.slice().sort((x, y) => x.id < y.id ? -1 : 1); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -453,7 +456,7 @@ function theme(id) {
   <div class="list stagger">${c.subs.map((sb, i) => { const qs = Q.filter(q => q.cat === id && q.sub === sb), seen = qs.filter(q => S.att[q.id]).length; return row({ data: `data-sub="${i}"`, n: String(i + 1).padStart(2, '0'), t: esc(sb), s: `${seen}/${qs.length} vues`, p: pct(seen, qs.length), c: cc(id) }); }).join('')}</div></div>
   </div>`;
   const start = (qs, imm, title) => newSession({ kind: 'train', title: title || c.name, qs, immediate: imm, cat: id });
-  $('#t-20').onclick = () => start(randPick(Q.filter(q => q.cat === id), 20), true);
+  $('#t-20').onclick = () => start(randPick(Q.filter(q => q.cat === id), 10), true);
   V().querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const sb = c.subs[+b.dataset.sub]; start(randPick(Q.filter(q => q.cat === id && q.sub === sb), 10), true, c.name + ' · ' + sb); });
   V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('theme', +b.dataset.n, id, true));
 }
@@ -983,7 +986,7 @@ const Cloud = {
     if (askMerge && localHas) {
       dialog(`<h3>Progression trouvée sur ton compte</h3><p class="muted small">Cet appareil contient aussi une progression. Que veux-tu faire ?</p><div class="grid" style="margin-top:16px"><button class="btn pri" id="mg">Fusionner les deux (recommandé)</button><button class="btn" id="rm">Garder seulement celle du compte</button></div>`, d => {
         d.querySelector('#mg').onclick = async () => { S = merge(S, remote); save(); closeDialog(); await this.push(); route(); toast('Progressions fusionnées'); };
-        d.querySelector('#rm').onclick = () => { const sess = S.session; S = Object.assign(def(), remote, { session: sess }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } closeDialog(); this.state = 'ok'; route(); };
+        d.querySelector('#rm').onclick = () => { const sess = S.session; S = dropOldTheme(Object.assign(def(), remote, { session: sess })); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } closeDialog(); this.state = 'ok'; route(); };
       });
       return;
     }
@@ -1003,7 +1006,7 @@ function merge(a, b) {
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.lessons = Object.assign({}, b.lessons, a.lessons);
   out.session = a.session;
-  return out;
+  return dropOldTheme(out);
 }
 function renderAccount() {
   const el = $('#acct'); if (!el) return;
