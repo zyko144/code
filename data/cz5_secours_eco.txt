@@ -1,0 +1,309 @@
+C 10
+Q Accident de la route|2|J'arrive le premier sur les lieux d'un accident. Dans l'ordre, je dois :
++ Protéger, alerter, puis secourir
+- Secourir, protéger, puis alerter
+- Alerter, secourir, puis protéger
+I sc_accident
+E La règle « PAS » : protéger pour éviter un sur-accident, alerter les secours, puis secourir les victimes.
+
+Q Protéger|2|Je m'arrête pour porter secours après un accident. Je gare ma voiture :
++ Après le lieu de l'accident, sur le bas-côté si possible
+- Juste devant les véhicules accidentés, sur la chaussée
+- Avant l'accident, au milieu de la route
+I sc_accident
+P Accident sur une route de campagne, voiture de témoin garée sur le bas-côté après les véhicules accidentés
+E Garé après l'accident et hors de la chaussée, je ne crée pas de nouvel obstacle et mes feux de détresse restent visibles.
+
+Q Protéger|2|Pour protéger les lieux d'un accident, je :
++ Allume mes feux de détresse
++ Enfile mon gilet de haute visibilité
++ Fais signaler l'accident en amont par une autre personne si c'est possible sans danger
+- Laisse les véhicules accidentés phares éteints sans rien faire
+E Le balisage évite qu'un autre véhicule percute l'accident. Chacun reste en sécurité, hors de la chaussée.
+
+Q Protéger|2|Sur les lieux d'un accident, il faut :
++ Couper le contact des véhicules accidentés
++ Interdire de fumer
+- Démarrer les véhicules pour les déplacer immédiatement
+E Couper le contact et éviter toute flamme réduit le risque d'incendie.
+
+Q Alerter|1|Le numéro d'appel d'urgence européen, valable dans toute l'Union européenne, est :
++ Le 112
+- Le 17
+- Le 911
+E Le 112 fonctionne dans tous les pays de l'UE, depuis un téléphone fixe ou mobile.
+
+Q Numéros d'urgence|2|Une personne sourde ou malentendante peut alerter les secours par SMS au :
++ 114
+- 115
+- 112 seulement par appel vocal
+E Le 114 permet aux personnes sourdes, malentendantes ou ne pouvant pas parler d'alerter par SMS ou application.
+
+Q Numéros d'urgence|2|Pour joindre le SAMU, je compose le :
++ 15
+- 18
+- 17
+E Le 15 joint le SAMU, le 18 les sapeurs-pompiers et le 17 la police ou la gendarmerie.
+
+Q Numéros d'urgence|2|Pour joindre les sapeurs-pompiers, je compose le :
++ 18
+- 15
+- 17
+E Le 18 permet de joindre les sapeurs-pompiers. Le 112 peut aussi être utilisé.
+
+Q Alerter|2|Quand j'alerte les secours, je donne :
++ Le lieu précis de l'accident
++ Le nombre de victimes
++ L'état apparent des victimes
+- La marque des véhicules impliqués en priorité
+E Ces informations permettent aux secours d'envoyer les bons moyens au bon endroit.
+
+Q Alerter|2|Pendant l'appel aux secours, je raccroche :
++ Quand mon interlocuteur me le dit
+- Dès que j'ai donné l'adresse
+E Le régulateur peut avoir besoin d'autres précisions ou me guider dans les gestes à faire.
+
+Q Alerter|2|Sur autoroute, je peux alerter les secours :
++ Avec une borne d'appel d'urgence
++ Avec mon téléphone en composant le 112
+- En klaxonnant longuement
+E Les bornes orange, placées régulièrement, localisent automatiquement l'appel.
+
+Q Alerter|2|Sur autoroute, sans borne visible, les bornes d'appel d'urgence se trouvent :
++ Tous les 2 km environ
+- Seulement aux aires de repos
+E Des panneaux indiquent la direction de la borne la plus proche, implantée en général tous les 2 km.
+
+Q Secourir|2|Une victime est coincée dans un véhicule qui commence à prendre feu. Je peux :
++ La dégager rapidement car le danger est réel et immédiat
+- Attendre impérativement les pompiers sans rien faire
+E On ne déplace une victime qu'en cas de danger réel, immédiat et non contrôlable, comme un incendie.
+
+Q Secourir|2|En dehors d'un danger immédiat, une victime d'accident :
++ Ne doit pas être déplacée
+- Doit être sortie du véhicule au plus vite
+E Déplacer une victime peut aggraver des blessures, notamment à la colonne vertébrale.
+
+Q Secourir|2|Une victime consciente se plaint d'avoir soif. Je :
++ Ne lui donne pas à boire
+- Lui donne de l'eau
+- Lui donne de l'alcool pour la réchauffer
+E Une victime peut devoir être opérée. Je ne lui donne ni à boire ni à manger.
+
+Q Secourir|2|En attendant les secours, auprès d'une victime consciente, je :
++ Lui parle et la rassure
++ La couvre pour éviter qu'elle se refroidisse
+- La laisse seule pour regarder les autres véhicules
+E Rassurer et protéger du froid aide la victime à rester calme en attendant les secours.
+
+Q Victime inconsciente|2|Une victime ne répond pas et ne réagit pas quand je lui parle. Je vérifie :
++ Si elle respire
+- Si elle a ses papiers
+E Il faut savoir rapidement si la victime respire pour adapter les gestes et l'alerte.
+
+Q Victime inconsciente|2|Pour vérifier la respiration d'une victime inconsciente, je regarde, j'écoute et je sens pendant :
++ 10 secondes au plus
+- 1 minute
+- 1 seconde
+E Je bascule doucement la tête en arrière, puis j'observe le ventre et la poitrine, et je sens le souffle, pendant 10 secondes au plus.
+
+Q Victime inconsciente|2|Une victime est inconsciente mais respire. Je dois :
++ La mettre en position latérale de sécurité
++ Alerter les secours
++ Surveiller sa respiration
+- La laisser sur le dos
+E La PLS évite que la langue ou des vomissements obstruent les voies respiratoires.
+
+Q Victime inconsciente|2|Une victime est inconsciente et ne respire pas. Je dois :
++ Alerter les secours
++ Commencer un massage cardiaque
++ Utiliser un défibrillateur dès qu'il est disponible
+- Attendre qu'elle reprenne connaissance
+E Chaque minute compte : le massage cardiaque et le défibrillateur augmentent les chances de survie.
+
+Q Victime inconsciente|2|Un défibrillateur automatisé externe peut être utilisé :
++ Par n'importe qui, en suivant les instructions vocales
+- Seulement par un médecin
+E Le DAE guide l'utilisateur et ne délivre un choc que si c'est nécessaire.
+
+Q Victime inconsciente|3|Lors d'un massage cardiaque sur un adulte, je comprime la poitrine à un rythme d'environ :
++ 100 à 120 compressions par minute
+- 30 compressions par minute
+- 200 compressions par minute
+E Le rythme recommandé est de 100 à 120 compressions par minute, au centre de la poitrine.
+
+Q Hémorragies|2|Une victime saigne abondamment du bras. Je dois :
++ Appuyer fortement et directement sur la plaie
++ Alerter les secours
+- Attendre que le saignement s'arrête seul
+E La compression directe est le geste qui arrête la plupart des hémorragies. J'utilise un tissu propre si possible.
+
+Q Hémorragies|2|Après avoir arrêté une hémorragie en appuyant sur la plaie, je :
++ Maintiens la compression jusqu'à l'arrivée des secours
+- Relâche régulièrement pour vérifier
+E Relâcher la pression peut relancer le saignement.
+
+Q Position d'attente|2|Une victime consciente a du mal à respirer. Je l'installe :
++ Dans la position où elle se sent le mieux, souvent assise
+- À plat ventre
+E Une victime consciente choisit souvent d'elle-même la position qui la soulage.
+
+Q Gestes à éviter|2|Un motard accidenté est conscient et porte son casque. Je :
++ Ne retire pas son casque
+- Retire son casque pour qu'il respire mieux
+E Retirer le casque risque d'aggraver une lésion de la colonne. C'est un geste réservé aux secouristes, sauf nécessité vitale.
+
+Q Gestes à éviter|2|Sur les lieux d'un accident, je ne dois pas :
++ Déplacer une victime sans danger immédiat
++ Donner à boire à une victime
++ Laisser seule une victime inconsciente
+- Allumer mes feux de détresse
+E Ces gestes peuvent aggraver l'état des victimes. Les feux de détresse, eux, protègent la zone.
+
+Q Sécurisation d'un accident|2|La nuit, pour signaler un accident à l'approche d'un virage, la personne qui fait le balisage se place :
++ Avant le virage, suffisamment en amont, en restant hors de la chaussée
+- Dans le virage, au milieu de la route
+E Le balisage doit permettre aux conducteurs de ralentir à temps, sans exposer la personne qui signale.
+
+Q Comportement face aux victimes|2|Après avoir porté secours, à l'arrivée des secours :
++ Je leur rends compte de ce que j'ai vu et fait
+- Je pars sans rien dire
+E Mes observations aident les secouristes à prendre en charge les victimes.
+
+Q Comportement face aux victimes|2|Un enfant est choqué mais semble indemne après un accident. Je :
++ Reste auprès de lui et le rassure
+- Le laisse partir seul
+E Un enfant choqué peut se mettre en danger. Une présence calme le protège et l'apaise.
+
+C 9
+Q Écoconduite|2|Pour consommer moins de carburant, je dois :
++ Anticiper pour éviter les freinages brusques
++ Passer rapidement les rapports supérieurs
++ Utiliser le frein moteur
+- Accélérer fort à chaque démarrage
+E Une conduite souple et anticipée réduit la consommation et l'usure du véhicule.
+
+Q Écoconduite|2|Faire chauffer le moteur à l'arrêt avant de partir :
++ Est inutile et augmente la consommation
+- Est indispensable en été
+E Un moteur moderne chauffe plus vite en roulant doucement les premiers kilomètres.
+
+Q Écoconduite|2|À l'arrêt prolongé (plus d'une minute environ), il est conseillé :
++ De couper le moteur
+- De laisser tourner le moteur
+E Couper le moteur évite de consommer et de polluer inutilement. Le système stop and start le fait automatiquement.
+
+Q Écoconduite|2|En décélération avec une vitesse engagée, sur une voiture à injection récente, la consommation :
++ Est quasi nulle
+- Est très élevée
+E Le frein moteur coupe l'injection : rouler sur l'élan avec un rapport engagé ne consomme presque rien.
+
+Q Consommation|2|Augmentent la consommation de carburant :
++ Un coffre de toit, même vide
++ La climatisation
++ Des pneus sous-gonflés
+- Une conduite souple
+E La prise au vent, la climatisation et la résistance des pneus font consommer plus.
+
+Q Consommation|2|Rouler plus vite sur autoroute :
++ Augmente fortement la consommation
+- Ne change rien à la consommation
+E La résistance de l'air augmente très vite avec la vitesse : quelques km/h de moins font économiser du carburant.
+
+Q Consommation|2|Transporter des objets lourds inutiles dans le coffre :
++ Augmente la consommation
+- N'a pas d'effet
+E Chaque kilogramme transporté demande de l'énergie, surtout en ville avec les démarrages.
+
+Q Pollution|2|Les gaz d'échappement contiennent notamment :
++ Du dioxyde de carbone, qui contribue au réchauffement climatique
++ Des oxydes d'azote et des particules, nocifs pour la santé
+- De l'oxygène pur
+E Le CO2 participe à l'effet de serre. Les oxydes d'azote et particules fines dégradent la qualité de l'air.
+
+Q Pollution|2|La vignette Crit'Air indique :
++ Le niveau de pollution du véhicule
+- L'âge du conducteur
+- Le nombre de points du permis
+E La vignette Crit'Air classe les véhicules selon leurs émissions. Elle est exigée dans les zones à faibles émissions.
+
+Q Pollution|2|Dans une zone à faibles émissions mobilité (ZFE-m), l'accès peut être :
++ Limité selon la vignette Crit'Air du véhicule
+- Interdit à tous les véhicules
+E Les règles d'accès dépendent de chaque agglomération et de la classe Crit'Air.
+
+Q Pollution|2|Lors d'un pic de pollution, les autorités peuvent :
++ Abaisser temporairement les vitesses maximales
++ Mettre en place une circulation différenciée
+- Interdire tous les transports en commun
+E Ces mesures temporaires réduisent les émissions pendant les épisodes de pollution.
+
+Q Émissions polluantes|2|Un moteur mal entretenu :
++ Pollue davantage
+- Pollue moins
+E Un filtre encrassé, une huile usée ou un réglage défaillant augmentent les émissions polluantes.
+
+Q Véhicules électriques|2|Une voiture électrique en ville :
++ Est très silencieuse à basse vitesse
++ Peut surprendre les piétons
+- Fait plus de bruit qu'une voiture thermique
+E Le faible bruit exige une vigilance accrue envers les piétons et cyclistes, même si un son d'alerte existe à basse vitesse.
+
+Q Véhicules électriques|2|Le freinage régénératif d'une voiture électrique permet :
++ De recharger en partie la batterie en ralentissant
+- De freiner sans aucun risque de dérapage
+E En ralentissant, le moteur fonctionne comme générateur et récupère de l'énergie.
+
+Q Véhicules électriques|2|L'autonomie d'une voiture électrique diminue :
++ Par grand froid
++ À vitesse élevée sur autoroute
+- En roulant doucement en ville
+E Le froid et la vitesse augmentent la consommation d'énergie. La ville, avec la récupération au freinage, est plus favorable.
+
+Q Véhicules électriques|2|Pour recharger une voiture électrique chez soi, il est conseillé :
++ D'utiliser une prise renforcée ou une borne adaptée
+- D'utiliser une rallonge électrique classique
+E Une installation adaptée évite les surchauffes et les risques d'incendie.
+
+Q Entretien écologique|2|L'huile de vidange usagée doit être :
++ Déposée en déchetterie ou dans un garage
+- Versée dans les égouts
+- Jetée avec les ordures ménagères
+E Les huiles usagées polluent les sols et l'eau. Elles doivent être collectées.
+
+Q Entretien écologique|2|Laver sa voiture dans la rue avec des produits :
++ Peut polluer les eaux et être interdit localement
+- Est toujours recommandé
+E Les eaux sales partent dans les égouts sans traitement. Les stations de lavage récupèrent ces eaux.
+
+Q Conduite économique|2|Pour une conduite économique, le régime moteur conseillé est en général :
++ Modéré, en passant les rapports tôt
+- Toujours élevé
+E Monter tôt les rapports, tout en restant souple, limite la consommation.
+
+Q Conduite économique|2|À l'approche d'un feu rouge, il est plus économique de :
++ Lever le pied tôt et laisser rouler
+- Accélérer puis freiner fort au dernier moment
+E Anticiper permet d'utiliser l'élan et parfois de ne pas s'arrêter complètement.
+
+Q Réduction de la consommation|2|Je fais un trajet de 1 km. Le choix le plus écologique est :
++ La marche ou le vélo
+- La voiture, moteur froid
+E Sur les trajets courts, le moteur froid consomme et pollue beaucoup. La marche ou le vélo sont plus adaptés.
+
+Q Réduction de la consommation|2|Ouvrir grand les fenêtres à vitesse élevée :
++ Augmente la consommation à cause de la résistance de l'air
+- Diminue toujours la consommation
+E À grande vitesse, les fenêtres ouvertes freinent la voiture. La climatisation modérée peut être préférable.
+
+Q Comportement responsable|2|Le covoiturage permet :
++ De partager les frais
++ De réduire le nombre de voitures en circulation
+- D'augmenter la pollution
+E Moins de voitures pour le même nombre de personnes, c'est moins d'embouteillages et de pollution.
+
+Q Comportement responsable|2|Pour réduire l'impact environnemental de mes déplacements, je peux :
++ Regrouper mes trajets
++ Utiliser les transports en commun quand c'est possible
+- Prendre la voiture pour chaque petit trajet
+E Moins de trajets en voiture, c'est moins de consommation et de pollution.

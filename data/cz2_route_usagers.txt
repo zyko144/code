@@ -1,0 +1,575 @@
+C 4
+Q Piétons|2|Un piéton attend au bord d'un passage piéton et regarde vers moi. Dans cette situation :
++ Je m'arrête pour le laisser traverser
+- Je passe car il n'a pas encore posé le pied sur la chaussée
+- Je klaxonne pour qu'il attende
+I pieton
+P Rue en ville, piéton debout au bord d'un passage piéton qui s'apprête à traverser, vue conducteur
+E Je dois céder le passage au piéton qui manifeste clairement son intention de traverser, même s'il n'est pas encore engagé.
+
+Q Piétons|2|Refuser la priorité à un piéton engagé ou qui manifeste son intention de traverser entraîne :
++ Un retrait de 6 points
++ Une amende
+- Un retrait de 1 point
+E Le refus de priorité à un piéton est sanctionné par un retrait de 6 points et une amende.
+
+Q Piétons|2|Un piéton traverse en dehors d'un passage piéton, à quelques mètres devant moi. Dans cette situation :
++ Je ralentis et je le laisse traverser
+- Je continue car il n'est pas sur un passage piéton
+- Je klaxonne et je passe
+P Rue commerçante, un piéton traverse entre deux voitures garées, hors passage piéton
+E Même hors passage piéton, je dois tout faire pour éviter un piéton. Il est vulnérable et je dois adapter ma conduite.
+
+Q Piétons|2|Un bus est arrêté de l'autre côté de la rue et des voyageurs en descendent. Dans cette situation :
++ Je ralentis
++ Je surveille les piétons qui pourraient traverser devant ou derrière le bus
+- Je garde ma vitesse car le bus est de l'autre côté
+I sc_bus
+P Rue en ville, bus à l'arrêt sur le trottoir opposé, voyageurs qui descendent
+E Des piétons pressés traversent souvent juste derrière ou devant un bus. Je ralentis et j'observe.
+
+Q Piétons|2|La nuit, hors agglomération, je distingue un piéton marchant sur le bord de la route. Dans cette situation :
++ Je ralentis
++ Je m'écarte autant que possible
++ Je passe en feux de croisement si je risque de l'éblouir
+- Je reste en feux de route sans changer de trajectoire
+I sc_nuit
+P Route de campagne de nuit, phares éclairant un piéton qui marche sur le bas-côté droit
+E Un piéton est difficile à voir la nuit. Je ralentis, je m'écarte et j'évite de l'éblouir.
+
+Q Piétons|2|Je tourne à droite au feu vert. Des piétons traversent la rue dans laquelle je m'engage. Dans cette situation :
++ Je les laisse traverser
+- Je passe car j'ai le feu vert
+I feu_vert
+P Carrefour urbain, voiture qui tourne à droite au vert, piétons qui traversent la rue d'arrivée
+E Le vert m'autorise à tourner, mais les piétons qui traversent la rue où je m'engage restent prioritaires.
+
+Q Piétons|2|Sur une route sans trottoir, les piétons marchent en principe :
++ Sur le bord gauche de la chaussée, face aux véhicules
+- Sur le bord droit, dans le sens des véhicules
+E Hors agglomération, sauf danger, les piétons marchent à gauche pour voir arriver les voitures.
+
+Q Piétons|1|Ce panneau signale :
++ Un passage pour piétons
+- Une zone piétonne interdite aux voitures
+I pieton
+E Le panneau A13b annonce un passage piéton. Je ralentis et je surveille les trottoirs.
+
+Q Enfants|2|Je longe une école à l'heure de la sortie des classes. Dans cette situation :
++ Je ralentis fortement
++ Je m'attends à des traversées imprévues
+- Je klaxonne pour prévenir les enfants
+I enfants
+P Rue devant une école primaire à la sortie des classes, enfants sur le trottoir et parents
+E Les enfants sont imprévisibles et difficiles à voir entre les voitures. Je ralentis et je reste prêt à freiner.
+
+Q Enfants|2|Un ballon traverse la rue devant ma voiture. Dans cette situation :
++ Je freine car un enfant risque de suivre le ballon
+- Je continue car ce n'est qu'un ballon
+- J'accélère pour éviter le ballon
+P Rue résidentielle, ballon qui roule sur la chaussée entre deux voitures garées
+E Un ballon annonce souvent un enfant qui court derrière. Je ralentis et je m'apprête à m'arrêter.
+
+Q Enfants|2|Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation :
++ Je ralentis fortement
++ Je surveille les enfants qui descendent
+- Je le dépasse rapidement
+P Route de campagne, car scolaire arrêté avec feux de détresse, enfants qui descendent
+E Les feux de détresse d'un car scolaire signalent la montée ou la descente d'enfants. Je ralentis et je reste très vigilant.
+
+Q Enfants|2|Le panneau triangulaire avec deux enfants signale :
++ Un endroit fréquenté par des enfants
+- Un passage piéton
+I enfants
+E Le panneau A13a annonce un lieu fréquenté par des enfants (école, parc…). Je ralentis.
+
+Q Enfants|1|Les enfants de moins de 12 ans à vélo doivent porter un casque :
++ Qu'ils soient conducteurs ou passagers
+- Seulement s'ils sont passagers
+- Seulement hors agglomération
+E Le casque est obligatoire pour les enfants de moins de 12 ans à vélo, conducteurs ou passagers.
+
+Q Cyclistes|2|Je veux ouvrir ma portière côté rue après m'être garé. Avant d'ouvrir :
++ Je regarde dans le rétroviseur
++ Je tourne la tête pour vérifier l'angle mort
+- J'ouvre vite pour ne pas gêner
+I sc_portiere
+P Vue depuis le siège conducteur d'une voiture garée, un cycliste arrive dans le rétroviseur gauche
+E Un cycliste peut arriver le long de la voiture. Je contrôle avant d'ouvrir, idéalement avec la main opposée pour me tourner.
+
+Q Cyclistes|2|Un cycliste roule devant moi et tend le bras gauche. Il veut :
++ Tourner à gauche
+- Me laisser passer
+- S'arrêter
+I sc_velo
+P Rue en ville, cycliste devant une voiture qui tend le bras gauche
+E Le bras tendu indique une intention de tourner du côté indiqué. Je ralentis et je lui laisse la place.
+
+Q Cyclistes|2|Je dépasse un groupe de cyclistes sur une route de campagne. Je dois :
++ Laisser au moins 1,50 m d'écart
++ M'assurer d'avoir assez de place pour me rabattre sans les gêner
+- Klaxonner longuement avant de les dépasser
+I sc_velo
+P Route de campagne, groupe de cyclistes en file, voiture qui s'apprête à les dépasser
+E Un groupe est long à dépasser. Je laisse l'écart réglementaire et je ne me rabats pas trop tôt.
+
+Q Cyclistes|2|Une bande cyclable longe la chaussée à ma droite. Je peux :
++ La franchir pour tourner à droite, après avoir vérifié qu'aucun cycliste n'arrive
+- M'y arrêter quelques instants
+- Y stationner si c'est rapide
+E Une bande cyclable est réservée aux vélos. Je la traverse pour tourner, en cédant le passage aux cyclistes.
+
+Q Cyclistes|2|Un cycliste roule au milieu de sa voie avant un rétrécissement. Il a le droit de le faire :
++ Oui, pour éviter d'être dépassé dangereusement
+- Non, il doit toujours rouler au bord de la chaussée
+E Un cycliste peut s'écarter du bord pour sa sécurité, notamment avant un rétrécissement ou un obstacle.
+
+Q Cyclistes|2|Le panneau rond bleu avec un vélo blanc signale :
++ Une piste ou bande cyclable obligatoire
+- Une piste interdite aux vélos
+I piste_cyclable
+E Ce panneau d'obligation réserve la piste aux cycles. Les voitures n'y ont pas accès.
+
+Q Motocyclistes|2|Dans une file de voitures arrêtées, une moto remonte entre les files. Dans cette situation :
++ Je reste dans ma voie sans me décaler brusquement
++ Je vérifie mes rétroviseurs avant de changer de voie
+- Je me décale pour lui bloquer le passage
+P Embouteillage sur une voie rapide, une moto circule entre deux files de voitures
+E Une moto peut surgir entre les files. Je contrôle mes rétroviseurs et je ne fais pas d'écart soudain.
+
+Q Motocyclistes|2|Un motard arrive en face alors que je veux tourner à gauche. Dans cette situation :
++ Je le laisse passer
++ Je me méfie car sa vitesse est difficile à évaluer
+- Je tourne car une moto peut freiner facilement
+P Carrefour, voiture qui attend pour tourner à gauche, une moto arrive en face phare allumé
+E La silhouette fine d'une moto rend sa vitesse difficile à estimer. Je lui cède le passage.
+
+Q Motocyclistes|2|Sur route mouillée, je suis une moto. Je garde une distance plus grande car :
++ Elle peut chuter sur un marquage glissant
++ Elle peut freiner fort pour éviter un obstacle
+- Elle va forcément plus vite que moi
+E Les marquages, plaques et feuilles mortes sont très glissants pour un deux-roues. Une distance plus grande me laisse le temps de réagir.
+
+Q Motocyclistes|1|Pour un motard, le port de gants certifiés est :
++ Obligatoire
+- Recommandé seulement
+- Obligatoire seulement sur autoroute
+E Les gants homologués sont obligatoires pour les conducteurs et passagers de deux-roues motorisés.
+
+Q Trottinettes|2|Une trottinette électrique circule sur la piste cyclable à ma droite. Avant de tourner à droite :
++ Je vérifie mon angle mort
++ Je la laisse passer si elle va tout droit
+- Je tourne car elle doit s'arrêter
+P Carrefour urbain, trottinette électrique sur une piste cyclable à droite d'une voiture qui veut tourner à droite
+E Une trottinette est rapide et discrète. Je contrôle l'angle mort et je lui cède le passage.
+
+Q Trottinettes|2|Une trottinette électrique est autorisée à rouler sur les trottoirs :
+- Oui, toujours
+- Oui, si elle roule au pas
++ Non, sauf si elle est conduite à la main
+E Les engins de déplacement personnel motorisés n'ont pas le droit de circuler sur le trottoir, sauf conduits à la main ou autorisation locale.
+
+Q Trottinettes|2|La vitesse maximale par construction d'une trottinette électrique est de :
++ 25 km/h
+- 45 km/h
+- 50 km/h
+E Les trottinettes électriques sont bridées à 25 km/h maximum.
+
+Q Personnes âgées|2|Une personne âgée traverse lentement devant moi alors que mon feu passe au vert. Dans cette situation :
++ J'attends qu'elle ait fini de traverser
++ Je ne la presse pas en klaxonnant
+- J'avance doucement pour lui faire comprendre de se dépêcher
+P Carrefour urbain, personne âgée avec une canne qui finit de traverser alors que le feu passe au vert
+E Une personne âgée peut être lente et mal évaluer la vitesse des voitures. Je la laisse finir sa traversée en toute sécurité.
+
+Q Personnes à mobilité réduite|2|Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation :
++ Je m'arrête pour le laisser passer
+- Je klaxonne pour lui signaler ma présence
+- Je passe rapidement avant qu'il ne s'engage
+P Passage piéton en ville, personne avec une canne blanche au bord du trottoir
+E La canne blanche indique une personne aveugle ou malvoyante. Klaxonner peut la désorienter : je m'arrête.
+
+Q Personnes à mobilité réduite|2|Stationner sur une place réservée aux personnes handicapées sans carte est :
++ Interdit et sanctionné
+- Toléré si l'arrêt dure moins de 5 minutes
+- Autorisé la nuit
+E Ce stationnement est très gênant et sanctionné par une amende, même pour quelques minutes.
+
+Q Véhicules prioritaires|2|Une ambulance arrive derrière moi avec sirène et gyrophare dans une rue étroite. Dans cette situation :
++ Je me range à droite dès que possible
++ Je peux m'arrêter si c'est nécessaire pour la laisser passer
+- J'accélère pour rester devant elle
+P Rue étroite en ville, ambulance avec gyrophares visible dans le rétroviseur
+E Je facilite le passage des véhicules d'intérêt général prioritaires en me rangeant, sans créer de danger.
+
+Q Véhicules prioritaires|2|Sur autoroute embouteillée, pour faciliter l'arrivée des secours, le bon réflexe est de :
++ Laisser un couloir entre la voie de gauche et les autres voies
+- Utiliser la bande d'arrêt d'urgence pour avancer
+- Rester collé au véhicule de devant
+I sc_autoroute
+E La Sécurité routière recommande de s'écarter pour former un couloir de secours. La bande d'arrêt d'urgence reste interdite à la circulation.
+
+Q Véhicules prioritaires|2|Un véhicule de pompiers arrive au carrefour avec sirène et gyrophare alors que j'ai le feu vert. Dans cette situation :
++ Je lui cède le passage
+- Je passe car j'ai le vert
+P Carrefour avec feu vert, camion de pompiers qui arrive par la droite avec gyrophares
+E Les véhicules d'intérêt général prioritaires en intervention passent avant tous les usagers, même avec un feu vert.
+
+Q Véhicules prioritaires|2|Un véhicule de dépannage avec un gyrophare orange est arrêté sur le bord de la route. Il signale :
++ Un danger ou une intervention, je ralentis
+- Qu'il est prioritaire et que je dois m'arrêter
+E Le feu orange tournant signale un véhicule lent ou en intervention. Il ne donne pas de priorité, mais impose la prudence.
+
+Q Véhicules prioritaires|2|Sur une route à plusieurs voies, une voiture de police arrêtée sur l'accotement allume ses feux spéciaux. Dans cette situation :
++ Je ralentis
++ Je change de voie si je peux le faire sans danger
+- Je garde ma voie et ma vitesse
+P Route à deux voies, voiture de police arrêtée sur l'accotement avec gyrophares allumés
+E Je dois m'écarter et ralentir à l'approche d'un véhicule d'intervention arrêté avec ses feux spéciaux.
+
+Q Transports en commun|2|Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation :
++ Je reste bien à droite
++ Je ne m'arrête pas sur les rails
+- Je roule sur les rails pour m'écarter du trottoir
+P Rue étroite en centre-ville avec voie de tramway au milieu, tram arrivant en face
+E Je ne stationne jamais sur les rails et je laisse le gabarit du tram libre.
+
+Q Transports en commun|2|Une voie de bus à contresens est matérialisée à ma gauche. Je dois :
++ M'attendre à croiser des bus de près
+- L'utiliser pour dépasser
+E Une voie de bus à contresens permet aux bus de remonter la rue. Elle m'est interdite.
+
+Q Véhicules agricoles|2|Je suis derrière un tracteur lent sur une route sinueuse. Dans cette situation :
++ Je reste derrière jusqu'à avoir une visibilité suffisante
++ Je garde mes distances car il peut tourner dans un champ
+- Je le dépasse dans le prochain virage
+P Route de campagne sinueuse, voiture derrière un tracteur avec remorque
+E Un engin agricole peut tourner sans prévenir et cacher la route. Je ne dépasse qu'avec une bonne visibilité.
+
+Q Véhicules agricoles|2|De la terre recouvre la chaussée à la sortie d'un champ. Dans cette situation :
++ Je ralentis car la route peut être glissante
+- Je garde ma vitesse
+P Route de campagne avec des traces de terre et de boue laissées par un tracteur
+E La boue rend la chaussée glissante, surtout par temps humide. Je ralentis et j'évite les freinages brusques.
+
+Q Véhicules de livraison|2|Une camionnette de livraison est arrêtée en double file. Je la dépasse :
++ En vérifiant qu'aucun piéton ne sort de derrière
++ En ralentissant
+- En accélérant pour passer vite
+P Rue en ville, camionnette arrêtée en double file avec le hayon ouvert, livreur qui sort un colis
+E Un livreur ou un piéton peut surgir de derrière la camionnette. Je ralentis et j'observe.
+
+Q Véhicules de livraison|2|Un poids lourd tourne à droite à un carrefour. Je suis à vélo à sa droite. Je risque :
++ D'être dans son angle mort
++ D'être coincé lors de sa manœuvre
+- Rien, le camion me voit forcément
+I sc_pl_angle
+E Les poids lourds ont de grands angles morts, notamment à droite. Il faut éviter de rester à côté de lui.
+
+Q Véhicules de livraison|1|L'autocollant « angles morts » au dos d'un camion rappelle :
++ Les zones où le conducteur ne peut pas voir les usagers
+- La vitesse maximale du camion
+I sc_pl_angle
+E Cet autocollant obligatoire signale les zones invisibles pour le conducteur d'un poids lourd ou d'un bus.
+
+Q Usagers vulnérables|2|Sont considérés comme usagers vulnérables :
++ Les piétons
++ Les cyclistes
++ Les motards
+- Les conducteurs de camion
+E Piétons, cyclistes et deux-roues motorisés sont peu protégés en cas de choc. Je redouble d'attention à leur égard.
+
+Q Usagers vulnérables|2|Un cavalier à cheval circule sur le bord de la route. Dans cette situation :
++ Je ralentis
++ Je le dépasse en laissant un large espace
+- Je klaxonne pour le prévenir
+P Route de campagne, cavalier sur un cheval au bord de la chaussée
+E Un cheval peut s'effrayer d'un bruit ou d'un passage trop rapide. Je passe lentement et largement, sans klaxonner.
+
+C 3
+Q Routes en agglomération|2|J'entre en agglomération. Le panneau d'entrée indique :
++ Que la vitesse est limitée à 50 km/h sauf indication contraire
++ Que je dois m'attendre à plus de piétons et de cyclistes
+- Que la priorité à droite ne s'applique plus
+I agglo
+E Le panneau d'entrée d'agglomération entraîne la limitation à 50 km/h. La priorité à droite reste la règle par défaut.
+
+Q Routes en agglomération|2|En agglomération, je peux utiliser le klaxon :
++ Seulement en cas de danger immédiat
+- Pour saluer quelqu'un
+- Pour presser un conducteur au feu vert
+E En agglomération, l'avertisseur sonore n'est permis qu'en cas de danger immédiat.
+
+Q Routes en agglomération|2|Une rue est équipée de coussins berlinois (plateaux ralentisseurs). Je dois :
++ Ralentir pour les franchir
+- Les éviter en roulant à cheval sur le trottoir
+E Ces ralentisseurs incitent à réduire la vitesse. Je les franchis lentement, sans monter sur le trottoir.
+
+Q Routes hors agglomération|2|Sur une route à double sens sans séparateur central, hors agglomération, la vitesse maximale par défaut est :
++ 80 km/h, sauf panneau qui fixe une autre limite
+- 110 km/h
+- 50 km/h
+I v80
+E Sur ces routes, la limite est de 80 km/h par défaut. Le gestionnaire de la route peut la fixer à 90 km/h, signalé par panneau.
+
+Q Routes hors agglomération|2|Je circule de nuit sur une route sans éclairage public. Je peux utiliser les feux de route :
++ Quand je ne risque d'éblouir personne
+- Tout le temps
+- Seulement en agglomération
+I sc_nuit
+E Les feux de route éclairent loin mais éblouissent. Je repasse en feux de croisement dès que je croise ou suis un véhicule.
+
+Q Autoroutes|2|À l'entrée d'une autoroute, je vois ce panneau. Il interdit :
++ Les piétons
++ Les cyclistes
+- Les motos
+I autoroute
+E L'autoroute est interdite notamment aux piétons, aux cyclistes et aux cyclomoteurs. Les motos y sont autorisées.
+
+Q Autoroutes|2|Sur autoroute, je ressens de la fatigue. Je dois :
++ M'arrêter sur une aire de repos
+- M'arrêter sur la bande d'arrêt d'urgence pour dormir
+- Ouvrir la fenêtre et continuer
+E La bande d'arrêt d'urgence est réservée aux urgences. Je prends la prochaine aire pour me reposer.
+
+Q Autoroutes|2|Pour quitter l'autoroute, je dois :
++ Me placer sur la voie de droite à temps
++ Mettre mon clignotant droit
++ Ralentir sur la voie de décélération
+- Ralentir fortement sur la voie de droite avant la sortie
+I sc_autoroute
+E Je ralentis sur la voie de décélération, pas sur l'autoroute, pour ne pas surprendre les véhicules qui me suivent.
+
+Q Autoroutes|2|Ce panneau signale :
++ La fin de l'autoroute
+- Une aire de repos
+I fin_autoroute
+E Le panneau C208 indique la fin de l'autoroute : les règles et limitations générales reprennent.
+
+Q Routes à chaussées séparées|2|Sur une route à deux chaussées séparées par un terre-plein central, hors agglomération, la vitesse maximale est de :
++ 110 km/h
+- 130 km/h
+- 90 km/h
+I v110
+E Sur les routes à chaussées séparées par un terre-plein central, la vitesse maximale est de 110 km/h par beau temps.
+
+Q Virages|2|À l'approche d'un virage serré, je dois :
++ Ralentir avant d'entrer dans le virage
+- Freiner fort au milieu du virage
+- Accélérer pour sortir plus vite
+I virage_d
+P Route de campagne avec un virage serré à droite, panneau de virage dangereux
+E Je ralentis avant le virage, en ligne droite. Freiner en courbe peut déséquilibrer la voiture.
+
+Q Virages|2|Dans un virage à gauche sans visibilité, je me place :
++ À droite de ma voie
+- À cheval sur la ligne médiane pour mieux voir
+I virage_g
+E Un véhicule peut arriver en face. Je reste bien à droite pour ne pas risquer un choc frontal.
+
+Q Virages|2|Ce panneau annonce :
++ Une succession de virages, le premier à droite
+- Un virage unique à droite
+I double_virage
+E Le panneau A1c annonce une succession d'au moins trois virages, le premier étant à droite.
+
+Q Virages|3|Dans un virage, la force qui pousse la voiture vers l'extérieur augmente quand :
++ La vitesse augmente
++ Le virage est plus serré
+- La voiture est plus légère
+E La force centrifuge croît avec la vitesse et la courbure du virage. C'est pourquoi on ralentit avant un virage serré.
+
+Q Pentes|2|Dans une longue descente de montagne, pour ne pas faire chauffer les freins :
++ J'utilise le frein moteur en rétrogradant
+- Je roule au point mort
+- Je freine sans relâcher
+I descente
+P Route de montagne en descente avec panneau descente dangereuse
+E Le frein moteur ralentit la voiture sans user les freins. Le point mort est dangereux et interdit en descente.
+
+Q Pentes|2|Ce panneau annonce :
++ Une descente dangereuse
+- Une montée raide
+I descente
+E Le panneau A16 annonce une descente dangereuse. Je réduis ma vitesse et j'utilise le frein moteur.
+
+Q Pentes|2|En montée, la distance de freinage :
++ Diminue
+- Augmente
+- Reste la même
+E En montée, la pente aide à ralentir. En descente, la distance de freinage augmente.
+
+Q Pluie|2|Il commence à pleuvoir après une longue période sèche. La chaussée devient :
++ Particulièrement glissante
+- Plus adhérente
+P Route départementale sous les premières gouttes de pluie, chaussée brillante
+E Les premières pluies mélangent l'eau à la poussière et aux huiles : la route devient très glissante.
+
+Q Pluie|2|Je roule sur une route inondée et je sens que le volant devient léger. C'est le signe :
++ D'un aquaplaning
+- D'une crevaison
+- D'un problème de direction assistée
+I sc_pluie
+E Avec l'aquaplaning, les pneus ne touchent plus la route. Je lève le pied sans freiner brusquement et je tiens le volant droit.
+
+Q Pluie|2|En cas d'aquaplaning, je dois :
++ Lever le pied de l'accélérateur
++ Tenir fermement le volant sans mouvement brusque
+- Freiner fort
+E Freiner ou braquer pendant l'aquaplaning peut faire partir la voiture. Je lève le pied et j'attends de retrouver l'adhérence.
+
+Q Pluie|2|Sous une forte pluie, de jour, j'allume :
++ Les feux de croisement
+- Les feux de brouillard arrière
+- Aucun feu
+I v_croisement
+E Les feux de croisement me rendent visible. Le feu de brouillard arrière est réservé au brouillard et à la neige.
+
+Q Neige|2|Ce panneau rond bleu avec une roue et des chaînes signifie :
++ Que les chaînes ou les pneus neige sont obligatoires
+- Que les chaînes sont interdites
+I chaines
+E Le panneau B26 impose les équipements spéciaux : chaînes sur deux roues motrices au moins, ou pneus hiver selon la réglementation.
+
+Q Neige|2|Sur route enneigée, je dois :
++ Rouler doucement et augmenter mes distances
++ Éviter les freinages et accélérations brusques
+- Rouler au point mort dans les descentes
+I sc_pluie
+P Route de montagne enneigée, voitures roulant lentement avec des traces dans la neige
+E Sur la neige, l'adhérence est très faible. La douceur et l'anticipation sont essentielles.
+
+Q Neige|2|Avant de partir, ma voiture est couverte de neige. Je dois :
++ Dégager le pare-brise, les vitres, les rétroviseurs et les feux
++ Enlever la neige du toit
+- Juste dégager un petit trou dans le pare-brise
+E Une voiture mal dégagée réduit ma visibilité et la neige du toit peut glisser sur le pare-brise ou gêner les autres.
+
+Q Neige|2|Un engin de déneigement circule devant moi. Dans cette situation :
++ Je reste derrière à bonne distance
+- Je le dépasse rapidement
+P Route enneigée, chasse-neige avec gyrophare orange qui dégage la chaussée
+E Dépasser un chasse-neige est dangereux : la route devant lui n'est pas dégagée et il projette de la neige.
+
+Q Brouillard|2|Par brouillard épais, je peux allumer le feu de brouillard arrière :
++ Oui, par brouillard ou chute de neige
+- Oui, aussi sous la pluie
+- Non, jamais
+I v_ab_brouillard
+E Le feu de brouillard arrière est autorisé par brouillard et chute de neige uniquement, car il éblouit par temps clair ou de pluie.
+
+Q Brouillard|2|Dans le brouillard, les feux de route :
++ Sont inefficaces car la lumière est renvoyée par le brouillard
+- Améliorent la visibilité
+I sc_brouillard
+E La lumière intense des feux de route se reflète sur les gouttelettes et éblouit. J'utilise les feux de croisement et de brouillard.
+
+Q Brouillard|2|Par brouillard, je dois :
++ Ralentir
++ Augmenter mes distances de sécurité
++ Me repérer avec les lignes de rive
+- Suivre de près les feux du véhicule de devant
+I sc_brouillard
+P Route nationale dans un brouillard épais, feux arrière d'une voiture visibles au loin
+E Coller le véhicule de devant supprime la marge de sécurité. Je garde de la distance et je ralentis.
+
+Q Travaux|2|Dans une zone de travaux, je dois :
++ Respecter la signalisation temporaire
++ Faire attention aux ouvriers
+- Garder la vitesse habituelle de la route
+I travaux
+P Route avec zone de travaux, cônes orange, panneaux jaunes et ouvriers en gilet
+E Dans les zones de travaux, la signalisation jaune prime et des ouvriers sont proches de la circulation.
+
+Q Travaux|2|Un ouvrier fait tourner un panneau « K10 » face rouge vers moi. Je dois :
++ M'arrêter
+- Passer prudemment
+E Le piquet K10 face rouge impose l'arrêt. Face verte, je peux passer.
+
+Q Visibilité|2|Je suis ébloui par les phares d'un véhicule qui arrive en face la nuit. Je dois :
++ Ralentir
++ Regarder vers le bord droit de la route
+- Allumer mes feux de route pour lui répondre
+I sc_nuit
+E Pour limiter l'éblouissement, je fixe le bord droit de la chaussée et je ralentis. Répondre avec les feux de route est dangereux.
+
+Q Visibilité|2|Le soleil bas m'éblouit en fin de journée. Je dois :
++ Baisser le pare-soleil
++ Ralentir
+- Accélérer pour sortir vite de la zone
+P Route en fin de journée avec le soleil bas face au conducteur, pare-brise éclairé
+E Ébloui, je vois moins bien les autres usagers. Je ralentis et j'utilise le pare-soleil ou des lunettes adaptées.
+
+Q Visibilité|2|Mon pare-brise est sale et rayé. La nuit, cela peut :
++ Augmenter l'éblouissement
+- Améliorer la vision
+E Les saletés et rayures diffusent la lumière des phares. Je nettoie le pare-brise et je change les balais usés.
+
+Q Chaussées glissantes|2|En automne, des feuilles mortes recouvrent la route. Je dois :
++ Ralentir car elles rendent la chaussée glissante
+- Garder ma vitesse
+P Route forestière en automne recouverte de feuilles mortes mouillées
+E Les feuilles mouillées sont aussi glissantes que du verglas par endroits. Je ralentis et j'anticipe mes freinages.
+
+Q Chaussées glissantes|2|Le verglas se forme en priorité :
++ Sur les ponts
++ Dans les zones à l'ombre
+- En plein soleil
+E Les ponts refroidissent plus vite et les zones d'ombre restent froides : le verglas y apparaît en premier.
+
+Q Chaussées glissantes|2|Sur une chaussée glissante, la distance de freinage :
++ Augmente fortement
+- Diminue
+- Ne change pas
+I glissant
+E Sur route mouillée, la distance de freinage est environ doublée. Sur verglas, elle peut être bien plus longue encore.
+
+Q Zones dangereuses|2|Les feux rouges clignotants d'un passage à niveau s'allument. Dans cette situation :
++ Je m'arrête
+- Je passe si les barrières ne sont pas encore baissées
+I feu_pn
+P Passage à niveau avec feux rouges clignotants et barrières qui commencent à descendre
+E Les feux rouges clignotants imposent l'arrêt, même si les barrières sont encore levées.
+
+Q Zones dangereuses|2|Avant de franchir un passage à niveau, je m'assure :
++ Que je pourrai le dégager entièrement
+- Que le train est encore loin
+E Je ne m'engage jamais si je risque de m'arrêter sur les voies, par exemple à cause d'un bouchon.
+
+Q Zones dangereuses|2|Ma voiture tombe en panne sur un passage à niveau. Je dois :
++ Faire descendre immédiatement les passagers
++ Prévenir les secours ou utiliser le téléphone d'urgence du passage à niveau
+- Rester dans la voiture en essayant de redémarrer longtemps
+E La priorité est la vie des occupants : on évacue et on s'éloigne, puis on alerte.
+
+Q Zones dangereuses|2|Dans un tunnel, je dois :
++ Allumer mes feux de croisement
++ Respecter les distances de sécurité
+- Faire demi-tour si la circulation ralentit
+E Dans un tunnel, j'allume les feux de croisement, je garde mes distances et je ne fais jamais demi-tour.
+
+Q Zones dangereuses|2|Un incendie se déclare dans un tunnel devant moi. Je dois :
++ Arrêter le véhicule et couper le moteur
++ Rejoindre à pied l'issue de secours la plus proche
+- Faire demi-tour en voiture
+E En cas d'incendie, je laisse la voiture, clé sur le contact, et je rejoins à pied l'abri ou la sortie de secours indiquée.
+
+Q Zones dangereuses|2|Ce panneau annonce :
++ Un risque de vent latéral
+- Un aérodrome
+I vent
+E Le panneau A24 signale des rafales de vent. Je tiens fermement le volant, surtout en sortie de tunnel ou sur un pont.
+
+Q Zones dangereuses|2|Ce panneau annonce :
++ Un passage d'animaux sauvages
+- Un passage d'animaux domestiques
+I animaux_sauv
+E Le panneau A15b avertit d'un risque de traversée d'animaux sauvages, surtout à l'aube et au crépuscule.
+
+Q Zones dangereuses|2|Un chevreuil traverse devant moi la nuit. Dans cette situation :
++ Je freine en ligne droite
++ Je m'attends à ce que d'autres animaux le suivent
+- Je donne un grand coup de volant pour l'éviter
+I animaux_sauv
+P Route forestière de nuit, chevreuil qui traverse dans les phares
+E Un écart brusque peut envoyer la voiture dans un arbre. Je freine fort en ligne droite. Les animaux sauvages se déplacent souvent en groupe.

@@ -66,7 +66,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 ### Logique d'apprentissage (déjà en place)
 
 - **Séries numérotées**, comme dans les applis d'auto-école. Le contenu de chaque série est fixe (tirage pseudo-aléatoire à graine) et les séries font tourner toute la banque :
-  - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel) ;
+  - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel). Par thème : 3 questions « type examen » (`examLike` : difficulté 3, plusieurs réponses ou « situation ») + 1 question de difficulté ≥ 2. Même logique pour l'examen aléatoire ;
   - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
   - 60 séries de 10 questions par thème (correction immédiate). Passées de 20 à 10 le 06/12/2026 : les anciens scores de thème sont effacés au chargement (`dropOldTheme`).
   Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
@@ -121,7 +121,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
 - [x] Table `question_reports` (migration 0002, exécutée le 06/12/2026) + bouton « Signaler » (questions et corrections). Insertion seule pour anon/authenticated, aucune lecture depuis l'appli : les signalements se lisent dans Supabase › Table Editor. File d'attente locale `S.pendingReports` si hors connexion.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
-- [ ] Atteindre 1 500 questions, en priorité des situations illustrées par photo (« Dans cette situation, je dois… »), avec au moins 30 % de questions à plusieurs réponses.
+- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 481 questions (fichiers `data/cz1…cz7`), 20 % à plusieurs réponses. Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
 - [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
 - [x] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
 

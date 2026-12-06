@@ -193,10 +193,17 @@ function record(q, sel, ms) {
 }
 
 /* ===== Sélection des questions ===== */
+/* Examens blancs : questions « type examen » en priorité (situations, plusieurs réponses, difficulté 3),
+   comme à l'ETG. Par thème : 3 questions type examen + 1 question de difficulté au moins moyenne. */
+const examLike = q => q.diff === 3 || q.c.length > 1 || /situation/i.test(q.q);
+const EXAM_HARD = 3;
+function examPools(cat) {
+  const all = Q.filter(q => q.cat === cat && q.diff >= 2);
+  return [all.filter(examLike), all.filter(q => !examLike(q))];
+}
 function pickExam() {
-  const per = Math.floor(EXAM.n / CATS.length);
-  const out = [];
-  CATS.forEach(c => out.push(...randPick(Q.filter(q => q.cat === c.id), per)));
+  const per = Math.floor(EXAM.n / CATS.length), out = [];
+  CATS.forEach(c => { const [hard, rest] = examPools(c.id); const h = randPick(hard, EXAM_HARD); out.push(...h, ...randPick(rest.length ? rest : hard.filter(q => !h.includes(q)), per - h.length)); });
   if (out.length < EXAM.n) out.push(...randPick(Q.filter(q => !out.includes(q)), EXAM.n - out.length));
   return shuffle(out);
 }
@@ -212,6 +219,14 @@ const slice = (perm, start, n) => Array.from({ length: Math.min(n, perm.length) 
 function seriesQs(kind, n, cat) {
   if (kind === 'theme') { const perm = seeded(Q.filter(q => q.cat === cat), hash('theme' + cat)); return slice(perm, (n - 1) * SERIES.themeSize, SERIES.themeSize); }
   const per = Math.floor(EXAM.n / CATS.length), out = [];
+  if (kind === 'exam') {
+    CATS.forEach(c => {
+      const [hard, rest] = examPools(c.id), nh = Math.min(EXAM_HARD, hard.length);
+      out.push(...slice(seeded(hard, hash('examH' + c.id)), (n - 1) * nh, nh));
+      out.push(...slice(seeded(rest.length ? rest : hard, hash('examR' + c.id)), (n - 1) * (per - nh), per - nh));
+    });
+    return seeded(out, hash(kind + '#' + n));
+  }
   CATS.forEach(c => out.push(...slice(seeded(Q.filter(q => q.cat === c.id), hash(kind + c.id)), (n - 1) * per, per)));
   return seeded(out, hash(kind + '#' + n));
 }
@@ -538,7 +553,7 @@ function examSetup(arg) {
     <div class="examfacts"><div><b>${EXAM.n}</b><span>questions</span></div><div><b>${EXAM.minutes}</b><span>minutes</span></div><div><b>${EXAM.pass}/${EXAM.n}</b><span>pour réussir</span></div></div>
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
     <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
-    <p class="muted small" style="margin:12px 0 0">L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
+    <p class="muted small" style="margin:12px 0 0">Comme à l’examen, la plupart des questions sont des situations ou des questions à plusieurs réponses. L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
   <div class="grid g3 kpis" style="margin-top:12px">
     <div class="card kpi"><span>Réussis</span><b>${num(ex.filter(e => e.passed).length)}<small> / ${ex.length}</small></b></div>

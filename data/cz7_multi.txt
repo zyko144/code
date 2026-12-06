@@ -1,0 +1,308 @@
+C 1
+Q Documents obligatoires|2|Pour conduire une voiture, il faut :
++ Un permis valide pour la catégorie du véhicule
++ Un véhicule assuré
++ Un véhicule immatriculé
+- Un carnet d'entretien à jour dans la boîte à gants
+E Permis, assurance et immatriculation sont obligatoires. Le carnet d'entretien n'est pas exigé lors d'un contrôle.
+
+Q Infractions|2|Sont des délits :
++ La conduite sans permis
++ La conduite sans assurance
++ Le refus d'obtempérer
+- Le stationnement gênant
+E Ces infractions graves relèvent du tribunal correctionnel. Le stationnement gênant est une simple contravention.
+
+Q Sanctions|2|En cas de délit routier, le tribunal peut prononcer :
++ Une peine de prison
++ Une amende
++ Une suspension ou une annulation du permis
+- Une augmentation de points
+E Les délits routiers exposent à des peines lourdes, cumulables.
+
+Q Jeune conducteur|2|Pendant la période probatoire :
++ Le permis dispose d'un capital réduit au départ
++ Les vitesses maximales sont abaissées
++ Le taux d'alcool autorisé est plus bas
+- Il est interdit de conduire la nuit
+E Le jeune conducteur commence avec 6 points, roule moins vite et ne doit pas dépasser 0,2 g/L. La conduite de nuit est autorisée.
+
+Q Contrôle technique|2|Le contrôle technique vérifie notamment :
++ Le freinage
++ L'éclairage
++ La direction
+- La propreté intérieure du véhicule
+E Le contrôle technique porte sur les organes de sécurité et la pollution, pas sur l'aspect intérieur.
+
+C 2
+Q Alcool au volant|2|Sous l'effet de l'alcool, un conducteur :
++ Évalue mal les distances
++ Réagit plus lentement
++ Prend plus de risques
+- Voit mieux la nuit
+E L'alcool perturbe la perception, les réflexes et le jugement.
+
+Q Médicaments|2|Certains médicaments peuvent provoquer :
++ De la somnolence
++ Des troubles de la vision
++ Une baisse de la vigilance
+- Une amélioration des réflexes
+E Je lis la notice et je regarde le pictogramme avant de conduire.
+
+Q Fatigue|2|Pour limiter la fatigue sur un long trajet :
++ Je dors suffisamment avant de partir
++ Je fais des pauses régulières
++ Je mange léger
+- Je bois de l'alcool pour me détendre
+E Un bon sommeil, des pauses et un repas léger aident à rester vigilant.
+
+Q Comportements dangereux|2|Sont des comportements dangereux :
++ Suivre de trop près
++ Zigzaguer entre les voies
++ Rouler trop vite pour les conditions
+- Garder une distance de sécurité
+E Ces comportements réduisent la marge de sécurité de tous.
+
+Q Champ visuel|2|Pour élargir ma vision de l'environnement, je dois :
++ Regarder loin devant
++ Balayer du regard les côtés
++ Contrôler régulièrement mes rétroviseurs
+- Fixer un seul point devant moi
+E Un regard mobile permet de détecter les dangers plus tôt.
+
+C 3
+Q Routes en agglomération|2|En agglomération, je dois m'attendre :
++ À des piétons qui traversent
++ À des cyclistes qui changent de direction
++ À des véhicules qui sortent de stationnement
+- À une circulation toujours fluide
+E La ville concentre de nombreux usagers aux comportements variés.
+
+Q Autoroutes|2|Sur autoroute, l'arrêt est autorisé :
++ Sur une aire de repos
++ Sur la bande d'arrêt d'urgence en cas de nécessité absolue
+- Sur la voie de droite pour regarder une carte
+E Hors aires et urgences, l'arrêt sur autoroute est interdit.
+
+Q Conditions météorologiques|2|Par fort vent latéral, je dois :
++ Tenir fermement le volant
++ Ralentir
++ Être prudent en dépassant un camion
+- Rouler au milieu de la route
+E Les rafales peuvent déporter la voiture, surtout en sortant de l'abri d'un camion ou d'un tunnel.
+
+Q Chaussées glissantes|2|La chaussée peut être glissante :
++ Sur les marquages au sol par temps de pluie
++ Sur les plaques d'égout
++ Sur les gravillons
+- Sur un revêtement sec et propre
+E Les marquages, plaques métalliques et gravillons réduisent l'adhérence.
+
+Q Travaux|2|Dans une zone de travaux, je peux rencontrer :
++ Une vitesse limitée temporairement
++ Une chaussée rétrécie
++ Des alternats de circulation
+- Une vitesse augmentée
+E La signalisation temporaire adapte la circulation à la présence du chantier.
+
+C 4
+Q Piétons|2|Les piétons sont particulièrement difficiles à voir :
++ La nuit avec des vêtements sombres
++ Quand ils sortent entre deux voitures garées
++ Par temps de pluie
+- En plein jour sur un trottoir dégagé
+E Dans ces situations, je ralentis et j'observe attentivement les bords de la route.
+
+Q Cyclistes|2|Un cycliste peut faire un écart :
++ Pour éviter un nid-de-poule
++ À cause d'une rafale de vent
++ Pour éviter une portière qui s'ouvre
+- Jamais, il roule toujours droit
+E Je laisse toujours un espace suffisant pour lui permettre ces écarts.
+
+Q Motocyclistes|2|Les motards sont vulnérables car :
++ Ils sont peu protégés en cas de choc
++ Ils sont moins visibles que les voitures
+- Ils roulent toujours trop vite
+E Leur gabarit les rend difficiles à voir et ils n'ont pas de carrosserie pour les protéger.
+
+Q Véhicules de livraison|2|Un camion qui tourne à droite peut :
++ Se déporter d'abord à gauche
++ Empiéter sur la voie voisine
++ Ne pas voir un vélo à sa droite
+- Tourner sans aucun espace supplémentaire
+E Un poids lourd a besoin de beaucoup d'espace pour tourner et a de grands angles morts.
+
+Q Transports en commun|2|Près d'un arrêt de bus, je dois faire attention :
++ Aux piétons qui traversent
++ Au bus qui repart
+- À rien de particulier
+E Les abords des arrêts de bus sont des zones de traversées fréquentes.
+
+C 5
+Q Signalisation|2|Les panneaux de prescription regroupent :
++ Les interdictions
++ Les obligations
++ Les fins de prescription
+- Les indications touristiques
+E Les panneaux de prescription imposent ou interdisent un comportement, ou y mettent fin.
+
+Q Intersections|2|À l'approche d'une intersection, je dois :
++ Ralentir
++ Identifier le régime de priorité
++ Observer les autres usagers
+- Accélérer pour passer avant les autres
+E Ces réflexes me permettent de décider en sécurité.
+
+Q Dépassements|2|Avant de dépasser, je vérifie :
++ Ma vitesse par rapport au véhicule à dépasser
++ La visibilité vers l'avant
++ Les véhicules qui arrivent derrière
+- La couleur du véhicule à dépasser
+E Un dépassement bien préparé est rapide et sûr.
+
+Q Distances de sécurité|2|Une distance de sécurité suffisante permet :
++ De réagir à un freinage brusque
++ De mieux voir loin devant
++ De réduire le stress
+- De consommer davantage
+E Garder ses distances améliore la sécurité et le confort de conduite.
+
+Q Circulation sur autoroute|2|Sur autoroute, je dois :
++ Circuler sur la voie de droite
++ Utiliser les voies de gauche pour dépasser
++ Signaler mes changements de voie
+- Rouler sur la bande d'arrêt d'urgence en cas de bouchon
+E La voie de droite est la règle. La bande d'arrêt d'urgence est réservée aux urgences.
+
+Q Marquages au sol|2|Une ligne continue blanche :
++ Ne doit pas être franchie ni chevauchée
++ Peut être franchie pour contourner un obstacle immobile si la voie opposée est libre
+- Peut être franchie pour dépasser une voiture lente
+E La ligne continue interdit le franchissement, sauf exceptions comme le contournement d'un obstacle.
+
+C 6
+Q Stationnement|2|Avant de me garer, je vérifie :
++ La signalisation de stationnement
++ Que je ne gêne pas une entrée ou un passage
++ Que je laisse un passage suffisant aux piétons
+- Seulement que la place est assez grande
+E Un stationnement mal placé peut gêner ou mettre en danger les autres usagers.
+
+Q Stationnement interdit|2|Le stationnement est très gênant :
++ Sur un trottoir
++ Sur une piste cyclable
++ Sur une place réservée aux personnes handicapées sans carte
+- Sur une place de stationnement payant réglée
+E Ces stationnements entraînent une amende plus élevée et la mise en fourrière possible.
+
+Q Précautions avant de quitter son véhicule|2|Avant de quitter mon véhicule, je :
++ Serre le frein de stationnement
++ Coupe le moteur
++ Ferme les fenêtres
+- Laisse la clé dans le contact pour la retrouver
+E Ces précautions évitent le vol et les déplacements involontaires du véhicule.
+
+Q Protection des passagers|2|Pour transporter un animal en voiture, je :
++ L'attache ou l'installe dans une caisse de transport
+- Le laisse libre sur mes genoux
+E Un animal libre peut gêner la conduite et devenir un projectile en cas de choc.
+
+C 7
+Q Pneumatiques|2|Je vérifie l'état de mes pneus en contrôlant :
++ La profondeur des rainures
++ L'absence de coupures ou de hernies
++ L'usure régulière de la bande de roulement
+- La couleur de la jante
+E Ces contrôles permettent de détecter un pneu dangereux avant qu'il ne cède.
+
+Q Éclairage|2|Je dois vérifier régulièrement :
++ Les feux de croisement
++ Les feux stop
++ Les clignotants
+- La lampe du coffre
+E Un éclairage défaillant réduit ma visibilité et celle que les autres ont de moi.
+
+Q Entretien|2|Un entretien régulier du véhicule permet :
++ D'améliorer la sécurité
++ De limiter la pollution
++ De réduire le risque de panne
+- D'augmenter la consommation
+E Un véhicule bien entretenu est plus sûr, plus économe et pollue moins.
+
+Q Voyants du tableau de bord|2|Les voyants verts du tableau de bord indiquent :
++ Qu'une fonction est en marche, comme les feux de croisement
+- Une panne grave
+E Les voyants verts sont informatifs : ils confirment le fonctionnement d'un équipement.
+
+C 8
+Q Ceinture de sécurité|2|La ceinture de sécurité :
++ Diminue la gravité des blessures
++ Évite d'être éjecté du véhicule
+- Est inutile pour les trajets courts
+E La majorité des accidents ont lieu près du domicile : la ceinture est utile sur tous les trajets.
+
+Q Équipements de protection|2|À vélo, sont conseillés ou obligatoires selon les cas :
++ Le casque
++ Le gilet de haute visibilité hors agglomération la nuit
++ Un éclairage avant et arrière la nuit
+- Des écouteurs pour écouter de la musique
+E Le gilet est obligatoire hors agglomération la nuit ou par mauvaise visibilité. Les écouteurs sont interdits.
+
+Q Aides à la conduite|2|Les aides au stationnement (radars, caméra de recul) :
++ Aident à manœuvrer
+- Dispensent de regarder autour du véhicule
+E Un enfant ou un obstacle bas peut échapper aux capteurs. Je regarde toujours autour de moi.
+
+Q Airbags|2|Les airbags latéraux protègent :
++ En cas de choc sur le côté
+- Uniquement en cas de choc frontal
+E Les airbags latéraux et rideaux protègent le thorax et la tête lors d'un choc latéral.
+
+C 9
+Q Écoconduite|2|Pour réduire la consommation, je peux :
++ Retirer un porte-vélos ou un coffre de toit inutile
++ Limiter l'usage de la climatisation
++ Couper le moteur lors d'un arrêt prolongé
+- Rouler en sous-régime en permanence avec à-coups
+E Ces gestes simples réduisent la consommation de carburant.
+
+Q Véhicules électriques|2|Une voiture électrique :
++ N'émet pas de gaz d'échappement en roulant
++ Produit des particules liées à l'usure des freins et des pneus
+- N'a aucun impact sur l'environnement
+E L'électrique supprime les gaz d'échappement, mais la fabrication et l'usure des pneus et freins ont un impact.
+
+Q Pollution|2|Pour limiter la pollution, je peux :
++ Faire entretenir mon véhicule
++ Privilégier le covoiturage
++ Adopter une conduite souple
+- Laisser le moteur tourner à l'arrêt
+E Entretien, partage des trajets et conduite souple limitent les émissions.
+
+C 10
+Q Protéger|2|Après un accident sur autoroute, je dois :
++ Mettre mon gilet
++ Faire sortir tout le monde côté droit
++ Me mettre en sécurité derrière la glissière
+- Traverser les voies pour aller chercher de l'aide
+E Sur autoroute, le danger de sur-accident est majeur. Je reste derrière la glissière et j'alerte.
+
+Q Alerter|2|Je peux alerter les secours avec :
++ Le 112
++ Le 15, le 17 ou le 18
++ Une borne d'appel d'urgence
+- Le numéro de mon assurance
+E Les numéros d'urgence et les bornes joignent directement les secours.
+
+Q Secourir|2|Une victime brûlée par un liquide chaud. Je :
++ Refroidis la brûlure avec de l'eau
++ Alerte les secours si la brûlure est étendue
+- Applique du beurre
+E L'eau tempérée limite l'aggravation de la brûlure. Les corps gras sont à proscrire.
+
+Q Victime inconsciente|2|La position latérale de sécurité permet :
++ De libérer les voies respiratoires
++ D'éviter l'étouffement en cas de vomissement
+- De soigner une fracture
+E La PLS maintient les voies aériennes ouvertes chez une victime inconsciente qui respire.

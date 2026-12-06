@@ -1,0 +1,604 @@
+C 5
+Q Priorité à droite|2|J'arrive à un carrefour sans aucune signalisation. Une voiture arrive à ma droite et un cycliste à ma gauche. Dans cette situation :
++ Je laisse passer la voiture qui vient de droite
++ Je peux passer avant le cycliste qui vient de gauche
+- Je laisse passer le cycliste en premier car il est plus vulnérable
+- Je passe avant tout le monde car je suis déjà engagé
+I sc_carrefour
+P Carrefour urbain sans panneau ni feu, une voiture arrive par la rue de droite, un cycliste arrive par la gauche, vue conducteur
+E Sans signalisation, je cède le passage à droite. Le cycliste venant de gauche doit me laisser passer, mais je reste attentif à son comportement.
+
+Q Priorité à droite|2|Dans un carrefour à priorité à droite, le véhicule de droite me fait un appel de phares. Dans cette situation :
++ Je reste prudent car un appel de phares n'est pas une autorisation officielle
++ Je m'assure qu'il ne s'engage pas avant de passer
+- Je passe sans regarder car il me cède forcément le passage
+P Carrefour sans signalisation en ville, une voiture arrêtée à droite fait un appel de phares
+E Un appel de phares sert à avertir de sa présence. Il ne transfère pas la priorité : je vérifie son intention avant de m'engager.
+
+Q Priorité à droite|1|Un panneau triangulaire avec une croix noire annonce le carrefour. Cela signifie :
++ Que la priorité à droite s'applique à ce carrefour
+- Que je suis prioritaire
+- Que je dois marquer l'arrêt
+I prio_inter
+E Le panneau AB1 annonce une intersection où s'applique la priorité à droite.
+
+Q Priorité à droite|2|Je sors d'un parking de supermarché pour rejoindre la route. Une voiture arrive sur ma gauche. Dans cette situation :
++ Je lui cède le passage
+- Elle doit me laisser passer car je viens de sa droite
+E En sortant d'un parking, d'une propriété ou d'un chemin de terre, je dois céder le passage à tous les usagers de la route que j'emprunte.
+
+Q Priorité à droite|2|Je roule sur une route avec le panneau losange jaune. Une voiture arrive à droite à une intersection. Dans cette situation :
++ Je suis prioritaire
++ Je reste attentif au cas où elle ne s'arrêterait pas
+- Je dois lui céder le passage car elle vient de droite
+I prio_route
+E Le losange jaune indique une route à caractère prioritaire : les usagers des routes qui la croisent doivent me céder le passage.
+
+Q Priorités|2|Le panneau losange jaune barré de noir apparaît sur ma route. Cela signifie :
++ La fin de mon caractère prioritaire
++ Que la priorité à droite peut de nouveau s'appliquer aux prochaines intersections
+- Que je dois m'arrêter au prochain carrefour
+I fin_prio
+E Ce panneau annonce la fin de la route à caractère prioritaire. Je reprends les règles générales, dont la priorité à droite.
+
+Q Priorités|2|Un panneau triangulaire avec une flèche noire épaisse verticale m'indique que je suis prioritaire au prochain carrefour. Après ce carrefour :
++ Je ne suis plus prioritaire sauf nouvelle indication
+- Je reste prioritaire jusqu'à la sortie de la ville
+E Ce panneau (AB2) donne la priorité uniquement à l'intersection qui suit.
+
+Q Cédez-le-passage|2|J'arrive à un panneau cédez-le-passage. La visibilité est bonne et la route est libre. Dans cette situation :
++ Je peux m'engager sans m'arrêter
++ Je ralentis pour bien vérifier à gauche et à droite
+- Je dois marquer un arrêt complet
+I cedez
+P Intersection de campagne avec panneau cédez-le-passage, route principale vide, bonne visibilité
+E Le cédez-le-passage n'impose pas l'arrêt si la voie est libre. Je ralentis pour observer, puis je m'engage.
+
+Q Cédez-le-passage|2|À un cédez-le-passage, un camion stationné cache la vue à gauche. Dans cette situation :
++ J'avance doucement jusqu'à voir la route
++ Je peux m'arrêter si nécessaire avant de m'engager
+- Je m'engage rapidement pour limiter le temps passé sur la voie
+P Intersection avec cédez-le-passage, un camion de livraison garé masque la vue à gauche
+E Sans visibilité, je progresse lentement pour voir avant de m'engager. Le cédez-le-passage permet l'arrêt quand la situation l'exige.
+
+Q Stop|2|Au stop, je marque l'arrêt mais une haie me cache la route de droite. Dans cette situation :
++ J'avance lentement après l'arrêt pour améliorer ma vue
++ Je laisse passer tous les véhicules de la route principale
+- Je m'engage aussitôt puisque j'ai respecté l'arrêt
+I stop
+P Panneau STOP à la sortie d'un village, haie haute qui masque la route principale à droite
+E Après l'arrêt obligatoire à la ligne, je peux avancer prudemment pour voir. Je cède le passage à tous les usagers.
+
+Q Stop|1|À un stop, je dois m'arrêter :
++ À la limite de la chaussée abordée, au niveau de la ligne blanche
+- Seulement si un véhicule arrive
+- Après avoir dépassé la ligne pour mieux voir
+I stop
+E L'arrêt est obligatoire à la ligne d'effet du stop, même si aucun véhicule n'arrive.
+
+Q Stop|2|Ne pas marquer l'arrêt à un stop peut entraîner :
++ Un retrait de 4 points
++ Une amende
+- Un simple avertissement sans sanction
+E Le non-respect de l'arrêt au stop est une contravention de 4e classe avec retrait de 4 points.
+
+Q Feux tricolores|1|Le feu est rouge. Je m'arrête :
++ Avant la ligne d'effet du feu
+- Juste sous le feu
+- Où je veux si personne ne traverse
+I feu_rouge
+E Au feu rouge, je m'arrête avant la ligne blanche qui précède le feu.
+
+Q Feux tricolores|2|Griller un feu rouge peut entraîner :
++ Un retrait de 4 points
++ Une suspension du permis
+- Seulement 1 point en moins
+E Franchir un feu rouge est puni d'une amende, d'un retrait de 4 points et peut entraîner une suspension du permis.
+
+Q Feux tricolores|2|Le feu est vert mais le carrefour est encombré par des voitures arrêtées. Dans cette situation :
++ J'attends avant la ligne que le carrefour se libère
++ Je ne m'engage pas pour ne pas bloquer les autres voies
+- Je m'avance au milieu du carrefour pour ne pas perdre ma place
+I feu_vert
+P Feu vert en ville, carrefour bouché par une file de voitures arrêtées au milieu
+E Je ne m'engage dans un carrefour que si je peux le dégager. Sinon je bloquerais les usagers qui ont le vert ensuite.
+
+Q Feux tricolores|2|Un feu orange clignote à une intersection. Cela signifie :
++ Que je dois redoubler de prudence
++ Que je dois appliquer la signalisation présente ou, à défaut, les règles de priorité
+- Que je suis prioritaire
+- Que je dois m'arrêter obligatoirement
+I feu_clignotant
+E Le feu orange clignotant autorise le passage avec prudence. Les panneaux, ou à défaut la priorité à droite, s'appliquent.
+
+Q Feux tricolores|2|Un panneau « tourne-à-droite cycliste » est installé sous le feu rouge. Il autorise :
++ Les cyclistes à franchir le feu rouge pour tourner à droite en cédant le passage
+- Les voitures à tourner à droite au rouge
+- Tous les usagers à passer
+E Ce panonceau ne concerne que les cyclistes, qui doivent céder le passage aux piétons et aux véhicules.
+
+Q Intersections|2|Je veux tourner à gauche dans un carrefour. Une voiture arrive en face et va tout droit. Dans cette situation :
++ Je la laisse passer avant de tourner
++ J'attends au centre du carrefour en restant visible
+- Je tourne avant elle pour libérer le carrefour
+I sc_tourne_gauche
+P Carrefour avec feux verts, voiture attendant pour tourner à gauche, véhicule venant en face tout droit
+E Pour tourner à gauche, je cède le passage aux véhicules qui arrivent en face et vont tout droit ou tournent à droite.
+
+Q Intersections|2|Avant de tourner à droite en ville, je dois :
++ Regarder dans mon rétroviseur et vérifier l'angle mort à droite
++ Laisser passer les piétons qui traversent la rue où je m'engage
+- Me déporter à gauche pour mieux tourner
+E Un cycliste peut se trouver à ma droite. Je contrôle l'angle mort et je cède le passage aux piétons qui traversent.
+
+Q Intersections|2|Je tourne à gauche sur une chaussée à double sens. Je me place :
++ Le plus à gauche possible de ma moitié de chaussée
+- Sur la voie de gauche, en sens inverse
+- Le plus à droite possible
+E Pour tourner à gauche, je me rapproche de l'axe médian, sans le franchir, pour laisser passer les véhicules à ma droite.
+
+Q Intersections|3|Un agent de circulation lève le bras verticalement. Cela signifie :
++ Que tous les usagers doivent s'arrêter, sauf ceux déjà engagés dans l'intersection
+- Que je peux passer
+- Que seuls les piétons doivent s'arrêter
+I sc_agent_arret
+E Le bras levé verticalement signifie « attention, arrêt » pour tous, sauf pour ceux qui ne peuvent plus s'arrêter sans danger.
+
+Q Intersections|2|Les indications d'un agent de circulation et celles d'un feu se contredisent. Je respecte :
++ Les indications de l'agent
+- Le feu
+- Celle qui m'arrange
+E Les gestes des agents priment sur les feux, les panneaux et les règles de priorité.
+
+Q Intersections|2|J'arrive à un rond-point avec un panneau cédez-le-passage à l'entrée. Dans cette situation :
++ Je cède le passage aux véhicules déjà sur l'anneau
++ Je m'engage quand la voie est libre à gauche
+- Les véhicules sur l'anneau doivent me laisser entrer
+I sc_rondpoint
+P Entrée de giratoire avec panneau cédez-le-passage, une voiture circule déjà sur l'anneau à gauche
+E À l'entrée d'un giratoire signalé, les usagers déjà engagés sur l'anneau sont prioritaires.
+
+Q Intersections|2|Dans un giratoire à plusieurs voies, je prends la 1re sortie à droite. Je circule :
++ Sur la voie de droite
++ Avec le clignotant droit dès l'entrée
+- Sur la voie de gauche
+E Pour une sortie proche, je reste à droite et j'annonce ma sortie avec le clignotant droit.
+
+Q Intersections|2|Dans un giratoire, je veux sortir. Avant de quitter l'anneau, je dois :
++ Mettre le clignotant droit
++ Vérifier qu'aucun deux-roues ne se trouve à ma droite
+- Mettre le clignotant gauche
+E J'annonce ma sortie à droite et je contrôle rétroviseur et angle mort : un vélo ou une moto peut être à ma droite.
+
+Q Intersections|2|Un carrefour giratoire n'a pas de panneau cédez-le-passage à l'entrée. Dans ce cas :
++ La priorité à droite s'applique, donc les véhicules qui entrent sont prioritaires
+- Les véhicules sur l'anneau sont toujours prioritaires
+E Sans signalisation, c'est la priorité à droite : ceux qui entrent ont la priorité sur ceux qui circulent sur l'anneau. C'est rare mais cela existe.
+
+Q Dépassements|2|Je veux dépasser une voiture sur une route à double sens. Avant de déboîter, je dois vérifier :
++ Que personne ne me dépasse déjà
++ Que la voie de gauche est libre sur une distance suffisante
++ Que je pourrai me rabattre sans gêner
+- Que la voiture devant roule à plus de 70 km/h
+I sc_depassement_face
+P Route de campagne droite, voiture qui s'apprête à dépasser un véhicule lent, voie opposée libre
+E Avant de dépasser, je contrôle derrière moi, devant moi et l'espace pour me rabattre.
+
+Q Dépassements|2|Pendant un dépassement, je découvre une voiture qui arrive en face plus vite que prévu. Dans cette situation :
++ Je renonce et je me rabats derrière le véhicule si c'est encore possible
+- J'accélère au maximum en espérant passer
+- Je reste à sa hauteur jusqu'à ce que la voiture d'en face s'écarte
+P Route à double sens, dépassement en cours, une voiture arrive en face assez proche
+E Un dépassement compromis doit être abandonné. Mieux vaut perdre quelques secondes que risquer un choc frontal.
+
+Q Dépassements|2|Je suis dépassé par un autre véhicule. Je dois :
++ Garder ma vitesse ou ralentir légèrement
++ Rester bien à droite
+- Accélérer pour l'empêcher de passer
+E Il est interdit d'accélérer quand on est dépassé. Je facilite la manœuvre en serrant à droite.
+
+Q Dépassements|2|Le dépassement est interdit :
++ À l'approche d'un sommet de côte sans visibilité
++ Dans un virage sans visibilité
++ Quand une ligne continue sépare les voies
+- Sur une route à quatre voies
+E Sans visibilité ou avec une ligne continue, le dépassement est interdit.
+
+Q Dépassements|2|Je peux dépasser par la droite :
++ Un véhicule qui a indiqué qu'il tourne à gauche et s'est placé à gauche
++ Un tramway quand l'espace à droite le permet
+- Un véhicule lent sur l'autoroute
+E Par exception, je dépasse par la droite un véhicule qui tourne à gauche, ou un tramway. Sur autoroute, on dépasse par la gauche.
+
+Q Dépassements|2|Pour dépasser un cycliste hors agglomération, je laisse un espace latéral d'au moins :
++ 1,50 mètre
+- 50 centimètres
+- 1 mètre
+I sc_velo
+E Hors agglomération, l'écart minimal est de 1,50 m. En agglomération, il est de 1 m.
+
+Q Dépassements|2|Pour dépasser un cycliste en agglomération, je laisse un espace latéral d'au moins :
++ 1 mètre
+- 50 centimètres
+- 2 mètres
+I sc_velo
+E En agglomération, l'écart minimal pour dépasser un cycliste ou un piéton est de 1 mètre.
+
+Q Dépassements|3|Sur une route bordée d'une ligne continue, je peux franchir cette ligne pour dépasser :
++ Un cycliste, si la visibilité est suffisante et la voie opposée libre
+- Une voiture qui roule à 70 km/h
+- Un camion qui roule à 80 km/h
+E Le code autorise le chevauchement de la ligne continue pour dépasser un cycliste quand la visibilité le permet. Pour une voiture ou un camion, c'est interdit.
+
+Q Dépassements|2|Je viens de dépasser une voiture. Je me rabats :
++ Quand je la vois entièrement dans mon rétroviseur intérieur
+- Dès que j'ai dépassé son pare-chocs avant
+- Le plus tard possible en restant à gauche
+I sc_rabattement
+E Je me rabats quand le véhicule dépassé apparaît en entier dans le rétroviseur intérieur : je ne lui coupe pas la route.
+
+Q Dépassements|2|Je suis derrière un bus qui s'arrête à un arrêt en agglomération et met son clignotant gauche pour repartir. Dans cette situation :
++ Je lui laisse la possibilité de repartir
+- Je le dépasse rapidement avant qu'il ne déboîte
+I sc_bus
+P Rue en ville, bus à l'arrêt qui met son clignotant gauche pour quitter l'arrêt
+E En agglomération, je facilite le départ des transports en commun qui signalent leur intention de quitter un arrêt.
+
+Q Croisements|2|Sur une route étroite, je croise un camion. Dans cette situation :
++ Je serre à droite
++ Je ralentis
++ Je peux m'arrêter si l'espace est insuffisant
+- J'accélère pour passer avant lui
+P Route de campagne étroite, un camion arrive en face, peu d'espace pour se croiser
+E Pour croiser, chacun serre à droite. Si la place manque, ralentir ou s'arrêter évite l'accrochage.
+
+Q Croisements|3|Sur une route de montagne étroite, je monte et un véhicule descend. En principe :
++ Le véhicule qui descend doit faciliter le passage, sauf s'il est plus facile pour celui qui monte de se garer
+- Le véhicule qui monte doit toujours reculer
+- Le plus rapide passe en premier
+I descente
+E En montagne, c'est le véhicule descendant qui doit manœuvrer en priorité, sauf si une place d'évitement se trouve à proximité du véhicule montant.
+
+Q Croisements|2|Un panneau rond avec une flèche rouge et une flèche noire m'indique que :
++ Je dois céder le passage aux véhicules venant en face
+- Je suis prioritaire sur ceux d'en face
+I cedez_sens
+E Le panneau B15 m'oblige à céder le passage à la circulation venant en sens inverse dans le passage étroit.
+
+Q Croisements|2|Un panneau carré bleu avec une flèche blanche et une flèche rouge m'indique que :
++ Je suis prioritaire par rapport à ceux qui viennent en face dans le passage étroit
+- Je dois céder le passage à ceux d'en face
+I prio_sens
+E Le panneau C18 indique que je suis prioritaire dans le passage étroit. Je reste prudent si l'autre ne s'arrête pas.
+
+Q Vitesses réglementaires|1|Sauf indication contraire, la vitesse est limitée en agglomération à :
++ 50 km/h
+- 30 km/h
+- 70 km/h
+I agglo
+E En agglomération, la vitesse maximale est de 50 km/h, sauf panneaux qui la réduisent (zone 30) ou l'augmentent (70 km/h).
+
+Q Vitesses réglementaires|2|Par temps de pluie, sur autoroute, la vitesse maximale est de :
++ 110 km/h
+- 130 km/h
+- 90 km/h
+I sc_pluie
+E Par temps de pluie, la vitesse maximale passe de 130 à 110 km/h sur autoroute.
+
+Q Vitesses réglementaires|2|Par temps de pluie, sur une route à chaussées séparées limitée à 110 km/h, je ne dépasse pas :
++ 100 km/h
+- 110 km/h
+- 90 km/h
+E Sous la pluie, 110 km/h devient 100 km/h sur les routes à chaussées séparées.
+
+Q Vitesses réglementaires|2|Quand la visibilité est inférieure à 50 mètres, la vitesse maximale est de :
++ 50 km/h, sur toutes les routes
+- 70 km/h
+- 80 km/h sur autoroute
+I sc_brouillard
+E Avec moins de 50 m de visibilité (brouillard, pluie intense…), la vitesse est limitée à 50 km/h, y compris sur autoroute.
+
+Q Vitesses réglementaires|2|Un jeune conducteur en permis probatoire roule sur autoroute par beau temps. Sa vitesse maximale est de :
++ 110 km/h
+- 130 km/h
+- 90 km/h
+E Pendant la période probatoire, la vitesse sur autoroute est limitée à 110 km/h.
+
+Q Vitesses réglementaires|2|Un jeune conducteur en permis probatoire roule sur une route à chaussées séparées limitée à 110 km/h. Il ne dépasse pas :
++ 100 km/h
+- 110 km/h
+- 80 km/h
+E En période probatoire, 110 km/h devient 100 km/h sur les routes à chaussées séparées.
+
+Q Vitesses réglementaires|2|Je sors d'une zone 30. Le panneau de fin de zone 30 signifie :
++ Que la vitesse générale de l'agglomération s'applique de nouveau
+- Que je peux rouler à 70 km/h
+- Que la vitesse n'est plus limitée
+I zone30
+E À la sortie de la zone 30, je reprends la limitation applicable, généralement 50 km/h en agglomération.
+
+Q Vitesses réglementaires|2|Dans une zone de rencontre, la vitesse maximale est de :
++ 20 km/h
+- 30 km/h
+- 10 km/h
+I zone_rencontre
+E Dans une zone de rencontre, la vitesse est limitée à 20 km/h et les piétons sont prioritaires.
+
+Q Vitesses réglementaires|3|Sur autoroute, sur la voie la plus à gauche, la vitesse minimale par beau temps est de :
++ 80 km/h
+- 50 km/h
+- 100 km/h
+I sc_autoroute
+E Sur autoroute, la voie de gauche impose une vitesse minimale de 80 km/h dans de bonnes conditions de circulation et de visibilité.
+
+Q Vitesses réglementaires|2|Un panneau rond bleu avec « 30 » au centre signifie :
++ Une vitesse minimale de 30 km/h
+- Une vitesse maximale de 30 km/h
+I vmin
+E Les panneaux ronds bleus sont des obligations : ici, je dois rouler à 30 km/h au moins.
+
+Q Vitesses réglementaires|2|Un excès de vitesse de 25 km/h au-dessus de la limite entraîne un retrait de :
++ 2 points
+- 1 point
+- 4 points
+E Un excès compris entre 20 et 29 km/h entraîne le retrait de 2 points.
+
+Q Vitesses réglementaires|3|Un excès de vitesse de 40 km/h au-dessus de la limite peut entraîner :
++ Un retrait de 4 points
++ Une suspension du permis jusqu'à 3 ans
+- Seulement une amende
+E Un excès de 40 à 49 km/h entraîne le retrait de 4 points et une suspension possible du permis jusqu'à 3 ans.
+
+Q Distances de sécurité|2|Pour respecter la distance de sécurité, je garde avec le véhicule qui me précède un temps d'au moins :
++ 2 secondes
+- 1 seconde
+- 4 secondes
+I sc_distance
+E La distance de sécurité correspond au minimum à l'espace parcouru en 2 secondes.
+
+Q Distances de sécurité|2|Sur autoroute, les chevrons peints au sol servent à :
++ Évaluer ma distance de sécurité
+- Indiquer une sortie
+- Marquer une zone de dépassement
+I sc_autoroute
+E Je garde au moins deux chevrons entre le véhicule de devant et le mien, ce qui correspond à une distance sûre.
+
+Q Distances de sécurité|2|Je dois augmenter ma distance de sécurité :
++ Sur route mouillée
++ Quand je suis fatigué
++ Derrière un deux-roues
+- Quand je roule à faible vitesse en ville
+E La pluie allonge le freinage, la fatigue augmente le temps de réaction et un deux-roues peut chuter ou freiner fort.
+
+Q Distances de sécurité|2|Un véhicule me suit de beaucoup trop près. Dans cette situation :
++ J'augmente la distance avec le véhicule de devant
++ J'anticipe pour freiner doucement
+- Je freine brusquement pour lui faire peur
+P Rétroviseur intérieur montrant une voiture qui suit de très près sur une route nationale
+E En gardant plus d'espace devant moi, je pourrai freiner progressivement et éviter d'être percuté.
+
+Q Distances de sécurité|2|À 90 km/h, la distance de sécurité minimale représente environ :
++ 50 mètres
+- 20 mètres
+- 100 mètres
+E En 2 secondes à 90 km/h, je parcours 50 m. Un moyen simple : multiplier par 6 le chiffre des dizaines (9 × 6 = 54 m).
+
+Q Marquages au sol|2|Une ligne blanche discontinue à traits longs et espaces courts m'annonce :
++ L'approche d'une ligne continue
+- Une zone de dépassement autorisé
+I sc_ligne_annonce
+E La ligne d'annonce prévient qu'une ligne continue arrive : je termine ou je renonce à mon dépassement.
+
+Q Marquages au sol|2|Une ligne continue doublée d'une ligne discontinue de mon côté m'autorise à :
++ La franchir pour dépasser
+- Rien du tout, je ne peux pas la franchir
+I sc_ligne_mixte
+E Je ne tiens compte que de la ligne la plus proche de moi : discontinue de mon côté, le franchissement est autorisé.
+
+Q Marquages au sol|2|Une ligne jaune discontinue le long du trottoir signifie :
++ Que le stationnement est interdit mais l'arrêt autorisé
+- Que l'arrêt et le stationnement sont interdits
+- Que le stationnement est payant
+I sc_jaune_discontinue
+E La ligne jaune discontinue interdit le stationnement. L'arrêt reste autorisé.
+
+Q Marquages au sol|2|Une ligne jaune continue le long du trottoir signifie :
++ Que l'arrêt et le stationnement sont interdits
+- Que seul le stationnement est interdit
+I sc_jaune_continue
+E La ligne jaune continue interdit à la fois l'arrêt et le stationnement.
+
+Q Marquages au sol|2|Un sas vélo est peint devant le feu. Quand le feu est rouge, je m'arrête :
++ Avant la première ligne, pour laisser le sas libre aux cyclistes
+- Dans le sas, au plus près du feu
+I sc_sas_velo
+E Le sas vélo est réservé aux cyclistes. Les autres véhicules s'arrêtent à la première ligne d'arrêt.
+
+Q Marquages au sol|2|Des flèches de rabattement blanches apparaissent sur ma voie. Elles indiquent :
++ Que je dois me rabattre à droite
+- Que je peux dépasser
+E Les flèches de rabattement annoncent une ligne continue ou une réduction de voies : je me rabats.
+
+Q Marquages au sol|2|Des zébras blancs (hachures) sont peints sur la chaussée. Je peux :
+- Y stationner
+- Les utiliser pour dépasser
++ Ni m'y arrêter ni y circuler
+E Les zébras délimitent une zone où il est interdit de circuler, de s'arrêter et de stationner.
+
+Q Signalisation|1|Un panneau triangulaire à bord rouge est un panneau :
++ De danger
+- D'interdiction
+- D'obligation
+I danger
+E Les triangles à bordure rouge annoncent un danger. Ils sont placés à environ 150 m du danger hors agglomération.
+
+Q Signalisation|2|Hors agglomération, un panneau de danger est placé en principe à environ :
++ 150 mètres du danger
+- 50 mètres
+- 500 mètres
+E Hors agglomération, les panneaux de danger sont implantés à environ 150 m de l'endroit dangereux. En agglomération, ils sont plus proches.
+
+Q Signalisation|2|Un panneau rond à fond bleu indique :
++ Une obligation
+- Une interdiction
+- Une indication de service
+I oblig_tout_droit
+E Les panneaux ronds bleus imposent une obligation (direction, vitesse minimale, piste réservée…).
+
+Q Signalisation|2|Ce panneau rond blanc à bordure rouge, vide, signifie :
++ Que la circulation est interdite à tous les véhicules dans les deux sens
+- Que le stationnement est interdit
+- Que la route est à sens unique
+I interdit_tous
+E Le panneau B0 interdit la circulation à tout véhicule dans les deux sens. Les piétons peuvent passer.
+
+Q Signalisation|2|Ce panneau rond rouge avec une barre blanche horizontale signifie :
++ Sens interdit à tout véhicule
+- Fin de toutes les interdictions
+- Route barrée pour travaux uniquement
+I sens_interdit
+E Le panneau B1 interdit l'accès à la voie dans mon sens de circulation.
+
+Q Signalisation|2|Ce panneau blanc barré de noir signifie :
++ La fin de toutes les interdictions signalées précédemment pour les véhicules en mouvement
+- La fin de l'agglomération
+I fin_interdictions
+E Le panneau B31 met fin aux interdictions de dépasser ou de vitesse signalées avant lui.
+
+Q Signalisation|2|Un panneau temporaire à fond jaune contredit un panneau permanent à fond blanc. Je respecte :
++ Le panneau temporaire jaune
+- Le panneau permanent blanc
+E La signalisation temporaire, souvent liée à des travaux, l'emporte sur la signalisation permanente.
+
+Q Signalisation|2|Ce panneau annonce :
++ Une chaussée particulièrement glissante
+- Un virage dangereux
+- Des travaux
+I glissant
+E Le panneau A4 avertit d'une chaussée glissante. Je réduis ma vitesse et j'évite les gestes brusques.
+
+Q Signalisation|2|Ce panneau annonce :
++ Une chaussée rétrécie
+- Une route à sens unique
+- Un pont mobile
+I retreci
+E Le panneau A3 annonce un rétrécissement de chaussée. Je ralentis et je me prépare à croiser avec prudence.
+
+Q Signalisation|2|Ce panneau annonce :
++ Un ralentisseur de type dos-d'âne
+- Un cassis
+- Une descente dangereuse
+I dos_ane
+E Le panneau A2b signale un dos-d'âne. Je ralentis pour le franchir sans danger.
+
+Q Signalisation|2|Ce panneau annonce :
++ Un passage à niveau muni de barrières
+- Un passage à niveau sans barrière
+- Une ligne de tramway
+I pn_barrieres
+E Le panneau A7 signale un passage à niveau avec barrières. Je ralentis et je ne m'engage jamais si les feux clignotent.
+
+Q Signalisation|2|Ce panneau annonce :
++ Un risque de chute de pierres
+- Une route en mauvais état
+I chute_pierres
+E Le panneau A19 avertit d'éboulements possibles. J'observe la chaussée et je ralentis.
+
+Q Signalisation|2|Ce panneau indique :
++ L'interdiction de tourner à gauche à la prochaine intersection
+- L'obligation de tourner à droite
+I tourner_g_interdit
+E Le panneau B2a interdit de tourner à gauche à l'intersection qui suit.
+
+Q Signalisation|2|Ce panneau indique :
++ L'interdiction de faire demi-tour jusqu'à la prochaine intersection incluse
+- L'obligation de faire demi-tour
+I demitour_interdit
+E Le panneau B2c interdit le demi-tour sur la route suivie jusqu'à l'intersection suivante incluse.
+
+Q Signalisation|2|Ce panneau indique :
++ L'interdiction de faire usage de l'avertisseur sonore
+- Une zone de silence obligatoire pour les piétons
+I klaxon_interdit
+E Le panneau B16 interdit le klaxon, sauf en cas de danger immédiat.
+
+Q Signalisation|2|Ce panneau indique :
++ Une voie sans issue
+- Un parking
+- Un sens unique
+I impasse
+E Le panneau C13a signale une impasse. Je ne pourrai pas ressortir de l'autre côté.
+
+Q Signalisation|2|Ce panneau indique :
++ Le début d'une route pour automobiles
+- Le début d'une autoroute
+I route_auto
+E Le panneau C107 signale une route pour automobiles : les règles proches de l'autoroute s'y appliquent (piétons, vélos et véhicules lents interdits).
+
+Q Signalisation|2|Ce panneau indique :
++ Un arrêt d'urgence ou une voie de détresse à droite
+- Une sortie d'autoroute
+I voie_detresse
+E Le panneau signale une voie de détresse, utile en cas de défaillance des freins en descente.
+
+Q Circulation en agglomération|2|Je circule en ville dans une rue à sens unique à deux voies. Je veux tourner à gauche. Je me place :
++ Sur la voie de gauche
+- Sur la voie de droite
+I sens_unique
+E Dans une rue à sens unique, je me place à gauche pour tourner à gauche, après avoir contrôlé mes rétroviseurs.
+
+Q Circulation en agglomération|2|Un tramway arrive à une intersection sans signalisation particulière. En principe :
++ Le tramway est prioritaire
+- La priorité à droite s'applique au tramway
+E Le tramway, qui circule sur des rails, bénéficie de la priorité sur les autres usagers, sauf signalisation contraire.
+
+Q Circulation en agglomération|2|Dans une rue où les cyclistes sont autorisés à circuler à contresens (double sens cyclable), je dois :
++ M'attendre à croiser des vélos dans le sens opposé
++ Serrer à droite pour leur laisser la place
+- Klaxonner pour leur signaler qu'ils sont à contresens
+I sens_unique
+P Rue à sens unique en ville avec un cycliste qui arrive en sens inverse sur une bande dédiée
+E Le double sens cyclable autorise les vélos à remonter la rue. Je les croise en serrant à droite.
+
+Q Circulation sur autoroute|2|Pour m'insérer sur l'autoroute, j'utilise la voie d'accélération pour :
++ Adapter ma vitesse à celle des véhicules de la voie de droite
++ Trouver un espace pour m'insérer
+- M'arrêter au bout et attendre
+I sc_autoroute
+E La voie d'accélération sert à prendre de la vitesse et à repérer un créneau. S'arrêter au bout est dangereux.
+
+Q Circulation sur autoroute|2|Sur autoroute, il est interdit :
++ De faire demi-tour
++ De faire marche arrière
++ De circuler sur la bande d'arrêt d'urgence
+- De rouler à 130 km/h par beau temps
+E Demi-tour, marche arrière et circulation sur la bande d'arrêt d'urgence sont interdits sur autoroute. 130 km/h est la vitesse maximale autorisée par beau temps.
+
+Q Circulation sur autoroute|2|J'ai manqué ma sortie d'autoroute. Je dois :
++ Continuer jusqu'à la sortie suivante
+- Faire marche arrière sur la bande d'arrêt d'urgence
+- M'arrêter et reculer prudemment
+I sc_autoroute
+E La marche arrière est interdite sur autoroute. Je prends la sortie suivante.
+
+Q Circulation sur autoroute|2|Je suis en panne sur autoroute. Je dois :
++ Me garer sur la bande d'arrêt d'urgence, le plus à droite possible
++ Enfiler le gilet avant de sortir
++ Faire sortir les passagers côté droit et les mettre derrière la glissière
+- Rester dans la voiture en attendant les secours
+E Sur autoroute, les occupants se mettent en sécurité derrière la glissière, après avoir mis le gilet. Je préviens par une borne d'appel ou le 112.
+
+Q Circulation sur autoroute|2|Sur autoroute, je dois quitter la voie de gauche :
++ Dès que j'ai fini mon dépassement et que je peux me rabattre
+- Seulement si un véhicule me fait des appels de phares
+E La règle est de circuler sur la voie la plus à droite possible et de ne garder la voie de gauche que pour dépasser.
+
+Q Voies réservées|2|Une voie est marquée « BUS » au sol. Je peux l'utiliser :
+- Pour aller plus vite dans les embouteillages
++ Seulement pour la traverser afin de tourner ou d'accéder à une propriété, si le marquage l'autorise
+E Les voies de bus sont réservées. Je peux les couper pour tourner lorsque la ligne est discontinue.
+
+Q Voies réservées|2|Une voie de covoiturage est signalée par un losange blanc. Je peux l'emprunter :
++ Quand je transporte au moins un passager, si la signalisation l'indique ainsi
+- Seul au volant aux heures de pointe
+E Ces voies réservées sont ouvertes aux véhicules transportant un nombre minimal d'occupants, indiqué par la signalisation.

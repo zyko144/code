@@ -1,0 +1,539 @@
+C 5
+Q Priorité à droite|3|Dans cette situation, à ce carrefour sans signalisation, un bus arrive à ma droite et un piéton traverse la rue dans laquelle je veux tourner à droite. Je dois :
++ Laisser passer le bus
++ Laisser traverser le piéton
+- Passer avant le bus car il est lent
+- Tourner car le piéton doit attendre
+I sc_carrefour
+P Carrefour urbain sans panneau, bus arrivant par la droite, piéton traversant la rue de droite
+E Sans signalisation, le bus venant de droite est prioritaire. En tournant, je cède aussi le passage au piéton qui traverse.
+
+Q Priorités|3|Dans cette situation, je suis sur une route prioritaire et un véhicule venant de droite s'engage sans s'arrêter. Je dois :
++ Freiner pour éviter la collision
++ Klaxonner si cela peut éviter l'accident
+- Garder ma vitesse car je suis prioritaire
+P Route principale avec panneau losange jaune, voiture qui sort d'une route secondaire à droite sans marquer l'arrêt
+E Être prioritaire ne dispense pas d'éviter un accident. Le klaxon est permis en cas de danger immédiat.
+
+Q Priorités|3|Dans cette situation, le feu est éteint et un panneau stop est fixé sur le même poteau. Je dois :
++ Respecter le stop
+- Appliquer la priorité à droite
+- Passer car le feu est éteint
+I sc_feux_eteints
+P Carrefour avec feux tricolores éteints et panneau STOP sur le poteau du feu
+E Quand le feu est éteint ou en panne, je respecte les panneaux présents à l'intersection.
+
+Q Cédez-le-passage|3|Dans cette situation, un panneau cédez-le-passage est placé à l'entrée du giratoire et une moto circule sur l'anneau à ma gauche. Je dois :
++ La laisser passer
++ Vérifier qu'elle ne sort pas à ma hauteur avant de m'engager
+- M'engager car elle est encore loin sur l'anneau sans vérifier sa vitesse
+I sc_rondpoint
+P Entrée de giratoire, moto qui circule sur l'anneau à gauche avec clignotant incertain
+E Je cède le passage aux usagers de l'anneau. Un clignotant ne garantit pas la sortie : j'attends d'être sûr.
+
+Q Feux tricolores|3|Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois :
++ M'arrêter
+- Passer car le feu est vert
+I sc_agent_arret
+P Carrefour avec feu vert, agent de police au centre levant le bras face au conducteur
+E Les injonctions des agents l'emportent sur les feux.
+
+Q Feux tricolores|3|Dans cette situation, le feu passe au rouge alors que je suis déjà au milieu du carrefour, bloqué par un bouchon. Je dois :
++ Dégager le carrefour dès que possible en restant prudent
+- Faire marche arrière
+- Rester immobile même quand la voie se libère
+I feu_rouge
+P Voiture arrêtée au milieu d'un carrefour, feu passé au rouge derrière elle, file de voitures devant
+E Je ne recule pas. Je libère le carrefour dès que la voie devant moi se dégage, en faisant attention aux autres usagers.
+
+Q Intersections|3|Dans cette situation, je veux tourner à gauche et un cycliste me suit. Avant de tourner, je dois :
++ Regarder dans mon rétroviseur gauche
++ Mettre le clignotant suffisamment tôt
++ Contrôler l'angle mort gauche
+- Tourner rapidement pour ne pas gêner le cycliste
+I sc_tourne_gauche
+P Route de campagne, voiture qui ralentit pour tourner à gauche dans un chemin, cycliste qui arrive derrière
+E Un cycliste ou une moto peut me dépasser au moment où je tourne. Les contrôles évitent la collision.
+
+Q Intersections|3|Dans cette situation, j'arrive à une intersection en T avec un stop. La route à droite est cachée par un mur. Je dois :
++ M'arrêter à la ligne
++ Avancer ensuite lentement pour voir
++ Céder le passage dans les deux sens
+- M'arrêter seulement si une voiture est visible
+I stop
+P Intersection en T avec panneau stop, mur qui masque la vue à droite
+E L'arrêt à la ligne est obligatoire. Je progresse ensuite pour voir et je laisse passer tous les usagers.
+
+Q Dépassements|3|Dans cette situation, sur une route à double sens, je suis derrière un camion qui roule à 70 km/h. Une ligne discontinue me permet de dépasser mais un virage approche à 200 m. Je dois :
++ Renoncer au dépassement
+- Dépasser rapidement avant le virage
+- Rouler à gauche pour voir avant de décider
+I sc_depassement_face
+P Route départementale, voiture derrière un camion, virage visible à faible distance
+E Dépasser un camion demande beaucoup de distance. Avec un virage proche, la visibilité devient insuffisante.
+
+Q Dépassements|3|Dans cette situation, je suis sur autoroute, voie de droite. Un véhicule lent est devant moi et une voiture arrive vite sur la voie de gauche. Je dois :
++ Attendre qu'elle soit passée avant de déboîter
++ Ralentir si nécessaire
+- Déboîter car j'ai mis mon clignotant
+I sc_autoroute
+P Autoroute à deux voies, camion lent devant, voiture rapide visible dans le rétroviseur gauche
+E Le clignotant annonce une intention mais ne donne aucune priorité. Je déboîte seulement si la voie est libre.
+
+Q Dépassements|3|Il est interdit de dépasser :
++ Un véhicule qui ralentit avant un passage piéton
++ À l'approche d'une intersection sans priorité
++ Sur un passage à niveau sans barrière
+- Un cycliste en agglomération avec 1 m d'écart et une voie libre
+E Ces situations cachent des dangers (piéton masqué, véhicule qui débouche, train). Dépasser un cycliste avec l'écart réglementaire et une voie libre est possible.
+
+Q Croisements|3|Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois :
++ Laisser passer le véhicule d'en face
+- Contourner l'obstacle car je suis arrivé le premier
+P Route à double sens, voiture garée en panne sur la voie de droite, véhicule qui arrive en face
+E Quand l'obstacle est de mon côté, c'est à moi de céder le passage à celui qui arrive en face.
+
+Q Vitesses réglementaires|3|Sur une route bidirectionnelle hors agglomération, sans panneau particulier, il pleut. Ma vitesse maximale est de :
++ 80 km/h
+- 70 km/h
+- 90 km/h
+E Sur ces routes limitées à 80 km/h, la pluie ne change pas la limite, qui reste à 80 km/h. Si la route est signalée à 90 km/h, elle passe à 80 km/h par temps de pluie.
+
+Q Distances de sécurité|3|À 130 km/h, la distance de sécurité minimale est d'environ :
++ 72 mètres
+- 30 mètres
+- 150 mètres
+E En 2 secondes à 130 km/h, on parcourt environ 72 m (130 000 m ÷ 3 600 s × 2).
+
+Q Distances de sécurité|3|Par rapport à une route sèche, sur route mouillée, la distance de freinage est environ :
++ Multipliée par 2
+- Divisée par 2
+- Identique
+E Sur chaussée mouillée, l'adhérence diminue et la distance de freinage est environ doublée.
+
+Q Marquages au sol|3|Dans cette situation, une ligne continue sépare les voies et un véhicule est arrêté en panne sur ma voie. Je peux :
++ Franchir la ligne continue pour le contourner si la voie opposée est libre
+- Attendre obligatoirement le dépanneur
+- Klaxonner et rester derrière
+I sc_ligne_continue
+P Route avec ligne blanche continue, voiture en panne avec feux de détresse arrêtée sur la voie de droite
+E Le franchissement d'une ligne continue est autorisé pour contourner un obstacle immobile, avec prudence et si la voie est libre.
+
+Q Marquages au sol|3|Une ligne continue jaune au bord de la chaussée, sur un pont, m'interdit :
++ De m'arrêter
++ De stationner
+- De circuler sur la chaussée
+I sc_jaune_continue
+E La ligne jaune continue interdit l'arrêt et le stationnement à cet endroit.
+
+Q Signalisation|3|Dans cette situation, un panneau 50 est suivi plus loin d'un panneau d'entrée d'agglomération. Après le panneau d'entrée, la vitesse maximale est :
++ 50 km/h
+- Celle d'avant le premier panneau
+I agglo
+E En agglomération, la limite générale est de 50 km/h, sauf panneau contraire.
+
+Q Signalisation|3|Un panneau de limitation de vitesse sans panneau de fin cesse de s'appliquer :
++ Après la prochaine intersection
++ À un panneau de fin de limitation
+- Toujours 10 km plus loin
+I fin_vit
+E Une limitation cesse au panneau de fin ou, en général, après l'intersection suivante, sauf indication contraire.
+
+C 4
+Q Piétons|3|Dans cette situation, un piéton traverse au feu rouge pour piétons alors que mon feu est vert. Je dois :
++ Le laisser terminer sa traversée
+- Klaxonner et passer car il est en tort
+P Carrefour en ville, piéton qui traverse alors que le feu piéton est rouge et le feu voiture vert
+E Même en tort, le piéton reste vulnérable. Je dois tout faire pour éviter de le heurter.
+
+Q Piétons|3|Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois :
++ Ralentir fortement
++ Me préparer à m'arrêter car un piéton est peut-être caché
+- Le dépasser rapidement
+P Rue à deux voies dans le même sens, voiture arrêtée à gauche devant un passage piéton, voie de droite libre
+E Un véhicule arrêté avant un passage piéton masque souvent un piéton qui traverse.
+
+Q Piétons|3|Dans cette situation, une zone de rencontre commence. Je dois :
++ Rouler à 20 km/h au plus
++ Laisser la priorité aux piétons, même hors passage piéton
+- Klaxonner pour écarter les piétons
+I zone_rencontre
+P Rue partagée en centre-ville avec panneau zone de rencontre, piétons qui marchent sur la chaussée
+E Dans une zone de rencontre, les piétons peuvent circuler sur la chaussée et sont prioritaires.
+
+Q Enfants|3|Dans cette situation, un enfant à vélo zigzague sur le trottoir près de la route. Je dois :
++ Ralentir
++ M'écarter si possible
++ Être prêt à m'arrêter
+- Garder ma vitesse car il est sur le trottoir
+I enfants
+P Rue résidentielle, enfant d'environ 8 ans à vélo sur le trottoir qui zigzague près du bord
+E Un enfant à vélo maîtrise mal sa trajectoire et peut descendre sur la chaussée à tout moment.
+
+Q Cyclistes|3|Dans cette situation, je suis arrêté au feu rouge et un cycliste attend dans le sas vélo devant moi. Au vert :
++ Je le laisse démarrer
++ Je reste derrière jusqu'à pouvoir le dépasser avec l'écart réglementaire
+- Je démarre vite pour passer avant lui
+I sc_sas_velo
+P Feu rouge, cycliste dans le sas vélo devant une voiture
+E Le sas permet au cycliste de démarrer en premier et d'être vu. Je le dépasse ensuite en laissant 1 m.
+
+Q Cyclistes|3|Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois :
++ Le laisser passer avant de tourner
+- Tourner devant lui car je suis plus rapide
+I sc_velo
+P Rue en ville avec bande cyclable, voiture avec clignotant droit, cycliste qui arrive à droite
+E Le cycliste qui circule tout droit sur la bande est prioritaire sur moi quand je tourne.
+
+Q Motocyclistes|3|Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir :
++ D'une moto
++ D'une voiture dont un phare est en panne
+- Forcément d'une moto
+P Route de campagne de nuit, un seul phare visible au loin dans l'autre sens
+E Un seul phare peut tromper : je reste prudent et j'évite de mal évaluer la largeur du véhicule.
+
+Q Trottinettes|3|Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois :
++ La laisser passer
+- Sortir car elle doit s'arrêter pour moi
+P Sortie de parking en ville traversant une piste cyclable, trottinette électrique qui arrive
+E En sortant d'un parking, je cède le passage à tous les usagers, y compris sur la piste cyclable.
+
+Q Véhicules prioritaires|3|Sont des véhicules d'intérêt général prioritaires lorsqu'ils utilisent leurs avertisseurs spéciaux :
++ Les véhicules des pompiers
++ Les véhicules de police
++ Les ambulances du SAMU
+- Les dépanneuses avec gyrophare orange
+E Les dépanneuses bénéficient seulement de facilités de passage, pas de la priorité.
+
+Q Transports en commun|3|Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux :
++ Passer si le carrefour est libre, en surveillant le tram
+- Couper la route du tram quel que soit son feu
+P Carrefour urbain avec rails de tramway, feu vert pour les voitures, tram en approche lente
+E Avec des feux, chacun respecte son signal, mais la vigilance reste indispensable près d'un tram, long à freiner.
+
+Q Usagers vulnérables|3|Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois :
++ Ralentir
++ M'écarter largement en le dépassant
+- Lui faire des appels de phares en restant collé
+P Route de campagne de nuit, cycliste sans lumière à peine visible au bord de la route
+E Un cycliste mal éclairé est difficile à voir. Je ralentis et je laisse l'écart réglementaire.
+
+C 3
+Q Autoroutes|3|Dans cette situation, sur autoroute, des panneaux lumineux affichent un bouchon à 2 km. Je dois :
++ Ralentir progressivement
++ Allumer brièvement mes feux de détresse à l'approche de la file arrêtée
+- Garder ma vitesse jusqu'au dernier moment
+P Autoroute, panneau à message variable annonçant un bouchon, feux stop au loin
+E Les feux de détresse avertissent les suiveurs d'un ralentissement brusque et limitent le risque de collision par l'arrière.
+
+Q Autoroutes|3|Dans cette situation, je m'insère sur l'autoroute mais aucun espace n'est disponible sur la voie de droite. Je dois :
++ Adapter ma vitesse pour trouver un espace
+- Forcer le passage
+- Rouler sur la bande d'arrêt d'urgence
+I sc_autoroute
+P Voie d'accélération d'autoroute, voie de droite chargée de camions
+E Je cède le passage aux véhicules sur l'autoroute. J'ajuste ma vitesse pour m'insérer dans un créneau.
+
+Q Virages|3|Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois :
++ Ralentir immédiatement
+- Le dépasser dans la foulée
+I virage_d
+P Sortie de virage sur route de campagne, tracteur qui roule lentement juste derrière
+E La visibilité en sortie de virage est réduite. Je ralentis et j'attends un endroit dégagé pour dépasser.
+
+Q Pentes|3|Dans cette situation, en montagne, je descends une longue pente avec des épingles. Je dois :
++ Rétrograder
++ Freiner avant chaque virage, pas pendant
+- Rouler au point mort
+I descente
+P Route de montagne en descente avec virages en épingle
+E Le frein moteur stabilise la vitesse. Je freine en ligne droite, avant d'aborder chaque épingle.
+
+Q Pluie|3|Dans cette situation, il pleut fort sur l'autoroute et les camions projettent beaucoup d'eau. Je dois :
++ Augmenter ma distance de sécurité
++ Allumer mes feux de croisement
++ Ne pas dépasser 110 km/h
+- Allumer le feu de brouillard arrière
+I sc_pluie
+P Autoroute sous une forte pluie, camion qui projette des gerbes d'eau
+E Par forte pluie, la vitesse est limitée à 110 km/h sur autoroute. Le feu de brouillard arrière est réservé au brouillard et à la neige.
+
+Q Brouillard|3|Dans cette situation, la visibilité est de 40 mètres sur l'autoroute. Je dois :
++ Rouler à 50 km/h au plus
++ Allumer le feu de brouillard arrière
+- Rouler à 110 km/h car je suis sur autoroute
+I sc_brouillard
+P Autoroute dans un brouillard très épais, visibilité de quelques dizaines de mètres
+E Avec moins de 50 m de visibilité, la vitesse est limitée à 50 km/h sur toutes les routes.
+
+Q Neige|3|Dans cette situation, il neige et la route n'est pas encore salée. Je dois :
++ Démarrer en douceur, en seconde si besoin
++ Freiner très tôt et progressivement
+- Freiner fort au dernier moment
+P Route de village enneigée, traces de pneus dans la neige fraîche
+E Sur la neige, démarrer en seconde limite le patinage. Je freine tôt et en douceur.
+
+Q Visibilité|3|Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois :
++ Ralentir avant la sortie
+- Accélérer pour sortir vite
+P Sortie de tunnel sur une voie rapide, lumière très vive à la sortie
+E Les yeux mettent quelques secondes à s'adapter. Je ralentis en approchant de la sortie.
+
+Q Zones dangereuses|3|Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir :
++ Quand les barrières sont levées et que les feux sont éteints
+- Dès que le train est passé, même si les feux clignotent encore
+I feu_pn
+P Passage à niveau avec barrières qui se relèvent, feux encore allumés, train qui s'éloigne
+E Un second train peut arriver. J'attends que les feux soient éteints et les barrières levées.
+
+Q Zones dangereuses|3|Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois :
++ Garder une distance suffisante avec le véhicule de devant
++ Allumer mes feux de détresse si le trafic s'arrête
++ Couper le moteur si l'arrêt se prolonge
+- Sortir de la voiture pour voir ce qui se passe
+P Tunnel routier, file de voitures arrêtées, feux stop allumés
+E En cas d'arrêt prolongé dans un tunnel, je coupe le moteur et je garde mes distances pour faciliter l'intervention des secours.
+
+C 6
+Q Stationnement|3|Dans cette situation, je veux me garer sur un emplacement libre entre une sortie de garage et un passage piéton. Je peux :
+- Me garer devant la sortie de garage si je reste peu de temps
+- Me garer sur le passage piéton
++ Chercher une autre place
+P Rue en ville, petite place libre entre une sortie de garage et un passage piéton
+E Le stationnement devant une entrée de garage ou sur un passage piéton est interdit, même pour peu de temps.
+
+Q Stationnement|3|Je suis en zone de stationnement payant. Je dois :
++ Payer à l'horodateur ou par application
++ Respecter la durée maximale autorisée
+- Payer seulement si un agent est présent
+E Le forfait post-stationnement s'applique si le stationnement n'est pas payé ou dépasse la durée payée.
+
+Q Arrêt|3|Je m'arrête pour faire monter un passager en double file. Cet arrêt est :
++ Gênant et sanctionné
+- Autorisé si je mets mes feux de détresse
+E L'arrêt en double file gêne la circulation. Les feux de détresse ne le rendent pas autorisé.
+
+Q Ouverture des portières|3|Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois :
++ Attendre qu'elle passe avant d'ouvrir
+- Ouvrir rapidement pour sortir avant elle
+I sc_portiere
+P Rétroviseur extérieur gauche d'une voiture garée montrant une voiture qui arrive
+E Ouvrir la portière devant un véhicule qui arrive peut provoquer un accident.
+
+Q Sécurisation du véhicule|3|Je laisse ma voiture sur une place en légère pente. En plus du frein de stationnement, je :
++ Engage une vitesse
++ Tourne les roues vers le trottoir si je suis en descente
+- Laisse la boîte au point mort
+I sc_pente
+E Ces précautions évitent que la voiture se déplace seule.
+
+C 7
+Q Pneumatiques|3|Je monte des pneus hiver. Il est recommandé :
++ D'équiper les quatre roues
+- D'équiper seulement les roues avant
+E Avec seulement deux pneus hiver, la voiture devient déséquilibrée au freinage et en virage.
+
+Q Freinage|3|La distance de freinage augmente :
++ Avec la vitesse
++ Avec des pneus usés
++ Sur chaussée mouillée
+- Avec un temps de réaction plus court
+E La distance de freinage dépend de la vitesse, de l'état des pneus et de la chaussée. Le temps de réaction joue sur la distance d'arrêt.
+
+Q Freinage|3|Quand la vitesse double, la distance de freinage est environ :
++ Multipliée par 4
+- Multipliée par 2
+- Inchangée
+E La distance de freinage augmente avec le carré de la vitesse : doubler la vitesse multiplie par 4 cette distance.
+
+Q Éclairage|3|De jour, par temps clair, je circule sur une route hors agglomération. Je peux utiliser :
++ Les feux de jour
++ Les feux de croisement
+- Les feux de brouillard arrière
+I v_croisement
+E Les feux de jour et les feux de croisement améliorent ma visibilité. Le feu de brouillard arrière éblouit par temps clair.
+
+Q Éclairage|3|Mes feux de route peuvent éblouir :
++ Les conducteurs que je croise
++ Le conducteur que je suis, par ses rétroviseurs
+- Personne s'ils sont bien réglés
+I v_route
+E Même bien réglés, les feux de route éblouissent. Je les éteins en croisant ou en suivant un véhicule.
+
+Q Voyants du tableau de bord|3|Ce voyant allumé au tableau de bord signale :
++ Un problème de pression des pneus
+- Un problème de moteur
+I v_pneus
+E Ce voyant orange signale une baisse de pression. Je vérifie les pneus rapidement.
+
+Q Voyants du tableau de bord|3|Le voyant d'airbag reste allumé en roulant. Cela signifie :
++ Que le système d'airbag peut être défaillant
+- Que l'airbag passager est toujours désactivé
+I v_airbag
+E Un voyant d'airbag allumé en permanence signale un défaut : il faut faire contrôler le système.
+
+C 8
+Q Ceinture de sécurité|3|En cas de choc, la ceinture de sécurité :
++ Maintient l'occupant sur son siège
++ Répartit les efforts sur les parties solides du corps
+- Supprime tout risque de blessure
+E La ceinture limite fortement les blessures, sans les supprimer totalement.
+
+Q Sièges enfants|3|Dans cette situation, un enfant de 4 ans est installé à l'arrière avec la ceinture adulte seule. C'est :
++ Interdit, il lui faut un dispositif adapté
+- Autorisé à l'arrière
+I sc_siege_dos_route
+P Enfant d'environ 4 ans assis à l'arrière d'une voiture avec la ceinture adulte qui passe sur le cou
+E Jusqu'à 10 ans, un siège ou rehausseur adapté est obligatoire. La ceinture seule passerait sur le cou.
+
+Q Sièges enfants|3|Un enfant installé dans un siège dos à la route à l'avant :
++ Impose de désactiver l'airbag passager
+- Peut voyager avec l'airbag activé
+I v_airbag
+E Le déclenchement de l'airbag frapperait le siège enfant et blesserait gravement l'enfant.
+
+Q Aides à la conduite|3|Le régulateur de vitesse adaptatif :
++ Maintient une distance avec le véhicule de devant
+- Me permet de ne plus surveiller la route
+E Cette aide ajuste la vitesse, mais le conducteur doit rester attentif et prêt à freiner.
+
+Q Gilet de sécurité|3|Après une panne sur le bord d'une route, il faut :
++ Mettre le gilet avant de sortir
++ Allumer les feux de détresse
++ Placer le triangle si c'est sans danger
+- Rester debout derrière la voiture sur la chaussée
+I sc_accident
+E Être visible et se mettre en sécurité hors de la chaussée sont les priorités.
+
+C 1
+Q Perte de points|3|Un conducteur cumule plusieurs infractions en même temps. Il perd au maximum :
++ 8 points
+- 12 points
+- 6 points
+E Quand plusieurs infractions sont commises simultanément, le retrait de points est plafonné à 8 points.
+
+Q Jeune conducteur|3|Pendant ma période probatoire, je perds 4 points pour un feu rouge. Ce que je risque en plus :
++ Un stage de sensibilisation obligatoire
++ Une amende
+- Rien d'autre
+E En probatoire, une infraction entraînant au moins 3 points de retrait impose un stage de sensibilisation.
+
+Q Infractions|3|Sont punis d'un retrait de 6 points :
++ La conduite avec un taux d'alcool d'au moins 0,5 g/L de sang
++ Le refus de priorité à un piéton
++ Le délit de fuite
+- L'oubli de son permis lors d'un contrôle
+E Ces infractions graves entraînent le retrait de 6 points. Ne pas présenter son permis est une simple amende.
+
+Q Infractions|3|Sont punis d'un retrait de 4 points :
++ Le non-respect d'un feu rouge
++ Le non-respect d'un stop
+- L'usage du téléphone tenu en main
+E Feu rouge et stop : 4 points. Le téléphone tenu en main : 3 points.
+
+Q Infractions|3|Sont punis d'un retrait de 3 points :
++ L'usage du téléphone tenu en main
++ Le défaut de port de la ceinture
+- Un excès de vitesse de moins de 20 km/h hors agglomération
+E Le téléphone tenu en main et l'absence de ceinture font perdre 3 points. Un petit excès de vitesse fait perdre 1 point.
+
+Q Documents obligatoires|3|Je suis contrôlé sans mon permis, que j'ai oublié chez moi. Je risque :
++ Une amende
+- Un retrait de points
+- Une suspension immédiate
+E La non-présentation du permis est sanctionnée par une amende, sans retrait de points.
+
+Q Assurance automobile|3|Après un accident, le constat amiable sert à :
++ Décrire les circonstances
++ Permettre aux assureurs de déterminer les responsabilités
+- Payer directement l'autre conducteur
+E Le constat est un document descriptif. Les assureurs l'utilisent pour établir les responsabilités.
+
+C 2
+Q Alcool au volant|3|Un conducteur pèse 70 kg et boit 3 verres standard. Son taux d'alcool peut atteindre environ :
++ 0,6 à 0,75 g/L
+- 0,1 g/L
+- 2 g/L
+E Avec environ 0,20 à 0,25 g/L par verre standard, 3 verres dépassent la limite de 0,5 g/L.
+
+Q Alcool au volant|3|Une heure après avoir bu, mon taux d'alcool :
++ Peut encore être en train d'augmenter
+- A forcément commencé à baisser
+E Le taux d'alcool atteint son maximum environ 30 minutes à 1 heure après la consommation (plus tard pendant un repas).
+
+Q Alcool au volant|3|Le taux de 0,25 mg/L d'air expiré correspond à :
++ 0,5 g/L de sang
+- 0,25 g/L de sang
+- 0,8 g/L de sang
+E Pour l'éthylomètre, 0,25 mg/L d'air expiré équivaut à 0,5 g/L de sang.
+
+Q Fatigue|3|La conduite de nuit augmente le risque d'accident car :
++ La visibilité est réduite
++ La fatigue est plus importante
+- Il y a plus de véhicules
+E La nuit, on voit moins bien et l'organisme est programmé pour dormir.
+
+Q Temps de réaction|3|À 90 km/h, pendant une seconde de réaction, je parcours environ :
++ 25 mètres
+- 9 mètres
+- 90 mètres
+E 90 km/h correspond à 25 mètres par seconde.
+
+Q Attention|3|Sont des sources de distraction au volant :
++ Le téléphone, même en mains-libres
++ Le réglage du GPS
++ Une conversation animée
+- Les rétroviseurs bien réglés
+E Tout ce qui détourne le regard ou l'esprit de la route diminue l'attention.
+
+C 9
+Q Écoconduite|3|Sont des gestes d'écoconduite :
++ Rouler à vitesse stabilisée
++ Anticiper les ralentissements
++ Vérifier régulièrement la pression des pneus
+- Laisser tourner le moteur pendant une longue attente
+E Ces gestes réduisent la consommation. Laisser tourner le moteur consomme inutilement.
+
+Q Consommation|3|La climatisation, sur un trajet urbain, peut augmenter la consommation de manière :
++ Importante
+- Négligeable dans tous les cas
+E En ville, la climatisation peut fortement augmenter la consommation. Je l'utilise avec modération.
+
+Q Pollution|3|Le pot catalytique :
++ Réduit les émissions de certains gaz polluants
+- Supprime totalement la pollution
+E Il transforme une partie des gaz nocifs, sans éliminer le CO2.
+
+C 10
+Q Victime inconsciente|3|Dans cette situation, une victime est allongée, ne répond pas, mais sa poitrine se soulève régulièrement. Je dois :
++ La mettre en position latérale de sécurité
++ Faire alerter ou alerter les secours
+- Commencer un massage cardiaque
+I sc_accident
+P Victime allongée sur le bas-côté après un accident, inconsciente mais qui respire
+E Une victime inconsciente qui respire doit être placée en PLS. Le massage cardiaque est réservé à une victime qui ne respire pas.
+
+Q Alerter|3|Je suis seul sur les lieux d'un accident avec une victime qui ne respire pas. Je dois d'abord :
++ Alerter les secours, en mettant le haut-parleur si possible
++ Commencer le massage cardiaque
+- Partir chercher de l'aide à pied pendant plusieurs minutes
+E Avec le haut-parleur, je peux alerter tout en commençant les gestes, guidé par les secours.
+
+Q Protéger|3|Dans cette situation, de nuit, un accident s'est produit après un virage. Pour baliser, la personne qui signale doit :
++ Se placer avant le virage, en amont
++ Être visible, avec un gilet ou une lampe
+- Rester juste à côté des véhicules accidentés
+I sc_accident
+P Route de nuit, accident juste après un virage, personne en gilet qui signale avant le virage
+E Il faut prévenir les autres conducteurs suffisamment tôt pour qu'ils puissent s'arrêter.
+
+Q Hémorragies|3|Une victime saigne beaucoup et je n'ai pas de tissu. Je peux :
++ Appuyer directement avec ma main sur la plaie
+- Attendre d'avoir trouvé un tissu propre
+E Il faut agir vite. Si possible, je protège ma main avec un gant ou un sac plastique.
+
+Q Gestes à éviter|3|Après un accident, un passager coincé est conscient et ne présente pas de danger immédiat. Je dois :
++ Le laisser en place et le rassurer
++ Alerter les secours
+- Le tirer hors du véhicule
+E Le dégager pourrait aggraver une lésion. Les secours ont le matériel pour le désincarcérer en sécurité.
