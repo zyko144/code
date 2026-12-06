@@ -581,7 +581,7 @@ function signsPage(fam) {
   V().querySelectorAll('.sgn').forEach(b => b.onclick = () => {
     const k = b.dataset.k, [f, name, mean] = info[k];
     const rel = Q.filter(q => q.img === k);
-    dialog(`<div style="display:grid;place-items:center;padding:8px 0 14px"><div style="width:${isWide(k) ? 220 : 150}px">${sg(k)}</div></div>
+    dialog(`<div style="display:grid;place-items:center;padding:8px 0 14px"><div class="sign-preview" style="width:${isWide(k) ? 220 : 150}px">${sg(k)}</div></div>
       <span class="tag">${esc(f)}</span><h3 style="margin-top:8px">${esc(name)}</h3>${mean ? `<p class="muted" style="margin:6px 0 0">${esc(mean)}</p>` : ''}
       <div class="row" style="margin-top:18px"><button class="btn ghost" data-close>Fermer</button>${rel.length ? `<button class="btn pri" id="sg-q" style="flex:1">${plural(rel.length, 'question')} liée${rel.length > 1 ? 's' : ''}</button>` : ''}</div>`, d => {
       const q = d.querySelector('#sg-q'); if (q) q.onclick = () => { closeDialog(); newSession({ kind: 'train', title: name, qs: shuffle(rel), immediate: true }); };
