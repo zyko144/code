@@ -14,61 +14,73 @@ E En adoptant une conduite économique, on peut réduire sensiblement sa consomm
 Q Écoconduite|2|Pour économiser du carburant, il est conseillé de passer la vitesse supérieure :
 + Vers 2 000 à 2 500 tours par minute
 - Vers 5 000 tours par minute
+- Juste avant le rupteur, au régime maximal
 E Monter tôt les rapports limite le régime moteur et la consommation.
 
 Q Écoconduite|2|Au feu rouge qui vient de passer au rouge loin devant moi, je dois :
 + Lever le pied tôt et utiliser le frein moteur
 - Garder ma vitesse et freiner au dernier moment
+- Accélérer pour passer avant le prochain feu
 E Anticiper permet de rouler en décélération sans consommer et parfois de ne pas s'arrêter complètement.
 
 Q Écoconduite|2|En décélération, une vitesse engagée et le pied levé, un moteur moderne à injection consomme :
 + Pratiquement rien
 - Beaucoup plus qu'au ralenti
+- Autant qu'en pleine accélération
 E L'injection est coupée en décélération : c'est plus économique que le point mort.
 
 Q Écoconduite|3|Un démarrage du moteur à froid :
 + Consomme et pollue davantage
 - Ne change rien
+- Améliore la durée de vie du moteur
 E Un moteur froid consomme et pollue plus ; il vaut mieux démarrer et rouler doucement plutôt que laisser chauffer à l'arrêt.
 
 Q Écoconduite|2|Pour faire chauffer le moteur en hiver, il est préférable :
 + De rouler doucement dès le démarrage
 - De le laisser tourner 10 minutes à l'arrêt
+- D'accélérer fort à l'arrêt pour le faire monter en température
 E Le moteur chauffe plus vite en roulant doucement, et laisser tourner un moteur à l'arrêt est interdit.
 
 Q Consommation|2|Rouler à 120 km/h au lieu de 130 km/h sur autoroute permet :
 + De réduire sa consommation
 - D'augmenter sa consommation
+- D'user plus vite les pneus
 E La consommation croît fortement avec la vitesse : 10 km/h de moins économise du carburant pour une perte de temps faible.
 
 Q Consommation|2|La climatisation :
 + Augmente la consommation de carburant
 - N'a aucun effet sur la consommation
+- Réduit la consommation en ville
 E La climatisation peut augmenter sensiblement la consommation, surtout en ville.
 
 Q Consommation|2|Une galerie ou un coffre de toit, même vide :
 + Augmente la consommation
 - Améliore l'aérodynamisme
+- Réduit la consommation sur autoroute
 E Les équipements de toit augmentent la résistance à l'air : on les retire quand ils ne servent pas.
 
 Q Consommation|2|Rouler les fenêtres ouvertes à vitesse élevée :
 + Augmente la consommation à cause de la résistance à l'air
 - Diminue la consommation
+- N'a aucun effet
 E Sur autoroute, les vitres ouvertes dégradent l'aérodynamisme.
 
 Q Consommation|2|Transporter des charges inutiles dans le coffre :
 + Augmente la consommation
 - N'a aucun effet
+- Améliore la tenue de route et réduit la consommation
 E Chaque kilogramme supplémentaire demande plus d'énergie.
 
 Q Consommation|2|Le système « Stop & Start » :
 + Coupe le moteur à l'arrêt pour réduire la consommation
 - Démarre la climatisation
+- Bloque les roues à l'arrêt
 E Il coupe automatiquement le moteur aux arrêts et le relance au démarrage.
 
 Q Consommation|3|Les sous-gonflages de pneus :
 + Augmentent la consommation de carburant
 - La réduisent
+- N'ont aucun effet sur la consommation
 E Un pneu sous-gonflé augmente la résistance au roulement.
 
 Q Pollution|1|Les gaz d'échappement contiennent notamment :
@@ -81,21 +93,25 @@ E Ces émissions contribuent au réchauffement climatique et à la pollution de 
 Q Pollution|2|Le dioxyde de carbone (CO2) contribue principalement :
 + À l'effet de serre et au réchauffement climatique
 - À la couche d'ozone protectrice
+- À la purification de l'air
 E Le CO2 est le principal gaz à effet de serre émis par les transports routiers.
 
 Q Pollution|2|Les particules fines émises par les moteurs :
 + Sont nocives pour la santé respiratoire
 - Sont sans danger
+- Améliorent la qualité de l'air
 E Elles pénètrent dans les poumons et favorisent les maladies respiratoires et cardiovasculaires.
 
 Q Pollution|2|Le pot catalytique sert à :
 + Réduire les émissions polluantes
 - Augmenter la puissance
+- Réduire la consommation d'huile
 E Le catalyseur transforme une partie des gaz polluants en gaz moins nocifs.
 
 Q Pollution|3|Le filtre à particules (FAP) :
 + Retient une grande partie des particules émises par le moteur
 - Filtre l'air de l'habitacle
+- Augmente la puissance du moteur
 E Le FAP piège les particules et se régénère périodiquement en roulant.
 
 Q Pollution|2|La pollution sonore liée à la circulation peut être réduite par :
@@ -119,16 +135,19 @@ E Le certificat qualité de l'air classe les véhicules en fonction de leurs ém
 Q Véhicules électriques|1|Un véhicule électrique en circulation :
 + N'émet pas de gaz d'échappement
 - Rejette beaucoup de CO2 par son pot
+- Fait plus de bruit qu'une voiture thermique
 E Il n'a pas d'échappement, mais sa fabrication et l'électricité utilisée ont un impact environnemental.
 
 Q Véhicules électriques|2|Un véhicule électrique étant très silencieux à basse vitesse :
 + Il faut être particulièrement attentif aux piétons qui ne l'entendent pas
 - Il peut circuler sur les trottoirs
+- Il est dispensé de respecter les passages piétons
 E Les véhicules électriques récents émettent un son à basse vitesse (AVAS), mais la vigilance reste nécessaire.
 
 Q Véhicules électriques|2|Le freinage régénératif d'un véhicule électrique :
 + Récupère de l'énergie pour recharger la batterie
 - Use plus vite les plaquettes
+- Fonctionne uniquement en marche arrière
 E En décélération, le moteur fonctionne en générateur et recharge la batterie.
 
 Q Véhicules électriques|2|L'autonomie d'un véhicule électrique diminue notamment :
@@ -140,51 +159,61 @@ E Le froid et les vitesses élevées réduisent l'autonomie ; la ville est favor
 Q Véhicules électriques|3|Un véhicule électrique accélère fortement dès le démarrage car :
 + Le couple moteur est disponible immédiatement
 - Il n'a pas de freins
+- Il est toujours plus léger
 E Cette forte accélération demande une utilisation douce de la pédale, surtout sur sol glissant.
 
 Q Véhicules électriques|2|La recharge sur une prise domestique classique :
 + Est possible mais lente, avec une installation électrique adaptée
 - Est interdite
+- Endommage toujours la batterie
 E Une borne dédiée ou une prise renforcée est conseillée pour la sécurité et la rapidité.
 
 Q Véhicules électriques|3|Un véhicule hybride :
 + Associe un moteur thermique et un moteur électrique
 - Fonctionne uniquement à l'hydrogène
+- Roule uniquement au gaz naturel
 E L'hybride combine les deux motorisations pour réduire la consommation, surtout en ville.
 
 Q Entretien écologique|2|Les huiles de vidange usagées doivent être :
 + Déposées dans un garage ou une déchetterie
 - Versées dans le caniveau
+- Brûlées dans le jardin
 E Un litre d'huile peut polluer une très grande surface d'eau : elle doit être récupérée.
 
 Q Entretien écologique|2|Les batteries usagées :
 + Doivent être déposées dans un point de collecte
 - Peuvent être jetées avec les ordures ménagères
+- Peuvent être laissées dans la nature
 E Elles contiennent des produits toxiques et sont recyclées.
 
 Q Entretien écologique|2|Les pneus usagés :
 + Sont repris par les professionnels pour être recyclés
 - Peuvent être brûlés dans le jardin
+- Peuvent être déposés en forêt
 E Les pneus doivent être collectés par la filière de recyclage.
 
 Q Entretien écologique|2|Un filtre à air encrassé :
 + Augmente la consommation et réduit les performances
 - Améliore la puissance
+- N'a aucun effet
 E Le moteur manque d'air et consomme davantage.
 
 Q Entretien écologique|2|Laver sa voiture dans la rue avec des produits :
 + Peut être interdit car les eaux sales polluent
 - Est toujours recommandé
+- Obligatoire une fois par semaine
 E Les stations de lavage récupèrent et traitent les eaux usées.
 
 Q Entretien écologique|3|Un moteur bien réglé et entretenu :
 + Consomme et pollue moins
 - Consomme davantage
+- Pollue davantage
 E L'entretien régulier maintient les performances et les émissions à un niveau bas.
 
 Q Conduite économique|1|Pour un trajet de moins de 1 km en ville, il est plus écologique :
 + De marcher ou de prendre le vélo
 - De prendre la voiture
+- De prendre le taxi
 E Les trajets courts, moteur froid, sont les plus polluants par kilomètre.
 
 Q Conduite économique|2|Le covoiturage permet :
@@ -196,66 +225,79 @@ E Partager un trajet réduit les dépenses, les émissions et les embouteillages
 Q Conduite économique|2|Préparer son itinéraire avant de partir permet :
 + D'éviter les détours et donc d'économiser du carburant
 - De rouler plus vite
+- De ne jamais faire de pause
 E Un itinéraire préparé évite les kilomètres inutiles.
 
 Q Conduite économique|2|Rouler en sous-régime (régime moteur trop bas) :
 + Fatigue le moteur et n'est pas économique
 - Est la meilleure façon d'économiser
+- Protège le moteur
 E Un moteur qui « broute » consomme mal et s'use ; on rétrograde quand c'est nécessaire.
 
 Q Conduite économique|2|Le régulateur de vitesse sur autoroute peut :
 + Aider à réduire la consommation en maintenant une vitesse stable
 - Toujours augmenter la consommation
+- Supprimer la consommation
 E Une vitesse stable évite les variations inutiles, sur route plate.
 
 Q Conduite économique|3|Dans une côte, avec le régulateur de vitesse, la consommation peut :
 + Augmenter car le régulateur accélère pour maintenir la vitesse
 - Diminuer fortement
+- Devenir nulle
 E En relief, une conduite anticipée au pied est souvent plus économe que le régulateur.
 
 Q Émissions polluantes|2|L'étiquette énergie d'un véhicule neuf indique :
 + Ses émissions de CO2
 - Sa vitesse maximale
+- Le nombre de places
 E L'étiquette informe l'acheteur des émissions de CO2 et de la consommation du véhicule.
 
 Q Émissions polluantes|2|Plus un véhicule consomme de carburant, plus il émet :
 + De CO2
 - D'oxygène
+- D'azote pur
 E Les émissions de CO2 sont proportionnelles à la quantité de carburant brûlée.
 
 Q Émissions polluantes|3|Le malus écologique s'applique :
 + À l'achat de véhicules neufs émettant beaucoup de CO2
 - À tous les véhicules d'occasion chaque année
+- Aux vélos électriques
 E Le malus pénalise à l'immatriculation les véhicules les plus émetteurs.
 
 Q Émissions polluantes|2|Les embouteillages :
 + Augmentent les émissions polluantes
 - Réduisent la pollution
+- N'ont aucun effet sur la pollution
 E Les arrêts et redémarrages fréquents augmentent la consommation et les émissions.
 
 Q Réduction de la consommation|2|Couper le moteur lors d'un arrêt prolongé (passage à niveau fermé, attente) :
 + Réduit la consommation et la pollution
 - Abîme systématiquement le moteur
+- Est interdit par le Code de la route
 E Au-delà de quelques dizaines de secondes à l'arrêt, couper le moteur est intéressant.
 
 Q Réduction de la consommation|2|Le choix d'un véhicule adapté à ses besoins (taille, puissance) :
 + Permet de réduire sa consommation
 - N'a aucun effet
+- Augmente toujours la consommation
 E Un véhicule surdimensionné consomme davantage.
 
 Q Réduction de la consommation|2|Les pneus « basse résistance au roulement » :
 + Réduisent la consommation
 - L'augmentent
+- Sont interdits en France
 E Ces pneus optimisés diminuent l'énergie nécessaire pour avancer.
 
 Q Réduction de la consommation|2|À vitesse stabilisée, utiliser le rapport le plus élevé possible :
 + Réduit la consommation
 - L'augmente
+- Fait chauffer le moteur
 E Un régime moteur bas en vitesse stabilisée économise du carburant.
 
 Q Réduction de la consommation|3|À 130 km/h, la résistance de l'air :
 + Représente une part importante de la consommation
 - Est négligeable
+- Diminue avec la vitesse
 E La résistance de l'air augmente avec le carré de la vitesse.
 
 Q Comportement responsable|2|Jeter des déchets par la fenêtre du véhicule est :
@@ -277,149 +319,179 @@ E Modifier un échappement pour augmenter le bruit est interdit et sanctionné.
 Q Comportement responsable|2|Le respect des limitations de vitesse permet aussi :
 + De réduire les émissions polluantes et le bruit
 - D'augmenter la consommation
+- De rouler plus vite en ville
 E Rouler moins vite réduit consommation, bruit et pollution.
 
 Q Comportement responsable|3|L'usage du véhicule peut être combiné avec :
 + Les transports en commun (parkings relais)
 - Rien d'autre
+- Le stationnement sur les trottoirs
 E Les parkings relais permettent de laisser sa voiture en périphérie et de terminer en transport en commun.
 
 Q Écoconduite|2|Accélérer fortement au démarrage :
 + Augmente la consommation sans gain de temps significatif
 - Réduit la consommation
+- Améliore la sécurité
 E Les démarrages brusques consomment beaucoup pour un gain de temps faible.
 
 Q Écoconduite|3|Une conduite anticipée permet aussi :
 + De réduire l'usure des freins et des pneus
 - D'user plus vite le moteur
+- D'augmenter la consommation
 E Moins de freinages et d'accélérations : moins d'usure et moins de dépenses.
 
 Q Consommation|3|Un pare-brise dégivré par le moteur au ralenti pendant 15 minutes :
 + Consomme inutilement et est interdit
 - Est la méthode recommandée
+- Permet de recharger la batterie plus vite
 E On gratte le givre et on part doucement : faire tourner le moteur à l'arrêt est interdit et polluant.
 
 Q Pollution|2|Les deux-roues motorisés anciens (2 temps) sont :
 + Souvent très polluants
 - Non polluants
+- Plus propres que les voitures électriques
 E Les moteurs deux-temps anciens émettent beaucoup d'hydrocarbures imbrûlés.
 
 Q Véhicules électriques|2|Les voies réservées aux véhicules à très faibles émissions peuvent être signalées par :
 + Un panneau et un marquage spécifiques
 - Rien
+- Un marquage jaune en zigzag
 E Certaines voies peuvent être réservées à des catégories de véhicules, comme le covoiturage ou les véhicules à faibles émissions.
 
 Q Comportement responsable|2|Le partage de la route avec les cyclistes et piétons participe :
 + À une mobilité plus durable
 - À l'augmentation de la pollution
+- À l'augmentation du bruit
 E Les mobilités actives réduisent les émissions et la congestion.
 
 Q Écoconduite|2|Garder une vitesse régulière est plus économique que :
 + Alterner accélérations et freinages
 - Rouler à vitesse constante
+- Rouler en roue libre en descente
 E La régularité est l'un des principes clés de l'écoconduite.
 
 Q Conduite économique|2|Le choix des heures de déplacement pour éviter les bouchons :
 + Peut réduire la consommation
 - Est sans effet
+- Augmente la consommation
 E Les embouteillages font fortement augmenter la consommation.
 
 Q Émissions polluantes|2|Un véhicule diesel ancien sans filtre à particules :
 + Émet davantage de particules fines
 - N'émet aucune particule
+- Pollue moins qu'un véhicule récent
 E Les diesels récents sont équipés de FAP qui réduisent fortement les particules.
 
 Q Réduction de la consommation|2|Utiliser le frein moteur plutôt que la pédale de frein :
 + Économise du carburant et les freins
 - Augmente la consommation
+- Est interdit
 E En décélération, l'injection est coupée et les freins sont préservés.
 
 Q Entretien écologique|2|Un niveau d'huile trop bas peut :
 + Endommager le moteur
 - Améliorer le rendement
+- Réduire la consommation
 E Un manque d'huile use le moteur et peut entraîner une casse.
 
 Q Pollution|2|Laisser tourner le moteur pendant que j'attends un passager :
 + Pollue inutilement
 - Est obligatoire
+- Recharge le réservoir
 E Couper le moteur à l'arrêt prolongé évite pollution et consommation inutiles.
 
 Q Comportement responsable|1|Un conducteur responsable :
 + Adapte sa conduite aux conditions et aux autres usagers
 - Roule toujours à la vitesse maximale autorisée
+- Klaxonne pour faire avancer les autres
 E La vitesse maximale n'est pas un objectif : il faut l'adapter aux circonstances.
 
 Q Consommation|2|La consommation d'un véhicule augmente :
 + En ville avec de nombreux arrêts
 - Toujours sur autoroute à 90 km/h par rapport à la ville
+- Quand les pneus sont bien gonflés
 E Les arrêts et redémarrages fréquents sont très consommateurs pour un véhicule thermique.
 
 Q Véhicules électriques|2|Pour préserver l'autonomie d'un véhicule électrique en hiver, il est conseillé :
 + De préchauffer l'habitacle pendant que le véhicule est encore branché
 - De rouler toujours à vitesse maximale
+- De couper le chauffage et rouler sans désembuage
 E Le préchauffage sur secteur évite de puiser dans la batterie au départ.
 
 Q Écoconduite|2|Rétrograder plusieurs rapports d'un coup quand c'est possible :
 + Est autorisé si le régime moteur reste adapté
 - Est interdit
+- Abîme toujours la boîte de vitesses
 E On peut sauter des rapports en montée comme en descente si cela reste cohérent avec la vitesse.
 
 Q Conduite économique|2|Partir en avance pour éviter d'être pressé :
 + Favorise une conduite calme et économique
 - Est inutile
+- Fait consommer davantage
 E Le stress pousse à accélérer et à prendre des risques.
 
 Q Pollution|3|Le monoxyde de carbone (CO) émis par un moteur :
 + Est un gaz toxique, dangereux en espace clos
 - Est sans danger
+- Rend l'air plus respirable
 E Il ne faut jamais faire tourner un moteur dans un garage fermé.
 
 Q Réduction de la consommation|2|Éteindre les équipements électriques inutiles (dégivrage arrière, sièges chauffants) :
 + Réduit la consommation d'énergie
 - N'a aucun effet
+- Les recharge
 E Les équipements électriques sollicitent l'alternateur ou la batterie.
 
 Q Émissions polluantes|3|Les ZFE (zones à faibles émissions), lorsqu'elles sont en place, peuvent :
 + Limiter l'accès de certains véhicules selon leur vignette Crit'Air
 - Interdire tous les véhicules électriques
+- Rendre les vignettes Crit'Air inutiles
 E Ces dispositifs, qui ont fait l'objet d'évolutions réglementaires, s'appuient sur la classification Crit'Air.
 
 Q Écoconduite|3|Utiliser l'indicateur de changement de vitesse (GSI) du tableau de bord :
 + Aide à adopter une conduite plus économique
 - Est sans intérêt
+- Est interdit en agglomération
 E Il indique le moment conseillé pour passer le rapport supérieur ou inférieur.
 
 Q Consommation|2|Rouler avec des pneus correctement gonflés :
 + Réduit la consommation
 - L'augmente
+- Use plus vite les pneus
 E Une pression correcte limite la résistance au roulement.
 
 Q Pollution|2|Le trafic routier contribue :
 + À la pollution de l'air en ville
 - Uniquement à la pollution de l'eau
+- À l'amélioration de la qualité de l'air
 E Il est une source importante d'oxydes d'azote et de particules en milieu urbain.
 
 Q Véhicules électriques|3|Le mode « une pédale » (one pedal) de certains véhicules électriques :
 + Freine fortement dès que l'on relâche l'accélérateur
 - Supprime la pédale de frein
+- Interdit de freiner
 E Ce mode exploite le freinage régénératif ; la pédale de frein reste indispensable.
 
 Q Entretien écologique|2|Un véhicule qui fume noir à l'échappement :
 + Doit être contrôlé car il pollue anormalement
 - Fonctionne parfaitement
+- Consomme moins que les autres
 E Une fumée anormale signale un défaut de combustion ou d'antipollution.
 
 Q Conduite économique|2|Pour économiser du carburant, il vaut mieux :
 + Regrouper plusieurs petits trajets en un seul
 - Multiplier les petits trajets moteur froid
+- Rouler sans destination précise
 E Un moteur chaud consomme moins qu'un moteur froid.
 
 Q Comportement responsable|2|Le « bruit routier » peut :
 + Nuire à la santé des riverains
 - Être sans conséquence
+- Améliorer le sommeil
 E L'exposition prolongée au bruit perturbe le sommeil et augmente le stress.
 
 Q Réduction de la consommation|3|À 90 km/h, rouler à 80 km/h :
 + Réduit la consommation
 - L'augmente systématiquement
+- N'a aucun effet
 E Une baisse de vitesse réduit la résistance de l'air et donc la consommation.

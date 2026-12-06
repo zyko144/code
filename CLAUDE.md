@@ -70,6 +70,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
   - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
   - 60 séries de 10 questions par thème (correction immédiate). Passées de 20 à 10 le 06/12/2026 : les anciens scores de thème sont effacés au chargement (`dropOldTheme`).
   Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
+  **Contenu figé dans `public/series.json`** (généré le 06/12/2026 par `scripts/freeze_series.cjs`) : ajouter des questions ne modifie plus les séries. Le build refuse un id inconnu dans ce fichier : **ne jamais supprimer une question** (la corriger à la place). Pour tout régénérer volontairement : relancer `scripts/freeze_series.cjs` (les anciens scores ne correspondront plus).
 - Tirage 100 % aléatoire partout (examen aléatoire, séries aléatoires, thèmes) : pas de choix de difficulté ni de nombre de questions (demandé par le propriétaire).
 - Chaque question affiche « Une seule bonne réponse » ou « Plusieurs réponses possibles ». Pour une question à réponse unique, cocher une autre réponse remplace la première.
 - Corrections (bilan et examens revus) : filtre « Mes erreurs » par défaut, légende, chaque réponse étiquetée (juste, fausse, bonne réponse oubliée), explication et lien vers la leçon.
@@ -82,6 +83,8 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
 - Mode invité (localStorage `coderoute_v1`). Avec un compte Supabase, la progression est synchronisée dans `user_progress`, et la fusion avec la progression locale se fait toujours après confirmation.
 - Effets : confettis si juste, tremblement + flash rouge + vibration si faux, transitions, compteurs animés. Tout est coupé si `prefers-reduced-motion` est activé.
+
+- Illustrations : une question « Dans cette situation » ne doit pas recevoir une scène générique qui contredit l'énoncé. Corriger via `scripts/illustration-overrides.json` (scène plus juste ou `{"svg": "sc_…"}`) ; `scripts/check_illustrations.cjs` exige un visuel pour chaque question.
 
 ## 4. Règles de qualité (non négociables)
 
@@ -123,7 +126,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
 - [x] Table `question_reports` (migration 0002, exécutée le 06/12/2026) + bouton « Signaler » (questions et corrections). Insertion seule pour anon/authenticated, aucune lecture depuis l'appli : les signalements se lisent dans Supabase › Table Editor. File d'attente locale `S.pendingReports` si hors connexion.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
-- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 565 questions (dont `data/czz1…czz7`, triés après `cz_scenes_verifiees.txt`), 19 % à plusieurs réponses. Tout nouveau fichier doit se trier après `czz7_multi.txt` (ex. `czz8_…`). Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
+- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 493 questions après suppression de 72 doublons (dont `data/czz1…czz7`, triés après `cz_scenes_verifiees.txt`), 18 % à plusieurs réponses. 1 283 questions ont 3 choix ; celles qui restent à 2 choix sont des oui/non ou les situations illustrées du propriétaire. Tout nouveau fichier doit se trier après `czz7_multi.txt` (ex. `czz8_…`). Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
 - [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
 - [x] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
 

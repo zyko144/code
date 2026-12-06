@@ -120,7 +120,7 @@ const Remind = {
 };
 let remindTimer = 0;
 let LESSONS = { lessons: [], fiches: [] };
-let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {};
+let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {}, FIXED = null;
 
 /* ===== Données ===== */
 async function loadData() {
@@ -134,10 +134,9 @@ async function loadData() {
   }
   Q = DB.questions; CATS = DB.categories;
   Q.forEach(q => byId[q.id] = q);
-  try { const l = await fetch('lessons.json'); if (l.ok) LESSONS = await l.json(); } catch (e) { }
-  try { const m = await fetch('images/manifest.json'); if (m.ok) (await m.json()).forEach(id => PHOTOS.add(id)); } catch (e) { }
-  try { const m = await fetch('images/signs/manifest.json'); if (m.ok) (await m.json()).forEach(k => SIGN_FILES.add(k)); } catch (e) { }
-  try { const m = await fetch('images/illustrations.json'); if (m.ok) ILLUSTRATIONS = await m.json(); } catch (e) { }
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [les, ph, sf, il, fx] = await Promise.all([get('lessons.json'), get('images/manifest.json'), get('images/signs/manifest.json'), get('images/illustrations.json'), get('series.json')]);
+  if (les) LESSONS = les; if (ph) ph.forEach(id => PHOTOS.add(id)); if (sf) sf.forEach(k => SIGN_FILES.add(k)); if (il) ILLUSTRATIONS = il; if (fx) FIXED = fx;
   route();
   Cloud.init();
 }
@@ -218,6 +217,12 @@ const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Mat
 const seeded = (arr, seed) => { const r = rng(seed), a = arr.slice().sort((x, y) => x.id < y.id ? -1 : 1); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const slice = (perm, start, n) => Array.from({ length: Math.min(n, perm.length) }, (_, i) => perm[(start + i) % perm.length]);
 function seriesQs(kind, n, cat) {
+  /* Contenu figé (public/series.json) : ajouter des questions ne change plus les séries existantes */
+  const fixed = FIXED && (kind === 'theme' ? FIXED.theme && FIXED.theme[cat] && FIXED.theme[cat][n - 1] : FIXED[kind] && FIXED[kind][n - 1]);
+  if (fixed) { const qs = fixed.map(id => byId[id]).filter(Boolean); if (qs.length === fixed.length) return qs; }
+  return seriesCompute(kind, n, cat);
+}
+function seriesCompute(kind, n, cat) {
   if (kind === 'theme') { const perm = seeded(Q.filter(q => q.cat === cat), hash('theme' + cat)); return slice(perm, (n - 1) * SERIES.themeSize, SERIES.themeSize); }
   const per = Math.floor(EXAM.n / CATS.length), out = [];
   if (kind === 'exam') {
@@ -404,8 +409,10 @@ function nextStep() {
   const g = globalStats(), due = dueList().length;
   const least = CATS.map(c => ({ c, s: catStats(c.id) })).sort((a, b) => a.s.cover - b.s.cover)[0];
   if (S.session) return { k: 'resume', e: 'Série en cours', t: 'Reprendre ta série', s: `${esc(S.session.title)} · question ${Math.min(S.session.idx + 1, S.session.ids.length)} sur ${S.session.ids.length}`, b: 'Reprendre', c: '#8b5cf6', g: 'violet' };
+  const pathCur = CATS.map(c => themePath(c.id)).find(p => !p.done);
   if (due >= 10) return { k: 'rev', e: 'Révision', t: 'Ta révision du jour est prête', s: `${due} questions à revoir pour ancrer ce que tu as appris.`, b: 'Réviser', c: '#2dd4bf', g: 'teal' };
-  if (g.seen < 150) return { k: 'cat', id: least.c.id, e: 'Thème ' + least.c.id, t: least.c.name, s: `Thème le moins travaillé : ${least.s.seen}/${least.s.total} questions vues. Une série de 20 questions t’attend.`, b: 'Commencer', c: cc(least.c.id) };
+  if (pathCur) { const nx = pathNext(pathCur), c = CATS.find(x => x.id === pathCur.id); return { k: 'path', href: nx.href, e: `Mon parcours · thème ${c.id}`, t: `${c.name} : ${nx.label.toLowerCase()}`, s: `${esc(nx.sub)} · ${CATS.filter(x => themePath(x.id).done).length}/${CATS.length} thèmes validés`, b: 'Continuer', c: cc(c.id) }; }
+  if (g.seen < 150) return { k: 'cat', id: least.c.id, e: 'Thème ' + least.c.id, t: least.c.name, s: `Thème le moins travaillé : ${least.s.seen}/${least.s.total} questions vues. Une série de 10 questions t’attend.`, b: 'Commencer', c: cc(least.c.id) };
   return { k: 'exam', e: 'Examen', t: 'Passe un examen blanc', s: '40 questions en 30 minutes, dans les conditions du jour J.', b: 'Commencer', c: '#a78bfa', g: 'violet' };
 }
 function lastScores() {
@@ -436,13 +443,6 @@ function home() {
       <h2>${esc(ns.t)}</h2><p>${ns.s}</p>
       <div class="row"><button class="btn pri" id="ns-go">${ns.b}${ico('arrow', 'arr')}</button>${ns.k === 'resume' ? '<button class="btn ghost" id="drop">Abandonner</button>' : ''}</div>
     </section>
-    <div class="grid g3 kpis" style="margin-top:12px">
-      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
-      <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
-      <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
-    </div>
-    ${(() => { const r = toReview(); if (!r.weak.length) return ''; return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">À revoir en priorité</h3><a href="#progres-revoir" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">Tout voir ›</a></div><div class="list">${r.weak.slice(0, 3).map(o => row({ href: '#progres-revoir', n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: esc(CATS.find(c => c.id === o.cat).name), p: o.rate })).join('')}</div></div>`; })()}
-    ${lastScores()}
     <div><h3 class="sec">Accès rapide</h3>
     <div class="tiles stagger">
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
@@ -450,9 +450,16 @@ function home() {
       ${tile({ href: '#erreurs', i: 'x', g: 'rose', t: 'Mes erreurs', s: 'Retravaille ce qui coince', r: errorsList().length })}
       ${tile({ href: '#cours', i: 'cap', g: 'amber', t: 'Mon parcours', s: `${CATS.filter(c => themePath(c.id).done).length}/${CATS.length} thèmes validés` })}
     </div></div>
+    ${(() => { const r = toReview(); if (!r.weak.length) return ''; return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">À revoir en priorité</h3><a href="#progres-revoir" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">Tout voir ›</a></div><div class="list">${r.weak.slice(0, 3).map(o => row({ href: '#progres-revoir', n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: esc(CATS.find(c => c.id === o.cat).name), p: o.rate })).join('')}</div></div>`; })()}
+    ${lastScores()}
+    <div class="grid g3 kpis" style="margin-top:4px">
+      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
+      <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
+      <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
+    </div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
-  $('#ns-go').onclick = () => ({ resume: play, rev: () => go('revision'), exam: () => go('examen'), cat: () => newSession({ kind: 'train', title: CATS.find(c => c.id === ns.id).name, qs: randPick(Q.filter(q => q.cat === ns.id), 20), immediate: true, cat: ns.id }) })[ns.k]();
+  $('#ns-go').onclick = () => ({ path: () => { location.hash = ns.href; }, resume: play, rev: () => go('revision'), exam: () => go('examen'), cat: () => newSession({ kind: 'train', title: CATS.find(c => c.id === ns.id).name, qs: randPick(Q.filter(q => q.cat === ns.id), 10), immediate: true, cat: ns.id }) })[ns.k]();
   if (ns.k === 'resume') $('#drop').onclick = () => { S.session = null; save(); route(); };
 }
 
@@ -662,7 +669,7 @@ function play() {
   V().innerHTML = `
   <div class="qhead">
     <button class="icon" id="quit" aria-label="Quitter">${ico('close')}</button>
-    <div class="t"><b>${esc(ss.title)}</b><span>${catName !== ss.title ? `<span class="tag">${esc(catName)}</span>` : ''}<span>Question ${ss.idx + 1} sur ${n}${ss.kind === 'exam' ? ' · ' + answered + ' répondue' + (answered > 1 ? 's' : '') : ''}</span></span></div>
+    <div class="t"><b>${esc(ss.title)}</b><span>${catName !== ss.title ? `<span class="tag">${esc(catName)}</span>` : ''}<span>Question ${ss.idx + 1}/${n}</span></span></div>
     ${ss.limit ? `<div class="timer" id="tm"></div>` : ''}
     <button class="icon ${isFav ? 'on' : ''}" id="fav" aria-label="Favori">${ico('star')}</button>
   </div>
@@ -679,7 +686,7 @@ function play() {
     </div>
   </div>
   ${!linear && !ss.perQ ? `<div class="navgrid">${ss.ids.map((x, i) => `<button data-j="${i}" class="${(ss.answers[x] || []).length ? 'done' : ''} ${i === ss.idx ? 'cur' : ''}">${i + 1}</button>`).join('')}</div>` : ''}
-  <p class="small" style="margin-top:16px;text-align:center"><a href="#" id="report" style="color:var(--ink3)">Signaler une erreur dans cette question</a></p>`;
+  <p class="small qreport"><a href="#" id="report">Signaler une erreur dans cette question</a></p>`;
   if (fresh) window.scrollTo(0, 0);
   play.last = id;
 
@@ -1312,5 +1319,11 @@ Theme.apply();
 document.querySelectorAll('.appname').forEach(e => e.textContent = CFG.appName);
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
 renderNav('accueil');
+/* Outil de génération de public/series.json (scripts/freeze_series.cjs) */
+window.__coderouteSeriesDump = () => ({
+  exam: Array.from({ length: SERIES.exam }, (_, i) => seriesCompute('exam', i + 1).map(q => q.id)),
+  mix: Array.from({ length: SERIES.mix }, (_, i) => seriesCompute('mix', i + 1).map(q => q.id)),
+  theme: Object.fromEntries(CATS.map(c => [c.id, Array.from({ length: SERIES.theme }, (_, i) => seriesCompute('theme', i + 1, c.id).map(q => q.id))]))
+});
 loadData().then(() => { if (S.remind && S.remind.on) Remind.writeState(); });
 }

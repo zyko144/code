@@ -53,6 +53,7 @@ E L'alcool passe dans le sang en 30 minutes environ à jeun et en 1 heure au cou
 Q Alcool au volant|2|Le lendemain d'une soirée arrosée, je peux :
 + Encore avoir de l'alcool dans le sang
 - Toujours conduire sans risque après une nuit de sommeil
+- Conduire dès le réveil car le café élimine l'alcool
 E Le sommeil n'accélère pas l'élimination. Après une forte consommation, l'alcoolémie peut rester au-dessus du seuil le matin.
 
 Q Alcool au volant|2|Le seuil de 0,2 g/L s'applique aussi :
@@ -106,6 +107,7 @@ E C'est un délit : 6 points, jusqu'à 2 ans de prison et 4 500 € d'amende, su
 Q Stupéfiants|2|Le protoxyde d'azote (« gaz hilarant ») avant de conduire :
 + Est dangereux car il altère la vigilance et peut provoquer des malaises
 - N'a aucun effet sur la conduite
+- Améliore les réflexes
 E Le protoxyde d'azote provoque des pertes de vigilance, des vertiges et des troubles neurologiques : il est incompatible avec la conduite.
 
 Q Fatigue|1|Sur un long trajet, il est recommandé de faire une pause :
@@ -217,6 +219,7 @@ E La récupération visuelle après éblouissement prend plusieurs secondes, dav
 Q Vision|2|Des lunettes de soleil très foncées la nuit :
 + Sont dangereuses et à proscrire
 - Améliorent la vision nocturne
+- Sont obligatoires sur autoroute
 E Les verres teintés réduisent la lumière disponible : ils ne doivent pas être utilisés la nuit.
 
 Q Champ visuel|1|Plus la vitesse augmente, plus le champ visuel :
@@ -284,6 +287,7 @@ E 130 km/h ≈ 36 m par seconde. Le calcul rapide 13 × 3 = 39 m donne un ordre 
 Q Attention|1|Téléphoner au volant, même avec un système intégré au véhicule :
 + Diminue l'attention portée à la route
 - N'a aucun effet
+- Améliore la concentration
 E La conversation mobilise une partie de l'attention. Le risque d'accident augmente, même avec un système mains libres intégré.
 
 Q Attention|2|Écrire un message en conduisant multiplie le risque d'accident par environ :
@@ -308,16 +312,19 @@ E Tout ce qui détourne le regard, les mains ou l'esprit de la conduite est un d
 Q Attention|3|Il est interdit de placer dans le champ de vision du conducteur :
 + Un écran non destiné à l'aide à la conduite ou à la navigation (film, vidéo)
 - Le compteur de vitesse
+- Un GPS fixé correctement
 E Un écran affichant des vidéos est interdit dans le champ de vision du conducteur (1 500 € d'amende et 3 points).
 
 Q Concentration|2|Un trajet quotidien que je connais par cœur :
 + Peut entraîner une baisse de vigilance par excès de confiance
 - Ne présente aucun danger
+- Permet de rouler plus vite en toute sécurité
 E La routine diminue la vigilance : de nombreux accidents se produisent près du domicile.
 
 Q Concentration|2|Une conversation animée avec les passagers peut :
 + Réduire ma concentration
 - Améliorer mes réflexes
+- Diminuer mon temps de réaction
 E Une discussion intense mobilise l'attention. Il faut savoir la mettre en pause dans les situations complexes.
 
 Q Concentration|1|Pour rester concentré pendant un long trajet, je dois :
@@ -329,6 +336,7 @@ E Le repos avant le départ et les pauses régulières maintiennent la vigilance
 Q Comportements dangereux|2|Suivre de très près le véhicule qui me précède pour le pousser à accélérer :
 + Est dangereux et sanctionné (non-respect des distances de sécurité)
 - Est une bonne façon de fluidifier la circulation
+- Est autorisé sur autoroute
 I sc_distance
 E Ne pas respecter les distances de sécurité est puni de 135 € et 3 points ; cela rend toute collision inévitable en cas de freinage.
 
@@ -347,6 +355,7 @@ E Les rodéos urbains sont un délit puni d'emprisonnement, d'amende et de confi
 Q Comportements dangereux|2|Je suis en retard. Le bon réflexe est :
 + Accepter le retard et conduire normalement
 - Rouler plus vite pour rattraper le temps perdu
+- Téléphoner en conduisant pour prévenir
 E Rouler plus vite fait gagner très peu de temps sur un trajet court et augmente fortement le risque.
 
 Q Comportements dangereux|3|Sur 100 km d'autoroute, rouler à 150 km/h au lieu de 130 km/h fait gagner environ :
@@ -364,6 +373,7 @@ E Les émotions fortes (colère, stress, tristesse) perturbent le jugement et au
 Q Émotions et conduite|2|Après une dispute, je me sens très énervé. Avant de conduire :
 + Je prends le temps de me calmer
 - Je pars immédiatement pour me défouler
+- Je mets la musique très fort pour me calmer en roulant
 E Conduire en colère favorise l'agressivité et les erreurs. Il vaut mieux attendre de retrouver son calme.
 
 Q Émotions et conduite|3|Un conducteur stressé a tendance à :
@@ -381,6 +391,7 @@ E Il ne faut jamais répondre à une provocation : rester calme évite l'escalad
 Q Alcool au volant|2|Un conducteur a bu trois verres. Le passager le plus sobre et titulaire du permis propose de conduire. C'est :
 + La bonne solution, s'il n'a pas bu au-delà du seuil
 - Inutile, trois verres n'ont pas d'effet
+- Interdit, seul le propriétaire du véhicule peut conduire
 E La solution du « capitaine de soirée » (celui qui ne boit pas) permet d'éviter de conduire sous l'emprise de l'alcool.
 
 Q Alcool au volant|3|Une personne de faible poids qui boit la même quantité qu'une personne plus lourde aura :
@@ -398,11 +409,13 @@ E Partir reposé est la première prévention contre la fatigue et la somnolence
 Q Fatigue|3|Rouler de nuit fatigue davantage car :
 + La vision est réduite et l'organisme est programmé pour dormir
 - Il y a plus de circulation
+- Les feux des autres véhicules réveillent le conducteur
 E La nuit, la visibilité diminue et l'horloge biologique pousse au sommeil.
 
 Q Vision|2|Un contrôle régulier de la vue est conseillé :
 + Pour détecter une baisse de vision qui peut passer inaperçue
 - Uniquement après 80 ans
+- Seulement au moment du passage du permis
 E Les troubles de la vue s'installent souvent progressivement ; un contrôle régulier permet de les corriger.
 
 Q Temps de réaction|2|Le temps de réaction comprend :
@@ -415,6 +428,7 @@ E Le temps de réaction va de la perception du danger au début de l'action (pie
 Q Attention|2|Le regard d'un bon conducteur doit :
 + Balayer régulièrement la route, les côtés et les rétroviseurs
 - Rester fixé sur le véhicule de devant
+- Se concentrer uniquement sur le compteur
 E L'exploration visuelle permanente permet de détecter les dangers à temps.
 
 Q Attention|3|À 90 km/h, détourner les yeux de la route pendant 2 secondes revient à parcourir à l'aveugle environ :
@@ -432,26 +446,31 @@ E La bande d'arrêt d'urgence est réservée aux arrêts d'urgence et aux véhic
 Q Médicaments|2|Si un médicament me rend somnolent, je dois :
 + Éviter de conduire et demander conseil à mon médecin ou pharmacien
 - Boire un café et prendre la route
+- Conduire seulement la nuit
 E Le médecin peut adapter le traitement ou conseiller d'autres moments de prise.
 
 Q Stupéfiants|3|Les effets du cannabis sur la conduite peuvent durer :
 + Plusieurs heures après la consommation
 - Quelques secondes
+- Moins d'une minute
 E Les effets du cannabis sur la vigilance durent plusieurs heures ; il peut être détecté bien plus longtemps.
 
 Q Émotions et conduite|2|Un deuil, une mauvaise nouvelle ou un grand souci peuvent :
 + Distraire le conducteur et réduire sa vigilance
 - Être sans effet sur la conduite
+- Améliorer la vigilance grâce au stress
 E Les préoccupations personnelles occupent l'esprit et diminuent l'attention portée à la route.
 
 Q Concentration|3|La conduite d'un véhicule demande l'attention :
 + Permanente du conducteur, même avec des aides à la conduite
 - Uniquement en ville
+- Seulement sur autoroute
 E Les aides à la conduite (régulateur, maintien de voie) n'enlèvent pas au conducteur la responsabilité d'une attention constante.
 
 Q Comportements dangereux|2|Laisser un passager distraire le conducteur avec son téléphone (vidéos montrées en roulant) :
 + Est dangereux pour tous les occupants
 - Est sans risque si le conducteur regarde rapidement
+- Est autorisé si le passager tient le téléphone
 E Tout ce qui détourne le regard du conducteur augmente le risque d'accident.
 
 Q Alcool au volant|1|Pour un permis probatoire, combien de verres peut-on boire avant de conduire ?
@@ -463,29 +482,35 @@ E Le seuil de 0,2 g/L peut être atteint dès un verre : la seule règle sûre e
 Q Champ visuel|2|Un champ visuel réduit en vitesse oblige à :
 + Réduire sa vitesse aux abords des zones à risque latéral (écoles, intersections)
 - Accélérer pour sortir de la zone plus vite
+- Rouler au milieu de la chaussée
 E En réduisant sa vitesse, on élargit son champ visuel et on voit mieux les piétons, cyclistes et intersections.
 
 Q Fatigue|2|Un conducteur de poids lourd qui a conduit toute la nuit est particulièrement exposé :
 + À la somnolence
 - À une meilleure vigilance
+- À une meilleure perception des distances
 E Le manque de sommeil est un facteur majeur d'accident, quel que soit le véhicule.
 
 Q Vision|3|Le daltonisme (difficulté à distinguer certaines couleurs) :
 + N'empêche pas de conduire, les feux se reconnaissent aussi par leur position
 - Interdit totalement de conduire
+- Oblige à conduire uniquement de jour
 E La position des feux (rouge en haut, vert en bas) permet de les identifier.
 
 Q Attention|2|Fumer ou vapoter en conduisant :
 + Peut distraire le conducteur
 - Améliore la concentration
+- Est obligatoire de s'arrêter toutes les 10 minutes pour fumer
 E Allumer une cigarette ou chercher un objet détourne l'attention et une main du volant.
 
 Q Alcool au volant|3|Le risque d'accident commence à augmenter :
 + Dès le premier verre
 - Seulement au-delà de 1 g/L
+- Seulement au-delà de 0,8 g/L
 E Les effets de l'alcool apparaissent dès les faibles doses : réflexes et vigilance diminuent.
 
 Q Médicaments|3|Un médicament pris pour la première fois :
 + Peut avoir des effets inattendus : prudence avant de conduire
 - N'a jamais d'effet sur la conduite
+- Supprime les effets de l'alcool
 E La réaction à un nouveau traitement est individuelle : il faut observer ses effets avant de prendre le volant.

@@ -2,11 +2,13 @@ C 6
 Q Arrêt|1|La différence entre l'arrêt et le stationnement est que lors d'un arrêt :
 + Le conducteur reste au volant ou à proximité pour repartir rapidement
 - Le véhicule est immobilisé plusieurs heures
+- Le moteur doit être coupé
 E L'arrêt est une immobilisation momentanée (montée/descente de passagers, chargement), conducteur à proximité. Au-delà, c'est un stationnement.
 
 Q Arrêt|2|Déposer un passager quelques secondes le long du trottoir, en restant au volant, c'est :
 + Un arrêt
 - Un stationnement
+- Un stationnement gênant autorisé
 E Le conducteur reste aux commandes et repart aussitôt : c'est un arrêt.
 
 Q Arrêt|2|Ce panneau signifie :
@@ -26,6 +28,7 @@ E La barre rouge oblique sur fond bleu interdit le stationnement ; l'arrêt rest
 Q Stationnement|2|Avec ce panneau, je peux :
 + M'arrêter pour déposer un passager
 - Stationner 1 heure
+- Stationner toute la journée
 I stat_interdit
 E Le panneau interdit seulement le stationnement : un arrêt bref reste possible.
 
@@ -38,6 +41,7 @@ E Sur une chaussée à double sens, on stationne à droite par rapport à son se
 Q Stationnement|2|Dans une rue à sens unique en agglomération, je peux stationner :
 + À droite ou à gauche, sauf interdiction
 - Uniquement à droite
+- Uniquement sur le trottoir
 E En sens unique, le stationnement est possible des deux côtés, sauf signalisation contraire.
 
 Q Stationnement|2|Le stationnement est interdit :
@@ -50,6 +54,7 @@ E Trottoirs, passages piétons, pistes cyclables, emplacements réservés : ces 
 Q Stationnement|2|Le stationnement est dangereux et interdit :
 + À proximité d'une intersection, d'un virage ou d'un sommet de côte sans visibilité
 - Sur une place de parking matérialisée
+- Sur un emplacement réservé aux voitures
 E Ces stationnements masquent la visibilité et obligent les autres usagers à des manœuvres risquées.
 
 Q Stationnement|3|Stationner sur un emplacement réservé aux véhicules électriques en recharge sans recharger est :
@@ -60,11 +65,13 @@ E Les places de recharge sont réservées aux véhicules en charge : y stationne
 Q Stationnement|2|En stationnement, je laisse :
 + Un espace suffisant pour que les véhicules voisins puissent sortir
 - Mes roues sur le trottoir pour gagner de la place
+- Le frein de stationnement desserré
 E On stationne de façon à ne pas gêner les autres usagers.
 
 Q Stationnement|3|En zone bleue, pour stationner, je dois :
 + Placer un disque de stationnement indiquant mon heure d'arrivée
 - Payer au parcmètre
+- Laisser mes feux de détresse allumés
 E La zone bleue limite la durée de stationnement gratuit : le disque européen indique l'heure d'arrivée.
 
 Q Stationnement|2|Un stationnement en double file est :
@@ -75,11 +82,13 @@ E Le stationnement en double file gêne la circulation et masque les piétons. I
 Q Stationnement|2|Je stationne la nuit sur une route hors agglomération non éclairée. Je dois :
 + Signaler mon véhicule avec les feux de position
 - Ne rien allumer
+- Allumer mes feux de route
 E Hors agglomération, de nuit, un véhicule en stationnement sur la chaussée doit être signalé par ses feux de position.
 
 Q Stationnement|3|En agglomération, de nuit, sur une voie suffisamment éclairée, mon véhicule stationné :
 + Peut ne pas être éclairé
 - Doit avoir ses feux de route allumés
+- Doit avoir ses feux de brouillard arrière allumés
 E Sur une voie suffisamment éclairée en agglomération, les feux de stationnement ne sont pas obligatoires.
 
 Q Stationnement interdit|2|Je peux me garer devant l'entrée d'un garage privé :
@@ -90,16 +99,19 @@ E Stationner devant une entrée carrossable est gênant, sauf pour le propriéta
 Q Stationnement interdit|2|Stationner sur un arrêt de bus est :
 + Très gênant et interdit
 - Autorisé en dehors des horaires de bus
+- Toléré pendant 10 minutes
 E Les emplacements réservés aux transports en commun doivent rester libres.
 
 Q Stationnement interdit|2|La mise en fourrière peut être ordonnée :
 + En cas de stationnement gênant ou dangereux
 - Uniquement si le véhicule est volé
+- Seulement la nuit
 E Les véhicules en stationnement gênant, dangereux ou abusif peuvent être enlevés.
 
 Q Stationnement interdit|3|Stationner au-delà de la durée autorisée en zone payante entraîne :
 + Un forfait post-stationnement fixé par la commune
 - Un retrait de points
+- Une suspension du permis
 E Le stationnement payant relève du forfait post-stationnement (FPS), sans retrait de points.
 
 Q Stationnement interdit|2|Stationner sur une bande d'arrêt d'urgence sans urgence est :
@@ -111,11 +123,13 @@ E Pour se reposer, il faut utiliser les aires de repos. La BAU est réservée au
 Q Stationnement interdit|2|Il est interdit de stationner à côté d'une ligne continue si :
 + Les autres véhicules doivent franchir la ligne pour me dépasser
 - Il fait jour
+- Je mets mes feux de détresse
 E Un véhicule stationné ne doit pas obliger les autres à franchir la ligne continue.
 
 Q Ouverture des portières|1|Avant d'ouvrir ma portière côté circulation, je dois :
 + Vérifier dans le rétroviseur et tourner la tête
 - Ouvrir rapidement pour gêner le moins possible
+- Klaxonner avant d'ouvrir
 I sc_portiere
 E Une portière ouverte sans contrôle peut heurter un cycliste ou un motard.
 
@@ -129,16 +143,19 @@ E En utilisant la main droite pour ouvrir la portière gauche, on se tourne natu
 Q Ouverture des portières|2|Ouvrir sa portière sans précaution et provoquer un danger est :
 + Sanctionné par une amende
 - Sans conséquence
+- Autorisé si le véhicule est arrêté
 E L'ouverture de portière sans précaution est une infraction : 135 €.
 
 Q Ouverture des portières|2|Les passagers doivent descendre de préférence :
 + Du côté trottoir
 - Du côté chaussée
+- Par le hayon arrière
 E Descendre côté trottoir évite d'exposer les passagers à la circulation.
 
 Q Ouverture des portières|3|Pour un enfant assis à l'arrière, il est conseillé d'activer :
 + La sécurité enfant des portières arrière
 - Le mode sport
+- Le verrouillage des vitres avant
 E La sécurité enfant empêche l'ouverture de la portière de l'intérieur.
 
 Q Vérification des angles morts|2|Avant de quitter une place de stationnement, je dois :
@@ -151,11 +168,13 @@ E On vérifie rétroviseurs et angle mort, on signale son intention, puis on s'i
 Q Vérification des angles morts|2|En quittant mon stationnement, je dois :
 + Céder le passage aux véhicules qui circulent
 - Avoir la priorité car j'ai mis mon clignotant
+- Klaxonner pour m'insérer
 E Le clignotant ne donne aucune priorité : on s'insère quand la voie est libre.
 
 Q Vérification des angles morts|2|L'angle mort d'une voiture se situe :
 + De chaque côté, légèrement en arrière du conducteur
 - Devant le capot uniquement
+- Sur le toit du véhicule
 E Les zones latérales arrière ne sont pas couvertes par les rétroviseurs.
 
 Q Sécurisation du véhicule|1|Avant de quitter mon véhicule, je dois :
@@ -168,11 +187,13 @@ E Moteur coupé, frein serré, clé retirée : le véhicule est immobilisé et p
 Q Sécurisation du véhicule|2|Je m'absente 2 minutes pour acheter du pain. Je peux laisser :
 - La clé sur le contact moteur allumé
 + Aucun objet de valeur visible et le véhicule verrouillé
+- Les vitres ouvertes pour aérer
 E Laisser le moteur tourner sans surveillance est interdit et facilite les vols.
 
 Q Sécurisation du véhicule|2|Laisser un enfant seul dans une voiture en plein soleil :
 + Est très dangereux, même quelques minutes
 - Est sans risque si la fenêtre est entrouverte
+- Est autorisé si l'enfant dort
 E La température dans un habitacle peut dépasser 50 °C en quelques minutes : risque de coup de chaleur mortel.
 
 Q Sécurisation du véhicule|2|Pour limiter les vols, il faut :
@@ -210,12 +231,14 @@ E La position P bloque la transmission ; elle complète le frein de stationnemen
 Q Stationnement en pente|3|En montée, pour que la voiture ne recule pas en cas de défaillance du frein, je tourne les roues :
 + Vers la gauche (vers la chaussée), pour que l'arrière de la roue bute contre le trottoir
 - Vers le trottoir
+- Droites, sans les tourner
 I sc_pente
 E En montée, roues braquées vers la chaussée : si le véhicule recule, la roue avant vient contre le trottoir.
 
 Q Protection des passagers|1|À l'arrêt, les passagers enfants doivent descendre :
 + Du côté du trottoir
 - Du côté de la circulation
+- Par le toit ouvrant
 E Faire descendre les enfants côté trottoir les protège de la circulation.
 
 Q Protection des passagers|2|En cas de panne sur autoroute, les passagers doivent :
@@ -233,6 +256,7 @@ E Le gilet doit être enfilé avant de sortir et doit donc être accessible depu
 Q Protection des passagers|2|Le gilet de haute visibilité doit être rangé :
 + À portée de main du conducteur, sans sortir du véhicule
 - Dans le coffre sous la roue de secours
+- Dans le garage à la maison
 E Il doit pouvoir être enfilé avant de descendre du véhicule.
 
 Q Protection des passagers|2|Le triangle de présignalisation doit être placé :
@@ -244,6 +268,7 @@ E Le triangle se place à 30 m au moins en amont, s'il peut être posé sans dan
 Q Protection des passagers|3|Sur autoroute, la pose du triangle :
 + N'est pas obligatoire si elle est dangereuse
 - Est obligatoire en toutes circonstances
+- Doit se faire au milieu des voies
 E Sur autoroute ou dans un endroit dangereux, il n'est pas obligatoire de poser le triangle si cela met en danger.
 
 Q Précautions avant de quitter son véhicule|1|Lorsque je suis immobilisé en panne sur la chaussée, je dois allumer :
@@ -262,16 +287,19 @@ E Ces trois gestes protègent les occupants et préviennent les autres usagers.
 Q Précautions avant de quitter son véhicule|2|Je dois éteindre les phares avant de quitter mon véhicule car :
 + Ils peuvent décharger la batterie
 - Ils peuvent faire fondre le pare-brise
+- Ils peuvent faire chauffer les pneus
 E Des feux restés allumés déchargent la batterie.
 
 Q Précautions avant de quitter son véhicule|2|Avant de quitter le véhicule après un trajet, je vérifie :
 + Qu'aucun enfant ni animal ne reste à l'intérieur
 - Le niveau de liquide de refroidissement
+- La pression des pneus
 E Il ne faut jamais laisser un enfant ou un animal seul dans un véhicule.
 
 Q Précautions avant de quitter son véhicule|3|J'ai un accident léger dans un parking : je raye une voiture sans son propriétaire. Je dois :
 + Laisser mes coordonnées ou prévenir les autorités
 - Partir sans rien dire
+- Attendre seulement 2 minutes puis partir
 E Partir sans prévenir après avoir causé un dommage constitue un délit de fuite.
 
 Q Arrêt|2|L'arrêt est interdit :
@@ -289,112 +317,134 @@ E Ligne jaune discontinue : stationnement interdit, arrêt autorisé. Ligne jaun
 Q Arrêt|2|Je m'arrête quelques instants en agglomération. Je dois :
 + Me garer sur le côté droit, sans gêner
 - M'arrêter en pleine voie
+- M'arrêter en double file avec les feux de détresse
 E Même un arrêt bref doit se faire sans gêner ni mettre en danger les autres usagers.
 
 Q Stationnement|3|Un stationnement unilatéral alterné semi-mensuel signifie que :
 + Le côté autorisé change à date fixe au cours du mois
 - On stationne des deux côtés en même temps
+- Le stationnement est interdit tout le mois
 E Le stationnement alterne d'un côté à l'autre de la rue, du 1er au 15, puis du 16 à la fin du mois.
 
 Q Stationnement|2|En créneau, je stationne à une distance du trottoir :
 + La plus proche possible, sans le toucher
 - D'au moins 1 mètre
+- Sur le trottoir avec deux roues
 E On se gare près du trottoir pour ne pas empiéter sur la chaussée.
 
 Q Stationnement|2|Je stationne en épi dans un parking. Je dois :
 + Respecter le marquage au sol
 - Utiliser deux places pour éviter les rayures
+- Me garer en travers de l'allée
 E Le marquage délimite chaque place : chacun doit pouvoir stationner.
 
 Q Stationnement|2|Pour sortir d'un parking en marche arrière, je dois :
 + Manœuvrer lentement en surveillant piétons et véhicules
 - Reculer rapidement
+- Klaxonner en continu
 E La visibilité est réduite en marche arrière : on manœuvre lentement et on se méfie des piétons, surtout des enfants.
 
 Q Sécurisation du véhicule|2|Je quitte ma voiture électrique en charge sur la voie publique. Je dois :
 + Vérifier que le câble ne gêne pas les piétons
 - Laisser le câble traverser le trottoir sans précaution
+- Brancher le câble sur une prise de maison voisine
 E Le câble de recharge ne doit pas créer de danger pour les piétons.
 
 Q Sécurisation du véhicule|3|En quittant mon véhicule, un chien est seul à l'intérieur par forte chaleur. C'est :
 + Dangereux pour l'animal, même avec une fenêtre entrouverte
 - Sans risque
+- Autorisé si le chien a de l'eau
 E Un animal enfermé dans un véhicule au soleil risque un coup de chaleur mortel.
 
 Q Protection des passagers|3|Après un accident sur autoroute, les occupants valides doivent :
 + S'éloigner derrière les glissières de sécurité
 - Rester sur la voie pour faire des photos
+- Retourner dans le véhicule
 E Sur autoroute, le risque de sur-accident est très élevé : on se met à l'abri derrière les glissières.
 
 Q Protection des passagers|2|En stationnement le long d'un trottoir, un enfant veut sortir côté route. Je dois :
 + Le faire sortir côté trottoir
 - Le laisser sortir s'il regarde bien
+- Le laisser sortir pendant que je redémarre
 E Le côté trottoir est toujours plus sûr.
 
 Q Vérification des angles morts|3|Un « contrôle de l'angle mort » se fait :
 + En tournant brièvement la tête sur le côté
 - En regardant uniquement le rétroviseur intérieur
+- Avec le rétroviseur extérieur uniquement
 E Un rapide coup d'œil par-dessus l'épaule permet de voir la zone non couverte par les rétroviseurs.
 
 Q Précautions avant de quitter son véhicule|2|Je m'arrête au bord de la route pour consulter mon téléphone. Je dois choisir :
 + Un endroit où l'arrêt est autorisé et sans danger
 - La bande d'arrêt d'urgence
+- Un passage piéton
 E Il est interdit de s'arrêter sur la BAU pour téléphoner. On utilise une aire ou un endroit sûr.
 
 Q Stationnement interdit|3|Stationner juste avant un passage piéton est dangereux car :
 + Le véhicule masque les piétons qui s'apprêtent à traverser
 - Cela gêne uniquement les livreurs
+- Cela abîme le marquage au sol
 E Un véhicule garé juste avant un passage piéton masque les piétons, en particulier les enfants.
 
 Q Stationnement interdit|2|Il est interdit de stationner :
 + Devant les bouches d'incendie
 - Sur une place marquée au sol, sans autre indication
+- Sur un emplacement de stationnement payant réglé
 E Les accès des secours et les bouches d'incendie doivent rester dégagés.
 
 Q Stationnement|2|Un véhicule en stationnement mal placé gênant les secours peut :
 + Être mis en fourrière
 - Rester sans conséquence
+- Être conservé sur place sans amende
 E Le stationnement gênant les services de secours est sanctionné et le véhicule peut être enlevé.
 
 Q Ouverture des portières|3|En stationnement, je vois un cycliste approcher dans le rétroviseur. Je dois :
 + Attendre qu'il soit passé avant d'ouvrir
 - Ouvrir légèrement pour le prévenir
+- Klaxonner pour qu'il s'écarte
 I sc_portiere
 E Même une ouverture partielle peut faire chuter le cycliste.
 
 Q Arrêt|1|Je dois m'arrêter pour laisser descendre un passager sur une route à forte circulation. Je dois :
 + Choisir un endroit où l'arrêt est autorisé et sécurisé
 - M'arrêter n'importe où en mettant les feux de détresse
+- M'arrêter sur la voie de gauche
 E Les feux de détresse ne rendent pas un arrêt autorisé.
 
 Q Sécurisation du véhicule|2|Avant de verrouiller, je vérifie que :
 + Les vitres et le toit ouvrant sont fermés
 - La radio est allumée
+- Le moteur tourne encore
 E Une vitre ouverte facilite le vol.
 
 Q Stationnement en pente|2|En stationnement sur une route plate, je peux engager :
 + La première ou la marche arrière, en plus du frein de stationnement
 - Uniquement le point mort
+- Le point mort sans frein de stationnement
 E Engager une vitesse renforce l'immobilisation du véhicule.
 
 Q Stationnement|3|Sur une route hors agglomération, je stationne de préférence :
 + Hors de la chaussée, sur l'accotement si possible
 - Au milieu de la voie
+- Sur un passage piéton
 E Hors agglomération, il faut stationner hors de la chaussée lorsque c'est possible.
 
 Q Protection des passagers|3|En cas de panne la nuit hors agglomération, sans gilet, je risque :
 + D'être très peu visible pour les autres usagers
 - Rien de particulier
+- D'être verbalisé pour excès de vitesse
 E Sans gilet rétroréfléchissant, un piéton est vu très tard la nuit.
 
 Q Précautions avant de quitter son véhicule|3|Mon véhicule tombe en panne dans un tunnel. Je dois :
 + Allumer les feux de détresse, couper le moteur et rejoindre un abri ou une issue de secours
 - Rester dans le véhicule moteur allumé
+- Faire marche arrière jusqu'à l'entrée du tunnel
 E En tunnel, on se met à l'abri (niche de sécurité, issue de secours) et on alerte avec les postes d'appel.
 
 Q Stationnement interdit|2|Stationner sur une place de livraison en dehors des horaires autorisés pour les autres véhicules est :
 + Interdit pendant les horaires réservés
 - Toujours autorisé
+- Réservé aux voitures électriques
 E Les aires de livraison sont réservées aux véhicules de livraison pendant les horaires indiqués.
 
 Q Arrêt|3|Un arrêt est-il possible sur une voie de circulation rapide (autoroute, voie express) hors urgence ?
@@ -405,26 +455,31 @@ E Sur les voies rapides, tout arrêt hors urgence est interdit.
 Q Ouverture des portières|1|Un passager arrière souhaite descendre côté route. Il doit :
 + Vérifier qu'aucun véhicule ni cycliste n'arrive
 - Ouvrir sans regarder
+- Descendre rapidement sans se retourner
 E Chaque occupant est responsable de l'ouverture de sa portière.
 
 Q Sécurisation du véhicule|1|Laisser ses clés dans le véhicule pendant une absence courte :
 + Facilite le vol
 - Est recommandé pour les retrouver plus facilement
+- Est obligatoire en zone bleue
 E Un véhicule laissé avec les clés est une cible facile.
 
 Q Stationnement|2|Le disque de stationnement en zone bleue doit être :
 + Placé derrière le pare-brise de façon visible
 - Rangé dans la boîte à gants
+- Collé sur la plaque d'immatriculation
 E Le disque doit être lisible de l'extérieur.
 
 Q Stationnement interdit|1|Stationner sur un trottoir réservé aux piétons oblige ces derniers à :
 + Marcher sur la chaussée, ce qui les met en danger
 - Rien de particulier
+- Traverser plus facilement
 E Le stationnement sur trottoir est très gênant : il met en danger les piétons, notamment les poussettes et fauteuils roulants.
 
 Q Précautions avant de quitter son véhicule|2|Pour garder un comportement sûr en quittant une place de stationnement de nuit, j'allume :
 + Les feux de croisement avant de m'insérer
 - Uniquement l'éclairage intérieur
+- Les feux de brouillard arrière
 E Un véhicule qui démarre de nuit doit être visible : feux allumés avant de s'insérer.
 
 Q Stationnement|2|Avant de quitter un emplacement en créneau, je dois :
@@ -436,16 +491,19 @@ E La manœuvre de sortie de stationnement doit être signalée et sécurisée.
 Q Sécurisation du véhicule|3|Pour un véhicule à démarrage sans clé (badge), en quittant le véhicule :
 + Je vérifie que le moteur est bien coupé et que le badge n'est pas laissé à l'intérieur
 - Je laisse le badge dans l'habitacle
+- Je laisse le moteur tourner pour garder le badge actif
 E Un badge laissé dans le véhicule permet de le démarrer.
 
 Q Arrêt|2|Je m'arrête pour charger des courses devant un commerce. Je dois :
 + Choisir un emplacement où l'arrêt est autorisé
 - M'arrêter sur la piste cyclable
+- M'arrêter sur le passage piéton
 E Même pour un chargement rapide, l'arrêt sur une piste cyclable est interdit.
 
 Q Protection des passagers|2|En cas de panne, les passagers attendent les secours :
 + Hors du véhicule, en lieu sûr, quand le véhicule est sur la chaussée
 - Sur la chaussée à côté du véhicule
+- Assis à côté du véhicule sur la voie de gauche
 E Il faut se mettre à l'abri, loin de la circulation.
 
 Q Stationnement interdit|2|Le stationnement est interdit sur les emplacements réservés aux véhicules de transport de fonds :

@@ -34,6 +34,7 @@ E Je cède le passage aux usagers de l'anneau. Un clignotant ne garantit pas la 
 Q Feux tricolores|3|Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois :
 + M'arrêter
 - Passer car le feu est vert
+- Klaxonner et passer
 I sc_agent_arret
 P Carrefour avec feu vert, agent de police au centre levant le bras face au conducteur
 E Les injonctions des agents l'emportent sur les feux.
@@ -80,16 +81,10 @@ I sc_autoroute
 P Autoroute à deux voies, camion lent devant, voiture rapide visible dans le rétroviseur gauche
 E Le clignotant annonce une intention mais ne donne aucune priorité. Je déboîte seulement si la voie est libre.
 
-Q Dépassements|3|Il est interdit de dépasser :
-+ Un véhicule qui ralentit avant un passage piéton
-+ À l'approche d'une intersection sans priorité
-+ Sur un passage à niveau sans barrière
-- Un cycliste en agglomération avec 1 m d'écart et une voie libre
-E Ces situations cachent des dangers (piéton masqué, véhicule qui débouche, train). Dépasser un cycliste avec l'écart réglementaire et une voie libre est possible.
-
 Q Croisements|3|Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois :
 + Laisser passer le véhicule d'en face
 - Contourner l'obstacle car je suis arrivé le premier
+- Forcer le passage
 P Route à double sens, voiture garée en panne sur la voie de droite, véhicule qui arrive en face
 E Quand l'obstacle est de mon côté, c'est à moi de céder le passage à celui qui arrive en face.
 
@@ -129,6 +124,7 @@ E La ligne jaune continue interdit l'arrêt et le stationnement à cet endroit.
 Q Signalisation|3|Dans cette situation, un panneau 50 est suivi plus loin d'un panneau d'entrée d'agglomération. Après le panneau d'entrée, la vitesse maximale est :
 + 50 km/h
 - Celle d'avant le premier panneau
+- 70 km/h
 I agglo
 E En agglomération, la limite générale est de 50 km/h, sauf panneau contraire.
 
@@ -140,11 +136,6 @@ I fin_vit
 E Une limitation cesse au panneau de fin ou, en général, après l'intersection suivante, sauf indication contraire.
 
 C 4
-Q Piétons|3|Dans cette situation, un piéton traverse au feu rouge pour piétons alors que mon feu est vert. Je dois :
-+ Le laisser terminer sa traversée
-- Klaxonner et passer car il est en tort
-P Carrefour en ville, piéton qui traverse alors que le feu piéton est rouge et le feu voiture vert
-E Même en tort, le piéton reste vulnérable. Je dois tout faire pour éviter de le heurter.
 
 Q Piétons|3|Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois :
 + Ralentir fortement
@@ -181,6 +172,7 @@ E Le sas permet au cycliste de démarrer en premier et d'être vu. Je le dépass
 Q Cyclistes|3|Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois :
 + Le laisser passer avant de tourner
 - Tourner devant lui car je suis plus rapide
+- Klaxonner pour qu'il s'arrête
 I sc_velo
 P Rue en ville avec bande cyclable, voiture avec clignotant droit, cycliste qui arrive à droite
 E Le cycliste qui circule tout droit sur la bande est prioritaire sur moi quand je tourne.
@@ -195,6 +187,7 @@ E Un seul phare peut tromper : je reste prudent et j'évite de mal évaluer la l
 Q Trottinettes|3|Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois :
 + La laisser passer
 - Sortir car elle doit s'arrêter pour moi
+- Klaxonner et passer
 P Sortie de parking en ville traversant une piste cyclable, trottinette électrique qui arrive
 E En sortant d'un parking, je cède le passage à tous les usagers, y compris sur la piste cyclable.
 
@@ -208,6 +201,7 @@ E Les dépanneuses bénéficient seulement de facilités de passage, pas de la p
 Q Transports en commun|3|Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux :
 + Passer si le carrefour est libre, en surveillant le tram
 - Couper la route du tram quel que soit son feu
+- Accélérer pour passer devant le tram
 P Carrefour urbain avec rails de tramway, feu vert pour les voitures, tram en approche lente
 E Avec des feux, chacun respecte son signal, mais la vigilance reste indispensable près d'un tram, long à freiner.
 
@@ -237,6 +231,7 @@ E Je cède le passage aux véhicules sur l'autoroute. J'ajuste ma vitesse pour m
 Q Virages|3|Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois :
 + Ralentir immédiatement
 - Le dépasser dans la foulée
+- Klaxonner pour qu'il se range
 I virage_d
 P Sortie de virage sur route de campagne, tracteur qui roule lentement juste derrière
 E La visibilité en sortie de virage est réduite. Je ralentis et j'attends un endroit dégagé pour dépasser.
@@ -276,12 +271,14 @@ E Sur la neige, démarrer en seconde limite le patinage. Je freine tôt et en do
 Q Visibilité|3|Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois :
 + Ralentir avant la sortie
 - Accélérer pour sortir vite
+- Fermer les yeux un instant
 P Sortie de tunnel sur une voie rapide, lumière très vive à la sortie
 E Les yeux mettent quelques secondes à s'adapter. Je ralentis en approchant de la sortie.
 
 Q Zones dangereuses|3|Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir :
 + Quand les barrières sont levées et que les feux sont éteints
 - Dès que le train est passé, même si les feux clignotent encore
+- Dès que les barrières commencent à monter, même avec les feux allumés
 I feu_pn
 P Passage à niveau avec barrières qui se relèvent, feux encore allumés, train qui s'éloigne
 E Un second train peut arriver. J'attends que les feux soient éteints et les barrières levées.
@@ -311,11 +308,13 @@ E Le forfait post-stationnement s'applique si le stationnement n'est pas payé o
 Q Arrêt|3|Je m'arrête pour faire monter un passager en double file. Cet arrêt est :
 + Gênant et sanctionné
 - Autorisé si je mets mes feux de détresse
+- Autorisé en agglomération
 E L'arrêt en double file gêne la circulation. Les feux de détresse ne le rendent pas autorisé.
 
 Q Ouverture des portières|3|Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois :
 + Attendre qu'elle passe avant d'ouvrir
 - Ouvrir rapidement pour sortir avant elle
+- Klaxonner avant d'ouvrir
 I sc_portiere
 P Rétroviseur extérieur gauche d'une voiture garée montrant une voiture qui arrive
 E Ouvrir la portière devant un véhicule qui arrive peut provoquer un accident.
@@ -331,6 +330,7 @@ C 7
 Q Pneumatiques|3|Je monte des pneus hiver. Il est recommandé :
 + D'équiper les quatre roues
 - D'équiper seulement les roues avant
+- D'équiper seulement la roue de secours
 E Avec seulement deux pneus hiver, la voiture devient déséquilibrée au freinage et en virage.
 
 Q Freinage|3|La distance de freinage augmente :
@@ -363,12 +363,14 @@ E Même bien réglés, les feux de route éblouissent. Je les éteins en croisan
 Q Voyants du tableau de bord|3|Ce voyant allumé au tableau de bord signale :
 + Un problème de pression des pneus
 - Un problème de moteur
+- Un problème de batterie
 I v_pneus
 E Ce voyant orange signale une baisse de pression. Je vérifie les pneus rapidement.
 
 Q Voyants du tableau de bord|3|Le voyant d'airbag reste allumé en roulant. Cela signifie :
 + Que le système d'airbag peut être défaillant
 - Que l'airbag passager est toujours désactivé
+- Que l'airbag est en train de se déployer
 I v_airbag
 E Un voyant d'airbag allumé en permanence signale un défaut : il faut faire contrôler le système.
 
@@ -389,13 +391,9 @@ E Jusqu'à 10 ans, un siège ou rehausseur adapté est obligatoire. La ceinture 
 Q Sièges enfants|3|Un enfant installé dans un siège dos à la route à l'avant :
 + Impose de désactiver l'airbag passager
 - Peut voyager avec l'airbag activé
+- Est autorisé sans précaution
 I v_airbag
 E Le déclenchement de l'airbag frapperait le siège enfant et blesserait gravement l'enfant.
-
-Q Aides à la conduite|3|Le régulateur de vitesse adaptatif :
-+ Maintient une distance avec le véhicule de devant
-- Me permet de ne plus surveiller la route
-E Cette aide ajuste la vitesse, mais le conducteur doit rester attentif et prêt à freiner.
 
 Q Gilet de sécurité|3|Après une panne sur le bord d'une route, il faut :
 + Mettre le gilet avant de sortir
@@ -459,13 +457,8 @@ E Avec environ 0,20 à 0,25 g/L par verre standard, 3 verres dépassent la limit
 Q Alcool au volant|3|Une heure après avoir bu, mon taux d'alcool :
 + Peut encore être en train d'augmenter
 - A forcément commencé à baisser
+- Est forcément nul
 E Le taux d'alcool atteint son maximum environ 30 minutes à 1 heure après la consommation (plus tard pendant un repas).
-
-Q Alcool au volant|3|Le taux de 0,25 mg/L d'air expiré correspond à :
-+ 0,5 g/L de sang
-- 0,25 g/L de sang
-- 0,8 g/L de sang
-E Pour l'éthylomètre, 0,25 mg/L d'air expiré équivaut à 0,5 g/L de sang.
 
 Q Fatigue|3|La conduite de nuit augmente le risque d'accident car :
 + La visibilité est réduite
@@ -497,11 +490,13 @@ E Ces gestes réduisent la consommation. Laisser tourner le moteur consomme inut
 Q Consommation|3|La climatisation, sur un trajet urbain, peut augmenter la consommation de manière :
 + Importante
 - Négligeable dans tous les cas
+- Toujours nulle
 E En ville, la climatisation peut fortement augmenter la consommation. Je l'utilise avec modération.
 
 Q Pollution|3|Le pot catalytique :
 + Réduit les émissions de certains gaz polluants
 - Supprime totalement la pollution
+- Augmente la consommation de carburant
 E Il transforme une partie des gaz nocifs, sans éliminer le CO2.
 
 C 10
@@ -530,6 +525,7 @@ E Il faut prévenir les autres conducteurs suffisamment tôt pour qu'ils puissen
 Q Hémorragies|3|Une victime saigne beaucoup et je n'ai pas de tissu. Je peux :
 + Appuyer directement avec ma main sur la plaie
 - Attendre d'avoir trouvé un tissu propre
+- Lui donner à boire
 E Il faut agir vite. Si possible, je protège ma main avec un gant ou un sac plastique.
 
 Q Gestes à éviter|3|Après un accident, un passager coincé est conscient et ne présente pas de danger immédiat. Je dois :

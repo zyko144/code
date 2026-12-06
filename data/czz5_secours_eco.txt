@@ -61,6 +61,7 @@ E Ces informations permettent aux secours d'envoyer les bons moyens au bon endro
 Q Alerter|2|Pendant l'appel aux secours, je raccroche :
 + Quand mon interlocuteur me le dit
 - Dès que j'ai donné l'adresse
+- Au bout de 10 secondes
 E Le régulateur peut avoir besoin d'autres précisions ou me guider dans les gestes à faire.
 
 Q Alerter|2|Sur autoroute, je peux alerter les secours :
@@ -72,16 +73,19 @@ E Les bornes orange, placées régulièrement, localisent automatiquement l'appe
 Q Alerter|2|Sur autoroute, sans borne visible, les bornes d'appel d'urgence se trouvent :
 + Tous les 2 km environ
 - Seulement aux aires de repos
+- Tous les 50 km
 E Des panneaux indiquent la direction de la borne la plus proche, implantée en général tous les 2 km.
 
 Q Secourir|2|Une victime est coincée dans un véhicule qui commence à prendre feu. Je peux :
 + La dégager rapidement car le danger est réel et immédiat
 - Attendre impérativement les pompiers sans rien faire
+- La laisser dans le véhicule et partir
 E On ne déplace une victime qu'en cas de danger réel, immédiat et non contrôlable, comme un incendie.
 
 Q Secourir|2|En dehors d'un danger immédiat, une victime d'accident :
 + Ne doit pas être déplacée
 - Doit être sortie du véhicule au plus vite
+- Doit être mise debout
 E Déplacer une victime peut aggraver des blessures, notamment à la colonne vertébrale.
 
 Q Secourir|2|Une victime consciente se plaint d'avoir soif. Je :
@@ -99,6 +103,7 @@ E Rassurer et protéger du froid aide la victime à rester calme en attendant le
 Q Victime inconsciente|2|Une victime ne répond pas et ne réagit pas quand je lui parle. Je vérifie :
 + Si elle respire
 - Si elle a ses papiers
+- Si elle a son permis
 E Il faut savoir rapidement si la victime respire pour adapter les gestes et l'alerte.
 
 Q Victime inconsciente|2|Pour vérifier la respiration d'une victime inconsciente, je regarde, j'écoute et je sens pendant :
@@ -124,6 +129,7 @@ E Chaque minute compte : le massage cardiaque et le défibrillateur augmentent l
 Q Victime inconsciente|2|Un défibrillateur automatisé externe peut être utilisé :
 + Par n'importe qui, en suivant les instructions vocales
 - Seulement par un médecin
+- Seulement par les pompiers
 E Le DAE guide l'utilisateur et ne délivre un choc que si c'est nécessaire.
 
 Q Victime inconsciente|3|Lors d'un massage cardiaque sur un adulte, je comprime la poitrine à un rythme d'environ :
@@ -132,25 +138,22 @@ Q Victime inconsciente|3|Lors d'un massage cardiaque sur un adulte, je comprime 
 - 200 compressions par minute
 E Le rythme recommandé est de 100 à 120 compressions par minute, au centre de la poitrine.
 
-Q Hémorragies|2|Une victime saigne abondamment du bras. Je dois :
-+ Appuyer fortement et directement sur la plaie
-+ Alerter les secours
-- Attendre que le saignement s'arrête seul
-E La compression directe est le geste qui arrête la plupart des hémorragies. J'utilise un tissu propre si possible.
-
 Q Hémorragies|2|Après avoir arrêté une hémorragie en appuyant sur la plaie, je :
 + Maintiens la compression jusqu'à l'arrivée des secours
 - Relâche régulièrement pour vérifier
+- Retire la main pour regarder la plaie
 E Relâcher la pression peut relancer le saignement.
 
 Q Position d'attente|2|Une victime consciente a du mal à respirer. Je l'installe :
 + Dans la position où elle se sent le mieux, souvent assise
 - À plat ventre
+- Debout pour marcher
 E Une victime consciente choisit souvent d'elle-même la position qui la soulage.
 
 Q Gestes à éviter|2|Un motard accidenté est conscient et porte son casque. Je :
 + Ne retire pas son casque
 - Retire son casque pour qu'il respire mieux
+- Le fais marcher
 E Retirer le casque risque d'aggraver une lésion de la colonne. C'est un geste réservé aux secouristes, sauf nécessité vitale.
 
 Q Gestes à éviter|2|Sur les lieux d'un accident, je ne dois pas :
@@ -163,16 +166,19 @@ E Ces gestes peuvent aggraver l'état des victimes. Les feux de détresse, eux, 
 Q Sécurisation d'un accident|2|La nuit, pour signaler un accident à l'approche d'un virage, la personne qui fait le balisage se place :
 + Avant le virage, suffisamment en amont, en restant hors de la chaussée
 - Dans le virage, au milieu de la route
+- Après l'accident, loin du virage
 E Le balisage doit permettre aux conducteurs de ralentir à temps, sans exposer la personne qui signale.
 
 Q Comportement face aux victimes|2|Après avoir porté secours, à l'arrivée des secours :
 + Je leur rends compte de ce que j'ai vu et fait
 - Je pars sans rien dire
+- Je déplace les victimes
 E Mes observations aident les secouristes à prendre en charge les victimes.
 
 Q Comportement face aux victimes|2|Un enfant est choqué mais semble indemne après un accident. Je :
 + Reste auprès de lui et le rassure
 - Le laisse partir seul
+- Lui donne à boire
 E Un enfant choqué peut se mettre en danger. Une présence calme le protège et l'apaise.
 
 C 9
@@ -186,16 +192,19 @@ E Une conduite souple et anticipée réduit la consommation et l'usure du véhic
 Q Écoconduite|2|Faire chauffer le moteur à l'arrêt avant de partir :
 + Est inutile et augmente la consommation
 - Est indispensable en été
+- Est obligatoire en hiver
 E Un moteur moderne chauffe plus vite en roulant doucement les premiers kilomètres.
 
 Q Écoconduite|2|À l'arrêt prolongé (plus d'une minute environ), il est conseillé :
 + De couper le moteur
 - De laisser tourner le moteur
+- D'accélérer régulièrement
 E Couper le moteur évite de consommer et de polluer inutilement. Le système stop and start le fait automatiquement.
 
 Q Écoconduite|2|En décélération avec une vitesse engagée, sur une voiture à injection récente, la consommation :
 + Est quasi nulle
 - Est très élevée
+- Est la même qu'en pleine accélération
 E Le frein moteur coupe l'injection : rouler sur l'élan avec un rapport engagé ne consomme presque rien.
 
 Q Consommation|2|Augmentent la consommation de carburant :
@@ -208,18 +217,14 @@ E La prise au vent, la climatisation et la résistance des pneus font consommer 
 Q Consommation|2|Rouler plus vite sur autoroute :
 + Augmente fortement la consommation
 - Ne change rien à la consommation
+- Réduit la consommation
 E La résistance de l'air augmente très vite avec la vitesse : quelques km/h de moins font économiser du carburant.
 
 Q Consommation|2|Transporter des objets lourds inutiles dans le coffre :
 + Augmente la consommation
 - N'a pas d'effet
+- Réduit la consommation
 E Chaque kilogramme transporté demande de l'énergie, surtout en ville avec les démarrages.
-
-Q Pollution|2|Les gaz d'échappement contiennent notamment :
-+ Du dioxyde de carbone, qui contribue au réchauffement climatique
-+ Des oxydes d'azote et des particules, nocifs pour la santé
-- De l'oxygène pur
-E Le CO2 participe à l'effet de serre. Les oxydes d'azote et particules fines dégradent la qualité de l'air.
 
 Q Pollution|2|La vignette Crit'Air indique :
 + Le niveau de pollution du véhicule
@@ -230,17 +235,13 @@ E La vignette Crit'Air classe les véhicules selon leurs émissions. Elle est ex
 Q Pollution|2|Dans une zone à faibles émissions mobilité (ZFE-m), l'accès peut être :
 + Limité selon la vignette Crit'Air du véhicule
 - Interdit à tous les véhicules
+- Réservé aux camions
 E Les règles d'accès dépendent de chaque agglomération et de la classe Crit'Air.
-
-Q Pollution|2|Lors d'un pic de pollution, les autorités peuvent :
-+ Abaisser temporairement les vitesses maximales
-+ Mettre en place une circulation différenciée
-- Interdire tous les transports en commun
-E Ces mesures temporaires réduisent les émissions pendant les épisodes de pollution.
 
 Q Émissions polluantes|2|Un moteur mal entretenu :
 + Pollue davantage
 - Pollue moins
+- Consomme moins
 E Un filtre encrassé, une huile usée ou un réglage défaillant augmentent les émissions polluantes.
 
 Q Véhicules électriques|2|Une voiture électrique en ville :
@@ -248,11 +249,6 @@ Q Véhicules électriques|2|Une voiture électrique en ville :
 + Peut surprendre les piétons
 - Fait plus de bruit qu'une voiture thermique
 E Le faible bruit exige une vigilance accrue envers les piétons et cyclistes, même si un son d'alerte existe à basse vitesse.
-
-Q Véhicules électriques|2|Le freinage régénératif d'une voiture électrique permet :
-+ De recharger en partie la batterie en ralentissant
-- De freiner sans aucun risque de dérapage
-E En ralentissant, le moteur fonctionne comme générateur et récupère de l'énergie.
 
 Q Véhicules électriques|2|L'autonomie d'une voiture électrique diminue :
 + Par grand froid
@@ -263,44 +259,32 @@ E Le froid et la vitesse augmentent la consommation d'énergie. La ville, avec l
 Q Véhicules électriques|2|Pour recharger une voiture électrique chez soi, il est conseillé :
 + D'utiliser une prise renforcée ou une borne adaptée
 - D'utiliser une rallonge électrique classique
+- D'utiliser plusieurs multiprises
 E Une installation adaptée évite les surchauffes et les risques d'incendie.
-
-Q Entretien écologique|2|L'huile de vidange usagée doit être :
-+ Déposée en déchetterie ou dans un garage
-- Versée dans les égouts
-- Jetée avec les ordures ménagères
-E Les huiles usagées polluent les sols et l'eau. Elles doivent être collectées.
-
-Q Entretien écologique|2|Laver sa voiture dans la rue avec des produits :
-+ Peut polluer les eaux et être interdit localement
-- Est toujours recommandé
-E Les eaux sales partent dans les égouts sans traitement. Les stations de lavage récupèrent ces eaux.
 
 Q Conduite économique|2|Pour une conduite économique, le régime moteur conseillé est en général :
 + Modéré, en passant les rapports tôt
 - Toujours élevé
+- Toujours au maximum
 E Monter tôt les rapports, tout en restant souple, limite la consommation.
 
 Q Conduite économique|2|À l'approche d'un feu rouge, il est plus économique de :
 + Lever le pied tôt et laisser rouler
 - Accélérer puis freiner fort au dernier moment
+- Accélérer pour passer avant le rouge
 E Anticiper permet d'utiliser l'élan et parfois de ne pas s'arrêter complètement.
 
 Q Réduction de la consommation|2|Je fais un trajet de 1 km. Le choix le plus écologique est :
 + La marche ou le vélo
 - La voiture, moteur froid
+- La voiture pour gagner du temps
 E Sur les trajets courts, le moteur froid consomme et pollue beaucoup. La marche ou le vélo sont plus adaptés.
 
 Q Réduction de la consommation|2|Ouvrir grand les fenêtres à vitesse élevée :
 + Augmente la consommation à cause de la résistance de l'air
 - Diminue toujours la consommation
+- N'a aucun effet
 E À grande vitesse, les fenêtres ouvertes freinent la voiture. La climatisation modérée peut être préférable.
-
-Q Comportement responsable|2|Le covoiturage permet :
-+ De partager les frais
-+ De réduire le nombre de voitures en circulation
-- D'augmenter la pollution
-E Moins de voitures pour le même nombre de personnes, c'est moins d'embouteillages et de pollution.
 
 Q Comportement responsable|2|Pour réduire l'impact environnemental de mes déplacements, je peux :
 + Regrouper mes trajets

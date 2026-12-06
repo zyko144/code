@@ -177,3 +177,13 @@ if lerr:
     print("\n".join(lerr)); sys.exit(1)
 json.dump({"version": out["version"], "lessons": lessons, "fiches": fiches}, open("public/lessons.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(f"OK -> public/lessons.json ({len(lessons)} cours, {len(fiches)} fiches)")
+
+# Séries figées : chaque id doit exister, sinon la série retombe sur le calcul automatique
+import os as _os
+if _os.path.exists("public/series.json"):
+    _fx = json.load(open("public/series.json", encoding="utf-8"))
+    _ids = {q["id"] for q in qs}
+    _bad = [i for lst in _fx["exam"] + _fx["mix"] + [s for t in _fx["theme"].values() for s in t] for i in lst if i not in _ids]
+    if _bad:
+        sys.exit(f"ERREUR series.json : {len(_bad)} ids inconnus (ex. {_bad[:5]}). Ne supprime pas de questions, ou régénère avec scripts/freeze_series.cjs")
+    print(f"OK -> series.json vérifié ({len(_fx['exam'])} examens, {len(_fx['mix'])} séries de 40, {sum(len(t) for t in _fx['theme'].values())} séries de thème)")

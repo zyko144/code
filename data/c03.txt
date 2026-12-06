@@ -74,6 +74,7 @@ E Ce panneau bleu marque l'entrée sur autoroute : vitesse limitée à 130 km/h 
 Q Autoroutes|1|Ce panneau indique :
 + La fin de l'autoroute
 - Une autoroute fermée
+- Une aire de repos
 I fin_autoroute
 E Le panneau autoroute barré annonce la fin de l'autoroute.
 
@@ -217,6 +218,7 @@ E Le frein moteur évite de surchauffer les freins. Rouler au point mort est dan
 Q Pentes|3|Freiner en permanence dans une longue descente peut provoquer :
 + L'échauffement des freins et une perte d'efficacité
 - Une meilleure adhérence
+- Une baisse de la consommation de carburant
 E Les freins surchauffés perdent de leur efficacité : c'est le phénomène de « fading ».
 
 Q Pentes|2|Sur une route de montagne étroite, quand le croisement est impossible, en principe :
@@ -263,6 +265,7 @@ E Le vent peut déporter le véhicule, surtout en sortie de tunnel, sur les pont
 Q Conditions météorologiques|3|En dépassant un poids lourd par vent latéral, je risque :
 + D'être déporté au moment où je sors de la zone abritée par le camion
 - D'être aspiré vers le haut
+- D'avoir une meilleure tenue de route
 E Le camion crée un abri ; en sortant de cette zone, le vent frappe brusquement le véhicule.
 
 Q Pluie|2|L'aquaplaning se produit quand :
@@ -281,6 +284,7 @@ E Il faut relâcher l'accélérateur, garder la trajectoire et éviter de freine
 Q Pluie|2|Les premières gouttes de pluie après une longue période sèche rendent la chaussée :
 + Particulièrement glissante
 - Plus adhérente
+- Sèche plus vite
 E L'eau se mélange aux poussières, huiles et gomme accumulées : la route devient très glissante.
 
 Q Pluie|2|Sur route mouillée, la distance de freinage est :
@@ -371,6 +375,7 @@ E La signalisation temporaire (travaux, déviations) est jaune et prime sur la s
 Q Travaux|2|Un marquage au sol jaune contredit le marquage blanc. Je respecte :
 + Le marquage jaune
 - Le marquage blanc
+- Le marquage le plus récent, peu importe sa couleur
 E La signalisation temporaire jaune prévaut sur la signalisation permanente.
 
 Q Travaux|2|Dans une zone de travaux, je dois :
@@ -421,22 +426,26 @@ E Le soleil rasant réduit fortement la visibilité : on se protège et on adapt
 Q Chaussées glissantes|2|Les feuilles mortes sur la chaussée :
 + Peuvent la rendre glissante
 - Améliorent l'adhérence
+- N'ont aucun effet sur la tenue de route
 I glissant
 E Les feuilles mouillées forment une couche glissante, comparable à une chaussée verglacée.
 
 Q Chaussées glissantes|2|Les marquages au sol peints sont :
 + Plus glissants par temps de pluie
 - Toujours plus adhérents
+- Sans effet sur l'adhérence
 E La peinture réduit l'adhérence, surtout mouillée : prudence avec les deux-roues et au freinage.
 
 Q Chaussées glissantes|3|Sur une chaussée glissante, l'ESP :
 + Aide à garder la trajectoire mais ne supprime pas les lois physiques
 - Permet de rouler aussi vite que sur route sèche
+- Est désactivé automatiquement
 E Les aides électroniques limitent les dérapages mais ne remplacent pas une vitesse adaptée.
 
 Q Chaussées glissantes|2|Je roule sur des gravillons. Je dois :
 + Ralentir et éviter les mouvements brusques
 - Accélérer pour passer vite
+- Freiner fortement
 E Les gravillons réduisent l'adhérence et peuvent être projetés sur les autres véhicules.
 
 Q Zones dangereuses|1|Ce panneau annonce :
@@ -483,6 +492,7 @@ E Évacuer immédiatement, s'éloigner des voies, puis alerter avec le télépho
 Q Zones dangereuses|2|Je ne m'engage sur un passage à niveau que si :
 + Je suis sûr de pouvoir le dégager immédiatement
 - Les barrières commencent à descendre
+- Le train est encore loin
 E Il est interdit de s'engager si la sortie n'est pas dégagée : un embouteillage peut immobiliser le véhicule sur les voies.
 
 Q Zones dangereuses|1|Ce panneau annonce :
@@ -502,6 +512,7 @@ E Le cerf signale un passage fréquent d'animaux sauvages, surtout à l'aube et 
 Q Zones dangereuses|3|Un animal sauvage surgit devant moi à vitesse élevée. Il est généralement recommandé :
 + De freiner fortement en gardant la trajectoire
 - De donner un grand coup de volant pour l'éviter
+- De klaxonner sans ralentir
 E Un écart brusque peut entraîner une sortie de route ou une collision frontale, souvent plus graves que le choc avec l'animal.
 
 Q Routes en agglomération|2|Ce panneau indique :

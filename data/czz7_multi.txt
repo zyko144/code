@@ -42,13 +42,6 @@ Q Alcool au volant|2|Sous l'effet de l'alcool, un conducteur :
 - Voit mieux la nuit
 E L'alcool perturbe la perception, les réflexes et le jugement.
 
-Q Médicaments|2|Certains médicaments peuvent provoquer :
-+ De la somnolence
-+ Des troubles de la vision
-+ Une baisse de la vigilance
-- Une amélioration des réflexes
-E Je lis la notice et je regarde le pictogramme avant de conduire.
-
 Q Fatigue|2|Pour limiter la fatigue sur un long trajet :
 + Je dors suffisamment avant de partir
 + Je fais des pauses régulières
@@ -83,13 +76,6 @@ Q Autoroutes|2|Sur autoroute, l'arrêt est autorisé :
 + Sur la bande d'arrêt d'urgence en cas de nécessité absolue
 - Sur la voie de droite pour regarder une carte
 E Hors aires et urgences, l'arrêt sur autoroute est interdit.
-
-Q Conditions météorologiques|2|Par fort vent latéral, je dois :
-+ Tenir fermement le volant
-+ Ralentir
-+ Être prudent en dépassant un camion
-- Rouler au milieu de la route
-E Les rafales peuvent déporter la voiture, surtout en sortant de l'abri d'un camion ou d'un tunnel.
 
 Q Chaussées glissantes|2|La chaussée peut être glissante :
 + Sur les marquages au sol par temps de pluie
@@ -154,13 +140,6 @@ Q Intersections|2|À l'approche d'une intersection, je dois :
 - Accélérer pour passer avant les autres
 E Ces réflexes me permettent de décider en sécurité.
 
-Q Dépassements|2|Avant de dépasser, je vérifie :
-+ Ma vitesse par rapport au véhicule à dépasser
-+ La visibilité vers l'avant
-+ Les véhicules qui arrivent derrière
-- La couleur du véhicule à dépasser
-E Un dépassement bien préparé est rapide et sûr.
-
 Q Distances de sécurité|2|Une distance de sécurité suffisante permet :
 + De réagir à un freinage brusque
 + De mieux voir loin devant
@@ -196,16 +175,10 @@ Q Stationnement interdit|2|Le stationnement est très gênant :
 - Sur une place de stationnement payant réglée
 E Ces stationnements entraînent une amende plus élevée et la mise en fourrière possible.
 
-Q Précautions avant de quitter son véhicule|2|Avant de quitter mon véhicule, je :
-+ Serre le frein de stationnement
-+ Coupe le moteur
-+ Ferme les fenêtres
-- Laisse la clé dans le contact pour la retrouver
-E Ces précautions évitent le vol et les déplacements involontaires du véhicule.
-
 Q Protection des passagers|2|Pour transporter un animal en voiture, je :
 + L'attache ou l'installe dans une caisse de transport
 - Le laisse libre sur mes genoux
+- Le laisse libre sur la plage arrière
 E Un animal libre peut gêner la conduite et devenir un projectile en cas de choc.
 
 C 7
@@ -233,6 +206,7 @@ E Un véhicule bien entretenu est plus sûr, plus économe et pollue moins.
 Q Voyants du tableau de bord|2|Les voyants verts du tableau de bord indiquent :
 + Qu'une fonction est en marche, comme les feux de croisement
 - Une panne grave
+- Que le moteur doit être arrêté
 E Les voyants verts sont informatifs : ils confirment le fonctionnement d'un équipement.
 
 C 8
@@ -252,11 +226,13 @@ E Le gilet est obligatoire hors agglomération la nuit ou par mauvaise visibilit
 Q Aides à la conduite|2|Les aides au stationnement (radars, caméra de recul) :
 + Aident à manœuvrer
 - Dispensent de regarder autour du véhicule
+- Freinent automatiquement à 50 km/h
 E Un enfant ou un obstacle bas peut échapper aux capteurs. Je regarde toujours autour de moi.
 
 Q Airbags|2|Les airbags latéraux protègent :
 + En cas de choc sur le côté
 - Uniquement en cas de choc frontal
+- Uniquement les jambes
 E Les airbags latéraux et rideaux protègent le thorax et la tête lors d'un choc latéral.
 
 C 9

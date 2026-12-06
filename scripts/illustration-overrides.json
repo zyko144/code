@@ -1341,7 +1341,7 @@
     "scene": "bus"
   },
   "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :": {
-    "scene": "children"
+    "svg": "sc_bus"
   },
   "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois :": {
     "scene": "mountain"
@@ -1549,5 +1549,50 @@
   },
   "Je m'absente 2 minutes pour acheter du pain. Je peux laisser :": {
     "scene": "parking"
+  },
+  "Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation :": {
+    "scene": "tram"
+  },
+  "Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux :": {
+    "scene": "tram"
+  },
+  "Un tramway arrive à une intersection sans signalisation particulière. En principe :": {
+    "scene": "tram"
+  },
+  "Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation :": {
+    "scene": "cane"
+  },
+  "Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois :": {
+    "scene": "tunnel"
+  },
+  "Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois :": {
+    "scene": "tunnel"
+  },
+  "Un véhicule de dépannage avec un gyrophare orange est arrêté sur le bord de la route. Il signale :": {
+    "scene": "tow"
+  },
+  "Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir :": {
+    "scene": "night"
+  },
+  "Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois :": {
+    "scene": "night"
+  },
+  "Un conducteur me colle et me fait des appels de phares sur une route nationale. Dans cette situation :": {
+    "scene": "distance"
+  },
+  "Sur une route étroite, je croise un camion. Dans cette situation :": {
+    "scene": "country"
+  },
+  "Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois :": {
+    "scene": "country"
+  },
+  "Je sors d'un parking de supermarché pour rejoindre la route. Une voiture arrive sur ma gauche. Dans cette situation :": {
+    "scene": "parking"
+  },
+  "Un cavalier à cheval circule sur le bord de la route. Dans cette situation :": {
+    "scene": "country"
+  },
+  "Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation :": {
+    "svg": "sc_bus"
   }
 }

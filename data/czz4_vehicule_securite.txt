@@ -2,37 +2,28 @@ C 6
 Q Arrêt|2|Je m'immobilise quelques instants pour déposer un passager, en restant au volant. Il s'agit :
 + D'un arrêt
 - D'un stationnement
+- D'un stationnement gênant
 E L'arrêt est une immobilisation momentanée, le conducteur restant au volant ou à proximité pour repartir.
-
-Q Arrêt|2|L'arrêt est interdit :
-+ Sur un passage piéton
-+ Sur une piste cyclable
-+ Sur une voie réservée aux bus
-- Le long d'un trottoir sans marquage en agglomération
-I arret_stat_interdit
-E L'arrêt est interdit sur les passages piétons, pistes cyclables et voies réservées, car il met en danger ou bloque les autres usagers.
 
 Q Arrêt|2|Ce panneau rond bleu barré d'une croix rouge signifie :
 + Arrêt et stationnement interdits
 - Stationnement interdit seulement
+- Parking gratuit
 I arret_stat_interdit
 E Le panneau B6d interdit à la fois l'arrêt et le stationnement.
 
 Q Stationnement|2|Ce panneau rond bleu barré d'une seule barre rouge signifie :
 + Stationnement interdit, arrêt autorisé
 - Arrêt et stationnement interdits
+- Parking payant
 I stat_interdit
 E Le panneau B6a1 interdit le stationnement mais autorise l'arrêt.
 
 Q Stationnement|2|Je me gare en agglomération dans une rue à double sens. Je stationne :
 + Sur le côté droit de la chaussée, dans le sens de la circulation
 - Du côté qui m'arrange, même à contresens
+- Sur le trottoir
 E Dans une rue à double sens, on stationne à droite par rapport à son sens de circulation.
-
-Q Stationnement|2|Je me gare dans une rue à sens unique en agglomération. Je peux stationner :
-+ À droite ou à gauche, sauf signalisation contraire
-- Seulement à droite
-E Dans une rue à sens unique en agglomération, le stationnement est possible des deux côtés, sauf interdiction.
 
 Q Stationnement|2|Dans une zone bleue, je dois :
 + Placer le disque de stationnement en évidence derrière le pare-brise
@@ -43,6 +34,7 @@ E La zone bleue est gratuite mais limitée dans le temps. Le disque indique l'he
 Q Stationnement|2|Stationner sur un trottoir est considéré comme :
 + Un stationnement très gênant
 - Un stationnement autorisé si on laisse un peu de place
+- Un stationnement conseillé en ville
 E Le stationnement sur le trottoir oblige les piétons à descendre sur la chaussée : il est classé très gênant.
 
 Q Stationnement|2|De nuit, hors agglomération, sur une route sans éclairage, mon véhicule stationné doit être signalé :
@@ -54,6 +46,7 @@ E Hors agglomération, sur une route non éclairée, un véhicule stationné la 
 Q Stationnement|2|Laisser sa voiture stationnée au même endroit de la voie publique pendant plus de 7 jours consécutifs est :
 + Un stationnement abusif
 - Autorisé si le stationnement est gratuit
+- Autorisé si le véhicule est assuré
 E Au-delà de 7 jours sans bouger, le stationnement est considéré comme abusif et le véhicule peut être mis en fourrière.
 
 Q Stationnement|2|Pour faire un créneau, je dois avant tout :
@@ -63,48 +56,34 @@ Q Stationnement|2|Pour faire un créneau, je dois avant tout :
 P Rue en ville, voiture avec clignotant droit qui s'apprête à faire un créneau entre deux voitures
 E Je préviens de mon intention et je contrôle derrière moi avant de commencer à reculer.
 
-Q Stationnement interdit|2|Le stationnement est interdit :
-+ Devant une entrée carrossable
-+ Sur une place réservée aux livraisons pendant les horaires indiqués
-- Sur une place marquée d'un « P » sans autre restriction
-E Ces emplacements doivent rester libres pour les accès, les livraisons et les secours.
-
-Q Stationnement interdit|2|Stationner sur un emplacement réservé aux véhicules électriques en recharge sans recharger est :
-+ Interdit
-- Autorisé pour une courte durée
-E Ces places sont réservées aux véhicules en cours de recharge, signalés comme tels.
-
 Q Stationnement interdit|2|Une ligne jaune en zigzag le long du trottoir indique :
 + Un emplacement réservé, souvent pour l'arrêt des bus
 - Un stationnement gratuit
+- Une zone de stationnement réservée aux motos
 E Le zigzag jaune réserve l'emplacement, généralement à l'arrêt des autobus. Je ne m'y arrête pas.
 
 Q Ouverture des portières|2|La « méthode hollandaise » pour ouvrir sa portière consiste à :
 + Ouvrir avec la main la plus éloignée de la portière
 - Ouvrir d'un coup sec pour sortir vite
+- Ouvrir avec la main la plus proche, sans regarder
 E En ouvrant avec la main droite, le conducteur pivote naturellement et voit les cyclistes arriver dans l'angle mort.
 
 Q Ouverture des portières|2|Un passager arrière veut descendre côté rue. Je lui dis :
 + De descendre plutôt côté trottoir
 - De descendre vite côté rue
+- D'attendre que je redémarre
 E Descendre côté trottoir évite d'exposer le passager à la circulation et les cyclistes à une portière ouverte.
 
 Q Ouverture des portières|2|Ouvrir sa portière sans précaution et provoquer la chute d'un cycliste est :
 + Une infraction sanctionnée
 - Sans conséquence si je suis garé
+- Autorisé si je mets mes feux de détresse
 E Ouvrir sa portière sans s'assurer de pouvoir le faire sans danger est une infraction sanctionnée par une amende.
-
-Q Vérification des angles morts|2|Avant de déboîter de ma place de stationnement, je dois :
-+ Regarder dans les rétroviseurs
-+ Tourner la tête pour contrôler l'angle mort
-+ Mettre mon clignotant
-- Démarrer rapidement pour m'insérer
-P Voiture garée le long d'un trottoir, clignotant gauche allumé, vélo qui arrive par l'arrière
-E Un deux-roues peut être caché dans l'angle mort. Le contrôle visuel direct est indispensable.
 
 Q Vérification des angles morts|2|L'angle mort est :
 + Une zone autour du véhicule qui n'est visible ni directement ni dans les rétroviseurs
 - La zone située juste devant le capot
+- La zone visible dans le rétroviseur intérieur
 E Les angles morts se trouvent surtout sur les côtés arrière. Seul un coup d'œil par-dessus l'épaule permet de les contrôler.
 
 Q Sécurisation du véhicule|2|En quittant ma voiture garée, je dois :
@@ -117,11 +96,13 @@ E Un véhicule laissé moteur tournant peut être volé ou se déplacer. Je le s
 Q Sécurisation du véhicule|2|Laisser des objets de valeur visibles dans l'habitacle :
 + Augmente le risque de vol par effraction
 - N'a aucune importance si la voiture est fermée
+- Est recommandé pour dissuader les voleurs
 E Les objets visibles attirent les voleurs. Je les range dans le coffre avant d'arriver.
 
 Q Stationnement en pente|2|Je me gare dans une descente, le long d'un trottoir. Je tourne mes roues :
 + Vers le trottoir
 - Vers la route
+- Droites, sans les tourner
 E Roues braquées vers le trottoir, la voiture viendrait buter contre lui si elle se mettait à rouler.
 
 Q Stationnement en pente|2|Je me gare dans une montée avec une boîte manuelle. Pour plus de sécurité :
@@ -140,11 +121,13 @@ E En descente, la marche arrière s'oppose au sens où la voiture pourrait roule
 Q Protection des passagers|2|En été, laisser un enfant ou un animal dans une voiture garée au soleil, même quelques minutes :
 + Est très dangereux
 - Est sans risque si la fenêtre est entrouverte
+- Est autorisé si la voiture est fermée
 E La température dans l'habitacle monte très vite et peut provoquer un coup de chaleur mortel.
 
 Q Protection des passagers|2|Un enfant voyage à l'arrière. Pour éviter qu'il ouvre sa portière en roulant :
 + J'active la sécurité enfants des portes arrière
 - Je verrouille seulement la porte du conducteur
+- Je retire la ceinture de l'enfant
 E Le verrou de sécurité enfants empêche l'ouverture de la portière depuis l'intérieur.
 
 Q Précautions avant de quitter son véhicule|2|Je dois sortir de ma voiture sur le bord d'une route fréquentée. Je dois :
@@ -155,27 +138,11 @@ I sc_portiere
 E Le gilet me rend visible. Sortir côté accotement limite l'exposition à la circulation.
 
 C 7
-Q Pneumatiques|2|La profondeur minimale légale des rainures d'un pneu est de :
-+ 1,6 millimètre
-- 3 millimètres
-- 0,5 millimètre
-I v_pneus
-E En dessous de 1,6 mm, le pneu est interdit. Les témoins d'usure dans les rainures servent à le repérer.
-
-Q Pneumatiques|2|Des pneus usés entraînent :
-+ Un risque d'aquaplaning plus élevé
-+ Une distance de freinage plus longue sur sol mouillé
-- Une meilleure adhérence sur route sèche uniquement
-E Des rainures trop faibles évacuent mal l'eau : l'adhérence chute sur chaussée mouillée.
-
-Q Pneumatiques|2|Sur un même essieu, les deux pneus doivent être :
-+ De même type et de même dimension
-- Différents pour mieux adhérer
-E Des pneus différents sur un même essieu déséquilibrent le véhicule au freinage et en virage.
 
 Q Pneumatiques|2|Une hernie (bosse) apparaît sur le flanc d'un pneu. Je dois :
 + Le faire remplacer rapidement
 - Continuer à rouler normalement
+- Le dégonfler un peu
 E Une hernie indique une rupture de la structure interne : le pneu peut éclater.
 
 Q Pneumatiques|2|Un pneu éclate à vive allure. Je dois :
@@ -183,13 +150,6 @@ Q Pneumatiques|2|Un pneu éclate à vive allure. Je dois :
 + Lever le pied progressivement
 - Freiner brusquement
 E Un freinage brutal pourrait faire partir la voiture. Je garde la trajectoire et je ralentis progressivement.
-
-Q Pression des pneus|2|La pression des pneus se vérifie :
-+ À froid
-+ Environ une fois par mois et avant un long trajet
-- Seulement au contrôle technique
-I v_pneus
-E Mesurée à chaud, la pression paraît plus élevée. Une vérification régulière garantit sécurité et économie.
 
 Q Pression des pneus|2|Des pneus sous-gonflés entraînent :
 + Une surconsommation de carburant
@@ -201,6 +161,7 @@ E Un pneu sous-gonflé chauffe, s'use plus vite, consomme plus et peut éclater.
 Q Pression des pneus|2|Quand je transporte une lourde charge, je dois :
 + Adapter la pression des pneus selon les indications du constructeur
 - Dégonfler les pneus pour plus d'adhérence
+- Rouler sans tenir compte de la charge
 E Les pressions recommandées en charge sont indiquées sur une étiquette (portière, trappe à carburant) ou dans le carnet.
 
 Q Freinage|2|Le voyant rouge de freinage s'allume en roulant, frein à main desserré. Je dois :
@@ -213,27 +174,25 @@ E Ce voyant peut signaler un niveau de liquide de frein trop bas : le freinage p
 Q Freinage|2|Après avoir traversé une flaque profonde, mes freins :
 + Peuvent être moins efficaces quelques instants
 - Sont plus efficaces
+- Sont bloqués définitivement
 E Des freins mouillés perdent de leur efficacité. De petits freinages légers permettent de les sécher.
 
 Q Freinage|2|La pédale de frein devient molle et s'enfonce plus que d'habitude. Cela peut indiquer :
 + Un problème dans le circuit de freinage
 - Que les pneus sont trop gonflés
+- Que le réservoir est presque vide
 E Une pédale molle peut signaler une fuite ou de l'air dans le circuit. Il faut faire contrôler le véhicule rapidement.
-
-Q ABS|2|L'ABS permet :
-+ D'éviter le blocage des roues lors d'un freinage d'urgence
-+ De garder la possibilité de diriger la voiture en freinant fort
-- De réduire toujours la distance de freinage
-E L'ABS empêche les roues de se bloquer. Il permet de garder le contrôle de la direction, sans forcément raccourcir le freinage.
 
 Q ABS|2|En freinage d'urgence avec ABS, je dois :
 + Appuyer fort sur la pédale et maintenir la pression
 - Pomper sur la pédale
+- Relâcher la pédale dès qu'elle vibre
 E L'ABS régule lui-même. Je freine fort sans relâcher, même si la pédale vibre.
 
 Q Direction|2|Le volant tremble à partir d'une certaine vitesse. Cela peut venir :
 + D'un mauvais équilibrage des roues
 - D'un niveau d'huile trop élevé
+- D'un réservoir trop plein
 E Des vibrations dans le volant signalent souvent un défaut d'équilibrage ou une roue abîmée.
 
 Q Direction|2|La voiture tire d'un côté quand je roule en ligne droite. Cela peut venir :
@@ -241,19 +200,6 @@ Q Direction|2|La voiture tire d'un côté quand je roule en ligne droite. Cela p
 + D'un défaut de parallélisme
 - D'un réservoir trop plein
 E Pression inégale ou géométrie déréglée font dévier la voiture. Il faut faire vérifier.
-
-Q Éclairage|2|Les feux de croisement éclairent la route sur environ :
-+ 30 mètres
-- 100 mètres
-- 5 mètres
-I v_croisement
-E Les feux de croisement portent à environ 30 m sans éblouir. Les feux de route éclairent au moins 100 m.
-
-Q Éclairage|2|Les feux de route éclairent la route sur au moins :
-+ 100 mètres
-- 30 mètres
-I v_route
-E Les feux de route permettent de voir loin, mais doivent être éteints dès qu'ils peuvent éblouir.
 
 Q Éclairage|2|Le voyant bleu allumé au tableau de bord indique :
 + Que les feux de route sont allumés
@@ -277,24 +223,21 @@ E Les feux de brouillard avant sont autorisés en cas de brouillard, neige ou fo
 Q Éclairage|2|Un feu stop arrière ne fonctionne plus. Cela peut provoquer :
 + Une collision par l'arrière
 - Aucun risque si l'autre feu stop fonctionne
+- Une consommation plus élevée
 E Un feu stop en panne réduit l'avertissement donné aux suiveurs. Il doit être remplacé rapidement.
 
 Q Voyants du tableau de bord|2|Un voyant rouge s'allume en roulant. En général :
 + Je dois m'arrêter le plus vite possible en sécurité
 - Je peux continuer et consulter plus tard
+- Je dois accélérer pour arriver plus vite
 E Un voyant rouge signale une anomalie grave. Je m'arrête dès que la sécurité le permet.
 
 Q Voyants du tableau de bord|2|Un voyant orange s'allume en roulant. En général :
 + Je peux continuer prudemment et je fais vérifier rapidement
 - Je dois couper le moteur immédiatement
+- Je dois appeler les pompiers
 I v_moteur
 E Un voyant orange signale une anomalie à surveiller ou une aide désactivée. Il faut consulter sans tarder.
-
-Q Voyants du tableau de bord|2|Le voyant de pression d'huile s'allume en roulant. Je dois :
-+ M'arrêter et couper le moteur au plus vite
-- Continuer jusqu'au prochain garage
-I v_huile
-E Sans pression d'huile, le moteur peut casser en quelques minutes.
 
 Q Voyants du tableau de bord|2|Le voyant de température du liquide de refroidissement passe au rouge. Je dois :
 + M'arrêter en sécurité
@@ -306,24 +249,28 @@ E Le liquide sous pression peut provoquer de graves brûlures. J'attends que le 
 Q Voyants du tableau de bord|2|Le voyant de batterie reste allumé en roulant. Il peut signaler :
 + Un problème de charge de la batterie
 - Que le réservoir est presque vide
+- Un problème de climatisation
 I v_batterie
 E Ce voyant indique souvent un défaut de l'alternateur ou de la courroie. La voiture risque de s'arrêter.
 
 Q Voyants du tableau de bord|2|Le voyant ABS reste allumé après le démarrage. Cela signifie :
 + Que l'ABS est peut-être hors service mais que le freinage normal fonctionne
 - Que les freins ne fonctionnent plus du tout
+- Que les feux de route sont allumés
 I v_abs
 E Le freinage classique reste disponible, mais sans antiblocage. Je fais vérifier rapidement.
 
 Q Voyants du tableau de bord|2|Le voyant de l'ESP clignote brièvement dans un virage glissant. Cela signifie :
 + Que l'ESP est en train d'agir pour stabiliser la voiture
 - Que l'ESP est en panne
+- Que le réservoir est presque vide
 I v_esp
 E Le clignotement indique une intervention. Je dois ralentir car l'adhérence est faible.
 
 Q Niveaux des liquides|2|Le niveau d'huile moteur se contrôle :
 + Moteur arrêté, voiture à plat
 - Moteur en marche
+- Pendant que je roule
 E Pour une mesure fiable, la voiture est à l'horizontale et le moteur arrêté depuis quelques minutes.
 
 Q Niveaux des liquides|2|Je dois contrôler régulièrement :
@@ -336,16 +283,13 @@ E Ces niveaux conditionnent le bon fonctionnement et la sécurité du véhicule.
 Q Niveaux des liquides|2|En hiver, dans le réservoir de lave-glace, je mets :
 + Un liquide antigel adapté
 - De l'eau seule
+- De l'huile
 E L'eau seule peut geler dans le réservoir et les gicleurs, ce qui empêche de nettoyer le pare-brise.
-
-Q Entretien|2|Des balais d'essuie-glace usés :
-+ Laissent des traces qui gênent la vision
-- N'ont aucune conséquence
-E Des balais usés réduisent la visibilité sous la pluie, surtout la nuit.
 
 Q Entretien|2|Pour connaître les échéances d'entretien de ma voiture, je consulte :
 + Le carnet d'entretien du constructeur
 - Le certificat d'immatriculation
+- Le permis de conduire
 E Le carnet indique les vidanges, contrôles et remplacements à prévoir selon le kilométrage ou l'âge.
 
 Q Amortisseurs|2|Des amortisseurs usés provoquent :
@@ -357,16 +301,19 @@ E Des amortisseurs fatigués font perdre le contact des roues avec la route.
 Q Amortisseurs|2|Si la voiture continue de rebondir après un dos-d'âne, c'est souvent le signe :
 + D'amortisseurs usés
 - De pneus trop gonflés seulement
+- D'un réservoir presque vide
 E Un véhicule qui oscille plusieurs fois a des amortisseurs fatigués à faire contrôler.
 
 Q Batterie|2|Par grand froid, la batterie :
 + Peut avoir plus de mal à démarrer le moteur
 - Fonctionne mieux
+- N'est jamais affectée par la température
 E Le froid diminue la capacité de la batterie. Une batterie ancienne peut ne plus suffire.
 
 Q Équipements mécaniques|2|La courroie de distribution se remplace :
 + Selon les préconisations du constructeur
 - Seulement quand elle casse
+- À chaque plein de carburant
 E Une courroie de distribution qui casse peut endommager gravement le moteur. Son remplacement est prévu à un kilométrage donné.
 
 Q Équipements mécaniques|2|Avant un long trajet, je vérifie :
@@ -377,21 +324,11 @@ Q Équipements mécaniques|2|Avant un long trajet, je vérifie :
 E Ces contrôles simples évitent bien des pannes et des accidents.
 
 C 8
-Q Ceinture de sécurité|2|La ceinture de sécurité est obligatoire :
-+ À l'avant et à l'arrière
-- Seulement à l'avant
-- Seulement hors agglomération
-E Tous les occupants doivent être attachés, sur tous les trajets, même courts.
 
 Q Ceinture de sécurité|2|Une femme enceinte doit porter la ceinture :
 + Oui, avec la sangle basse sous le ventre, sur les hanches
 - Non, elle en est dispensée
 E La ceinture protège la mère et l'enfant. La sangle abdominale passe sous le ventre.
-
-Q Ceinture de sécurité|2|Un passager arrière non attaché, lors d'un choc frontal :
-+ Peut être projeté vers l'avant et blesser les passagers avant
-- Ne risque rien car il est à l'arrière
-E Un passager non attaché devient un projectile et met en danger tous les occupants.
 
 Q Ceinture de sécurité|2|Pour être efficace, la ceinture doit être :
 + Bien ajustée, sans jeu
@@ -402,35 +339,15 @@ E Une ceinture mal portée peut provoquer des blessures graves en cas de choc.
 Q Ceinture de sécurité|2|Même en ville à faible vitesse, la ceinture est utile car :
 + Un choc à 50 km/h équivaut à une chute de plusieurs étages
 - Elle ne sert qu'à grande vitesse
+- Elle est inutile en ville
 E À 50 km/h, le choc équivaut à une chute d'environ 3 étages. La ceinture est indispensable à toute vitesse.
-
-Q Airbags|2|L'airbag :
-+ Complète la ceinture de sécurité
-- Remplace la ceinture de sécurité
-E Sans ceinture, l'airbag peut même blesser l'occupant projeté vers lui.
 
 Q Airbags|2|J'installe un siège enfant dos à la route sur le siège passager avant. Je dois :
 + Désactiver l'airbag frontal passager
 - Laisser l'airbag activé
+- Placer l'enfant sur mes genoux
 I v_airbag
 E Un airbag qui se déclenche devant un siège dos à la route peut gravement blesser l'enfant.
-
-Q Airbags|2|Pour une bonne protection par l'airbag, le conducteur doit :
-+ Garder une distance suffisante avec le volant
-+ Tenir le volant à deux mains
-- Coller son buste au volant
-E Trop près du volant, le conducteur peut être blessé par le déploiement de l'airbag.
-
-Q Appuie-têtes|2|L'appuie-tête est bien réglé quand :
-+ Son haut est au niveau du sommet du crâne
-- Il est au niveau de la nuque
-- Il est à son point le plus bas
-E Bien réglé, l'appuie-tête retient la tête lors d'un choc arrière et limite le « coup du lapin ».
-
-Q Appuie-têtes|2|L'appuie-tête protège surtout :
-+ Les vertèbres cervicales lors d'un choc arrière
-- Les jambes
-E Il empêche la tête de basculer violemment vers l'arrière.
 
 Q Sièges enfants|2|Un enfant de moins de 10 ans peut voyager à l'avant :
 + S'il n'y a pas de siège arrière
@@ -441,83 +358,56 @@ E Avant 10 ans, l'enfant voyage à l'arrière, sauf exceptions prévues (pas de 
 Q Sièges enfants|2|Un bébé doit voyager dos à la route :
 + Au moins jusqu'à 15 mois avec un siège à la norme actuelle
 - Seulement jusqu'à 3 mois
+- Jamais, seulement face à la route
 E La position dos à la route protège mieux la tête et la nuque du bébé. La norme R129 l'impose au moins jusqu'à 15 mois.
 
 Q Sièges enfants|2|Un enfant voyage avec un siège adapté :
 + Jusqu'à 10 ans au moins
 - Jusqu'à 3 ans seulement
+- Jusqu'à 1 an seulement
 E Un dispositif de retenue adapté à sa taille et à son poids est obligatoire jusqu'à 10 ans.
-
-Q Sièges enfants|2|Le siège enfant doit être :
-+ Adapté à la taille et au poids de l'enfant
-+ Fixé solidement selon la notice
-- Posé sur le siège sans fixation
-E Un siège mal fixé ou inadapté ne protège pas l'enfant en cas de choc.
 
 Q ESP|2|L'ESP :
 + Aide à corriger une perte de trajectoire
 - Empêche tout accident
+- Remplace les freins
 I v_esp
 E L'ESP freine automatiquement certaines roues pour rattraper un dérapage, mais il ne remplace pas une vitesse adaptée.
 
 Q ESP|2|Avec l'ESP, je peux :
 - Rouler plus vite dans les virages sans risque
 + Bénéficier d'une aide en cas de dérapage, sans dépasser les limites physiques
+- Désactiver l'ABS
 E L'ESP agit dans les limites de l'adhérence disponible. Il ne permet pas de rouler plus vite.
 
 Q Aides au freinage|2|L'aide au freinage d'urgence :
 + Augmente la force de freinage quand je freine brusquement
 - Freine à ma place en toutes circonstances
+- Remplace la pédale de frein
 E Cette aide détecte un freinage d'urgence et applique la puissance maximale plus vite.
-
-Q Aides à la conduite|2|Le limiteur de vitesse :
-+ Empêche de dépasser la vitesse que j'ai choisie
-- Maintient une vitesse constante sans que j'appuie sur l'accélérateur
-E Le limiteur bloque la vitesse maximale choisie. Le régulateur, lui, maintient une vitesse constante.
-
-Q Aides à la conduite|2|Le régulateur de vitesse est déconseillé :
-+ Sur route mouillée ou glissante
-+ En circulation dense
-- Sur autoroute dégagée
-E Sur chaussée glissante ou dans un trafic dense, le conducteur doit pouvoir réagir immédiatement.
-
-Q Aides à la conduite|2|Le détecteur d'angle mort :
-+ M'alerte si un véhicule est dans mon angle mort
-- Me dispense de tourner la tête
-E Cette aide est utile mais ne remplace pas le contrôle visuel direct.
 
 Q Aides à la conduite|2|L'alerte de franchissement de ligne :
 + Me prévient si je quitte ma voie sans clignotant
 - Conduit à ma place
+- Freine le véhicule à chaque virage
 E Elle signale un écart involontaire, souvent lié à l'inattention ou à la fatigue.
 
 Q Aides à la conduite|2|Avec les aides à la conduite, le conducteur :
 + Reste responsable de la conduite
 - Peut lâcher le volant
+- Peut lire ses messages
 E Les aides assistent le conducteur, qui doit garder les mains sur le volant et rester attentif.
-
-Q Gilet de sécurité|2|Le gilet de haute visibilité doit être :
-+ Présent dans le véhicule
-+ Accessible sans sortir du véhicule
-- Rangé dans le coffre sous la roue de secours
-I sc_accident
-E Le gilet doit pouvoir être enfilé avant de sortir de la voiture, donc rangé dans l'habitacle.
 
 Q Gilet de sécurité|2|Je dois porter mon gilet :
 + Avant de sortir de ma voiture immobilisée sur la chaussée ou l'accotement après une panne ou un accident
 - Seulement sur autoroute
+- Seulement de nuit
 E Le gilet me rend visible de jour comme de nuit lors d'un arrêt d'urgence.
-
-Q Triangle de présignalisation|2|Le triangle de présignalisation se place :
-+ À au moins 30 mètres du véhicule ou de l'obstacle
-- Juste derrière la voiture
-- À 5 mètres
-I sc_accident
-E Le triangle doit avertir suffisamment tôt les autres usagers.
 
 Q Triangle de présignalisation|2|Sur autoroute, si le placer met ma vie en danger :
 + Je ne pose pas le triangle
 - Je dois le poser coûte que coûte
+- Je le pose au milieu des voies
 E La pose du triangle n'est pas obligatoire si elle est dangereuse, notamment sur autoroute.
 
 Q Équipements de protection|2|Pour un motard, le casque doit être :
@@ -536,4 +426,5 @@ E Un équipement complet protège des abrasions et des fractures en cas de chute
 Q Équipements de protection|2|Le gilet airbag pour motard :
 + Protège le thorax et le dos en cas de chute
 - Est obligatoire
+- Remplace le casque
 E Le gilet airbag est recommandé mais pas obligatoire. Il réduit la gravité des blessures.

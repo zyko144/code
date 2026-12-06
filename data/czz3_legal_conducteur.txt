@@ -35,12 +35,6 @@ Q Jeune conducteur|3|Un jeune conducteur commet une infraction qui lui fait perd
 - Ne rien faire de particulier
 E En période probatoire, une infraction qui entraîne une perte d'au moins 3 points rend le stage de sensibilisation obligatoire.
 
-Q Perte de points|2|Un stage de sensibilisation à la sécurité routière permet de récupérer au maximum :
-+ 4 points
-- 6 points
-- Tous les points perdus
-E Le stage permet de récupérer jusqu'à 4 points, dans la limite du plafond du permis, une fois par an au plus.
-
 Q Perte de points|2|On peut suivre un stage volontaire de récupération de points :
 + Une fois par an au maximum
 - Autant de fois que l'on veut
@@ -52,12 +46,6 @@ Q Perte de points|2|Après une infraction qui m'a fait perdre 1 seul point, je l
 - 3 ans
 - 1 mois
 E Un point retiré pour une infraction mineure est restitué après 6 mois sans nouvelle infraction.
-
-Q Perte de points|2|Quand mon permis n'a plus aucun point, il est :
-+ Invalidé
-- Suspendu pour un mois seulement
-- Toujours valable jusqu'à la fin de l'année
-E Un solde nul entraîne l'invalidation du permis. Il faut attendre avant de pouvoir repasser l'examen.
 
 Q Perte de points|2|Téléphoner avec un téléphone tenu en main en conduisant entraîne :
 + Un retrait de 3 points
@@ -86,17 +74,8 @@ E Le délit de fuite est un délit puni par la loi, avec un retrait de 6 points.
 Q Infractions|2|Conduire avec 0,8 g/L d'alcool dans le sang ou plus est :
 + Un délit
 - Une simple contravention
+- Autorisé avec un éthylotest
 E À partir de 0,8 g/L de sang, la conduite sous l'emprise de l'alcool est un délit : peine de prison possible, forte amende et 6 points.
-
-Q Infractions|2|Refuser de se soumettre à un dépistage d'alcool est :
-+ Un délit puni comme la conduite en état d'ivresse
-- Autorisé si l'on n'a pas bu
-E Le refus de dépistage est sanctionné aussi sévèrement que la conduite avec un taux délictuel.
-
-Q Infractions|2|Conduire après avoir consommé du cannabis est :
-+ Un délit, même sans signe d'ivresse
-- Toléré en petite quantité
-E La conduite après usage de stupéfiants est un délit, dès lors que le dépistage est positif.
 
 Q Infractions|2|Utiliser des oreillettes ou un casque audio en conduisant est :
 + Interdit
@@ -144,12 +123,6 @@ Q Documents obligatoires|2|J'achète une voiture d'occasion. Je dois faire étab
 - 1 an
 E Après l'achat d'un véhicule d'occasion, le nouveau propriétaire dispose d'un mois pour l'immatriculer à son nom.
 
-Q Assurance automobile|2|L'assurance minimale obligatoire pour circuler est :
-+ La responsabilité civile, dite « au tiers »
-- L'assurance tous risques
-- L'assurance vol
-E La loi impose au minimum la garantie responsabilité civile, qui couvre les dommages causés aux autres.
-
 Q Assurance automobile|2|Après un accident matériel, je remplis un constat amiable. Je l'envoie à mon assureur dans un délai de :
 + 5 jours ouvrés
 - 1 mois
@@ -161,18 +134,6 @@ Q Assurance automobile|2|En remplissant un constat amiable avec l'autre conducte
 + Je ne modifie rien après la signature
 - Je signe même si je ne suis pas d'accord avec le croquis
 E Le constat est signé par les deux parties sur place. Si je ne suis pas d'accord, je l'indique dans les observations avant de signer.
-
-Q Assurance automobile|2|Conduire sans assurance est :
-+ Un délit
-- Une contravention légère
-- Autorisé pendant un mois après l'achat
-E Le défaut d'assurance est un délit puni d'une forte amende, et le véhicule peut être immobilisé.
-
-Q Contrôle technique|2|Le premier contrôle technique d'une voiture particulière neuve doit être fait :
-+ Dans les 6 mois précédant le 4e anniversaire de sa première immatriculation
-- Un an après l'achat
-- Au bout de 10 ans
-E La première visite intervient avant les 4 ans du véhicule, puis tous les 2 ans.
 
 Q Contrôle technique|2|Après le premier contrôle technique, la voiture doit être contrôlée :
 + Tous les 2 ans
@@ -189,6 +150,7 @@ E Après réparation des défaillances majeures, la contre-visite doit être eff
 Q Responsabilité du conducteur|2|Je prête ma voiture à un ami qui n'a pas le permis. En cas de contrôle :
 + Je peux être poursuivi pour avoir laissé conduire une personne sans permis
 - Seul mon ami est responsable
+- Seule mon assurance est responsable
 E Confier son véhicule à une personne non titulaire du permis est une infraction pour le propriétaire.
 
 Q Responsabilité du conducteur|2|Le conducteur est responsable :
@@ -227,13 +189,8 @@ E Ni le café, ni la douche, ni le repas n'accélèrent l'élimination. Seul le 
 Q Alcool au volant|2|Un verre standard servi dans un bar (bière, vin, whisky) contient :
 + Environ la même quantité d'alcool pur
 - Des quantités très différentes selon la boisson
+- Aucun alcool pour la bière
 E Un verre « standard » contient environ 10 g d'alcool pur, quelle que soit la boisson servie au bar.
-
-Q Alcool au volant|2|Un verre standard fait monter le taux d'alcool d'environ :
-+ 0,20 à 0,25 g/L de sang
-- 0,05 g/L
-- 0,50 g/L
-E En moyenne, un verre standard fait monter le taux de 0,20 à 0,25 g/L, selon le poids, le sexe et l'état de la personne.
 
 Q Alcool au volant|2|L'alcool au volant provoque :
 + Un allongement du temps de réaction
@@ -264,25 +221,14 @@ E Le cannabis perturbe l'attention, les réflexes et la coordination.
 Q Stupéfiants|2|Associer alcool et cannabis :
 + Multiplie les effets de chacun
 - Annule les effets de l'alcool
+- N'a aucun effet
 E Le mélange des deux substances augmente fortement le risque d'accident.
 
 Q Stupéfiants|2|Le cannabis peut être détecté dans la salive :
 + Plusieurs heures après la consommation
 - Seulement pendant 10 minutes
+- Jamais
 E Le dépistage salivaire détecte une consommation récente, souvent plusieurs heures après, même si l'on ne ressent plus d'effet.
-
-Q Fatigue|2|Sur un long trajet, il est recommandé de faire une pause :
-+ Toutes les 2 heures environ
-- Toutes les 6 heures
-- Seulement à destination
-E Une pause d'au moins un quart d'heure toutes les deux heures limite la fatigue.
-
-Q Fatigue|2|Les signes de fatigue au volant sont :
-+ Des bâillements répétés
-+ Des paupières lourdes
-+ Une raideur dans la nuque
-- Une envie de rouler plus vite
-E Bâillements, yeux qui piquent, nuque raide et difficulté à rester concentré doivent m'inciter à m'arrêter.
 
 Q Fatigue|2|Je pars en vacances. Le meilleur moment pour un long trajet est :
 + Après une bonne nuit de sommeil
@@ -305,26 +251,31 @@ E L'horloge biologique favorise l'endormissement la nuit et après le déjeuner.
 Q Médicaments|2|Un pictogramme rouge sur la boîte d'un médicament indique :
 + Que je ne dois pas conduire
 - Que je peux conduire avec prudence
+- Que je peux conduire seulement de jour
 E Le pictogramme de niveau 3 (rouge) signifie « Attention, danger : ne pas conduire ».
 
 Q Médicaments|2|Un pictogramme jaune sur la boîte d'un médicament indique :
 + Que je dois être prudent et lire la notice
 - Que je ne dois pas conduire
+- Que le médicament est sans danger
 E Le niveau 1 (jaune) signifie « Soyez prudent » : le risque est faible mais existe.
 
 Q Médicaments|2|Un pictogramme orange sur la boîte d'un médicament indique :
 + Que je dois être très prudent et demander l'avis d'un médecin
 - Qu'il n'y a aucun risque
+- Que je ne dois jamais conduire
 E Le niveau 2 (orange) signifie « Soyez très prudent » : l'avis d'un professionnel de santé est conseillé.
 
 Q Médicaments|2|Un médicament sans pictogramme mélangé avec de l'alcool :
 + Peut voir ses effets renforcés
 - Devient sans danger
+- Annule l'effet de l'alcool
 E Le mélange médicament et alcool peut provoquer une somnolence importante, même avec un médicament peu sédatif.
 
 Q Vision|2|Mon permis porte la mention de port de verres correcteurs. Je dois :
 + Toujours conduire avec mes lunettes ou lentilles
 - Les mettre seulement la nuit
+- Les avoir seulement dans la boîte à gants
 E La mention sur le permis rend la correction obligatoire à chaque fois que je conduis.
 
 Q Vision|2|La nuit, la vision :
@@ -333,15 +284,10 @@ Q Vision|2|La nuit, la vision :
 - Est meilleure qu'en plein jour
 E La nuit, je distingue moins bien les reliefs et les couleurs, et je suis plus vite ébloui.
 
-Q Champ visuel|2|Plus ma vitesse augmente, plus mon champ visuel :
-+ Se rétrécit
-- S'élargit
-- Reste le même
-E À grande vitesse, le regard se concentre au loin et je perçois moins ce qui se passe sur les côtés.
-
 Q Champ visuel|2|À 130 km/h, je risque de ne pas voir :
 + Ce qui arrive sur les côtés
 - Le véhicule juste devant moi
+- Les panneaux juste devant moi
 E Avec la vitesse, la vision périphérique diminue : on parle d'« effet tunnel ».
 
 Q Temps de réaction|2|Le temps de réaction moyen d'un conducteur attentif est d'environ :
@@ -349,18 +295,6 @@ Q Temps de réaction|2|Le temps de réaction moyen d'un conducteur attentif est 
 - 0,1 seconde
 - 5 secondes
 E Il faut environ une seconde pour percevoir un danger, décider et commencer à freiner.
-
-Q Temps de réaction|2|Le temps de réaction augmente avec :
-+ La fatigue
-+ L'alcool
-+ L'utilisation du téléphone
-- Une bonne nuit de sommeil
-E Tout ce qui diminue la vigilance allonge le temps de réaction, donc la distance d'arrêt.
-
-Q Temps de réaction|2|La distance d'arrêt est égale :
-+ À la distance parcourue pendant le temps de réaction plus la distance de freinage
-- À la distance de freinage seule
-E La distance d'arrêt additionne la distance parcourue avant d'agir sur les freins et celle parcourue en freinant.
 
 Q Temps de réaction|3|À 50 km/h, pendant une seconde de réaction, je parcours environ :
 + 14 mètres
@@ -371,6 +305,7 @@ E À 50 km/h, une voiture parcourt environ 14 m par seconde (50 000 m ÷ 3 600 s
 Q Attention|2|Régler son GPS en roulant :
 + Détourne mon regard de la route
 - Est sans danger si la route est droite
+- Est autorisé à moins de 50 km/h
 E Toute manipulation détourne l'attention. Je programme le GPS avant de partir ou je m'arrête.
 
 Q Attention|2|Pour rester attentif, je dois :
@@ -382,6 +317,7 @@ E Regarder loin et balayer l'environnement permet d'anticiper les dangers.
 Q Attention|2|Des passagers bruyants à bord peuvent :
 + Distraire le conducteur
 - N'avoir aucun effet sur la conduite
+- Améliorer les réflexes du conducteur
 E Une ambiance agitée réduit l'attention. Le conducteur peut demander le calme.
 
 Q Concentration|2|Un message arrive sur mon téléphone pendant que je conduis. Je dois :
@@ -400,6 +336,7 @@ E Répondre à l'agressivité crée un danger. Je facilite son dépassement.
 Q Comportements dangereux|2|Rouler au point mort dans une descente :
 + Est dangereux et interdit
 - Permet d'économiser du carburant sans risque
+- Est conseillé en montagne
 E En roue libre, je perds le frein moteur et le contrôle du véhicule. C'est interdit.
 
 Q Émotions et conduite|2|Je viens d'apprendre une mauvaise nouvelle et je suis bouleversé. Avant de conduire :

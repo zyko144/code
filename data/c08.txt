@@ -20,6 +20,7 @@ E Mal placée sous le bras ou sur le cou, elle peut provoquer des blessures grav
 Q Ceinture de sécurité|2|Pour une femme enceinte, la ceinture :
 + Est obligatoire, sangle abdominale placée sous le ventre
 - N'est pas recommandée
+- Doit passer sur le ventre
 E La ceinture protège la mère et l'enfant : la sangle abdominale passe sous le ventre, sur le bassin.
 
 Q Ceinture de sécurité|2|Un choc à 50 km/h sans ceinture équivaut à une chute de :
@@ -31,51 +32,61 @@ E À 50 km/h, le choc équivaut à une chute d'une dizaine de mètres, soit envi
 Q Ceinture de sécurité|2|Un passager arrière non attaché lors d'un choc frontal peut :
 + Être projeté vers l'avant et blesser les occupants avant
 - Rester immobile
+- Être protégé par la ceinture du conducteur
 E Un passager non attaché devient un projectile très dangereux pour les autres occupants.
 
 Q Ceinture de sécurité|3|Le prétensionneur de ceinture :
 + Tend la ceinture au moment du choc pour mieux retenir l'occupant
 - Bloque la ceinture en permanence
+- Desserre la ceinture au moment du choc
 E Le prétensionneur supprime le jeu de la ceinture au début du choc.
 
 Q Ceinture de sécurité|3|Le limiteur d'effort de la ceinture :
 + Réduit la pression exercée sur le thorax lors du choc
 - Empêche de boucler la ceinture
+- Augmente la vitesse d'enroulement de la ceinture
 E Il laisse la sangle se dérouler légèrement pour limiter les blessures au thorax.
 
 Q Ceinture de sécurité|2|Une ceinture vrillée ou trop lâche :
 + Protège moins bien
 - Protège mieux
+- N'a aucune influence
 E La ceinture doit être bien à plat et ajustée au corps.
 
 Q Airbags|1|L'airbag :
 + Complète la ceinture de sécurité, sans la remplacer
 - Remplace la ceinture
+- Ne fonctionne que si l'on n'est pas attaché
 E L'airbag est conçu pour fonctionner avec la ceinture : sans elle, il peut même aggraver les blessures.
 
 Q Airbags|2|Un siège enfant dos à la route à l'avant impose :
 + De désactiver l'airbag frontal passager
 - De garder l'airbag activé
+- De placer l'enfant sans attache
 E Le déploiement de l'airbag contre un siège dos à la route peut être mortel pour l'enfant.
 
 Q Airbags|2|Pour une bonne protection par l'airbag, le conducteur doit :
 + Garder une distance suffisante avec le volant
 - Être collé au volant
+- Tenir le volant d'une seule main
 E Une distance d'au moins 25 cm environ entre la poitrine et le volant est conseillée.
 
 Q Airbags|2|Il est déconseillé de poser les pieds sur le tableau de bord côté passager car :
 + Le déploiement de l'airbag peut provoquer des blessures graves
 - Cela salit le véhicule
+- Cela fait consommer plus
 E En cas de déploiement, les jambes sont projetées violemment vers le passager.
 
 Q Airbags|3|Les airbags latéraux et rideaux protègent principalement :
 + La tête et le thorax lors des chocs latéraux
 - Les jambes lors des chocs arrière
+- Les pieds lors des chocs frontaux
 E Ils limitent les blessures lors des collisions latérales.
 
 Q Airbags|3|Après le déploiement d'un airbag, il faut :
 + Faire remplacer le système par un professionnel
 - Le replier soi-même
+- Rouler sans rien faire
 E Un airbag ne sert qu'une fois : le module doit être remplacé.
 
 Q Appuie-têtes|2|L'appuie-tête est bien réglé quand :
@@ -87,11 +98,13 @@ E Bien réglé, l'appuie-tête limite le « coup du lapin » en cas de choc arri
 Q Appuie-têtes|2|L'appuie-tête protège surtout :
 + Les vertèbres cervicales lors d'un choc arrière
 - Les genoux
+- Les épaules lors d'un choc frontal
 E Il limite le mouvement de la tête vers l'arrière lors d'un choc.
 
 Q Appuie-têtes|3|Un appuie-tête trop bas :
 + Peut aggraver les blessures cervicales lors d'un choc arrière
 - Améliore la visibilité arrière sans risque
+- Est obligatoire pour les passagers arrière
 E Placé au niveau de la nuque, il peut servir de pivot et aggraver les lésions.
 
 Q Sièges enfants|1|En France, un enfant doit être installé dans un système de retenue adapté :
@@ -103,11 +116,13 @@ E Jusqu'à 10 ans, l'enfant doit utiliser un dispositif adapté à sa taille et 
 Q Sièges enfants|2|Le transport d'un enfant de moins de 10 ans à l'avant est :
 + Interdit, sauf exceptions (bébé dos à la route avec airbag désactivé, absence de places arrière...)
 - Toujours autorisé
+- Autorisé si l'enfant est attaché avec la ceinture adulte
 E La place arrière est la plus sûre pour les jeunes enfants.
 
 Q Sièges enfants|2|Les sièges enfants « dos à la route » sont recommandés pour les tout-petits car :
 + Ils protègent mieux la tête et le cou en cas de choc frontal
 - Ils permettent de surveiller la route
+- Ils sont plus faciles à installer
 E La tête d'un bébé est lourde et sa nuque fragile : la position dos à la route répartit mieux les forces.
 
 Q Sièges enfants|3|La norme R129 (i-Size) prévoit que l'enfant voyage dos à la route au minimum :
@@ -119,37 +134,44 @@ E La norme i-Size impose la position dos à la route jusqu'à 15 mois au moins.
 Q Sièges enfants|2|Le système de fixation Isofix permet :
 + De fixer le siège enfant directement à la structure du véhicule
 - De fixer les bagages
+- De régler la hauteur de l'appuie-tête
 E L'Isofix réduit les erreurs d'installation des sièges enfants.
 
 Q Sièges enfants|2|Un siège enfant d'occasion :
 + Doit être vérifié : un siège ayant subi un accident doit être remplacé
 - Peut toujours être utilisé sans contrôle
+- Est interdit dans tous les cas
 E Un siège endommagé ou accidenté peut ne plus protéger l'enfant.
 
 Q Sièges enfants|2|Le rehausseur permet :
 + De placer correctement la ceinture adulte sur l'enfant
 - De surélever l'enfant pour qu'il voie la route uniquement
+- De remplacer la ceinture de sécurité
 E Le rehausseur positionne la ceinture sur le bassin et l'épaule de l'enfant.
 
 Q Sièges enfants|3|Qui est responsable de l'utilisation d'un dispositif de retenue pour un enfant ?
 + Le conducteur
 - L'enfant
+- Le fabricant du siège
 E Le conducteur est responsable de l'attache des passagers mineurs : 135 € et 3 points.
 
 Q ABS|2|L'ABS est un dispositif :
 + D'antiblocage des roues
 - D'antipatinage à l'accélération
+- De régulation de vitesse
 E ABS : système antiblocage des roues au freinage.
 
 Q ESP|2|L'ESP (contrôle électronique de stabilité) :
 + Corrige la trajectoire en cas de perte d'adhérence
 - Augmente la vitesse maximale
+- Remplace l'ABS
 I v_esp
 E L'ESP freine une ou plusieurs roues pour aider à garder la trajectoire voulue.
 
 Q ESP|3|L'ESP permet :
 + De limiter le sous-virage et le survirage
 - De rouler plus vite dans les virages sans risque
+- De supprimer tout risque de dérapage
 I v_esp
 E L'ESP limite les dérapages mais ne repousse pas les limites physiques de l'adhérence.
 
@@ -161,41 +183,49 @@ E L'ESP est obligatoire sur toutes les voitures neuves immatriculées depuis nov
 Q Aides au freinage|2|Le freinage d'urgence automatique :
 + Peut freiner seul si un obstacle est détecté
 - Dispense de surveiller la route
+- Fonctionne seulement à plus de 130 km/h
 E Il réduit la gravité ou évite certaines collisions, mais le conducteur reste responsable.
 
 Q Aides au freinage|3|L'AFU (aide au freinage d'urgence) intervient :
 + Quand le conducteur appuie rapidement sur le frein sans force suffisante
 - À chaque freinage léger
+- Seulement quand le frein à main est serré
 E L'AFU détecte la vitesse d'appui sur la pédale et complète la force de freinage.
 
 Q Aides à la conduite|2|L'alerte de franchissement involontaire de ligne :
 + Prévient le conducteur quand il quitte sa voie sans clignotant
 - Conduit seule le véhicule
+- Freine le véhicule à chaque virage
 E Cette aide détecte les sorties de voie involontaires, souvent liées à la fatigue.
 
 Q Aides à la conduite|2|Les aides à la conduite :
 + Ne dispensent jamais le conducteur de rester attentif
 - Permettent de lire au volant
+- Rendent le permis inutile
 E Le conducteur reste responsable de la conduite et doit garder le contrôle à tout moment.
 
 Q Aides à la conduite|2|Le détecteur d'angle mort :
 + Signale un véhicule présent dans l'angle mort
 - Supprime la nécessité de tourner la tête
+- Freine automatiquement à chaque changement de voie
 E Il complète, sans la remplacer, la vérification visuelle de l'angle mort.
 
 Q Aides à la conduite|2|Les radars de recul et caméras :
 + Facilitent les manœuvres mais ne remplacent pas la surveillance directe
 - Détectent tout, même les petits enfants, dans 100 % des cas
+- Interdisent toute marche arrière
 E Certains obstacles bas ou étroits peuvent ne pas être détectés.
 
 Q Aides à la conduite|3|Le régulateur de vitesse adaptatif :
 + Ajuste la vitesse pour garder une distance avec le véhicule devant
 - Change de voie automatiquement en toutes circonstances
+- Rend inutile la surveillance de la route
 E Il maintient un intervalle choisi, mais le conducteur doit rester prêt à intervenir.
 
 Q Aides à la conduite|2|La reconnaissance des panneaux affiche une limitation erronée. Je respecte :
 + La signalisation réelle sur la route
 - L'affichage du véhicule
+- La limitation la plus élevée des deux
 E Les systèmes peuvent se tromper : la signalisation en place fait foi.
 
 Q Gilet de sécurité|1|Le gilet de haute visibilité est :
@@ -206,6 +236,7 @@ E Gilet et triangle doivent être présents dans tout véhicule.
 Q Gilet de sécurité|2|Le gilet de haute visibilité doit être porté :
 + Par le conducteur qui sort du véhicule immobilisé sur la chaussée ou ses abords à la suite d'un arrêt d'urgence
 - Uniquement par les passagers
+- Seulement de nuit
 E Le conducteur doit l'enfiler avant de sortir ; il est vivement conseillé pour tous les occupants.
 
 Q Gilet de sécurité|2|Le défaut de gilet de haute visibilité dans le véhicule est puni d'une amende de :
@@ -217,6 +248,7 @@ E Le défaut de gilet ou de triangle est une contravention de 4e classe : 135 �
 Q Gilet de sécurité|2|Le gilet de haute visibilité permet d'être vu de nuit à environ :
 + 150 mètres
 - 10 mètres
+- 300 mètres de jour seulement
 E Avec un gilet rétroréfléchissant, un piéton est vu bien plus loin qu'avec des vêtements sombres.
 
 Q Triangle de présignalisation|1|Le triangle de présignalisation est :
@@ -227,21 +259,25 @@ E Le triangle doit être présent dans le véhicule et utilisé en cas d'immobil
 Q Triangle de présignalisation|2|Le triangle se place :
 + À au moins 30 mètres en amont du véhicule ou de l'obstacle
 - Contre le pare-chocs arrière
+- Sur le toit du véhicule
 E Il doit être placé suffisamment loin pour avertir les usagers qui arrivent.
 
 Q Triangle de présignalisation|3|Le triangle peut ne pas être posé :
 + Si sa pose met en danger la vie du conducteur (autoroute notamment)
 - Si le véhicule est rouge
+- S'il fait jour
 E La sécurité du conducteur prime : sur autoroute, on se met d'abord à l'abri.
 
 Q Triangle de présignalisation|2|Avant de poser le triangle, je dois :
 + Enfiler le gilet de haute visibilité
 - Éteindre les feux de détresse
+- Retirer la clé et partir chercher de l'aide
 E On allume les feux de détresse, on enfile le gilet, puis on pose le triangle si c'est possible sans danger.
 
 Q Équipements de protection|1|Le casque est obligatoire :
 + Pour les conducteurs et passagers de deux-roues motorisés
 - Pour les automobilistes
+- Pour les cyclistes adultes en agglomération
 E Le casque homologué et attaché est obligatoire en deux-roues motorisé.
 
 Q Équipements de protection|2|Le casque d'un motard doit être :
@@ -259,6 +295,7 @@ E Casque et gants sont obligatoires ; blouson, pantalon renforcé et bottes sont
 Q Équipements de protection|3|Le port d'un airbag pour motard :
 + Est facultatif mais renforce la protection
 - Est obligatoire
+- Remplace le casque
 E Le gilet airbag pour motard n'est pas obligatoire mais réduit la gravité des blessures.
 
 Q Équipements de protection|2|Pour un cycliste, le casque est :
@@ -270,16 +307,19 @@ E Le casque est obligatoire pour les cyclistes de moins de 12 ans.
 Q Ceinture de sécurité|1|Pour un trajet très court (moins de 1 km), la ceinture est :
 + Obligatoire
 - Facultative
+- Facultative en agglomération
 E La ceinture est obligatoire quelle que soit la distance ; de nombreux accidents se produisent près du domicile.
 
 Q Ceinture de sécurité|3|Des personnes peuvent être dispensées du port de la ceinture :
 + Sur présentation d'un certificat médical d'exemption
 - Si elles sont pressées
+- Si elles sont à l'arrière
 E Seules certaines situations (certificat médical, certaines professions dans l'exercice de leur métier) permettent une dispense.
 
 Q Airbags|2|Le voyant d'airbag reste allumé en roulant. Je dois :
 + Faire vérifier rapidement le système
 - Ignorer le voyant
+- Désactiver l'airbag moi-même
 I v_airbag
 E Les airbags pourraient ne pas se déclencher en cas de choc.
 
@@ -291,66 +331,79 @@ E En cas de choc, l'adulte ne peut pas retenir l'enfant : il serait projeté vio
 Q Sièges enfants|3|Le harnais d'un siège enfant doit :
 + Être bien ajusté, sans jeu excessif
 - Être lâche pour le confort
+- Être porté par-dessus un manteau épais
 E Un harnais trop lâche laisse l'enfant être éjecté du siège lors d'un choc.
 
 Q Appuie-têtes|1|Le réglage de l'appuie-tête se fait :
 + Avant de partir
 - Pendant la conduite
+- Uniquement lors du contrôle technique
 E Comme le siège et les rétroviseurs, l'appuie-tête se règle à l'arrêt.
 
 Q Aides à la conduite|3|L'ISA (aide intelligente à la vitesse) :
 + Informe le conducteur de la limitation de vitesse en vigueur
 - Freine toujours à la place du conducteur
+- Remplace les panneaux de signalisation
 E Obligatoire sur les véhicules neufs depuis juillet 2024 dans l'UE, elle signale le dépassement de la limite, sans empêcher le conducteur d'accélérer.
 
 Q Équipements de protection|2|Le gilet rétroréfléchissant est obligatoire pour un cycliste :
 + Hors agglomération, la nuit ou quand la visibilité est insuffisante
 - En agglomération en plein jour
+- Uniquement sur les pistes cyclables
 E Hors agglomération, de nuit ou par mauvaise visibilité, le cycliste doit porter un gilet rétroréfléchissant.
 
 Q Ceinture de sécurité|2|Sur un siège avant, la ceinture doit être portée :
 + Même si le véhicule est équipé d'airbags
 - Seulement si le véhicule n'a pas d'airbag
+- Seulement hors agglomération
 E L'airbag ne remplace pas la ceinture.
 
 Q Gilet de sécurité|3|Il est conseillé d'avoir dans le véhicule :
 + Un gilet par occupant
 - Un seul gilet pour tous les passagers, rangé dans le coffre
+- Aucun gilet si le véhicule est récent
 E Seul un gilet est obligatoire, mais un gilet par occupant est recommandé.
 
 Q Équipements de protection|2|Les éléments rétroréfléchissants d'un véhicule :
 + Le rendent visible la nuit lorsqu'ils sont éclairés
 - Servent de décoration
+- Remplacent les feux de position
 E Catadioptres et bandes réfléchissantes renvoient la lumière des phares.
 
 Q Aides au freinage|2|Le système de freinage d'urgence automatique fonctionne :
 + Dans certaines conditions et peut ne pas détecter tous les obstacles
 - Toujours parfaitement
+- Seulement quand le régulateur est activé
 E Brouillard, capteurs sales ou obstacles particuliers peuvent limiter son efficacité.
 
 Q Airbags|2|Un siège enfant face à la route doit être installé de préférence :
 + À l'arrière
 - À l'avant, siège avancé au maximum
+- À l'avant, airbag activé
 E L'arrière est la place la plus sûre pour un enfant.
 
 Q ESP|2|L'antipatinage (ASR) :
 + Évite que les roues motrices patinent à l'accélération
 - Bloque les roues au freinage
+- Remplace l'ABS au freinage
 E L'antipatinage réduit la puissance ou freine la roue qui patine, sur sol glissant notamment.
 
 Q Ceinture de sécurité|2|La ceinture de sécurité réduit le risque de décès en cas d'accident :
 + De manière très importante (environ 50 %)
 - De façon négligeable
+- Seulement à plus de 100 km/h
 E Elle évite l'éjection et limite les chocs contre l'habitacle.
 
 Q Aides à la conduite|2|L'éthylotest antidémarrage (EAD) :
 + Empêche le démarrage si le conducteur a dépassé un seuil d'alcool
 - Mesure la vitesse
+- Remplace le contrôle technique
 E L'EAD impose un souffle avant le démarrage ; il peut être imposé après une infraction liée à l'alcool.
 
 Q Triangle de présignalisation|2|Le triangle de présignalisation doit être :
 + Homologué
 - Fabriqué soi-même en carton
+- Peint en vert
 E Seuls les triangles homologués sont conformes.
 
 Q Équipements de protection|3|Pour transporter un enfant de moins de 12 ans à moto, il faut notamment :
@@ -362,75 +415,90 @@ E Les enfants transportés en deux-roues motorisés doivent être équipés et c
 Q Ceinture de sécurité|3|Le témoin de bouclage de ceinture :
 + Alerte quand un occupant n'est pas attaché
 - Bloque le moteur
+- Règle automatiquement les rétroviseurs
 I v_ceinture
 E Le témoin sonore et lumineux rappelle aux occupants de boucler leur ceinture.
 
 Q Sièges enfants|1|La place la plus sûre pour un enfant est :
 + À l'arrière du véhicule
 - Sur les genoux du passager avant
+- Dans le coffre d'un break
 E Les places arrière sont moins exposées en cas de choc frontal.
 
 Q Appuie-têtes|2|Le passager arrière doit lui aussi :
 + Régler son appuie-tête
 - Retirer l'appuie-tête pour plus de visibilité
+- Détacher sa ceinture sur les trajets courts
 E L'appuie-tête protège tous les occupants lors d'un choc arrière.
 
 Q Aides à la conduite|2|Un véhicule équipé d'aides à la conduite me permet de :
 + Bénéficier d'une assistance, en gardant les mains sur le volant
 - Lâcher le volant sur autoroute
+- Dormir pendant les longs trajets
 E Sur les véhicules commercialisés au grand public, le conducteur doit garder le contrôle permanent.
 
 Q Équipements de protection|2|Les vêtements clairs ou réfléchissants pour les piétons la nuit :
 + Les rendent plus visibles
 - N'ont aucun effet
+- Sont interdits la nuit
 E De nuit, être vu est essentiel : les couleurs claires et les bandes réfléchissantes aident beaucoup.
 
 Q Ceinture de sécurité|2|La ceinture doit être bouclée :
 + Avant de démarrer
 - Une fois sur la route principale
+- Seulement sur autoroute
 E On s'attache avant de partir, pour tous les trajets.
 
 Q Ceinture de sécurité|3|Porter une ceinture avec un manteau épais :
 + Réduit son efficacité car elle est moins plaquée au corps
 - Améliore la protection
+- Est obligatoire en hiver
 E Il est conseillé d'ouvrir ou d'enlever un manteau épais pour que la ceinture soit bien ajustée.
 
 Q Airbags|3|L'airbag frontal se déploie :
 + En quelques centièmes de seconde lors d'un choc frontal important
 - Lentement, en plusieurs secondes
+- Seulement si l'on freine fort
 E Le gonflage est extrêmement rapide pour protéger l'occupant au moment du choc.
 
 Q Sièges enfants|2|Un siège enfant doit être :
 + Homologué et adapté au poids et à la taille de l'enfant
 - Choisi uniquement pour sa couleur
+- Installé sur le siège avant airbag activé quand il est dos à la route
 E L'étiquette d'homologation (R44 ou R129) atteste de sa conformité.
 
 Q ABS|3|L'ABS est particulièrement utile :
 + Lors d'un freinage d'urgence sur sol glissant
 - Lors d'un démarrage en côte
+- Lors d'un stationnement en créneau
 E Il évite le blocage des roues quand l'adhérence est faible et permet de contourner un obstacle.
 
 Q Aides à la conduite|2|L'alerte de somnolence détecte :
 + Des signes de fatigue du conducteur et conseille une pause
 - La vitesse du vent
+- La pression des pneus
 E Elle analyse par exemple les mouvements du volant et suggère de s'arrêter.
 
 Q Gilet de sécurité|2|Un passager qui sort d'un véhicule en panne sur l'autoroute :
 + Devrait porter un gilet de haute visibilité
 - N'a aucun intérêt à être visible
+- Doit rester sur la bande d'arrêt d'urgence près du véhicule
 E Tout piéton sur le bord d'une route rapide doit être le plus visible possible.
 
 Q Triangle de présignalisation|3|Lors d'un accident dans un virage, le triangle doit être placé :
 + Avant le virage, pour être vu à temps par les usagers
 - Dans le virage, juste derrière le véhicule
+- Après le virage, loin de l'accident
 E Le triangle doit être visible suffisamment tôt.
 
 Q Équipements de protection|2|Le gilet airbag, le blouson renforcé et les bottes pour un motard :
 + Sont recommandés pour limiter les blessures
 - Sont interdits
+- Sont réservés aux courses
 E Ces équipements non obligatoires améliorent fortement la protection.
 
 Q ESP|3|Si l'ESP est désactivé manuellement :
 + Le véhicule est plus exposé aux dérapages
 - Le véhicule devient plus stable
+- La consommation baisse fortement
 E On ne le désactive que dans des cas particuliers (démarrage dans la neige avec chaînes, par exemple).
