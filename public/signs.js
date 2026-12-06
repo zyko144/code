@@ -186,5 +186,6 @@
     <path d="M139 87 L111 111 M165 87 L191 61 V25" fill="none" stroke="#244d82" stroke-width="13" stroke-linecap="round"/>
     <path d="M191 29 V13 M185 24 V12 M197 25 V15" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
     <rect x="258" y="32" width="27" height="82" rx="6" fill="#1f2937"/><circle cx="271" cy="47" r="9" fill="#374151"/><circle cx="271" cy="72" r="9" fill="#374151"/><circle cx="271" cy="98" r="9" fill="#27b86f"/><path d="M271 114 V169" stroke="#475569" stroke-width="6"/>`);
+  Object.assign(L, window.ROAD_SIGN_SVGS || {});
   window.SIGNS = L;
 })();

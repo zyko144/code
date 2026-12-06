@@ -226,11 +226,11 @@ Q Pentes|2|Sur une route de montagne étroite, quand le croisement est impossibl
 E Le véhicule descendant manœuvre, sauf s'il est plus facile pour le véhicule montant de le faire, par exemple près d'une place d'évitement.
 
 Q Pentes|2|Ce panneau annonce :
-+ Un cassis
-- Un dos-d'âne
++ Un cassis ou un dos-d’âne
+- Une chaussée rétrécie
 - Une route en travaux
 I cassis
-E Le cassis est un creux de la chaussée ; il faut ralentir pour éviter une perte de contrôle.
+E Le panneau A2a annonce un cassis ou un dos-d’âne : je réduis ma vitesse avant cette déformation de la chaussée.
 
 Q Pentes|1|Ce panneau annonce :
 + Un ralentisseur de type dos-d'âne

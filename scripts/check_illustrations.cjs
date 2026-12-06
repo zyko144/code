@@ -10,7 +10,9 @@ const illustrations = JSON.parse(read('images/illustrations.json'));
 const photos = JSON.parse(read('images/manifest.json'));
 const context = { window: {}, PHOTOS: new Set(photos), ILLUSTRATIONS: illustrations, SIGN_FILES: new Set(JSON.parse(read('images/signs/manifest.json'))) };
 vm.createContext(context);
+vm.runInContext(read('sign-assets.js'), context);
 vm.runInContext(read('signs.js'), context);
+vm.runInContext(read('situations.js'), context);
 vm.runInContext(`const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));`, context);
 const app = read('app.js');
 vm.runInContext(app.match(/^const sg = .*$/m)[0], context);
@@ -32,10 +34,10 @@ for (const q of questions) {
   assert(html.length && thumbnail.length, `Visuel absent ${q.id}`);
   if (html.includes('<img ')) {
     const src = html.match(/src="([^"]+)"/)[1];
-    assert(/^images\/(scenes|questions)\/[a-zA-Z0-9_-]+\.webp$/.test(src), src);
+    assert(/^images\/(?:(scenes|questions)\/[a-zA-Z0-9_-]+\.webp|signs\/[a-zA-Z0-9_-]+\.svg)$/.test(src), src);
     assert(fs.existsSync(path.join(root, src)), `Fichier manquant ${q.id}: ${src}`);
     if (illustrations[q.id]?.src) assert(illustrations[q.id].alt.trim(), `Description absente ${q.id}`);
-    files.add(src); counts.raster++;
+    files.add(src); if (src.endsWith('.webp')) counts.raster++; else counts.svg++;
   } else {
     assert(html.includes('<svg'), `SVG invalide ${q.id}`);
     const key = illustrations[q.id]?.svg || q.img;
@@ -59,4 +61,22 @@ context.q = { id: 'Q0001', q: 'Nouvelle question de pneumatiques', sub: 'Pneumat
 assert(vm.runInContext('imgHTML(q)', context).includes('tyre.webp'));
 context.PHOTOS.add('Q0001'); context.q = questions[0];
 assert(vm.runInContext('imgHTML(q)', context).includes('images/questions/Q0001.webp'), 'Priorité des photos individuelles');
-console.log(JSON.stringify({ ...counts, fichiersWebPUtilises: files.size }, null, 2));
+const sourceSigns = JSON.parse(read('images/signs/sources.json'));
+for (const [key, source] of Object.entries(sourceSigns)) {
+  assert(context.SIGN_FILES.has(key));
+  assert.equal(source.reviewStatus, 'visually-reviewed');
+  assert(context.window.SIGNS[key].includes('viewBox='), `Cadrage absent ${key}`);
+}
+const scenarios = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/situations-illustrees.json'), 'utf8'));
+const reviews = JSON.parse(read('images/situations/review.json'));
+assert(scenarios.length >= 84);
+assert.equal(new Set(scenarios.map(s => s.key)).size, scenarios.length);
+for (const scene of scenarios) {
+  const q = questions.find(q => q.img === scene.key);
+  assert(q, `Question absente ${scene.key}`);
+  assert.equal(q.q, scene.q);
+  assert.equal(q.a[q.c[0]], scene.answers[0], `Correction incohérente ${scene.key}`);
+  assert.equal(context.window.SIGNS[scene.key], read(`images/situations/${scene.key}.svg`));
+  assert(reviews.find(r => r.key === scene.key && r.reviewStatus === 'visually-reviewed'));
+}
+console.log(JSON.stringify({ ...counts, fichiersWebPUtilises: [...files].filter(f => f.endsWith('.webp')).length, panneauxVerifies: Object.keys(sourceSigns).length, nouvellesSituations: scenarios.length }, null, 2));

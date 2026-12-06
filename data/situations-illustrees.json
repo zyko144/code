@@ -1,0 +1,1598 @@
+[
+  {
+    "key": "sc_quiz_01",
+    "sign": "virage_d",
+    "scene": "curve-right",
+    "q": "J’aborde ce virage sur route sèche. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir avant le virage et rester dans ma voie",
+      "Freiner tard et couper la ligne centrale"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "c29379bc547a91ea5a21e3788238919356e9993d7a5e5e6355fb2f297de6f087"
+  },
+  {
+    "key": "sc_quiz_02",
+    "sign": "virage_g",
+    "scene": "curve-left",
+    "q": "Le virage annoncé part à gauche. Dans cette situation, je dois :",
+    "answers": [
+      "Adapter ma vitesse avant le virage sans couper la trajectoire",
+      "Me déporter sur la voie opposée pour voir plus loin"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "a231457ad9adeab4843ce35c43fe27fa241f1b669d8d315c10aba8570a428384"
+  },
+  {
+    "key": "sc_quiz_03",
+    "sign": "double_virage",
+    "scene": "curve-double",
+    "q": "Une série de virages commence après ce panneau. Dans cette situation, je dois :",
+    "answers": [
+      "Réduire ma vitesse et anticiper plusieurs changements de direction",
+      "Accélérer après le premier virage sans regarder la suite"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "e4db66100c27df10bf970ca0dcc8dfcb83011c21f6bf2bf35fa94014d29f9f1d"
+  },
+  {
+    "key": "sc_quiz_04",
+    "sign": "cassis",
+    "scene": "bump-double",
+    "q": "La chaussée présente la déformation annoncée. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir avant le cassis ou le dos-d’âne",
+      "Garder ma vitesse car le panneau concerne seulement les camions"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "e8f9f2562b990548acbd68e05e3b895c80c30ea8f35eba1f54b4cf76c789d10c"
+  },
+  {
+    "key": "sc_quiz_05",
+    "sign": "dos_ane",
+    "scene": "bump",
+    "q": "Un ralentisseur est annoncé sur ma route. Dans cette situation, je dois :",
+    "answers": [
+      "Réduire ma vitesse avant le ralentisseur",
+      "Accélérer pour le franchir plus vite"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "29bb38c54f8697276fe7c0e98f60511f3c3d941d9ced803de99ec1e47a6567a5"
+  },
+  {
+    "key": "sc_quiz_06",
+    "sign": "retreci",
+    "scene": "narrow",
+    "q": "La chaussée devient plus étroite devant moi. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir et apprécier la place disponible pour croiser",
+      "Déduire de ce seul panneau que je suis prioritaire"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "11332a63c99b7dcb9a3f7136efab535824a8d115c8c235a4115631ca141be26c"
+  },
+  {
+    "key": "sc_quiz_07",
+    "sign": "glissant",
+    "scene": "rain",
+    "q": "La chaussée est mouillée et ce panneau est présent. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir et augmenter ma distance de sécurité",
+      "Freiner brutalement pour tester l’adhérence"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "e7646a8afbc700d95f0d6152acc5edde4e4c346e48e74ad4a1b510afdefe2175"
+  },
+  {
+    "key": "sc_quiz_08",
+    "sign": "pieton",
+    "scene": "ped-near",
+    "q": "Ce panneau annonce un passage piéton plus loin. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir et rechercher les piétons qui veulent traverser",
+      "Attendre d’être sur le passage pour observer les trottoirs"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "bbcc1ecf8956dd17da7cafff018fb0077718e42e495d1feddccb72be952f9901"
+  },
+  {
+    "key": "sc_quiz_09",
+    "sign": "enfants",
+    "scene": "school",
+    "q": "Je longe une école annoncée par ce panneau. Dans cette situation, je dois :",
+    "answers": [
+      "Adapter ma vitesse et anticiper l’arrivée d’enfants",
+      "Supposer que tous les enfants resteront sur le trottoir"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "4f8f2d1e0eba1ca1924d6de3db8afae21b0311f7f027fe66ed1e375eafe476f2"
+  },
+  {
+    "key": "sc_quiz_10",
+    "sign": "cyclistes",
+    "scene": "cycle-side",
+    "q": "Un débouché de cyclistes est annoncé. Dans cette situation, je dois :",
+    "answers": [
+      "Observer les côtés et me préparer à ralentir",
+      "Considérer que ce panneau me donne la priorité"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "fbc3c61435178293235b5e17e7159cb9116e052cc2961ca9b8603ab997586e31"
+  },
+  {
+    "key": "sc_quiz_11",
+    "sign": "animaux",
+    "scene": "cow",
+    "q": "Je rencontre ce panneau sur une route de campagne. Dans cette situation, je dois :",
+    "answers": [
+      "Anticiper la présence d’animaux domestiques sur la chaussée",
+      "M’attendre uniquement à des animaux sauvages"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "721b5b5c30e6c15afba5b8b13a3b014098d1f6ef6b947d25094a933c53987aae"
+  },
+  {
+    "key": "sc_quiz_12",
+    "sign": "animaux_sauv",
+    "scene": "deer",
+    "q": "Cette route traverse une forêt et porte ce panneau. Dans cette situation, je dois :",
+    "answers": [
+      "Réduire ma vitesse et surveiller les lisières",
+      "Regarder seulement le centre de ma voie"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "bd3cfde903e42b678f269d5cf837ab3c68114c7874f87617ae3a337288aa15e2"
+  },
+  {
+    "key": "sc_quiz_13",
+    "sign": "descente",
+    "scene": "slope",
+    "q": "Une longue descente commence après ce panneau. Dans cette situation, je dois :",
+    "answers": [
+      "Choisir un rapport adapté pour utiliser le frein moteur",
+      "Descendre au point mort pour économiser du carburant"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "b2c15d2069853d068a37860eb49a7bfe3707a5dfc40a8c35a443c055fa57ce5b"
+  },
+  {
+    "key": "sc_quiz_14",
+    "sign": "carrefour",
+    "scene": "cross-right",
+    "q": "Ce panneau précède le carrefour et A arrive de droite. Dans cette situation, je dois :",
+    "answers": [
+      "Céder le passage à A",
+      "Passer avant A car je continue tout droit"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "3ca0bce3519d9976a8d94292a552bb039a8555e06fab7aa09daa488b61701e9b"
+  },
+  {
+    "key": "sc_quiz_15",
+    "sign": "feux",
+    "scene": "signal-ahead",
+    "q": "Des feux sont annoncés sur ma route. Dans cette situation, je dois :",
+    "answers": [
+      "Adapter mon allure pour pouvoir respecter le feu rencontré",
+      "Supposer que le feu sera vert à mon arrivée"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "c8ef6682c4001912155981047f12835781a37e6962e7c753bf6dcbf0a761b45e"
+  },
+  {
+    "key": "sc_quiz_16",
+    "sign": "danger",
+    "scene": "road",
+    "q": "Un danger est annoncé sans précision visible dans cette scène. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir et identifier le danger à l’approche",
+      "Déduire que la route est fermée à tous les véhicules"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "5f63ccf3e50db16eaee796767cfa1159efa5b0252d7d7fe137676337b3b01ae4"
+  },
+  {
+    "key": "sc_quiz_17",
+    "sign": "pn_barrieres",
+    "scene": "rail-open",
+    "q": "Les barrières du passage à niveau sont ouvertes. Dans cette situation, je dois :",
+    "answers": [
+      "Vérifier que je peux dégager les voies avant de m’engager",
+      "M’engager même si une file immobilisée bloque la sortie"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "082a3e4c6d03ad11fb3ab99d4be91bb3a261d43473bd3ba88c737861cae8d400"
+  },
+  {
+    "key": "sc_quiz_18",
+    "sign": "chute_pierres",
+    "scene": "rocks",
+    "q": "Ce panneau longe une paroi rocheuse. Dans cette situation, je dois :",
+    "answers": [
+      "Surveiller aussi les pierres déjà tombées sur la chaussée",
+      "Regarder uniquement au-dessus de la paroi"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "5ab50c46abbfb5b2cce6e3de8ce6222e7b82d75ca612b76dbe6c95117d56105a"
+  },
+  {
+    "key": "sc_quiz_19",
+    "sign": "vent",
+    "scene": "wind",
+    "q": "Je sors d’une zone abritée sur cette route exposée. Dans cette situation, je dois :",
+    "answers": [
+      "Adapter ma vitesse et anticiper une rafale latérale",
+      "Tenir le volant moins fermement"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "4dca3b8bbedc5bc6db245cab71be10ec7a4b2c1c1e2d6629fbc40db08be20207"
+  },
+  {
+    "key": "sc_quiz_20",
+    "sign": "travaux",
+    "scene": "works",
+    "q": "Je m’approche d’un chantier signalé en jaune. Dans cette situation, je dois :",
+    "answers": [
+      "Ralentir et suivre la signalisation temporaire",
+      "Ignorer le panneau si aucun ouvrier n’est visible"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "d5b341f752f35b8da13a1df604df0528f6244d897719a12a99714cded79643cf"
+  },
+  {
+    "key": "sc_quiz_21",
+    "sign": "stop",
+    "scene": "stop-empty",
+    "q": "La route transversale est libre au stop. Dans cette situation, je dois :",
+    "answers": [
+      "Marquer un arrêt complet à la ligne avant de vérifier et repartir",
+      "Passer au pas sans immobiliser les roues"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "a000bdfa00fe4e9550774ac3c6b7c4c00a6a21abc7843ef830ee5ff46af61c61"
+  },
+  {
+    "key": "sc_quiz_22",
+    "sign": "cedez",
+    "scene": "yield-right",
+    "q": "Au cédez-le-passage, A arrive sur la route transversale. Dans cette situation, je dois :",
+    "answers": [
+      "Laisser passer A avant de m’engager",
+      "Passer puisque ce panneau n’impose pas toujours l’arrêt"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "8d17b546bc981306402e630410c165046635b6a9ace4f059b691160edb398278"
+  },
+  {
+    "key": "sc_quiz_23",
+    "sign": "prio_route",
+    "scene": "priority-right",
+    "q": "Je suis sur la route prioritaire et A attend à son cédez-le-passage. Dans cette situation, je peux :",
+    "answers": [
+      "Poursuivre prudemment en surveillant A",
+      "Traverser sans ralentir ni observer A"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "af37cfeb9809b68f3e76cfb8019c8fe7f9d5bde2562e7e21b88e68d158adf9a0"
+  },
+  {
+    "key": "sc_quiz_24",
+    "sign": "fin_prio",
+    "scene": "cross-right",
+    "q": "La route cesse d’être prioritaire avant ce carrefour sans autre signalisation. A vient de droite. Je dois :",
+    "answers": [
+      "Céder le passage à A",
+      "Conserver la priorité jusqu’à la fin de mon trajet"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "5d89a55d1359f5376889494e789ea5c1b13f85f21120970844f3eba1fc327d3f"
+  },
+  {
+    "key": "sc_quiz_25",
+    "sign": "prio_inter",
+    "scene": "priority-right",
+    "q": "Ce panneau annonce la prochaine intersection et A arrive de droite. Dans cette situation :",
+    "answers": [
+      "Je suis prioritaire à cette intersection et je reste prudent",
+      "A est prioritaire uniquement parce qu’il arrive de droite"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "64ab59c0ad2ef3d856acd798b73fa6e4c9ab7834f149301026dae232d3b27446"
+  },
+  {
+    "key": "sc_quiz_26",
+    "sign": "prio_sens",
+    "scene": "narrow-opposite",
+    "q": "A attend avant le passage étroit et ce panneau est de mon côté. Dans cette situation :",
+    "answers": [
+      "Je bénéficie de la priorité sur le sens inverse et je vérifie le passage",
+      "Je dois toujours laisser passer A en premier"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "37341150042e27833aff27b7799c711f845e7887494ad877c5c74be90f8e5d42"
+  },
+  {
+    "key": "sc_quiz_27",
+    "sign": "cedez_sens",
+    "scene": "narrow-opposite",
+    "q": "A arrive en face du passage étroit. Le panneau de ma direction est visible. Je dois :",
+    "answers": [
+      "Laisser passer A avant de m’engager",
+      "Forcer le passage car ma voiture est plus petite"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "53f2aaa730b586c61c7e5204ec55230235db86f0274996098dc426733d6a3550"
+  },
+  {
+    "key": "sc_quiz_28",
+    "sign": "sens_interdit",
+    "scene": "branch",
+    "q": "Je souhaite emprunter la branche signalée par ce panneau. Dans cette situation :",
+    "answers": [
+      "Je dois choisir un autre itinéraire",
+      "Je peux entrer si aucun véhicule n’arrive"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "da325ee1980d9d670e9c188a43426b9c7ddfaee2f3a05bfbdfae8b84375e5749"
+  },
+  {
+    "key": "sc_quiz_29",
+    "sign": "interdit_tous",
+    "scene": "road",
+    "q": "Je conduis une voiture devant cette entrée, sans exception indiquée. Dans cette situation :",
+    "answers": [
+      "Je ne peux pas entrer dans cette voie",
+      "Je peux entrer si je roule à moins de 20 km/h"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "0bc489cd8ea29d0b93366d9890ede6f84021b707f865cd114a95d03c65866b72"
+  },
+  {
+    "key": "sc_quiz_30",
+    "sign": "v30",
+    "scene": "road",
+    "q": "Je roule à 40 km/h et j’arrive à cette limitation. Dans cette situation, je dois :",
+    "answers": [
+      "Être à 30 km/h au maximum dès le panneau",
+      "Attendre le prochain carrefour pour ralentir"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "4293c68191ed4abf2719af1e3bd83301851951b6df328d52a596b2d54290e631"
+  },
+  {
+    "key": "sc_quiz_31",
+    "sign": "v50",
+    "scene": "rain",
+    "q": "Je rencontre cette limitation sous une forte pluie. Dans cette situation :",
+    "answers": [
+      "50 km/h est un maximum à réduire si les conditions l’exigent",
+      "Je dois rouler exactement à 50 km/h"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "1834611fd019dff2f62d73d245a24f5d6a2d1077b168912455b816109005d73a"
+  },
+  {
+    "key": "sc_quiz_32",
+    "sign": "v70",
+    "scene": "road",
+    "q": "Je suis à 80 km/h avant ce panneau. Dans cette situation, je dois :",
+    "answers": [
+      "Réduire mon allure pour ne pas dépasser 70 km/h dès le panneau",
+      "Garder 80 km/h tant que je ne vois aucun danger"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "b92be8749ecbdb7f6a90659921f09ab85fb5393ae99ad2c89003701ea97275e9"
+  },
+  {
+    "key": "sc_quiz_33",
+    "sign": "v80",
+    "scene": "rain",
+    "q": "Je circule sous la pluie devant ce panneau 80. Dans cette situation :",
+    "answers": [
+      "Je ne dépasse pas 80 km/h et je ralentis davantage si nécessaire",
+      "La pluie me permet de dépasser la limitation affichée"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "cd644c83359e6aabf03364486e2ed1236df9dbab5fd8b540c2a4c3a08f1ff184"
+  },
+  {
+    "key": "sc_quiz_34",
+    "sign": "v90",
+    "scene": "road",
+    "q": "Je conduis une voiture hors période probatoire et ce panneau est présent. Dans cette situation :",
+    "answers": [
+      "90 km/h reste un maximum et non une vitesse obligatoire",
+      "Je dois rouler à 90 km/h même si la visibilité baisse"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "d34b7205dcf6dff399c02a1c0e2c5fbd667c63cb556178f7a280e7ed2dec72f8"
+  },
+  {
+    "key": "sc_quiz_35",
+    "sign": "v110",
+    "scene": "road",
+    "q": "Cette section est limitée à 110 km/h. Un véhicule me suit de près. Dans cette situation :",
+    "answers": [
+      "Je respecte la limitation et garde une marge de sécurité devant moi",
+      "Je dépasse 110 km/h pour l’éloigner"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "80b3658e2c12e0d41cfab04a142c0e2937f2fd680393eb2daf5f992f552cf349"
+  },
+  {
+    "key": "sc_quiz_36",
+    "sign": "v130",
+    "scene": "rain",
+    "q": "Je conduis sur autoroute sous la pluie, malgré le panneau 130. Dans cette situation :",
+    "answers": [
+      "Je ne dépasse pas 110 km/h et j’adapte encore ma vitesse si nécessaire",
+      "Je peux rester à 130 km/h grâce au panneau"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "1eee4a94ba48f8dac24567748c6f23435f028bdbca1150950cfb4a932f1dc0ce"
+  },
+  {
+    "key": "sc_quiz_37",
+    "sign": "depasser_interdit",
+    "scene": "follow",
+    "q": "Une voiture A roule lentement devant moi et ce panneau s’applique. Dans cette situation :",
+    "answers": [
+      "Je reste derrière A sans la dépasser",
+      "Je peux dépasser A si je ne franchis aucune ligne continue"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "3893e58654e7973fdb1f87965b7dcfc65dbe7017eb03688233ceb7e4e23ad648"
+  },
+  {
+    "key": "sc_quiz_38",
+    "sign": "tourner_g_interdit",
+    "scene": "branch",
+    "q": "Je souhaite tourner à gauche au carrefour signalé. Dans cette situation :",
+    "answers": [
+      "Je choisis une autre direction autorisée",
+      "Je peux tourner à gauche en l’absence de véhicule"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "2d9f84e3a1e1f20189b350f92ed7318dd99254ae4f23f8efac1f80f6a25034fd"
+  },
+  {
+    "key": "sc_quiz_39",
+    "sign": "tourner_d_interdit",
+    "scene": "branch",
+    "q": "Mon itinéraire prévoit de tourner à droite à ce carrefour. Dans cette situation :",
+    "answers": [
+      "Je renonce à tourner à droite et adapte mon itinéraire",
+      "Mon itinéraire m’autorise à ignorer le panneau"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "10e9fe69f50444ad17e9cef6cd28901628be005e4b6070de54b186aa16b8f23b"
+  },
+  {
+    "key": "sc_quiz_40",
+    "sign": "demitour_interdit",
+    "scene": "road",
+    "q": "Je me suis trompé de route avant la prochaine intersection. Ce panneau s’applique. Dans cette situation :",
+    "answers": [
+      "Je poursuis jusqu’à un endroit où le demi-tour est autorisé et sûr",
+      "Je fais immédiatement demi-tour si je mets mon clignotant"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "3896b96412fcbe76b80a70d62207865953dea36c79923ebaa96bf0e058577d5b"
+  },
+  {
+    "key": "sc_quiz_41",
+    "sign": "stat_interdit",
+    "scene": "park",
+    "q": "Je veux laisser ma voiture et partir faire des courses du côté signalé. Dans cette situation :",
+    "answers": [
+      "Je cherche un emplacement où le stationnement est autorisé",
+      "Je peux stationner ici si j’allume mes feux de détresse"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "94d8ba431dbaa3cd8a272d2f033f7a2fa438b679e1819ad8fa008cedde8c89f0"
+  },
+  {
+    "key": "sc_quiz_42",
+    "sign": "arret_stat_interdit",
+    "scene": "park",
+    "q": "Je veux m’arrêter volontairement ici pour déposer un passager. Ce panneau s’applique. Dans cette situation :",
+    "answers": [
+      "Je cherche un autre endroit autorisé et sûr",
+      "Je peux m’arrêter ici si cela dure moins d’une minute"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "fcc8235ba49728976ac965a80e7635584cdb5167a4910d693dba6881a665a87e"
+  },
+  {
+    "key": "sc_quiz_43",
+    "sign": "klaxon_interdit",
+    "scene": "road",
+    "q": "Je veux saluer un ami avec l’avertisseur sonore dans la zone signalée. Dans cette situation :",
+    "answers": [
+      "Je m’abstiens de klaxonner",
+      "Je peux klaxonner brièvement pour le saluer"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "23ddebf79507645d965b779d23afef0a95dc175b8143932bd0831a3b35886ec7"
+  },
+  {
+    "key": "sc_quiz_44",
+    "sign": "interdit_pl",
+    "scene": "truck",
+    "q": "Je conduis un véhicule affecté au transport de marchandises. Aucune exception n’est affichée. Dans cette situation :",
+    "answers": [
+      "Je n’emprunte pas la voie interdite à cette catégorie",
+      "Je peux entrer si mon véhicule est vide"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "daed53a018698261efd89292536559bb736427a89d01de3b6b8d64e0fab9a1eb"
+  },
+  {
+    "key": "sc_quiz_45",
+    "sign": "interdit_pietons",
+    "scene": "walk-side",
+    "q": "Je suis à pied devant cette entrée. Dans cette situation :",
+    "answers": [
+      "Je cherche un autre chemin autorisé aux piétons",
+      "Je peux passer en marchant tout au bord"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "9d924f25da75b465af6063b1588be99424cbecbc40bd12477aa502fa23266810"
+  },
+  {
+    "key": "sc_quiz_46",
+    "sign": "fin_vit",
+    "scene": "road",
+    "q": "Je franchis ce panneau de fin de limitation à 70 km/h. Dans cette situation :",
+    "answers": [
+      "Je recherche la limite générale applicable et adapte mon allure",
+      "Je peux choisir n’importe quelle vitesse"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "9f59680596fb765f42a3f39b5f5c40447936d0b2a3a7e186d38d7aa83ec7d442"
+  },
+  {
+    "key": "sc_quiz_47",
+    "sign": "fin_interdictions",
+    "scene": "road",
+    "q": "Je dépasse ce panneau de fin d’interdictions locales. Dans cette situation :",
+    "answers": [
+      "Je continue à respecter les règles générales de circulation",
+      "Je peux ignorer les règles de priorité et les limitations générales"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "a681f45fcea0c796f7a3b06d1211f0acc9c0fda662548c682adc285b29c799d0"
+  },
+  {
+    "key": "sc_quiz_48",
+    "sign": "oblig_droite",
+    "scene": "branch",
+    "q": "Je veux continuer tout droit au prochain carrefour. Ce panneau est présent. Dans cette situation :",
+    "answers": [
+      "Je dois tourner à droite à l’intersection signalée",
+      "Je peux continuer tout droit si la route est libre"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "161a3588b5612f9201c41bfcb32c20135bac4c413e8ee124f03a5acd66f36a65"
+  },
+  {
+    "key": "sc_quiz_49",
+    "sign": "oblig_gauche",
+    "scene": "branch",
+    "q": "Mon itinéraire indique tout droit mais ce panneau est présent. Dans cette situation :",
+    "answers": [
+      "Je tourne à gauche à l’intersection signalée",
+      "Je peux suivre mon itinéraire sans tenir compte du panneau"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "c8d7f799a9268d2a974f670aef33d7b5e0fdbc0a664fdab2a9d2b04d3fcd9a89"
+  },
+  {
+    "key": "sc_quiz_50",
+    "sign": "oblig_tout_droit",
+    "scene": "branch",
+    "q": "Je veux tourner à droite à l’intersection signalée par ce panneau. Dans cette situation :",
+    "answers": [
+      "Je dois poursuivre tout droit",
+      "Je peux tourner à droite après un arrêt complet"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "feb6e4180d50ec77fe343a2c6402c3146079868951cf5d0f3b9ca42706bf2375"
+  },
+  {
+    "key": "sc_quiz_51",
+    "sign": "contourner_d",
+    "scene": "island",
+    "q": "Un îlot porte ce panneau devant moi. Dans cette situation :",
+    "answers": [
+      "Je passe à droite de l’îlot",
+      "Je peux passer de l’un ou l’autre côté"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "df788597d29c3a20252873b528222d41eb2f0a819af599013534ea627d1c8699"
+  },
+  {
+    "key": "sc_quiz_52",
+    "sign": "piste_cyclable",
+    "scene": "cycle-lane",
+    "q": "Je conduis une voiture et je vois cette piste latérale. Dans cette situation :",
+    "answers": [
+      "Je laisse cette piste aux usagers autorisés",
+      "Je l’emprunte pour éviter un ralentissement"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "621092bca8566cd82141cead687d4150909d98f5e4560b7748205e4cc4c70082"
+  },
+  {
+    "key": "sc_quiz_53",
+    "sign": "chaines",
+    "scene": "snow",
+    "q": "Cette route enneigée est signalée B26 avec la mention « Chaînes à neige obligatoires ». Dans cette situation :",
+    "answers": [
+      "J’équipe au moins deux roues motrices de chaînes avant la section",
+      "Les pneus ordinaires suffisent si je roule lentement"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "09317372e8cd57d849fbed3b58e6a54e54b5919ec14585ffb224be4e63840605"
+  },
+  {
+    "key": "sc_quiz_54",
+    "sign": "vmin",
+    "scene": "road",
+    "q": "La route est libre, sèche et sans danger particulier devant ce panneau. Dans cette situation :",
+    "answers": [
+      "Je respecte la vitesse minimale de 30 km/h",
+      "Je peux choisir de rouler à 10 km/h sans raison"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "e9f26cfd06b7c20fa5119cbb698a545787c0ee462571cfbfee6b5ce109085fe3"
+  },
+  {
+    "key": "sc_quiz_55",
+    "sign": "parking",
+    "scene": "park",
+    "q": "Je souhaite stationner sur le site annoncé par ce panneau. Dans cette situation :",
+    "answers": [
+      "Je vérifie aussi les emplacements et les conditions du parking",
+      "Le panneau garantit que tout stationnement est gratuit et illimité"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "6a997978fe86eecafffedb8e56c46bb0f38cb732557080dbb721dc2e52fc87f1"
+  },
+  {
+    "key": "sc_quiz_56",
+    "sign": "impasse",
+    "scene": "branch",
+    "q": "Je cherche un itinéraire qui traverse ce quartier. Dans cette situation :",
+    "answers": [
+      "Je sais que la voie signalée ne débouche pas pour ma voiture",
+      "Je suis certain de rejoindre une autre route au bout"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "0f56411bddf2839c4f5c6070cb4817cfe26d4c983e0dfb867505a71f113a1100"
+  },
+  {
+    "key": "sc_quiz_57",
+    "sign": "sens_unique",
+    "scene": "road",
+    "q": "Je circule dans la rue signalée à sens unique. Dans cette situation :",
+    "answers": [
+      "Je respecte le sens indiqué et surveille tous les usagers",
+      "Je peux faire demi-tour si la rue est vide"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "bedaa86bf5238ca86a69b2172464c72fe429097e6539d73cb72b72399250325a"
+  },
+  {
+    "key": "sc_quiz_58",
+    "sign": "passage_pieton_ind",
+    "scene": "ped-cross",
+    "q": "Un piéton est engagé sur le passage indiqué. Dans cette situation, je dois :",
+    "answers": [
+      "Lui céder le passage en m’arrêtant si nécessaire",
+      "Passer devant lui parce qu’il n’est pas encore dans ma voie"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "9aaae82e6bd355a01dcf10c59e05e388566220cbc278e945a08770ef14fd9543"
+  },
+  {
+    "key": "sc_quiz_59",
+    "sign": "zone30",
+    "scene": "town",
+    "q": "Je viens d’entrer dans cette zone et aucun autre panneau ne change la vitesse. Dans cette situation :",
+    "answers": [
+      "Je ne dépasse pas 30 km/h dans la zone",
+      "La limitation cesse automatiquement au premier carrefour"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "7a1acc37739090cddc38c059614e2e6d892d58b27306355a6b757ec5b92cde27"
+  },
+  {
+    "key": "sc_quiz_60",
+    "sign": "zone_rencontre",
+    "scene": "ped-cross",
+    "q": "Un piéton marche sur la chaussée dans cette zone de rencontre. Dans cette situation :",
+    "answers": [
+      "Je lui cède le passage et ne dépasse pas 20 km/h",
+      "Je le klaxonne pour qu’il libère ma voie"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "b70d2410dd1a622e4b8afe195c97004641158dcf104029066ed7f2b6d944419c"
+  },
+  {
+    "key": "sc_quiz_61",
+    "sign": "autoroute",
+    "scene": "motorway",
+    "q": "Je franchis ce panneau d’entrée d’autoroute avec ma voiture. Dans cette situation :",
+    "answers": [
+      "J’applique les règles particulières de circulation sur autoroute",
+      "Je peux m’arrêter sur la bande d’arrêt d’urgence pour consulter mon itinéraire"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "4f73f1f334a4851543df821ec992bb12e74fee8b346bac71a6a2ed54c647b779"
+  },
+  {
+    "key": "sc_quiz_62",
+    "sign": "fin_autoroute",
+    "scene": "road",
+    "q": "Je dépasse ce panneau de fin d’autoroute. Dans cette situation :",
+    "answers": [
+      "Je recherche les nouvelles règles et limitations applicables",
+      "Je suppose que la limite autoroutière reste valable partout"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "d2744d2e5c4a03703de44c19e6efc4f3021e60e410ab749d5ecb4fb839b70e6c"
+  },
+  {
+    "key": "sc_quiz_63",
+    "sign": "route_auto",
+    "scene": "cycle-side",
+    "q": "Je roule à vélo devant ce panneau d’accès. Dans cette situation :",
+    "answers": [
+      "Je choisis une autre route autorisée aux vélos",
+      "Je peux entrer si je porte un casque"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "b12b6a28469bc12ef6d9293aebaf1c11a8213a438022c30e279c1a6a7c6c1fb0"
+  },
+  {
+    "key": "sc_quiz_64",
+    "sign": "agglo",
+    "scene": "town",
+    "q": "J’entre dans l’agglomération signalée, sans autre limitation. Dans cette situation :",
+    "answers": [
+      "Je respecte 50 km/h au maximum et adapte mon allure",
+      "Je conserve la limite de la route située avant le panneau"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "34a56b533e2aa0a1b922b2ac36877db94348c70ba0c949293d24c19c4b2c86e7"
+  },
+  {
+    "key": "sc_quiz_65",
+    "sign": "fin_agglo",
+    "scene": "country",
+    "q": "Je quitte l’agglomération par cette route à double sens. Dans cette situation :",
+    "answers": [
+      "Je détermine la limite applicable à cette route avant d’accélérer",
+      "Je peux automatiquement rouler à 130 km/h"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "c41e973340d604c78ca819d46209f6c9c3f21404b971c2c42bb9fe17ff7ca624"
+  },
+  {
+    "key": "sc_quiz_66",
+    "sign": "hopital",
+    "scene": "road",
+    "q": "Je cherche une aide médicale et rencontre ce panneau CE1. Dans cette situation :",
+    "answers": [
+      "Le panneau m’indique un poste de secours",
+      "Le panneau m’indique obligatoirement un hôpital"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "58084dc36329405f92845ee42981140ed4e181be253c8959c2adb396506e5323"
+  },
+  {
+    "key": "sc_quiz_67",
+    "sign": "voie_detresse",
+    "scene": "escape",
+    "q": "Mes freins ne répondent plus en descente et cette voie est indiquée. Dans cette situation :",
+    "answers": [
+      "Je peux utiliser la voie de détresse pour immobiliser le véhicule",
+      "Je dois continuer et réserver cette voie au stationnement des camions"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "6c43783fcbbbe99fca85413b3a8075fe360c5490af928e71591764f9c107fadf"
+  },
+  {
+    "key": "sc_quiz_68",
+    "sign": null,
+    "scene": "cross-right",
+    "q": "Sans panneau ni feu, A arrive par la rue de droite. Dans cette situation, je dois :",
+    "answers": [
+      "Laisser passer A avant de traverser",
+      "Passer avant A car ma rue est plus large"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "38bfd023477841553e4ca379f59e458d1266a416a5cad99462bcfea5a89217c8"
+  },
+  {
+    "key": "sc_quiz_69",
+    "sign": null,
+    "scene": "cross-left",
+    "q": "Sans panneau ni feu, A arrive uniquement de gauche. Dans cette situation :",
+    "answers": [
+      "Je suis prioritaire sur A et je traverse avec prudence",
+      "A est prioritaire parce qu’il vient de gauche"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "d26be5780f8ff9c653b6dea38538116bf17c9bfb6fe32df7b3e37343ae812930"
+  },
+  {
+    "key": "sc_quiz_70",
+    "sign": null,
+    "scene": "parking-exit",
+    "q": "Je sors du parking privé et A circule sur la chaussée. Dans cette situation, je dois :",
+    "answers": [
+      "Céder le passage à A avant de rejoindre la route",
+      "Passer avant A parce que je suis à sa droite"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "8123581c8df4895e649e2f234c1cee470e89f8ad4ca3c19b0ba1a66e0d53b669"
+  },
+  {
+    "key": "sc_quiz_71",
+    "sign": "stop",
+    "scene": "stop-left",
+    "q": "J’ai marqué le stop et A arrive de gauche sur la route abordée. Dans cette situation, je dois :",
+    "answers": [
+      "Attendre le passage de A",
+      "Repartir immédiatement puisque j’ai déjà marqué l’arrêt"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "8fca67f87a1a93b6451c8a6691620d190c3b6cdd3409389abe54d3b67ed985ff"
+  },
+  {
+    "key": "sc_quiz_72",
+    "sign": "cedez",
+    "scene": "yield-empty",
+    "q": "La route est dégagée au cédez-le-passage et j’ai contrôlé les deux côtés. Dans cette situation :",
+    "answers": [
+      "Je peux m’engager prudemment sans arrêt systématique",
+      "Je dois toujours immobiliser complètement le véhicule"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "a87930415115158f28cbbbb93595c4f8d503f97c05d1d527f5a1059554360831"
+  },
+  {
+    "key": "sc_quiz_73",
+    "sign": "cedez",
+    "scene": "roundabout",
+    "q": "J’entre dans un giratoire avec cédez-le-passage et A circule déjà sur l’anneau. Dans cette situation :",
+    "answers": [
+      "Je laisse passer A avant d’entrer",
+      "Je suis prioritaire parce que j’arrive à droite de A"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "dd4e1ebc9521262fc3ed6ac1e922f821a5d1da65418e5dfe7041dd8fccc14ef0"
+  },
+  {
+    "key": "sc_quiz_74",
+    "sign": "feu_vert",
+    "scene": "blocked",
+    "q": "Le feu est vert mais la sortie du carrefour est bloquée par A. Dans cette situation :",
+    "answers": [
+      "J’attends avant le carrefour sans m’y immobiliser",
+      "J’avance au milieu du carrefour pour profiter du vert"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "637bcb4c05034d5935b227addad8ca11bfc7d3d71fa37090880ae5fcf5f94987"
+  },
+  {
+    "key": "sc_quiz_75",
+    "sign": "feu_vert",
+    "scene": "ped-cross",
+    "q": "Mon feu est vert et un piéton termine régulièrement sa traversée. Dans cette situation :",
+    "answers": [
+      "J’attends qu’il ait dégagé ma trajectoire",
+      "Je démarre parce que le vert me donne une priorité absolue"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "16b2f48b7a6ff46719bc0ce328e3ed7e7c589397d37706fda4584f025acca319"
+  },
+  {
+    "key": "sc_quiz_76",
+    "sign": "feu_rouge",
+    "scene": "signal-stop",
+    "q": "Le feu est rouge, la route transversale est vide et aucune flèche n’est présente. Dans cette situation :",
+    "answers": [
+      "Je reste arrêté avant la ligne",
+      "Je tourne à droite après avoir regardé"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "f21a81a484c843b3bec796efc72c444b375fdea9a39785fe7c80c5f50fdd883f"
+  },
+  {
+    "key": "sc_quiz_77",
+    "sign": "feu_orange",
+    "scene": "signal-stop",
+    "q": "Le feu passe à l’orange fixe et je peux m’arrêter sans danger avant la ligne. Dans cette situation :",
+    "answers": [
+      "Je m’arrête avant la ligne",
+      "J’accélère pour passer avant le rouge"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "a0a7fb657e9e376e10acf2d34fac2c76ea7f80406dd2d0a963b5eb8ac713d4a8"
+  },
+  {
+    "key": "sc_quiz_78",
+    "sign": "prio_sens",
+    "scene": "narrow-engaged",
+    "q": "Le panneau me donne priorité mais A occupe déjà le passage étroit. Dans cette situation :",
+    "answers": [
+      "J’attends qu’il dégage pour éviter le conflit",
+      "Je m’engage quand même pour faire valoir ma priorité"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "dc48883644be8015faca8550ce01aee48b734d865da447f10c1a1b655e4b15d1"
+  },
+  {
+    "key": "sc_quiz_79",
+    "sign": null,
+    "scene": "ped-intent",
+    "q": "Au bord du passage, une piétonne manifeste clairement son intention de traverser. Dans cette situation :",
+    "answers": [
+      "Je lui cède le passage en m’arrêtant si nécessaire",
+      "J’attends qu’elle soit au milieu de ma voie pour ralentir"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "7adc2bf4b127fb64ea5332e0a78e1a1fc8c4d1f2e5bc30720329a81176bbeb3d"
+  },
+  {
+    "key": "sc_quiz_80",
+    "sign": null,
+    "scene": "cycle-opposite",
+    "q": "Hors agglomération, un cycliste est devant moi et A arrive en face. La place manque pour laisser 1,50 m. Dans cette situation :",
+    "answers": [
+      "Je reste derrière le cycliste et attends une possibilité sûre",
+      "Je dépasse le cycliste en réduisant l’écart latéral"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "c8bdf121dc07a05077745edd7ff5d6f923903c79aee40b9b159aec264f15310d"
+  },
+  {
+    "key": "sc_quiz_81",
+    "sign": null,
+    "scene": "door",
+    "q": "Je suis garé et un cycliste arrive derrière ma portière côté chaussée. Dans cette situation :",
+    "answers": [
+      "Je garde la portière fermée et le laisse passer",
+      "J’entrouvre la portière pour l’inciter à s’écarter"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "384f0adc0acb951deda0f942e0d4edcffff2d8b1563d2176e40f962e27bf9c8b"
+  },
+  {
+    "key": "sc_quiz_82",
+    "sign": null,
+    "scene": "bus",
+    "q": "En agglomération, le bus indique qu’il quitte son arrêt signalé. Dans cette situation :",
+    "answers": [
+      "Je ralentis et m’arrête si nécessaire pour le laisser repartir",
+      "J’accélère pour passer avant sa sortie"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "7c19eba3cdd2b89e607d4e777f68922cde685493c01c7ae23583faccfcbdf032"
+  },
+  {
+    "key": "sc_quiz_83",
+    "sign": null,
+    "scene": "solid",
+    "q": "A roule lentement devant moi et une ligne continue sépare les deux sens. Aucun obstacle ne bloque la route. Dans cette situation :",
+    "answers": [
+      "Je ne franchis pas la ligne pour dépasser cette voiture",
+      "Je franchis la ligne si la voie opposée est libre"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "2d11cf4071f6d1511ccb2e7e4c7e340556e26bf0f944f97fe261002747f367bf"
+  },
+  {
+    "key": "sc_quiz_84",
+    "sign": null,
+    "scene": "mixed",
+    "q": "La ligne de mon côté est discontinue, celle du sens opposé est continue. La visibilité et l’espace sont suffisants. Dans cette situation :",
+    "answers": [
+      "Un dépassement peut être envisagé si toutes les conditions sont réunies",
+      "La ligne continue du côté opposé interdit forcément tout dépassement de mon côté"
+    ],
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "reviewSha256": "093f502e2e2086d3ef721f8eaee0e4698c8f944b772bb2ca03eb96bdce7eff46"
+  }
+]

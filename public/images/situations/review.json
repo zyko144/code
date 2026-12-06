@@ -1,0 +1,1514 @@
+[
+  {
+    "key": "sc_quiz_01",
+    "question": "J’aborde ce virage sur route sèche. Dans cette situation, je dois :",
+    "scene": "curve-right",
+    "sign": "virage_d",
+    "rule": "A1a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "c29379bc547a91ea5a21e3788238919356e9993d7a5e5e6355fb2f297de6f087"
+  },
+  {
+    "key": "sc_quiz_02",
+    "question": "Le virage annoncé part à gauche. Dans cette situation, je dois :",
+    "scene": "curve-left",
+    "sign": "virage_g",
+    "rule": "A1b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "a231457ad9adeab4843ce35c43fe27fa241f1b669d8d315c10aba8570a428384"
+  },
+  {
+    "key": "sc_quiz_03",
+    "question": "Une série de virages commence après ce panneau. Dans cette situation, je dois :",
+    "scene": "curve-double",
+    "sign": "double_virage",
+    "rule": "A1c",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "e4db66100c27df10bf970ca0dcc8dfcb83011c21f6bf2bf35fa94014d29f9f1d"
+  },
+  {
+    "key": "sc_quiz_04",
+    "question": "La chaussée présente la déformation annoncée. Dans cette situation, je dois :",
+    "scene": "bump-double",
+    "sign": "cassis",
+    "rule": "A2a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "e8f9f2562b990548acbd68e05e3b895c80c30ea8f35eba1f54b4cf76c789d10c"
+  },
+  {
+    "key": "sc_quiz_05",
+    "question": "Un ralentisseur est annoncé sur ma route. Dans cette situation, je dois :",
+    "scene": "bump",
+    "sign": "dos_ane",
+    "rule": "A2b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "29bb38c54f8697276fe7c0e98f60511f3c3d941d9ced803de99ec1e47a6567a5"
+  },
+  {
+    "key": "sc_quiz_06",
+    "question": "La chaussée devient plus étroite devant moi. Dans cette situation, je dois :",
+    "scene": "narrow",
+    "sign": "retreci",
+    "rule": "A3",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "11332a63c99b7dcb9a3f7136efab535824a8d115c8c235a4115631ca141be26c"
+  },
+  {
+    "key": "sc_quiz_07",
+    "question": "La chaussée est mouillée et ce panneau est présent. Dans cette situation, je dois :",
+    "scene": "rain",
+    "sign": "glissant",
+    "rule": "A4",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "e7646a8afbc700d95f0d6152acc5edde4e4c346e48e74ad4a1b510afdefe2175"
+  },
+  {
+    "key": "sc_quiz_08",
+    "question": "Ce panneau annonce un passage piéton plus loin. Dans cette situation, je dois :",
+    "scene": "ped-near",
+    "sign": "pieton",
+    "rule": "A13b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "bbcc1ecf8956dd17da7cafff018fb0077718e42e495d1feddccb72be952f9901"
+  },
+  {
+    "key": "sc_quiz_09",
+    "question": "Je longe une école annoncée par ce panneau. Dans cette situation, je dois :",
+    "scene": "school",
+    "sign": "enfants",
+    "rule": "A13a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "4f8f2d1e0eba1ca1924d6de3db8afae21b0311f7f027fe66ed1e375eafe476f2"
+  },
+  {
+    "key": "sc_quiz_10",
+    "question": "Un débouché de cyclistes est annoncé. Dans cette situation, je dois :",
+    "scene": "cycle-side",
+    "sign": "cyclistes",
+    "rule": "A21",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "fbc3c61435178293235b5e17e7159cb9116e052cc2961ca9b8603ab997586e31"
+  },
+  {
+    "key": "sc_quiz_11",
+    "question": "Je rencontre ce panneau sur une route de campagne. Dans cette situation, je dois :",
+    "scene": "cow",
+    "sign": "animaux",
+    "rule": "A15a1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "721b5b5c30e6c15afba5b8b13a3b014098d1f6ef6b947d25094a933c53987aae"
+  },
+  {
+    "key": "sc_quiz_12",
+    "question": "Cette route traverse une forêt et porte ce panneau. Dans cette situation, je dois :",
+    "scene": "deer",
+    "sign": "animaux_sauv",
+    "rule": "A15b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "bd3cfde903e42b678f269d5cf837ab3c68114c7874f87617ae3a337288aa15e2"
+  },
+  {
+    "key": "sc_quiz_13",
+    "question": "Une longue descente commence après ce panneau. Dans cette situation, je dois :",
+    "scene": "slope",
+    "sign": "descente",
+    "rule": "A16",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "b2c15d2069853d068a37860eb49a7bfe3707a5dfc40a8c35a443c055fa57ce5b"
+  },
+  {
+    "key": "sc_quiz_14",
+    "question": "Ce panneau précède le carrefour et A arrive de droite. Dans cette situation, je dois :",
+    "scene": "cross-right",
+    "sign": "carrefour",
+    "rule": "AB1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "3ca0bce3519d9976a8d94292a552bb039a8555e06fab7aa09daa488b61701e9b"
+  },
+  {
+    "key": "sc_quiz_15",
+    "question": "Des feux sont annoncés sur ma route. Dans cette situation, je dois :",
+    "scene": "signal-ahead",
+    "sign": "feux",
+    "rule": "A17",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "c8ef6682c4001912155981047f12835781a37e6962e7c753bf6dcbf0a761b45e"
+  },
+  {
+    "key": "sc_quiz_16",
+    "question": "Un danger est annoncé sans précision visible dans cette scène. Dans cette situation, je dois :",
+    "scene": "road",
+    "sign": "danger",
+    "rule": "A14",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "5f63ccf3e50db16eaee796767cfa1159efa5b0252d7d7fe137676337b3b01ae4"
+  },
+  {
+    "key": "sc_quiz_17",
+    "question": "Les barrières du passage à niveau sont ouvertes. Dans cette situation, je dois :",
+    "scene": "rail-open",
+    "sign": "pn_barrieres",
+    "rule": "A7",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "082a3e4c6d03ad11fb3ab99d4be91bb3a261d43473bd3ba88c737861cae8d400"
+  },
+  {
+    "key": "sc_quiz_18",
+    "question": "Ce panneau longe une paroi rocheuse. Dans cette situation, je dois :",
+    "scene": "rocks",
+    "sign": "chute_pierres",
+    "rule": "A19",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "5ab50c46abbfb5b2cce6e3de8ce6222e7b82d75ca612b76dbe6c95117d56105a"
+  },
+  {
+    "key": "sc_quiz_19",
+    "question": "Je sors d’une zone abritée sur cette route exposée. Dans cette situation, je dois :",
+    "scene": "wind",
+    "sign": "vent",
+    "rule": "A24",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_2epartie_vc_20220613_cle253d8c.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "4dca3b8bbedc5bc6db245cab71be10ec7a4b2c1c1e2d6629fbc40db08be20207"
+  },
+  {
+    "key": "sc_quiz_20",
+    "question": "Je m’approche d’un chantier signalé en jaune. Dans cette situation, je dois :",
+    "scene": "works",
+    "sign": "travaux",
+    "rule": "AK5",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_8epartie_vc_20250904_partie_modif_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "d5b341f752f35b8da13a1df604df0528f6244d897719a12a99714cded79643cf"
+  },
+  {
+    "key": "sc_quiz_21",
+    "question": "La route transversale est libre au stop. Dans cette situation, je dois :",
+    "scene": "stop-empty",
+    "sign": "stop",
+    "rule": "AB4",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "a000bdfa00fe4e9550774ac3c6b7c4c00a6a21abc7843ef830ee5ff46af61c61"
+  },
+  {
+    "key": "sc_quiz_22",
+    "question": "Au cédez-le-passage, A arrive sur la route transversale. Dans cette situation, je dois :",
+    "scene": "yield-right",
+    "sign": "cedez",
+    "rule": "AB3a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "8d17b546bc981306402e630410c165046635b6a9ace4f059b691160edb398278"
+  },
+  {
+    "key": "sc_quiz_23",
+    "question": "Je suis sur la route prioritaire et A attend à son cédez-le-passage. Dans cette situation, je peux :",
+    "scene": "priority-right",
+    "sign": "prio_route",
+    "rule": "AB6",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "af37cfeb9809b68f3e76cfb8019c8fe7f9d5bde2562e7e21b88e68d158adf9a0"
+  },
+  {
+    "key": "sc_quiz_24",
+    "question": "La route cesse d’être prioritaire avant ce carrefour sans autre signalisation. A vient de droite. Je dois :",
+    "scene": "cross-right",
+    "sign": "fin_prio",
+    "rule": "AB7",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "5d89a55d1359f5376889494e789ea5c1b13f85f21120970844f3eba1fc327d3f"
+  },
+  {
+    "key": "sc_quiz_25",
+    "question": "Ce panneau annonce la prochaine intersection et A arrive de droite. Dans cette situation :",
+    "scene": "priority-right",
+    "sign": "prio_inter",
+    "rule": "AB2",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_3epartie_vc_201901_cle09e7a7.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "64ab59c0ad2ef3d856acd798b73fa6e4c9ab7834f149301026dae232d3b27446"
+  },
+  {
+    "key": "sc_quiz_26",
+    "question": "A attend avant le passage étroit et ce panneau est de mon côté. Dans cette situation :",
+    "scene": "narrow-opposite",
+    "sign": "prio_sens",
+    "rule": "C18",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "37341150042e27833aff27b7799c711f845e7887494ad877c5c74be90f8e5d42"
+  },
+  {
+    "key": "sc_quiz_27",
+    "question": "A arrive en face du passage étroit. Le panneau de ma direction est visible. Je dois :",
+    "scene": "narrow-opposite",
+    "sign": "cedez_sens",
+    "rule": "B15",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "53f2aaa730b586c61c7e5204ec55230235db86f0274996098dc426733d6a3550"
+  },
+  {
+    "key": "sc_quiz_28",
+    "question": "Je souhaite emprunter la branche signalée par ce panneau. Dans cette situation :",
+    "scene": "branch",
+    "sign": "sens_interdit",
+    "rule": "B1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "da325ee1980d9d670e9c188a43426b9c7ddfaee2f3a05bfbdfae8b84375e5749"
+  },
+  {
+    "key": "sc_quiz_29",
+    "question": "Je conduis une voiture devant cette entrée, sans exception indiquée. Dans cette situation :",
+    "scene": "road",
+    "sign": "interdit_tous",
+    "rule": "B0",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "0bc489cd8ea29d0b93366d9890ede6f84021b707f865cd114a95d03c65866b72"
+  },
+  {
+    "key": "sc_quiz_30",
+    "question": "Je roule à 40 km/h et j’arrive à cette limitation. Dans cette situation, je dois :",
+    "scene": "road",
+    "sign": "v30",
+    "rule": "B14 (30)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "4293c68191ed4abf2719af1e3bd83301851951b6df328d52a596b2d54290e631"
+  },
+  {
+    "key": "sc_quiz_31",
+    "question": "Je rencontre cette limitation sous une forte pluie. Dans cette situation :",
+    "scene": "rain",
+    "sign": "v50",
+    "rule": "B14 (50)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "1834611fd019dff2f62d73d245a24f5d6a2d1077b168912455b816109005d73a"
+  },
+  {
+    "key": "sc_quiz_32",
+    "question": "Je suis à 80 km/h avant ce panneau. Dans cette situation, je dois :",
+    "scene": "road",
+    "sign": "v70",
+    "rule": "B14 (70)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "b92be8749ecbdb7f6a90659921f09ab85fb5393ae99ad2c89003701ea97275e9"
+  },
+  {
+    "key": "sc_quiz_33",
+    "question": "Je circule sous la pluie devant ce panneau 80. Dans cette situation :",
+    "scene": "rain",
+    "sign": "v80",
+    "rule": "B14 (80)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "cd644c83359e6aabf03364486e2ed1236df9dbab5fd8b540c2a4c3a08f1ff184"
+  },
+  {
+    "key": "sc_quiz_34",
+    "question": "Je conduis une voiture hors période probatoire et ce panneau est présent. Dans cette situation :",
+    "scene": "road",
+    "sign": "v90",
+    "rule": "B14 (90)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "d34b7205dcf6dff399c02a1c0e2c5fbd667c63cb556178f7a280e7ed2dec72f8"
+  },
+  {
+    "key": "sc_quiz_35",
+    "question": "Cette section est limitée à 110 km/h. Un véhicule me suit de près. Dans cette situation :",
+    "scene": "road",
+    "sign": "v110",
+    "rule": "B14 (110)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "80b3658e2c12e0d41cfab04a142c0e2937f2fd680393eb2daf5f992f552cf349"
+  },
+  {
+    "key": "sc_quiz_36",
+    "question": "Je conduis sur autoroute sous la pluie, malgré le panneau 130. Dans cette situation :",
+    "scene": "rain",
+    "sign": "v130",
+    "rule": "B14 (130)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "1eee4a94ba48f8dac24567748c6f23435f028bdbca1150950cfb4a932f1dc0ce"
+  },
+  {
+    "key": "sc_quiz_37",
+    "question": "Une voiture A roule lentement devant moi et ce panneau s’applique. Dans cette situation :",
+    "scene": "follow",
+    "sign": "depasser_interdit",
+    "rule": "B3",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "3893e58654e7973fdb1f87965b7dcfc65dbe7017eb03688233ceb7e4e23ad648"
+  },
+  {
+    "key": "sc_quiz_38",
+    "question": "Je souhaite tourner à gauche au carrefour signalé. Dans cette situation :",
+    "scene": "branch",
+    "sign": "tourner_g_interdit",
+    "rule": "B2a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "2d9f84e3a1e1f20189b350f92ed7318dd99254ae4f23f8efac1f80f6a25034fd"
+  },
+  {
+    "key": "sc_quiz_39",
+    "question": "Mon itinéraire prévoit de tourner à droite à ce carrefour. Dans cette situation :",
+    "scene": "branch",
+    "sign": "tourner_d_interdit",
+    "rule": "B2b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "10e9fe69f50444ad17e9cef6cd28901628be005e4b6070de54b186aa16b8f23b"
+  },
+  {
+    "key": "sc_quiz_40",
+    "question": "Je me suis trompé de route avant la prochaine intersection. Ce panneau s’applique. Dans cette situation :",
+    "scene": "road",
+    "sign": "demitour_interdit",
+    "rule": "B2c",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "3896b96412fcbe76b80a70d62207865953dea36c79923ebaa96bf0e058577d5b"
+  },
+  {
+    "key": "sc_quiz_41",
+    "question": "Je veux laisser ma voiture et partir faire des courses du côté signalé. Dans cette situation :",
+    "scene": "park",
+    "sign": "stat_interdit",
+    "rule": "B6a1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "94d8ba431dbaa3cd8a272d2f033f7a2fa438b679e1819ad8fa008cedde8c89f0"
+  },
+  {
+    "key": "sc_quiz_42",
+    "question": "Je veux m’arrêter volontairement ici pour déposer un passager. Ce panneau s’applique. Dans cette situation :",
+    "scene": "park",
+    "sign": "arret_stat_interdit",
+    "rule": "B6d",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "fcc8235ba49728976ac965a80e7635584cdb5167a4910d693dba6881a665a87e"
+  },
+  {
+    "key": "sc_quiz_43",
+    "question": "Je veux saluer un ami avec l’avertisseur sonore dans la zone signalée. Dans cette situation :",
+    "scene": "road",
+    "sign": "klaxon_interdit",
+    "rule": "B16",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "23ddebf79507645d965b779d23afef0a95dc175b8143932bd0831a3b35886ec7"
+  },
+  {
+    "key": "sc_quiz_44",
+    "question": "Je conduis un véhicule affecté au transport de marchandises. Aucune exception n’est affichée. Dans cette situation :",
+    "scene": "truck",
+    "sign": "interdit_pl",
+    "rule": "B8",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "daed53a018698261efd89292536559bb736427a89d01de3b6b8d64e0fab9a1eb"
+  },
+  {
+    "key": "sc_quiz_45",
+    "question": "Je suis à pied devant cette entrée. Dans cette situation :",
+    "scene": "walk-side",
+    "sign": "interdit_pietons",
+    "rule": "B9a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "9d924f25da75b465af6063b1588be99424cbecbc40bd12477aa502fa23266810"
+  },
+  {
+    "key": "sc_quiz_46",
+    "question": "Je franchis ce panneau de fin de limitation à 70 km/h. Dans cette situation :",
+    "scene": "road",
+    "sign": "fin_vit",
+    "rule": "B33 (70)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "9f59680596fb765f42a3f39b5f5c40447936d0b2a3a7e186d38d7aa83ec7d442"
+  },
+  {
+    "key": "sc_quiz_47",
+    "question": "Je dépasse ce panneau de fin d’interdictions locales. Dans cette situation :",
+    "scene": "road",
+    "sign": "fin_interdictions",
+    "rule": "B31",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "a681f45fcea0c796f7a3b06d1211f0acc9c0fda662548c682adc285b29c799d0"
+  },
+  {
+    "key": "sc_quiz_48",
+    "question": "Je veux continuer tout droit au prochain carrefour. Ce panneau est présent. Dans cette situation :",
+    "scene": "branch",
+    "sign": "oblig_droite",
+    "rule": "B21c1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "161a3588b5612f9201c41bfcb32c20135bac4c413e8ee124f03a5acd66f36a65"
+  },
+  {
+    "key": "sc_quiz_49",
+    "question": "Mon itinéraire indique tout droit mais ce panneau est présent. Dans cette situation :",
+    "scene": "branch",
+    "sign": "oblig_gauche",
+    "rule": "B21c2",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "c8d7f799a9268d2a974f670aef33d7b5e0fdbc0a664fdab2a9d2b04d3fcd9a89"
+  },
+  {
+    "key": "sc_quiz_50",
+    "question": "Je veux tourner à droite à l’intersection signalée par ce panneau. Dans cette situation :",
+    "scene": "branch",
+    "sign": "oblig_tout_droit",
+    "rule": "B21b",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "feb6e4180d50ec77fe343a2c6402c3146079868951cf5d0f3b9ca42706bf2375"
+  },
+  {
+    "key": "sc_quiz_51",
+    "question": "Un îlot porte ce panneau devant moi. Dans cette situation :",
+    "scene": "island",
+    "sign": "contourner_d",
+    "rule": "B21a1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "df788597d29c3a20252873b528222d41eb2f0a819af599013534ea627d1c8699"
+  },
+  {
+    "key": "sc_quiz_52",
+    "question": "Je conduis une voiture et je vois cette piste latérale. Dans cette situation :",
+    "scene": "cycle-lane",
+    "sign": "piste_cyclable",
+    "rule": "B22a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "621092bca8566cd82141cead687d4150909d98f5e4560b7748205e4cc4c70082"
+  },
+  {
+    "key": "sc_quiz_53",
+    "question": "Cette route enneigée est signalée B26 avec la mention « Chaînes à neige obligatoires ». Dans cette situation :",
+    "scene": "snow",
+    "sign": "chaines",
+    "rule": "B26",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "09317372e8cd57d849fbed3b58e6a54e54b5919ec14585ffb224be4e63840605"
+  },
+  {
+    "key": "sc_quiz_54",
+    "question": "La route est libre, sèche et sans danger particulier devant ce panneau. Dans cette situation :",
+    "scene": "road",
+    "sign": "vmin",
+    "rule": "B25 (30)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "e9f26cfd06b7c20fa5119cbb698a545787c0ee462571cfbfee6b5ce109085fe3"
+  },
+  {
+    "key": "sc_quiz_55",
+    "question": "Je souhaite stationner sur le site annoncé par ce panneau. Dans cette situation :",
+    "scene": "park",
+    "sign": "parking",
+    "rule": "C1a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "6a997978fe86eecafffedb8e56c46bb0f38cb732557080dbb721dc2e52fc87f1"
+  },
+  {
+    "key": "sc_quiz_56",
+    "question": "Je cherche un itinéraire qui traverse ce quartier. Dans cette situation :",
+    "scene": "branch",
+    "sign": "impasse",
+    "rule": "C13a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "0f56411bddf2839c4f5c6070cb4817cfe26d4c983e0dfb867505a71f113a1100"
+  },
+  {
+    "key": "sc_quiz_57",
+    "question": "Je circule dans la rue signalée à sens unique. Dans cette situation :",
+    "scene": "road",
+    "sign": "sens_unique",
+    "rule": "C12",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "bedaa86bf5238ca86a69b2172464c72fe429097e6539d73cb72b72399250325a"
+  },
+  {
+    "key": "sc_quiz_58",
+    "question": "Un piéton est engagé sur le passage indiqué. Dans cette situation, je dois :",
+    "scene": "ped-cross",
+    "sign": "passage_pieton_ind",
+    "rule": "C20a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "9aaae82e6bd355a01dcf10c59e05e388566220cbc278e945a08770ef14fd9543"
+  },
+  {
+    "key": "sc_quiz_59",
+    "question": "Je viens d’entrer dans cette zone et aucun autre panneau ne change la vitesse. Dans cette situation :",
+    "scene": "town",
+    "sign": "zone30",
+    "rule": "B30 (30)",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "7a1acc37739090cddc38c059614e2e6d892d58b27306355a6b757ec5b92cde27"
+  },
+  {
+    "key": "sc_quiz_60",
+    "question": "Un piéton marche sur la chaussée dans cette zone de rencontre. Dans cette situation :",
+    "scene": "ped-cross",
+    "sign": "zone_rencontre",
+    "rule": "B52",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_4epartie_vc_20220613_cle22c5b5.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "b70d2410dd1a622e4b8afe195c97004641158dcf104029066ed7f2b6d944419c"
+  },
+  {
+    "key": "sc_quiz_61",
+    "question": "Je franchis ce panneau d’entrée d’autoroute avec ma voiture. Dans cette situation :",
+    "scene": "motorway",
+    "sign": "autoroute",
+    "rule": "C207",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "4f73f1f334a4851543df821ec992bb12e74fee8b346bac71a6a2ed54c647b779"
+  },
+  {
+    "key": "sc_quiz_62",
+    "question": "Je dépasse ce panneau de fin d’autoroute. Dans cette situation :",
+    "scene": "road",
+    "sign": "fin_autoroute",
+    "rule": "C208",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "d2744d2e5c4a03703de44c19e6efc4f3021e60e410ab749d5ecb4fb839b70e6c"
+  },
+  {
+    "key": "sc_quiz_63",
+    "question": "Je roule à vélo devant ce panneau d’accès. Dans cette situation :",
+    "scene": "cycle-side",
+    "sign": "route_auto",
+    "rule": "C107",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "b12b6a28469bc12ef6d9293aebaf1c11a8213a438022c30e279c1a6a7c6c1fb0"
+  },
+  {
+    "key": "sc_quiz_64",
+    "question": "J’entre dans l’agglomération signalée, sans autre limitation. Dans cette situation :",
+    "scene": "town",
+    "sign": "agglo",
+    "rule": "EB10",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "34a56b533e2aa0a1b922b2ac36877db94348c70ba0c949293d24c19c4b2c86e7"
+  },
+  {
+    "key": "sc_quiz_65",
+    "question": "Je quitte l’agglomération par cette route à double sens. Dans cette situation :",
+    "scene": "country",
+    "sign": "fin_agglo",
+    "rule": "EB20",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "c41e973340d604c78ca819d46209f6c9c3f21404b971c2c42bb9fe17ff7ca624"
+  },
+  {
+    "key": "sc_quiz_66",
+    "question": "Je cherche une aide médicale et rencontre ce panneau CE1. Dans cette situation :",
+    "scene": "road",
+    "sign": "hopital",
+    "rule": "CE1",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "58084dc36329405f92845ee42981140ed4e181be253c8959c2adb396506e5323"
+  },
+  {
+    "key": "sc_quiz_67",
+    "question": "Mes freins ne répondent plus en descente et cette voie est indiquée. Dans cette situation :",
+    "scene": "escape",
+    "sign": "voie_detresse",
+    "rule": "C26a",
+    "reference": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_5epartie_vc_20250904mb_partie_modifie_par_arrete_avril2025etsept2025_relu_dsr.pdf",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "6c43783fcbbbe99fca85413b3a8075fe360c5490af928e71591764f9c107fadf"
+  },
+  {
+    "key": "sc_quiz_68",
+    "question": "Sans panneau ni feu, A arrive par la rue de droite. Dans cette situation, je dois :",
+    "scene": "cross-right",
+    "sign": null,
+    "rule": "R415-5",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "38bfd023477841553e4ca379f59e458d1266a416a5cad99462bcfea5a89217c8"
+  },
+  {
+    "key": "sc_quiz_69",
+    "question": "Sans panneau ni feu, A arrive uniquement de gauche. Dans cette situation :",
+    "scene": "cross-left",
+    "sign": null,
+    "rule": "R415-5",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "d26be5780f8ff9c653b6dea38538116bf17c9bfb6fe32df7b3e37343ae812930"
+  },
+  {
+    "key": "sc_quiz_70",
+    "question": "Je sors du parking privé et A circule sur la chaussée. Dans cette situation, je dois :",
+    "scene": "parking-exit",
+    "sign": null,
+    "rule": "R415-9",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "8123581c8df4895e649e2f234c1cee470e89f8ad4ca3c19b0ba1a66e0d53b669"
+  },
+  {
+    "key": "sc_quiz_71",
+    "question": "J’ai marqué le stop et A arrive de gauche sur la route abordée. Dans cette situation, je dois :",
+    "scene": "stop-left",
+    "sign": "stop",
+    "rule": "R415-6",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "8fca67f87a1a93b6451c8a6691620d190c3b6cdd3409389abe54d3b67ed985ff"
+  },
+  {
+    "key": "sc_quiz_72",
+    "question": "La route est dégagée au cédez-le-passage et j’ai contrôlé les deux côtés. Dans cette situation :",
+    "scene": "yield-empty",
+    "sign": "cedez",
+    "rule": "R415-7",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "a87930415115158f28cbbbb93595c4f8d503f97c05d1d527f5a1059554360831"
+  },
+  {
+    "key": "sc_quiz_73",
+    "question": "J’entre dans un giratoire avec cédez-le-passage et A circule déjà sur l’anneau. Dans cette situation :",
+    "scene": "roundabout",
+    "sign": "cedez",
+    "rule": "R415-10",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "dd4e1ebc9521262fc3ed6ac1e922f821a5d1da65418e5dfe7041dd8fccc14ef0"
+  },
+  {
+    "key": "sc_quiz_74",
+    "question": "Le feu est vert mais la sortie du carrefour est bloquée par A. Dans cette situation :",
+    "scene": "blocked",
+    "sign": "feu_vert",
+    "rule": "R415-2",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "637bcb4c05034d5935b227addad8ca11bfc7d3d71fa37090880ae5fcf5f94987"
+  },
+  {
+    "key": "sc_quiz_75",
+    "question": "Mon feu est vert et un piéton termine régulièrement sa traversée. Dans cette situation :",
+    "scene": "ped-cross",
+    "sign": "feu_vert",
+    "rule": "R415-11",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "16b2f48b7a6ff46719bc0ce328e3ed7e7c589397d37706fda4584f025acca319"
+  },
+  {
+    "key": "sc_quiz_76",
+    "question": "Le feu est rouge, la route transversale est vide et aucune flèche n’est présente. Dans cette situation :",
+    "scene": "signal-stop",
+    "sign": "feu_rouge",
+    "rule": "R412-30",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "f21a81a484c843b3bec796efc72c444b375fdea9a39785fe7c80c5f50fdd883f"
+  },
+  {
+    "key": "sc_quiz_77",
+    "question": "Le feu passe à l’orange fixe et je peux m’arrêter sans danger avant la ligne. Dans cette situation :",
+    "scene": "signal-stop",
+    "sign": "feu_orange",
+    "rule": "R412-31",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "a0a7fb657e9e376e10acf2d34fac2c76ea7f80406dd2d0a963b5eb8ac713d4a8"
+  },
+  {
+    "key": "sc_quiz_78",
+    "question": "Le panneau me donne priorité mais A occupe déjà le passage étroit. Dans cette situation :",
+    "scene": "narrow-engaged",
+    "sign": "prio_sens",
+    "rule": "Prudence au croisement",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "dc48883644be8015faca8550ce01aee48b734d865da447f10c1a1b655e4b15d1"
+  },
+  {
+    "key": "sc_quiz_79",
+    "question": "Au bord du passage, une piétonne manifeste clairement son intention de traverser. Dans cette situation :",
+    "scene": "ped-intent",
+    "sign": null,
+    "rule": "R415-11",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159602/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "7adc2bf4b127fb64ea5332e0a78e1a1fc8c4d1f2e5bc30720329a81176bbeb3d"
+  },
+  {
+    "key": "sc_quiz_80",
+    "question": "Hors agglomération, un cycliste est devant moi et A arrive en face. La place manque pour laisser 1,50 m. Dans cette situation :",
+    "scene": "cycle-opposite",
+    "sign": null,
+    "rule": "R414-4",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006177131/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "c8bdf121dc07a05077745edd7ff5d6f923903c79aee40b9b159aec264f15310d"
+  },
+  {
+    "key": "sc_quiz_81",
+    "question": "Je suis garé et un cycliste arrive derrière ma portière côté chaussée. Dans cette situation :",
+    "scene": "door",
+    "sign": null,
+    "rule": "R417-7",
+    "reference": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006842289/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "384f0adc0acb951deda0f942e0d4edcffff2d8b1563d2176e40f962e27bf9c8b"
+  },
+  {
+    "key": "sc_quiz_82",
+    "question": "En agglomération, le bus indique qu’il quitte son arrêt signalé. Dans cette situation :",
+    "scene": "bus",
+    "sign": null,
+    "rule": "R412-11",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "7c19eba3cdd2b89e607d4e777f68922cde685493c01c7ae23583faccfcbdf032"
+  },
+  {
+    "key": "sc_quiz_83",
+    "question": "A roule lentement devant moi et une ligne continue sépare les deux sens. Aucun obstacle ne bloque la route. Dans cette situation :",
+    "scene": "solid",
+    "sign": null,
+    "rule": "R412-19",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "2d11cf4071f6d1511ccb2e7e4c7e340556e26bf0f944f97fe261002747f367bf"
+  },
+  {
+    "key": "sc_quiz_84",
+    "question": "La ligne de mon côté est discontinue, celle du sens opposé est continue. La visibilité et l’espace sont suffisants. Dans cette situation :",
+    "scene": "mixed",
+    "sign": null,
+    "rule": "R412-20",
+    "reference": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159599/",
+    "reviewStatus": "visually-reviewed",
+    "reviewDate": "2026-12-06",
+    "reviewChecks": [
+      "image-question-réponse",
+      "circulation à droite",
+      "positions des usagers",
+      "signalisation",
+      "règle applicable"
+    ],
+    "sha256": "093f502e2e2086d3ef721f8eaee0e4698c8f944b772bb2ca03eb96bdce7eff46"
+  }
+]

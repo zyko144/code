@@ -19,9 +19,14 @@ def norm(t):
     t = unicodedata.normalize("NFKD", t.lower())
     return re.sub(r"[^a-z0-9 ]", "", "".join(c for c in t if not unicodedata.combining(c))).strip()
 
+subprocess.run([sys.executable, 'scripts/build_signs.py'], check=True)
+subprocess.run(['node', 'scripts/build_situations.cjs'], check=True)
+
 # clés d'images existantes (lecture de signs.js)
 src = open("public/signs.js", encoding="utf-8").read()
+src += open('public/situations.js', encoding='utf-8').read()
 keys = set(re.findall(r"^\s{4}([a-z0-9_]+):", src, re.M)) | set(re.findall(r"\b(v(?:30|50|70|80|90|110|130)):", src))
+keys |= set(re.findall(r'"(sc_quiz_[0-9]+)":', src))
 keys |= set(re.findall(r"\bL\.([a-z0-9_]+)\s*=", src))
 
 errors, qs = [], []

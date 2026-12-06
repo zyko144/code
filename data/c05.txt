@@ -134,11 +134,11 @@ I interdit_pietons
 E Le piéton dans un disque d'interdiction signifie que l'accès est interdit aux piétons.
 
 Q Signalisation|2|Ce panneau indique :
-+ Un hôpital à proximité
++ Un poste de secours
 - Un hôtel
 - Une halte routière
 I hopital
-E Le « H » sur fond blanc dans un carré bleu indique un hôpital ; on évite le bruit à proximité.
+E Le panneau CE1 indique un poste de secours. L’ancien panneau C2 « Hôpital » a été supprimé en 2002.
 
 Q Signalisation|2|Ce panneau indique :
 + Un parking

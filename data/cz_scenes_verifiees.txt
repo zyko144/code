@@ -1,0 +1,588 @@
+C 5
+Q Signalisation|2|J’aborde ce virage sur route sèche. Dans cette situation, je dois :
++ Ralentir avant le virage et rester dans ma voie
+- Freiner tard et couper la ligne centrale
+I sc_quiz_01
+E Virage à droite : Ralentir avant le virage et rester dans ma voie. Ralentir avant le virage et rester bien à droite.
+
+C 5
+Q Signalisation|2|Le virage annoncé part à gauche. Dans cette situation, je dois :
+- Me déporter sur la voie opposée pour voir plus loin
++ Adapter ma vitesse avant le virage sans couper la trajectoire
+I sc_quiz_02
+E Virage à gauche : Adapter ma vitesse avant le virage sans couper la trajectoire. Ralentir avant le virage, ne pas couper la trajectoire.
+
+C 5
+Q Signalisation|2|Une série de virages commence après ce panneau. Dans cette situation, je dois :
++ Réduire ma vitesse et anticiper plusieurs changements de direction
+- Accélérer après le premier virage sans regarder la suite
+I sc_quiz_03
+E Succession de virages : Réduire ma vitesse et anticiper plusieurs changements de direction. Plusieurs virages, le premier dans le sens de la flèche.
+
+C 5
+Q Signalisation|2|La chaussée présente la déformation annoncée. Dans cette situation, je dois :
+- Garder ma vitesse car le panneau concerne seulement les camions
++ Ralentir avant le cassis ou le dos-d’âne
+I sc_quiz_04
+E Cassis ou dos-d’âne : Ralentir avant le cassis ou le dos-d’âne. Déformation de la chaussée : ralentir avant de la franchir.
+
+C 5
+Q Signalisation|2|Un ralentisseur est annoncé sur ma route. Dans cette situation, je dois :
++ Réduire ma vitesse avant le ralentisseur
+- Accélérer pour le franchir plus vite
+I sc_quiz_05
+E Dos-d’âne : Réduire ma vitesse avant le ralentisseur. Ralentisseur surélevé : réduire fortement sa vitesse.
+
+C 5
+Q Signalisation|2|La chaussée devient plus étroite devant moi. Dans cette situation, je dois :
+- Déduire de ce seul panneau que je suis prioritaire
++ Ralentir et apprécier la place disponible pour croiser
+I sc_quiz_06
+E Chaussée rétrécie : Ralentir et apprécier la place disponible pour croiser. La chaussée devient plus étroite : prudence au croisement.
+
+C 5
+Q Signalisation|2|La chaussée est mouillée et ce panneau est présent. Dans cette situation, je dois :
++ Ralentir et augmenter ma distance de sécurité
+- Freiner brutalement pour tester l’adhérence
+I sc_quiz_07
+E Chaussée glissante : Ralentir et augmenter ma distance de sécurité. Risque de dérapage : ralentir et éviter les gestes brusques.
+
+C 5
+Q Signalisation|2|Ce panneau annonce un passage piéton plus loin. Dans cette situation, je dois :
+- Attendre d’être sur le passage pour observer les trottoirs
++ Ralentir et rechercher les piétons qui veulent traverser
+I sc_quiz_08
+E Passage pour piétons : Ralentir et rechercher les piétons qui veulent traverser. Se préparer à céder le passage aux piétons.
+
+C 5
+Q Signalisation|2|Je longe une école annoncée par ce panneau. Dans cette situation, je dois :
++ Adapter ma vitesse et anticiper l’arrivée d’enfants
+- Supposer que tous les enfants resteront sur le trottoir
+I sc_quiz_09
+E Endroit fréquenté par des enfants : Adapter ma vitesse et anticiper l’arrivée d’enfants. École ou aire de jeux : vitesse réduite.
+
+C 5
+Q Signalisation|2|Un débouché de cyclistes est annoncé. Dans cette situation, je dois :
+- Considérer que ce panneau me donne la priorité
++ Observer les côtés et me préparer à ralentir
+I sc_quiz_10
+E Débouché de cyclistes : Observer les côtés et me préparer à ralentir. Des cyclistes peuvent surgir.
+
+C 5
+Q Signalisation|2|Je rencontre ce panneau sur une route de campagne. Dans cette situation, je dois :
++ Anticiper la présence d’animaux domestiques sur la chaussée
+- M’attendre uniquement à des animaux sauvages
+I sc_quiz_11
+E Passage d’animaux domestiques : Anticiper la présence d’animaux domestiques sur la chaussée. Troupeaux possibles sur la route.
+
+C 5
+Q Signalisation|2|Cette route traverse une forêt et porte ce panneau. Dans cette situation, je dois :
+- Regarder seulement le centre de ma voie
++ Réduire ma vitesse et surveiller les lisières
+I sc_quiz_12
+E Passage d’animaux sauvages : Réduire ma vitesse et surveiller les lisières. Prudence surtout à l’aube et au crépuscule.
+
+C 5
+Q Signalisation|2|Une longue descente commence après ce panneau. Dans cette situation, je dois :
++ Choisir un rapport adapté pour utiliser le frein moteur
+- Descendre au point mort pour économiser du carburant
+I sc_quiz_13
+E Descente dangereuse : Choisir un rapport adapté pour utiliser le frein moteur. Utiliser le frein moteur.
+
+C 5
+Q Signalisation|2|Ce panneau précède le carrefour et A arrive de droite. Dans cette situation, je dois :
+- Passer avant A car je continue tout droit
++ Céder le passage à A
+I sc_quiz_14
+E Intersection – priorité à droite : Céder le passage à A. Céder le passage aux véhicules venant de droite.
+
+C 5
+Q Signalisation|2|Des feux sont annoncés sur ma route. Dans cette situation, je dois :
++ Adapter mon allure pour pouvoir respecter le feu rencontré
+- Supposer que le feu sera vert à mon arrivée
+I sc_quiz_15
+E Annonce de feux tricolores : Adapter mon allure pour pouvoir respecter le feu rencontré. Des feux sont placés plus loin.
+
+C 5
+Q Signalisation|2|Un danger est annoncé sans précision visible dans cette scène. Dans cette situation, je dois :
+- Déduire que la route est fermée à tous les véhicules
++ Ralentir et identifier le danger à l’approche
+I sc_quiz_16
+E Autres dangers : Ralentir et identifier le danger à l’approche. Danger particulier, souvent précisé par un panonceau.
+
+C 5
+Q Signalisation|2|Les barrières du passage à niveau sont ouvertes. Dans cette situation, je dois :
++ Vérifier que je peux dégager les voies avant de m’engager
+- M’engager même si une file immobilisée bloque la sortie
+I sc_quiz_17
+E Passage à niveau avec barrières : Vérifier que je peux dégager les voies avant de m’engager. Ne jamais s’engager si la sortie n’est pas libre.
+
+C 5
+Q Signalisation|2|Ce panneau longe une paroi rocheuse. Dans cette situation, je dois :
+- Regarder uniquement au-dessus de la paroi
++ Surveiller aussi les pierres déjà tombées sur la chaussée
+I sc_quiz_18
+E Chutes de pierres : Surveiller aussi les pierres déjà tombées sur la chaussée. Pierres possibles sur la chaussée.
+
+C 5
+Q Signalisation|2|Je sors d’une zone abritée sur cette route exposée. Dans cette situation, je dois :
++ Adapter ma vitesse et anticiper une rafale latérale
+- Tenir le volant moins fermement
+I sc_quiz_19
+E Vent latéral : Adapter ma vitesse et anticiper une rafale latérale. Tenir fermement le volant.
+
+C 5
+Q Signalisation|2|Je m’approche d’un chantier signalé en jaune. Dans cette situation, je dois :
+- Ignorer le panneau si aucun ouvrier n’est visible
++ Ralentir et suivre la signalisation temporaire
+I sc_quiz_20
+E Travaux : Ralentir et suivre la signalisation temporaire. Signalisation temporaire : prudence et vitesse réduite.
+
+C 5
+Q Signalisation|2|La route transversale est libre au stop. Dans cette situation, je dois :
++ Marquer un arrêt complet à la ligne avant de vérifier et repartir
+- Passer au pas sans immobiliser les roues
+I sc_quiz_21
+E Stop : Marquer un arrêt complet à la ligne avant de vérifier et repartir. Arrêt obligatoire puis céder le passage.
+
+C 5
+Q Signalisation|2|Au cédez-le-passage, A arrive sur la route transversale. Dans cette situation, je dois :
+- Passer puisque ce panneau n’impose pas toujours l’arrêt
++ Laisser passer A avant de m’engager
+I sc_quiz_22
+E Cédez le passage : Laisser passer A avant de m’engager. Céder le passage, arrêt seulement si nécessaire.
+
+C 5
+Q Signalisation|2|Je suis sur la route prioritaire et A attend à son cédez-le-passage. Dans cette situation, je peux :
++ Poursuivre prudemment en surveillant A
+- Traverser sans ralentir ni observer A
+I sc_quiz_23
+E Route prioritaire : Poursuivre prudemment en surveillant A. Prioritaire aux intersections suivantes.
+
+C 5
+Q Signalisation|2|La route cesse d’être prioritaire avant ce carrefour sans autre signalisation. A vient de droite. Je dois :
+- Conserver la priorité jusqu’à la fin de mon trajet
++ Céder le passage à A
+I sc_quiz_24
+E Fin de route prioritaire : Céder le passage à A. Les règles habituelles s’appliquent de nouveau.
+
+C 5
+Q Signalisation|2|Ce panneau annonce la prochaine intersection et A arrive de droite. Dans cette situation :
++ Je suis prioritaire à cette intersection et je reste prudent
+- A est prioritaire uniquement parce qu’il arrive de droite
+I sc_quiz_25
+E Intersection avec une route non prioritaire : Je suis prioritaire à cette intersection et je reste prudent. Prioritaire à la prochaine intersection seulement.
+
+C 5
+Q Signalisation|2|A attend avant le passage étroit et ce panneau est de mon côté. Dans cette situation :
+- Je dois toujours laisser passer A en premier
++ Je bénéficie de la priorité sur le sens inverse et je vérifie le passage
+I sc_quiz_26
+E Priorité sur la circulation en sens inverse : Je bénéficie de la priorité sur le sens inverse et je vérifie le passage. Priorité sur le sens inverse ; attendre si un véhicule est déjà engagé.
+
+C 5
+Q Signalisation|2|A arrive en face du passage étroit. Le panneau de ma direction est visible. Je dois :
++ Laisser passer A avant de m’engager
+- Forcer le passage car ma voiture est plus petite
+I sc_quiz_27
+E Cédez le passage à la circulation en sens inverse : Laisser passer A avant de m’engager. Passage étroit : je laisse passer ceux d’en face.
+
+C 5
+Q Signalisation|2|Je souhaite emprunter la branche signalée par ce panneau. Dans cette situation :
+- Je peux entrer si aucun véhicule n’arrive
++ Je dois choisir un autre itinéraire
+I sc_quiz_28
+E Sens interdit : Je dois choisir un autre itinéraire. Accès interdit à tout véhicule dans ce sens.
+
+C 5
+Q Signalisation|2|Je conduis une voiture devant cette entrée, sans exception indiquée. Dans cette situation :
++ Je ne peux pas entrer dans cette voie
+- Je peux entrer si je roule à moins de 20 km/h
+I sc_quiz_29
+E Circulation interdite : Je ne peux pas entrer dans cette voie. Interdit à tout véhicule dans les deux sens.
+
+C 5
+Q Signalisation|2|Je roule à 40 km/h et j’arrive à cette limitation. Dans cette situation, je dois :
+- Attendre le prochain carrefour pour ralentir
++ Être à 30 km/h au maximum dès le panneau
+I sc_quiz_30
+E Limitation à 30 km/h : Être à 30 km/h au maximum dès le panneau. Vitesse maximale : 30 km/h.
+
+C 5
+Q Signalisation|2|Je rencontre cette limitation sous une forte pluie. Dans cette situation :
++ 50 km/h est un maximum à réduire si les conditions l’exigent
+- Je dois rouler exactement à 50 km/h
+I sc_quiz_31
+E Limitation à 50 km/h : 50 km/h est un maximum à réduire si les conditions l’exigent. Vitesse maximale : 50 km/h.
+
+C 5
+Q Signalisation|2|Je suis à 80 km/h avant ce panneau. Dans cette situation, je dois :
+- Garder 80 km/h tant que je ne vois aucun danger
++ Réduire mon allure pour ne pas dépasser 70 km/h dès le panneau
+I sc_quiz_32
+E Limitation à 70 km/h : Réduire mon allure pour ne pas dépasser 70 km/h dès le panneau. Vitesse maximale : 70 km/h.
+
+C 5
+Q Signalisation|2|Je circule sous la pluie devant ce panneau 80. Dans cette situation :
++ Je ne dépasse pas 80 km/h et je ralentis davantage si nécessaire
+- La pluie me permet de dépasser la limitation affichée
+I sc_quiz_33
+E Limitation à 80 km/h : Je ne dépasse pas 80 km/h et je ralentis davantage si nécessaire. Vitesse maximale : 80 km/h.
+
+C 5
+Q Signalisation|2|Je conduis une voiture hors période probatoire et ce panneau est présent. Dans cette situation :
+- Je dois rouler à 90 km/h même si la visibilité baisse
++ 90 km/h reste un maximum et non une vitesse obligatoire
+I sc_quiz_34
+E Limitation à 90 km/h : 90 km/h reste un maximum et non une vitesse obligatoire. Vitesse maximale : 90 km/h.
+
+C 5
+Q Signalisation|2|Cette section est limitée à 110 km/h. Un véhicule me suit de près. Dans cette situation :
++ Je respecte la limitation et garde une marge de sécurité devant moi
+- Je dépasse 110 km/h pour l’éloigner
+I sc_quiz_35
+E Limitation à 110 km/h : Je respecte la limitation et garde une marge de sécurité devant moi. Vitesse maximale : 110 km/h.
+
+C 5
+Q Signalisation|2|Je conduis sur autoroute sous la pluie, malgré le panneau 130. Dans cette situation :
+- Je peux rester à 130 km/h grâce au panneau
++ Je ne dépasse pas 110 km/h et j’adapte encore ma vitesse si nécessaire
+I sc_quiz_36
+E Limitation à 130 km/h : Je ne dépasse pas 110 km/h et j’adapte encore ma vitesse si nécessaire. Vitesse maximale : 130 km/h.
+
+C 5
+Q Signalisation|2|Une voiture A roule lentement devant moi et ce panneau s’applique. Dans cette situation :
++ Je reste derrière A sans la dépasser
+- Je peux dépasser A si je ne franchis aucune ligne continue
+I sc_quiz_37
+E Interdiction de dépasser : Je reste derrière A sans la dépasser. Interdit de dépasser les véhicules à moteur, sauf deux-roues sans side-car.
+
+C 5
+Q Signalisation|2|Je souhaite tourner à gauche au carrefour signalé. Dans cette situation :
+- Je peux tourner à gauche en l’absence de véhicule
++ Je choisis une autre direction autorisée
+I sc_quiz_38
+E Interdiction de tourner à gauche : Je choisis une autre direction autorisée. À la prochaine intersection.
+
+C 5
+Q Signalisation|2|Mon itinéraire prévoit de tourner à droite à ce carrefour. Dans cette situation :
++ Je renonce à tourner à droite et adapte mon itinéraire
+- Mon itinéraire m’autorise à ignorer le panneau
+I sc_quiz_39
+E Interdiction de tourner à droite : Je renonce à tourner à droite et adapte mon itinéraire. À la prochaine intersection.
+
+C 5
+Q Signalisation|2|Je me suis trompé de route avant la prochaine intersection. Ce panneau s’applique. Dans cette situation :
+- Je fais immédiatement demi-tour si je mets mon clignotant
++ Je poursuis jusqu’à un endroit où le demi-tour est autorisé et sûr
+I sc_quiz_40
+E Demi-tour interdit : Je poursuis jusqu’à un endroit où le demi-tour est autorisé et sûr. Jusqu’à la prochaine intersection.
+
+C 5
+Q Signalisation|2|Je veux laisser ma voiture et partir faire des courses du côté signalé. Dans cette situation :
++ Je cherche un emplacement où le stationnement est autorisé
+- Je peux stationner ici si j’allume mes feux de détresse
+I sc_quiz_41
+E Stationnement interdit : Je cherche un emplacement où le stationnement est autorisé. L’arrêt reste autorisé.
+
+C 5
+Q Signalisation|2|Je veux m’arrêter volontairement ici pour déposer un passager. Ce panneau s’applique. Dans cette situation :
+- Je peux m’arrêter ici si cela dure moins d’une minute
++ Je cherche un autre endroit autorisé et sûr
+I sc_quiz_42
+E Arrêt et stationnement interdits : Je cherche un autre endroit autorisé et sûr. Ni arrêt ni stationnement.
+
+C 5
+Q Signalisation|2|Je veux saluer un ami avec l’avertisseur sonore dans la zone signalée. Dans cette situation :
++ Je m’abstiens de klaxonner
+- Je peux klaxonner brièvement pour le saluer
+I sc_quiz_43
+E Signaux sonores interdits : Je m’abstiens de klaxonner. Sauf danger immédiat.
+
+C 5
+Q Signalisation|2|Je conduis un véhicule affecté au transport de marchandises. Aucune exception n’est affichée. Dans cette situation :
+- Je peux entrer si mon véhicule est vide
++ Je n’emprunte pas la voie interdite à cette catégorie
+I sc_quiz_44
+E Accès interdit aux véhicules de marchandises : Je n’emprunte pas la voie interdite à cette catégorie. Selon le poids éventuellement indiqué.
+
+C 5
+Q Signalisation|2|Je suis à pied devant cette entrée. Dans cette situation :
++ Je cherche un autre chemin autorisé aux piétons
+- Je peux passer en marchant tout au bord
+I sc_quiz_45
+E Accès interdit aux piétons : Je cherche un autre chemin autorisé aux piétons. 
+
+C 5
+Q Signalisation|2|Je franchis ce panneau de fin de limitation à 70 km/h. Dans cette situation :
+- Je peux choisir n’importe quelle vitesse
++ Je recherche la limite générale applicable et adapte mon allure
+I sc_quiz_46
+E Fin de limitation de vitesse : Je recherche la limite générale applicable et adapte mon allure. La vitesse générale de la route s’applique.
+
+C 5
+Q Signalisation|2|Je dépasse ce panneau de fin d’interdictions locales. Dans cette situation :
++ Je continue à respecter les règles générales de circulation
+- Je peux ignorer les règles de priorité et les limitations générales
+I sc_quiz_47
+E Fin de toutes les interdictions : Je continue à respecter les règles générales de circulation. Pour les véhicules en mouvement.
+
+C 5
+Q Signalisation|2|Je veux continuer tout droit au prochain carrefour. Ce panneau est présent. Dans cette situation :
+- Je peux continuer tout droit si la route est libre
++ Je dois tourner à droite à l’intersection signalée
+I sc_quiz_48
+E Obligation de tourner à droite : Je dois tourner à droite à l’intersection signalée. 
+
+C 5
+Q Signalisation|2|Mon itinéraire indique tout droit mais ce panneau est présent. Dans cette situation :
++ Je tourne à gauche à l’intersection signalée
+- Je peux suivre mon itinéraire sans tenir compte du panneau
+I sc_quiz_49
+E Obligation de tourner à gauche : Je tourne à gauche à l’intersection signalée. 
+
+C 5
+Q Signalisation|2|Je veux tourner à droite à l’intersection signalée par ce panneau. Dans cette situation :
+- Je peux tourner à droite après un arrêt complet
++ Je dois poursuivre tout droit
+I sc_quiz_50
+E Direction obligatoire tout droit : Je dois poursuivre tout droit. 
+
+C 5
+Q Signalisation|2|Un îlot porte ce panneau devant moi. Dans cette situation :
++ Je passe à droite de l’îlot
+- Je peux passer de l’un ou l’autre côté
+I sc_quiz_51
+E Contournement obligatoire par la droite : Je passe à droite de l’îlot. 
+
+C 5
+Q Signalisation|2|Je conduis une voiture et je vois cette piste latérale. Dans cette situation :
+- Je l’emprunte pour éviter un ralentissement
++ Je laisse cette piste aux usagers autorisés
+I sc_quiz_52
+E Piste ou bande cyclable obligatoire : Je laisse cette piste aux usagers autorisés. Réservée aux cyclistes.
+
+C 5
+Q Signalisation|2|Cette route enneigée est signalée B26 avec la mention « Chaînes à neige obligatoires ». Dans cette situation :
++ J’équipe au moins deux roues motrices de chaînes avant la section
+- Les pneus ordinaires suffisent si je roule lentement
+I sc_quiz_53
+E Chaînes à neige obligatoires : J’équipe au moins deux roues motrices de chaînes avant la section. Équipements spéciaux obligatoires ; chaînes sur au moins deux roues motrices si elles sont seules admises.
+
+C 5
+Q Signalisation|2|La route est libre, sèche et sans danger particulier devant ce panneau. Dans cette situation :
+- Je peux choisir de rouler à 10 km/h sans raison
++ Je respecte la vitesse minimale de 30 km/h
+I sc_quiz_54
+E Vitesse minimale obligatoire : Je respecte la vitesse minimale de 30 km/h. Ne pas rouler en dessous de la vitesse indiquée.
+
+C 5
+Q Signalisation|2|Je souhaite stationner sur le site annoncé par ce panneau. Dans cette situation :
++ Je vérifie aussi les emplacements et les conditions du parking
+- Le panneau garantit que tout stationnement est gratuit et illimité
+I sc_quiz_55
+E Parking : Je vérifie aussi les emplacements et les conditions du parking. Lieu aménagé pour le stationnement.
+
+C 5
+Q Signalisation|2|Je cherche un itinéraire qui traverse ce quartier. Dans cette situation :
+- Je suis certain de rejoindre une autre route au bout
++ Je sais que la voie signalée ne débouche pas pour ma voiture
+I sc_quiz_56
+E Impasse : Je sais que la voie signalée ne débouche pas pour ma voiture. Voie sans issue.
+
+C 5
+Q Signalisation|2|Je circule dans la rue signalée à sens unique. Dans cette situation :
++ Je respecte le sens indiqué et surveille tous les usagers
+- Je peux faire demi-tour si la rue est vide
+I sc_quiz_57
+E Sens unique : Je respecte le sens indiqué et surveille tous les usagers. Voie à sens unique.
+
+C 5
+Q Signalisation|2|Un piéton est engagé sur le passage indiqué. Dans cette situation, je dois :
+- Passer devant lui parce qu’il n’est pas encore dans ma voie
++ Lui céder le passage en m’arrêtant si nécessaire
+I sc_quiz_58
+E Emplacement d’un passage piéton : Lui céder le passage en m’arrêtant si nécessaire. 
+
+C 5
+Q Signalisation|2|Je viens d’entrer dans cette zone et aucun autre panneau ne change la vitesse. Dans cette situation :
++ Je ne dépasse pas 30 km/h dans la zone
+- La limitation cesse automatiquement au premier carrefour
+I sc_quiz_59
+E Zone 30 : Je ne dépasse pas 30 km/h dans la zone. Vitesse limitée à 30 km/h dans toute la zone.
+
+C 5
+Q Signalisation|2|Un piéton marche sur la chaussée dans cette zone de rencontre. Dans cette situation :
+- Je le klaxonne pour qu’il libère ma voie
++ Je lui cède le passage et ne dépasse pas 20 km/h
+I sc_quiz_60
+E Zone de rencontre : Je lui cède le passage et ne dépasse pas 20 km/h. 20 km/h, piétons prioritaires.
+
+C 5
+Q Signalisation|2|Je franchis ce panneau d’entrée d’autoroute avec ma voiture. Dans cette situation :
++ J’applique les règles particulières de circulation sur autoroute
+- Je peux m’arrêter sur la bande d’arrêt d’urgence pour consulter mon itinéraire
+I sc_quiz_61
+E Autoroute : J’applique les règles particulières de circulation sur autoroute. 130 km/h par temps sec, 110 par pluie.
+
+C 5
+Q Signalisation|2|Je dépasse ce panneau de fin d’autoroute. Dans cette situation :
+- Je suppose que la limite autoroutière reste valable partout
++ Je recherche les nouvelles règles et limitations applicables
+I sc_quiz_62
+E Fin d’autoroute : Je recherche les nouvelles règles et limitations applicables. 
+
+C 5
+Q Signalisation|2|Je roule à vélo devant ce panneau d’accès. Dans cette situation :
++ Je choisis une autre route autorisée aux vélos
+- Je peux entrer si je porte un casque
+I sc_quiz_63
+E Route pour automobiles : Je choisis une autre route autorisée aux vélos. Interdite aux piétons, cyclistes et tracteurs.
+
+C 5
+Q Signalisation|2|J’entre dans l’agglomération signalée, sans autre limitation. Dans cette situation :
+- Je conserve la limite de la route située avant le panneau
++ Je respecte 50 km/h au maximum et adapte mon allure
+I sc_quiz_64
+E Entrée d’agglomération : Je respecte 50 km/h au maximum et adapte mon allure. 50 km/h sauf indication contraire.
+
+C 5
+Q Signalisation|2|Je quitte l’agglomération par cette route à double sens. Dans cette situation :
++ Je détermine la limite applicable à cette route avant d’accélérer
+- Je peux automatiquement rouler à 130 km/h
+I sc_quiz_65
+E Sortie d’agglomération : Je détermine la limite applicable à cette route avant d’accélérer. 
+
+C 5
+Q Signalisation|2|Je cherche une aide médicale et rencontre ce panneau CE1. Dans cette situation :
+- Le panneau m’indique obligatoirement un hôpital
++ Le panneau m’indique un poste de secours
+I sc_quiz_66
+E Poste de secours : Le panneau m’indique un poste de secours. Emplacement d’un poste de secours (CE1).
+
+C 5
+Q Signalisation|2|Mes freins ne répondent plus en descente et cette voie est indiquée. Dans cette situation :
++ Je peux utiliser la voie de détresse pour immobiliser le véhicule
+- Je dois continuer et réserver cette voie au stationnement des camions
+I sc_quiz_67
+E Voie de détresse : Je peux utiliser la voie de détresse pour immobiliser le véhicule. Pour arrêter un véhicule dont les freins lâchent.
+
+C 5
+Q Priorité à droite|2|Sans panneau ni feu, A arrive par la rue de droite. Dans cette situation, je dois :
+- Passer avant A car ma rue est plus large
++ Laisser passer A avant de traverser
+I sc_quiz_68
+E Sans signalisation, je cède le passage aux véhicules qui viennent de ma droite.
+
+C 5
+Q Priorité à droite|2|Sans panneau ni feu, A arrive uniquement de gauche. Dans cette situation :
++ Je suis prioritaire sur A et je traverse avec prudence
+- A est prioritaire parce qu’il vient de gauche
+I sc_quiz_69
+E Sans signalisation, A doit laisser passer les véhicules venant de sa droite. Je reste prêt à réagir.
+
+C 5
+Q Intersections|2|Je sors du parking privé et A circule sur la chaussée. Dans cette situation, je dois :
+- Passer avant A parce que je suis à sa droite
++ Céder le passage à A avant de rejoindre la route
+I sc_quiz_70
+E En quittant un parking ou une propriété, je cède le passage à tous les usagers de la route abordée.
+
+C 5
+Q Stop|2|J’ai marqué le stop et A arrive de gauche sur la route abordée. Dans cette situation, je dois :
++ Attendre le passage de A
+- Repartir immédiatement puisque j’ai déjà marqué l’arrêt
+I sc_quiz_71
+E L’arrêt au stop ne suffit pas : je dois aussi laisser passer les véhicules de la route abordée.
+
+C 5
+Q Cédez-le-passage|2|La route est dégagée au cédez-le-passage et j’ai contrôlé les deux côtés. Dans cette situation :
+- Je dois toujours immobiliser complètement le véhicule
++ Je peux m’engager prudemment sans arrêt systématique
+I sc_quiz_72
+E Au cédez-le-passage, l’arrêt est nécessaire seulement si la circulation ou la visibilité l’exige.
+
+C 5
+Q Intersections|2|J’entre dans un giratoire avec cédez-le-passage et A circule déjà sur l’anneau. Dans cette situation :
++ Je laisse passer A avant d’entrer
+- Je suis prioritaire parce que j’arrive à droite de A
+I sc_quiz_73
+E À l’entrée d’un carrefour à sens giratoire, je cède le passage aux usagers déjà présents sur l’anneau.
+
+C 5
+Q Intersections|2|Le feu est vert mais la sortie du carrefour est bloquée par A. Dans cette situation :
+- J’avance au milieu du carrefour pour profiter du vert
++ J’attends avant le carrefour sans m’y immobiliser
+I sc_quiz_74
+E Même au vert, je ne m’engage pas si je risque de bloquer le carrefour.
+
+C 5
+Q Feux tricolores|2|Mon feu est vert et un piéton termine régulièrement sa traversée. Dans cette situation :
++ J’attends qu’il ait dégagé ma trajectoire
+- Je démarre parce que le vert me donne une priorité absolue
+I sc_quiz_75
+E Le feu vert ne dispense jamais de laisser un piéton terminer sa traversée régulière.
+
+C 5
+Q Feux tricolores|2|Le feu est rouge, la route transversale est vide et aucune flèche n’est présente. Dans cette situation :
+- Je tourne à droite après avoir regardé
++ Je reste arrêté avant la ligne
+I sc_quiz_76
+E Un feu rouge impose l’arrêt absolu. La scène ne comporte aucune autorisation conditionnelle.
+
+C 5
+Q Feux tricolores|2|Le feu passe à l’orange fixe et je peux m’arrêter sans danger avant la ligne. Dans cette situation :
++ Je m’arrête avant la ligne
+- J’accélère pour passer avant le rouge
+I sc_quiz_77
+E Le jaune fixe impose l’arrêt, sauf impossibilité de s’arrêter dans des conditions de sécurité suffisantes.
+
+C 5
+Q Croisements|2|Le panneau me donne priorité mais A occupe déjà le passage étroit. Dans cette situation :
+- Je m’engage quand même pour faire valoir ma priorité
++ J’attends qu’il dégage pour éviter le conflit
+I sc_quiz_78
+E La priorité ne justifie pas de provoquer un face-à-face avec un véhicule déjà engagé.
+
+C 4
+Q Piétons|2|Au bord du passage, une piétonne manifeste clairement son intention de traverser. Dans cette situation :
++ Je lui cède le passage en m’arrêtant si nécessaire
+- J’attends qu’elle soit au milieu de ma voie pour ralentir
+I sc_quiz_79
+E Je cède le passage au piéton engagé régulièrement ou manifestant clairement son intention de traverser.
+
+C 4
+Q Cyclistes|2|Hors agglomération, un cycliste est devant moi et A arrive en face. La place manque pour laisser 1,50 m. Dans cette situation :
+- Je dépasse le cycliste en réduisant l’écart latéral
++ Je reste derrière le cycliste et attends une possibilité sûre
+I sc_quiz_80
+E Hors agglomération, je laisse au moins 1,50 m en dépassant un cycliste. Ici, le véhicule opposé empêche la manœuvre sûre.
+
+C 6
+Q Ouverture des portières|2|Je suis garé et un cycliste arrive derrière ma portière côté chaussée. Dans cette situation :
++ Je garde la portière fermée et le laisse passer
+- J’entrouvre la portière pour l’inciter à s’écarter
+I sc_quiz_81
+E Je ne dois pas ouvrir une portière si cela met en danger un autre usager. Je contrôle avant toute ouverture.
+
+C 4
+Q Transports en commun|2|En agglomération, le bus indique qu’il quitte son arrêt signalé. Dans cette situation :
+- J’accélère pour passer avant sa sortie
++ Je ralentis et m’arrête si nécessaire pour le laisser repartir
+I sc_quiz_82
+E En agglomération, je ralentis et au besoin je m’arrête pour laisser un véhicule de transport en commun quitter son arrêt signalé.
+
+C 5
+Q Marquages au sol|2|A roule lentement devant moi et une ligne continue sépare les deux sens. Aucun obstacle ne bloque la route. Dans cette situation :
++ Je ne franchis pas la ligne pour dépasser cette voiture
+- Je franchis la ligne si la voie opposée est libre
+I sc_quiz_83
+E La lenteur d’une voiture ne permet pas de franchir la ligne continue pour la dépasser.
+
+C 5
+Q Marquages au sol|2|La ligne de mon côté est discontinue, celle du sens opposé est continue. La visibilité et l’espace sont suffisants. Dans cette situation :
+- La ligne continue du côté opposé interdit forcément tout dépassement de mon côté
++ Un dépassement peut être envisagé si toutes les conditions sont réunies
+I sc_quiz_84
+E Pour une ligne mixte, je considère celle de mon côté au début du dépassement. La manœuvre doit être achevée avant la fin de la ligne discontinue et respecter toutes les autres conditions de sécurité.
+

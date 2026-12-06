@@ -1142,7 +1142,7 @@ function legal(kind) {
   const ment = `<h2>Éditeur</h2><p>${blank('Nom ou raison sociale de l’éditeur')} · ${blank('adresse')} · ${blank('adresse e-mail de contact')}</p>
     <h2>Hébergement</h2><p>Site hébergé par Vercel Inc. Base de données hébergée par Supabase.</p>
     <h2>Contenu pédagogique</h2><p>Les questions sont des contenus pédagogiques originaux, non officiels. Elles ne reprennent pas de questions réelles de l’examen du Code de la route et ne remplacent pas une formation en école de conduite. Version de la banque : ${DB.version.split('-').reverse().join('/')}.</p>
-    <h2>Visuels</h2><p>Les panneaux, scènes et voyants associent des dessins originaux et des images de synthèse créées pour l’application.</p>`;
+    <h2>Visuels</h2><p>Les scènes associent des dessins originaux et des images de synthèse créées pour l’application. Les panneaux reprennent les modèles français : <a href="images/signs/credits.html">sources, auteurs et licences des 67 panneaux</a>.</p>`;
   V().innerHTML = `${header(kind === 'conf' ? 'Confidentialité' : 'Mentions légales', '')}<div class="card legal">${kind === 'conf' ? conf : ment}</div>`;
 }
 
