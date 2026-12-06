@@ -1,6 +1,6 @@
 /* Service worker : met en cache l'application et les questions pour un usage hors connexion */
-const CACHE = 'coderoute-v3';
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'signs.js', 'sign-info.js', 'config.js', 'questions.json', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'coderoute-v4';
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'signs.js', 'sign-info.js', 'config.js', 'images/manifest.json', 'images/signs/manifest.json', 'questions.json', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

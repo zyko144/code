@@ -1,6 +1,6 @@
 # CodeRoute — apprendre le Code de la route gratuitement
 
-Plateforme web gratuite pour préparer l'examen théorique général (ETG) : 847 questions réparties sur les 10 thèmes officiels, examens blancs (40 questions, 30 min, 35/40), révision espacée, erreurs, favoris, panneaux, statistiques, comptes et synchronisation.
+Plateforme web gratuite pour préparer l'examen théorique général (ETG) : 960 questions (dont plus de 110 situations « Dans cette situation… ») réparties sur les 10 thèmes officiels, 30 examens blancs numérotés (40 questions, 30 min, 35/40), 70 séries de 40, 60 séries par thème, révision espacée, erreurs, favoris, panneaux, statistiques, comptes et synchronisation.
 
 > Les questions sont **originales et non officielles**. Elles ont été rédigées d'après la réglementation en vigueur au 06/12/2026 et sont au statut « à vérifier » : une relecture par un enseignant de la conduite est recommandée avant un usage à grande échelle.
 

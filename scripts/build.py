@@ -44,6 +44,7 @@ for path in sorted(glob.glob("data/c*.txt")):
         elif tag == "E": cur["e"] = rest
         elif tag == "I": cur["img"] = rest
         elif tag == "T": cur["tip"] = rest
+        elif tag == "P": cur["photo"] = rest
         else: errors.append(f"{path}:{ln} tag inconnu {tag!r}")
 
 seen = {}
@@ -71,7 +72,7 @@ out = {
     "version": "2026-12-06",
     "status": "Questions pédagogiques originales, non officielles. Rédigées d'après la réglementation connue au 06/12/2026 ; relecture humaine recommandée avant usage officiel.",
     "categories": [{"id": c, "slug": s, "name": n, "subs": sorted({q["sub"] for q in qs if q["cat"] == c})} for c, s, n in CATS],
-    "questions": [{k: v for k, v in q.items() if k != "src"} for q in qs],
+    "questions": [{k: v for k, v in q.items() if k not in ("src", "photo")} for q in qs],
 }
 with open("public/questions.json", "w", encoding="utf-8") as f:
     f.write('{"version":%s,"status":%s,"categories":%s,"questions":[\n' % (json.dumps(out["version"]), json.dumps(out["status"], ensure_ascii=False), json.dumps(out["categories"], ensure_ascii=False)))
@@ -107,10 +108,12 @@ with open("images-a-generer.csv", "w", encoding="utf-8", newline="") as f:
     w.writerow(["id", "theme", "sous_theme", "priorite", "visuel_actuel", "question", "prompt_chatgpt", "nom_du_fichier"])
     for q in qs:
         img = q.get("img") or ""
-        situ = img.startswith("sc_") or "situation" in q["q"].lower()
+        situ = img.startswith("sc_") or "situation" in q["q"].lower() or "photo" in q
         if not (situ or q["sub"] in ("Piétons", "Cyclistes", "Intersections", "Autoroutes", "Brouillard", "Pluie", "Neige", "Accident de la route", "Stationnement en pente", "Virages", "Dépassements")):
             continue
         right = " / ".join(q["a"][i] for i in q["c"])
-        prompt = STYLE + f"Scène illustrant : « {q['q']} » La situation doit permettre de comprendre que la bonne réponse est : {right}. Ne pas écrire la réponse dans l'image."
-        w.writerow([q["id"], CATS[q["cat"]-1][2], q["sub"], "haute" if situ else "normale", img, q["q"], prompt, q["id"] + ".webp"])
+        scene = q.get("photo") or f"scène illustrant : « {q['q']} »"
+        prompt = STYLE + f"Scène : {scene}. Ne rien écrire sur l'image et ne pas montrer la réponse en toutes lettres."
+        prio = "très haute" if "photo" in q else ("haute" if situ else "normale")
+        w.writerow([q["id"], CATS[q["cat"]-1][2], q["sub"], prio, img, q["q"], prompt, q["id"] + ".webp"])
 print("OK -> images-a-generer.csv")
