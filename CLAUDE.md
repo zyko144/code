@@ -1,0 +1,135 @@
+# CodeRoute — prompt de continuation
+
+> Ce fichier est lu au début de chaque session de travail sur ce dépôt.
+> Il décrit l'état réel du projet, les règles à respecter et la feuille de route pour en faire une application publiable.
+
+## 1. Le produit
+
+CodeRoute (nom provisoire, modifiable dans `public/config.js`) est une plateforme **100 % gratuite** pour apprendre le Code de la route français et préparer l'examen théorique général (ETG).
+Modèles à suivre pour la logique et l'organisation : **Code Rousseau, Stych, En Voiture Simone**. Le contenu, le design et les visuels sont originaux : on ne copie jamais leurs questions, textes ni images.
+
+- En ligne : https://coderoute-silk.vercel.app (Vercel, projet `coderoute`, équipe `wsdf`). Chaque push sur `main` est mis en ligne automatiquement.
+- Dépôt : `zyko144/code`.
+- Base de données : Supabase, projet `mumzklxcyeycpzzlngdr`. Ce projet est **sur un autre compte** que celui relié à Claude : les outils MCP Supabase n'y ont pas accès. Le SQL doit être exécuté par le propriétaire dans le SQL Editor.
+
+## 2. Façon de travailler avec le propriétaire
+
+- Il écrit en français, de façon familière : réponds en français, court et concret.
+- **Pousse sur `main` sans attendre son feu vert** : il l'a demandé explicitement. Lance d'abord `python3 scripts/build.py` et un test navigateur.
+- Il veut un rendu « grosse appli » professionnel, pas un rendu « fait par IA ». À éviter : emojis décoratifs, barres d'accent inutiles, textes en dégradé partout, gadgets.
+- Identité visuelle : **dégradé bleu → violet** (`#4f7cff` → `#8b5cf6`), avec des cartes en dégradé animé (`.aurora`, `.tile`). Thèmes clair et sombre.
+- Il génère des images avec ChatGPT et les ajoute lui-même. Ton rôle est de **vérifier chaque image** avant de l'activer (voir §6).
+- Ne jamais présenter les questions comme officielles ni comme validées par un professionnel tant qu'elles ne le sont pas.
+
+## 3. Architecture (site statique, sans étape de build côté Vercel)
+
+```
+public/                    servi tel quel par Vercel (vercel.json → outputDirectory: public)
+  index.html               structure + script qui applique le thème avant l'affichage
+  styles.css               design system complet (variables, sombre/clair, animations)
+  app.js                   toute l'application (vanilla JS, routeur par hash)
+  signs.js                 visuels SVG dessinés à la main : panneaux, feux, voyants, scènes vues de dessus
+  sign-info.js             nom, famille et signification de chaque panneau
+  config.js                nom de l'appli, URL et clé *publishable* Supabase (jamais la clé secrète)
+  questions.json           GÉNÉRÉ par scripts/build.py, ne pas modifier à la main
+  images/questions/        photos des questions (Q0123.webp) + manifest.json (liste des ids actifs)
+  images/signs/            panneaux en image (clé.svg) + manifest.json (liste des clés actives)
+  sw.js, manifest.webmanifest   PWA : installable, cache hors connexion
+data/c01.txt … c10.txt     questions par thème (format DSL ci-dessous)
+data/csituations.txt       questions « Dans cette situation… » (plusieurs thèmes, en-têtes C)
+scripts/build.py           contrôle qualité + questions.json + supabase/seed.sql + images-a-generer.csv
+supabase/migrations/       schéma SQL et règles RLS
+supabase/seed.sql          import de la banque dans la table questions
+images-a-generer.csv       une ligne par photo à créer, avec un prompt prêt à coller
+```
+
+Les ids de questions (`Q0001`…) sont attribués dans l'ordre des fichiers triés, puis dans l'ordre du fichier.
+**On ajoute toujours les nouvelles questions à la FIN d'un fichier**, ou dans un nouveau fichier dont le nom se trie après les autres (ex. `cz_…txt`). Sinon les ids se décalent, et avec eux la progression des utilisateurs, les photos et les séries.
+
+### Format des questions
+
+```
+C 4                                   ← thème (1 à 10), valable jusqu'au prochain C
+Q Sous-thème|difficulté 1-3|Énoncé
++ bonne réponse          (une ou plusieurs)
+- mauvaise réponse
+E Explication (obligatoire)
+I clé_visuel             (facultatif : clé de public/signs.js)
+T Astuce                 (facultatif)
+P Description de la photo à générer   (facultatif : va dans images-a-generer.csv)
+```
+
+Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les réponses justes, explication manquante, image inconnue, doublon exact, thème de moins de 80 questions.
+
+### Logique d'apprentissage (déjà en place)
+
+- **Séries numérotées**, comme dans les applis d'auto-école. Le contenu de chaque série est fixe (tirage pseudo-aléatoire à graine) et les séries font tourner toute la banque :
+  - 30 examens blancs (40 questions, 4 par thème, 30 min, réussite à 35/40, sans correction avant la fin en mode officiel) ;
+  - 70 séries de 40 questions (tous thèmes, sans chrono, corrections à la fin par défaut) ;
+  - 60 séries de 20 questions par thème (correction immédiate).
+  Constantes dans `SERIES` (app.js). Les scores sont dans `S.sres[clé]`.
+- Examen aléatoire « intelligent » : privilégie les questions jamais vues, ratées et les thèmes faibles.
+- Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.
+- Répétition espacée (boîtes 0 à 5 : 0, 1, 3, 7, 15, 30 jours), pages Mes erreurs, Mes favoris, Révision du jour.
+- Progrès : résumé, thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.
+- Mode invité (localStorage `coderoute_v1`). Avec un compte Supabase, la progression est synchronisée dans `user_progress`, et la fusion avec la progression locale se fait toujours après confirmation.
+- Effets : confettis si juste, tremblement + flash rouge + vibration si faux, transitions, compteurs animés. Tout est coupé si `prefers-reduced-motion` est activé.
+
+## 4. Règles de qualité (non négociables)
+
+1. Aucune fausse statistique, aucun faux avis, aucune probabilité de réussite inventée.
+2. Règles du Code vérifiées sur Légifrance, Service-Public.fr ou la Sécurité routière avant d'écrire une question qui dépend d'un chiffre ou d'une date. En cas de doute, ne pas écrire la question.
+3. Questions originales : ne jamais les présenter comme « tombées à l'examen ».
+4. Pas de bouton décoratif sans fonction, pas de page vide, pas de contenu provisoire en production.
+5. Mobile d'abord : aucun débordement horizontal à 360 px, zones tactiles d'au moins 44 px.
+6. Accessibilité : contraste suffisant dans les deux thèmes, focus visible, navigation au clavier (A/B/C/D + Entrée pendant les questions).
+7. Clé secrète Supabase interdite dans le code. RLS activée sur toutes les tables.
+8. Avant chaque push : `python3 scripts/build.py`, `node --check public/*.js`, puis un test Playwright (accueil, une série, un examen 35/40 = réussi, pages en sombre et en clair, largeur 390 px).
+
+## 5. État Supabase (à faire par le propriétaire si ce n'est pas encore fait)
+
+1. SQL Editor : exécuter `supabase/migrations/0001_init.sql`, puis `supabase/seed.sql`.
+2. Authentication › URL Configuration : *Site URL* et *Redirect URLs* = `https://coderoute-silk.vercel.app`.
+3. Vérifier ensuite la synchronisation : créer un compte, répondre à 3 questions, se connecter sur un autre navigateur.
+
+## 6. Images générées par IA : procédure de vérification
+
+**Photos de questions** (`images-a-generer.csv`) : 1280×720, WebP, nommées `Qxxxx.webp`.
+**Panneaux** : de préférence les SVG officiels du domaine public sur Wikimedia Commons (catégorie « Diagrams of road signs of France »), plus fiables que des panneaux générés. Fichier `public/images/signs/<clé>.svg`, où la clé est celle de `signs.js` (ex. `stop`, `v50`, `cedez_sens`).
+
+Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier :
+- **Panneaux** : forme, couleurs, bordure et symbole conformes au modèle français ; sens des flèches (ex. B15 : flèche rouge vers le haut à droite, noire vers le bas à gauche ; C18 : l'inverse en blanc et rouge) ; aucun texte parasite.
+- **Photos** : conduite à droite, plaques et panneaux français, aucun texte lisible qui donne la réponse, scène cohérente avec l'énoncé et la bonne réponse, pas de marque ni de personne reconnaissable, pas d'artefacts (mains, roues, lignes au sol incohérentes).
+- Si l'image est conforme, ajouter son id ou sa clé dans le `manifest.json` correspondant. Sinon, la refuser en expliquant pourquoi : le SVG reste affiché.
+
+## 7. Feuille de route pour une application publiable
+
+**P0 : indispensable avant d'ouvrir au public**
+- [ ] Supabase : migration, seed et URLs d'authentification (§5), puis test de bout en bout des comptes.
+- [ ] Compléter les mentions légales et la page confidentialité : les champs entre crochets ne doivent pas rester vides (éditeur, contact).
+- [ ] Relecture humaine de la banque, idéalement par un enseignant de la conduite. Ajouter un statut par question (`validation_status`) et n'utiliser dans les examens blancs que les questions vérifiées.
+- [ ] Vérifier et intégrer les images générées (§6).
+- [ ] Choisir le nom définitif (`config.js`, `manifest.webmanifest`, `index.html`) et un domaine.
+
+**P1 : parité avec Code Rousseau / Stych / En Voiture Simone**
+- [ ] **Cours et fiches de révision** pour chaque thème et sous-thème : titre, règles essentielles, exemples, schémas, pièges, résumé, mini-quiz. C'est le plus gros manque actuel.
+- [ ] Table `question_reports` + bouton « Signaler » qui enregistre réellement le signalement.
+- [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
+- [ ] Atteindre 1 500 questions, en priorité des situations illustrées par photo (« Dans cette situation, je dois… »), avec au moins 30 % de questions à plusieurs réponses.
+- [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
+- [ ] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
+
+**P2 : finitions et croissance**
+- [ ] Tests automatisés (`node --test`) : correction stricte, contenu fixe des séries, 4 questions par thème, répétition espacée, fusion des progressions.
+- [ ] Page d'accueil publique pour le référencement (présentation, FAQ), images Open Graph, sitemap.
+- [ ] Mesure d'audience respectueuse de la vie privée (Vercel Web Analytics), sans cookies publicitaires.
+- [ ] Audit d'accessibilité (lecteur d'écran, contrastes du thème clair).
+- [ ] Migration éventuelle vers Next.js si l'admin et les cours l'exigent. Garder les mêmes ids et le même format de données.
+
+## 8. Commandes utiles
+
+```bash
+python3 scripts/build.py                     # contrôle + génération
+cd public && python3 -m http.server 8790     # aperçu local : http://localhost:8790
+git add -A && git commit -m "…" && git push  # mise en ligne automatique sur Vercel
+```

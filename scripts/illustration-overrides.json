@@ -1290,7 +1290,7 @@
     "scene": "police"
   },
   "Un « sas vélo » devant un feu tricolore est :": {
-    "scene": "bicycle"
+    "svg": "sc_sas_velo"
   },
   "Le panonceau « cédez-le-passage cycliste » sous un feu rouge permet aux cyclistes :": {
     "scene": "bicycle"
@@ -1333,5 +1333,194 @@
   },
   "La norme R129 (i-Size) prévoit que l'enfant voyage dos à la route au minimum :": {
     "svg": "sc_siege_dos_route"
+  },
+  "En ville, un livreur est arrêté en double file devant moi. Personne n'arrive en face. Dans cette situation, je dois :": {
+    "scene": "truck"
+  },
+  "Je suis dans un bouchon en ville. Le couloir de bus à ma droite est libre. Dans cette situation :": {
+    "scene": "bus"
+  },
+  "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :": {
+    "scene": "bus"
+  },
+  "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois :": {
+    "scene": "mountain"
+  },
+  "Je me gare en montée le long d'un trottoir. Dans cette situation :": {
+    "scene": "mountain"
+  },
+  "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois :": {
+    "scene": "pedestrian"
+  },
+  "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation :": {
+    "scene": "pedestrian"
+  },
+  "Une voiture est arrêtée devant un passage piéton sur la voie à côté de la mienne. Dans cette situation, je dois :": {
+    "scene": "pedestrian"
+  },
+  "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois :": {
+    "scene": "children"
+  },
+  "Je roule en ville et un enfant à vélo zigzague sur la chaussée devant moi. Dans cette situation, je dois :": {
+    "scene": "children"
+  },
+  "Je veux tourner à droite. Un cycliste roule sur la bande cyclable à ma droite. Dans cette situation, je dois :": {
+    "scene": "blindspot"
+  },
+  "Dans un embouteillage, je veux changer de file. Dans cette situation, je dois d'abord :": {
+    "scene": "blindspot"
+  },
+  "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :": {
+    "scene": "blindspot"
+  },
+  "Je suis à l'arrêt en stationnement et je veux repartir. Un cycliste arrive derrière moi. Dans cette situation :": {
+    "scene": "blindspot"
+  },
+  "Une personne âgée traverse lentement hors du passage piéton. Dans cette situation, je dois :": {
+    "scene": "elderly"
+  },
+  "J'entends une sirène deux tons et je vois une ambulance aux feux bleus dans mon rétroviseur. Dans cette situation, je dois :": {
+    "scene": "emergency"
+  },
+  "Je suis arrêté au feu rouge. Un camion de pompiers sirène hurlante arrive derrière moi. Dans cette situation :": {
+    "scene": "emergency"
+  },
+  "Une dépanneuse avec un gyrophare orange est arrêtée sur la bande d'arrêt d'urgence. Dans cette situation :": {
+    "scene": "tow"
+  },
+  "Un tramway arrive à un croisement non équipé de feux. Dans cette situation, je dois :": {
+    "scene": "tram"
+  },
+  "Un tracteur roule lentement devant moi dans un virage. Dans cette situation, je dois :": {
+    "scene": "tractor"
+  },
+  "Une trottinette électrique roule sur la piste cyclable que je vais couper en tournant. Dans cette situation, je dois :": {
+    "scene": "scooter"
+  },
+  "La route est enneigée et je dois freiner pour un feu rouge. Dans cette situation, je dois :": {
+    "scene": "snow"
+  },
+  "Il gèle et je traverse un pont à l'ombre. Dans cette situation, je dois :": {
+    "scene": "snow"
+  },
+  "Je suis ébloui par le soleil couchant face à moi. Dans cette situation, je dois :": {
+    "scene": "sun"
+  },
+  "Un agent de chantier présente un piquet rouge. Dans cette situation, je dois :": {
+    "scene": "works"
+  },
+  "Des gravillons recouvrent la route après des travaux. Dans cette situation :": {
+    "scene": "works"
+  },
+  "J'arrive au bout de la voie d'insertion de l'autoroute. La voie de droite est chargée. Dans cette situation, je dois :": {
+    "scene": "motorway"
+  },
+  "Sur autoroute, je vois au loin que la circulation s'arrête brusquement. Dans cette situation, je peux :": {
+    "scene": "motorway"
+  },
+  "J'ai manqué ma sortie sur l'autoroute. Dans cette situation, je dois :": {
+    "scene": "motorway"
+  },
+  "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :": {
+    "scene": "vest"
+  },
+  "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :": {
+    "scene": "vest"
+  },
+  "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer :": {
+    "scene": "call"
+  },
+  "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :": {
+    "scene": "recovery"
+  },
+  "Une victime saigne abondamment du bras. Dans cette situation, je dois :": {
+    "scene": "dressing"
+  },
+  "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :": {
+    "scene": "motorcycle"
+  },
+  "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation :": {
+    "scene": "motorcycle"
+  },
+  "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :": {
+    "scene": "rest"
+  },
+  "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :": {
+    "scene": "rest"
+  },
+  "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je :": {
+    "scene": "phone"
+  },
+  "J'ai bu trois verres à une fête et je dois rentrer en voiture. Dans cette situation :": {
+    "scene": "alcohol"
+  },
+  "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :": {
+    "scene": "calm"
+  },
+  "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois :": {
+    "scene": "tyre"
+  },
+  "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois :": {
+    "scene": "airbag"
+  },
+  "J'attends un passager devant chez lui pendant 5 minutes. Dans cette situation :": {
+    "scene": "eco"
+  },
+  "Je monte une côte avec le régulateur de vitesse enclenché. Dans cette situation, pour consommer moins :": {
+    "scene": "eco"
+  },
+  "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois :": {
+    "scene": "distance"
+  },
+  "La nuit, je vois une silhouette sombre au bord de la route de campagne. Dans cette situation :": {
+    "scene": "night"
+  },
+  "Une personne avec une canne blanche s'arrête au bord du trottoir. Dans cette situation :": {
+    "scene": "cane"
+  },
+  "J'entre dans un tunnel en plein jour. Dans cette situation, je dois :": {
+    "scene": "tunnel"
+  },
+  "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :": {
+    "scene": "lock"
+  },
+  "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :": {
+    "scene": "accident"
+  },
+  "Une victime consciente a froid et tremble. Dans cette situation :": {
+    "scene": "firstaid"
+  },
+  "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :": {
+    "scene": "training"
+  },
+  "Mon médicament porte un pictogramme rouge de niveau 3. Je dois aller travailler en voiture. Dans cette situation :": {
+    "scene": "medicine"
+  },
+  "Je circule sur une route sans signalisation. Un véhicule sort d'un chemin de terre à ma droite. Dans cette situation :": {
+    "svg": "sc_chemin_terre"
+  },
+  "Je dépasse une voiture et un véhicule apparaît en face plus vite que prévu. Dans cette situation, je dois :": {
+    "svg": "sc_depassement_face"
+  },
+  "La voiture devant moi met son clignotant à gauche et se place au centre de la chaussée. Dans cette situation, je peux :": {
+    "svg": "sc_tourne_gauche"
+  },
+  "Une flèche de rabattement apparaît sur la chaussée devant moi. Dans cette situation, je dois :": {
+    "svg": "sc_rabattement"
+  },
+  "Un agent de police me fait signe de m'arrêter alors que le feu est vert. Dans cette situation :": {
+    "svg": "sc_agent_arret"
+  },
+  "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois :": {
+    "svg": "sc_sas_velo"
+  },
+  "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation :": {
+    "svg": "sc_jaune_continue"
+  },
+  "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :": {
+    "svg": "sc_feux_eteints"
+  },
+  "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :": {
+    "svg": "sc_distance"
   }
 }

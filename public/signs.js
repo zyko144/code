@@ -166,5 +166,25 @@
     <path d="M225 116 L240 134" stroke="#f8fafc" stroke-width="4"/>
     <path d="M68 26 H27 L36 19 M27 26 L36 33" fill="none" stroke="#475569" stroke-width="3"/>
     <text x="80" y="31" font-family="Arial,sans-serif" font-size="13" fill="#334155">Avant du véhicule</text>`);
+  const verticalRoad = road('M80 0 H240 V200 H80 Z') + dash(160, 0, 160, 200);
+  L.sc_depassement_face = sc(verticalRoad + topCar(120, 147, 0, '#5b8def', true) + topCar(200, 105, 0, '#f59e0b') + topCar(120, 35, 180, '#e2e8f0'));
+  L.sc_chemin_terre = sc(road('M120 0 H200 V200 H120 Z') + dash(160, 0, 160, 200) +
+    `<path d="M200 84 H320 V124 H200Z" fill="#b58a54"/><path d="M210 96 H320 M210 113 H320" stroke="#8a623b" stroke-width="3" stroke-dasharray="8 5"/>
+    <rect x="247" y="91" width="28" height="25" rx="3" fill="#3b8347"/><rect x="235" y="98" width="15" height="13" fill="#3b8347"/>
+    <rect x="257" y="86" width="17" height="7" fill="#263334"/><rect x="257" y="115" width="17" height="7" fill="#263334"/>` + topCar(180, 164, 0, '#5b8def', true));
+  L.sc_sas_velo = sc(road('M105 0 H215 V200 H105 Z') + road('M0 22 H320 V80 H0 Z') +
+    dash(160, 138, 160, 200) + `<rect x="163" y="88" width="48" height="42" fill="#27865a"/>` +
+    line(162, 85, 214, 85, W, 4) + line(162, 134, 214, 134, W, 4) + bike(187, 108, .43, W) +
+    topCar(187, 170, 0, '#5b8def', true) + `<rect x="232" y="76" width="18" height="50" rx="5" fill="#242932"/><circle cx="241" cy="86" r="6" fill="#f04444"/><circle cx="241" cy="101" r="6" fill="#374151"/><circle cx="241" cy="116" r="6" fill="#374151"/>`);
+  L.sc_rabattement = sc(verticalRoad + topCar(120, 181, 0, '#5b8def', true) +
+    `<path d="M119 150 V129 Q119 109 141 92 L190 49 M169 54 L190 49 L188 71" fill="none" stroke="${W}" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>`);
+  L.sc_feux_eteints = sc(cross + topCar(160, 166, 0, '#5b8def', true) +
+    `<rect x="246" y="17" width="35" height="98" rx="8" fill="#1f2937"/><circle cx="263" cy="35" r="11" fill="#374151"/><circle cx="263" cy="66" r="11" fill="#374151"/><circle cx="263" cy="97" r="11" fill="#374151"/><path d="M263 115 V153" stroke="#334155" stroke-width="7"/>`);
+  L.sc_agent_arret = S('0 0 320 200', `<rect width="320" height="200" fill="#dce8f4"/><rect y="142" width="320" height="58" fill="#64748b"/>
+    <circle cx="153" cy="54" r="16" fill="#e6b38d"/><path d="M136 42 H171 L164 31 H141 Z" fill="#244d82"/>
+    <path d="M135 78 H172 L179 132 H130Z" fill="#244d82"/><path d="M138 134 L133 182 M169 134 L175 182" stroke="#17355c" stroke-width="14"/>
+    <path d="M139 87 L111 111 M165 87 L191 61 V25" fill="none" stroke="#244d82" stroke-width="13" stroke-linecap="round"/>
+    <path d="M191 29 V13 M185 24 V12 M197 25 V15" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+    <rect x="258" y="32" width="27" height="82" rx="6" fill="#1f2937"/><circle cx="271" cy="47" r="9" fill="#374151"/><circle cx="271" cy="72" r="9" fill="#374151"/><circle cx="271" cy="98" r="9" fill="#27b86f"/><path d="M271 114 V169" stroke="#475569" stroke-width="6"/>`);
   window.SIGNS = L;
 })();

@@ -41,12 +41,33 @@ const ICON = {
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   cloud: '<path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/>',
 };
 const ico = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
+/* ===== Thème clair / sombre ===== */
+const Theme = {
+  get() { try { return JSON.parse(localStorage.getItem('coderoute_theme') || '"auto"'); } catch (e) { return 'auto'; } },
+  eff(t = this.get()) { return t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t; },
+  set(t) { try { localStorage.setItem('coderoute_theme', JSON.stringify(t)); } catch (e) { } this.apply(); },
+  apply() { document.documentElement.dataset.theme = this.eff(); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = this.eff() === 'light' ? '#f5f6fa' : '#0f0f10'; document.querySelectorAll('.themebtn').forEach(b => b.innerHTML = ico(this.eff() === 'light' ? 'moon' : 'sun')); },
+  toggle() { this.set(this.eff() === 'light' ? 'dark' : 'light'); },
+};
+matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => Theme.get() === 'auto' && Theme.apply());
+
+/* Visuel d'un panneau : image validée dans images/signs/ si elle existe, sinon dessin SVG */
+let SIGN_FILES = new Set();
+const sg = k => SIGN_FILES.has(k) ? `<img src="images/signs/${k}.svg" alt="" onerror="this.outerHTML=window.SIGNS['${k}']||''">` : (window.SIGNS[k] || '');
+
+/* Tuile colorée animée */
+const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose: ['#f43f5e', '#fb923c'], amber: ['#f59e0b', '#ec4899'], pink: ['#ec4899', '#8b5cf6'], sky: ['#0ea5e9', '#6366f1'], orange: ['#f97316', '#ef4444'], gold: ['#eab308', '#f97316'] };
+const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
+
 /* ===== Stockage local ===== */
-const def = () => ({ att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 function save() {
@@ -70,6 +91,7 @@ async function loadData() {
   Q = DB.questions; CATS = DB.categories;
   Q.forEach(q => byId[q.id] = q);
   try { const m = await fetch('images/manifest.json'); if (m.ok) (await m.json()).forEach(id => PHOTOS.add(id)); } catch (e) { }
+  try { const m = await fetch('images/signs/manifest.json'); if (m.ok) (await m.json()).forEach(k => SIGN_FILES.add(k)); } catch (e) { }
   try { const m = await fetch('images/illustrations.json'); if (m.ok) ILLUSTRATIONS = await m.json(); } catch (e) { }
   route();
   Cloud.init();
@@ -144,11 +166,39 @@ function pickExam() {
   return shuffle(out);
 }
 
+/* ===== Séries numérotées (comme les applis d'auto-école) =====
+   Contenu fixe et reproductible : chaque série n a toujours les mêmes questions
+   (tant que la banque ne change pas), et les séries couvrent toute la banque à tour de rôle. */
+const SERIES = { exam: 30, mix: 70, theme: 60, themeSize: 20 };
+const hash = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const seeded = (arr, seed) => { const r = rng(seed), a = arr.slice().sort((x, y) => x.id < y.id ? -1 : 1); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const slice = (perm, start, n) => Array.from({ length: Math.min(n, perm.length) }, (_, i) => perm[(start + i) % perm.length]);
+function seriesQs(kind, n, cat) {
+  if (kind === 'theme') { const perm = seeded(Q.filter(q => q.cat === cat), hash('theme' + cat)); return slice(perm, (n - 1) * SERIES.themeSize, SERIES.themeSize); }
+  const per = Math.floor(EXAM.n / CATS.length), out = [];
+  CATS.forEach(c => out.push(...slice(seeded(Q.filter(q => q.cat === c.id), hash(kind + c.id)), (n - 1) * per, per)));
+  return seeded(out, hash(kind + '#' + n));
+}
+const skey = (kind, n, cat) => kind === 'theme' ? `theme-${cat}-${n}` : `${kind}-${n}`;
+function seriesGrid(kind, total, cat, pass) {
+  return `<div class="sgrid stagger">${Array.from({ length: total }, (_, i) => {
+    const n = i + 1, r = (S.sres || {})[skey(kind, n, cat)];
+    const st = !r ? '' : (pass ? r.best >= pass : r.best / r.total >= .8) ? 'good' : 'bad';
+    return `<button class="sn ${st}" data-n="${n}"><b>${n}</b><span>${r ? r.best + '/' + r.total : '—'}</span></button>`;
+  }).join('')}</div>`;
+}
+function startSeries(kind, n, cat, immediate) {
+  const qs = seriesQs(kind, n, cat);
+  const title = kind === 'exam' ? `Examen blanc n°${n}` : kind === 'mix' ? `Série de 40 n°${n}` : `${CATS.find(c => c.id === cat).name} · série ${n}`;
+  newSession({ kind: kind === 'exam' ? 'exam' : 'train', title, qs, immediate, cat, key: skey(kind, n, cat), limit: kind === 'exam' ? EXAM.minutes * 6e4 : 0 });
+}
+
 /* ===== Sessions ===== */
 function newSession(o) {
   if (!o.qs.length) return toast('Aucune question disponible');
   const orders = {}; o.qs.forEach(q => orders[q.id] = shuffle(q.a.map((_, i) => i)));
-  S.session = { kind: o.kind, title: o.title, ids: o.qs.map(q => q.id), orders, answers: {}, checked: {}, idx: 0, immediate: o.immediate, start: Date.now(), limit: o.limit || 0, qStart: Date.now() };
+  S.session = { key: o.key || null, kind: o.kind, title: o.title, ids: o.qs.map(q => q.id), orders, answers: {}, checked: {}, idx: 0, immediate: o.immediate, start: Date.now(), limit: o.limit || 0, qStart: Date.now() };
   if (o.cat) S.recentCat = o.cat;
   save(); play();
 }
@@ -250,15 +300,17 @@ function movePill() {
 let timerId = 0;
 function route() {
   clearInterval(timerId);
+  parts = []; closeDialog();
   const h = (location.hash || '#accueil').slice(1);
   let [v, arg] = h.split(/-(.+)/);
   if (v === 'themes') v = 'entrainement';
   if (v === 'stats') v = 'progres';
-  const views = { accueil: home, entrainement: () => train(arg), theme: () => theme(+arg), examen: examSetup, panneaux: () => signsPage(arg), progres: () => progress(arg), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
+  const views = { accueil: home, entrainement: () => train(arg), theme: () => theme(+arg), examen: examSetup, panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
   if (!views[v]) v = 'accueil';
   V().style.removeProperty('--c');
   renderNav(v);
   views[v]();
+  Theme.apply();
   if (v !== 'jouer') { V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); }
   window.scrollTo(0, 0);
 }
@@ -277,15 +329,15 @@ function imgHTML(q) {
   if (PHOTOS.has(q.id)) return `<div class="qimg photo"><img src="images/questions/${q.id}.webp" alt="" loading="eager" decoding="async"></div>`;
   const illustration = illustrationFor(q);
   if (illustration && illustration.src) return `<div class="qimg photo"><img src="${esc(illustration.src)}" alt="${esc(illustration.alt)}" width="1280" height="720" loading="eager" decoding="async"></div>`;
-  if (illustration && illustration.svg && window.SIGNS[illustration.svg]) return `<div class="qimg ${isWide(illustration.svg) ? '' : 'sq'}">${window.SIGNS[illustration.svg]}</div>`;
-  return q.img && window.SIGNS[q.img] ? `<div class="qimg ${isWide(q.img) ? '' : 'sq'}">${window.SIGNS[q.img]}</div>` : '';
+  if (illustration && illustration.svg && window.SIGNS[illustration.svg]) return `<div class="qimg ${isWide(illustration.svg) ? '' : 'sq'}">${sg(illustration.svg)}</div>`;
+  return q.img && window.SIGNS[q.img] ? `<div class="qimg ${isWide(q.img) ? '' : 'sq'}">${sg(q.img)}</div>` : '';
 }
 const thumb = q => {
   if (PHOTOS.has(q.id)) return `<img src="images/questions/${q.id}.webp" alt="" loading="lazy">`;
   const illustration = illustrationFor(q);
   if (illustration && illustration.src) return `<img src="${esc(illustration.src)}" alt="" loading="lazy" decoding="async">`;
   const key = illustration && illustration.svg || q.img;
-  return key && window.SIGNS[key] || '';
+  return key && sg(key) || '';
 };
 const tabs = (base, cur, items) => `<div class="tabs">${items.map(([k, t]) => `<a href="#${base}${k ? '-' + k : ''}" class="${cur === k ? 'on' : ''}">${t}</a>`).join('')}</div>`;
 const row = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="li" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--c:${o.c || 'var(--ink2)'}"><span class="lic">${o.n != null ? o.n : ico(o.i)}</span><span class="lit"><b>${o.t}</b>${o.s ? `<span>${o.s}</span>` : ''}${o.p != null ? bar(o.p) : ''}</span>${o.r != null ? `<span class="lir">${o.r}</span>` : ''}${ico('chev', 'chev')}</${o.href ? 'a' : 'button'}>`;
@@ -296,34 +348,34 @@ const header = (t, s, right = '') => `<div class="top"><div><h1 class="words">${
 function nextStep() {
   const g = globalStats(), due = dueList().length;
   const least = CATS.map(c => ({ c, s: catStats(c.id) })).sort((a, b) => a.s.cover - b.s.cover)[0];
-  if (S.session) return { k: 'resume', e: 'Série en cours', t: 'Reprendre ta série', s: `${esc(S.session.title)} · question ${Math.min(S.session.idx + 1, S.session.ids.length)} sur ${S.session.ids.length}`, b: 'Reprendre', c: '#f4f4f5' };
-  if (due >= 10) return { k: 'rev', e: 'Révision', t: 'Ta révision du jour est prête', s: `${due} questions à revoir pour ancrer ce que tu as appris.`, b: 'Réviser', c: '#2dd4bf' };
+  if (S.session) return { k: 'resume', e: 'Série en cours', t: 'Reprendre ta série', s: `${esc(S.session.title)} · question ${Math.min(S.session.idx + 1, S.session.ids.length)} sur ${S.session.ids.length}`, b: 'Reprendre', c: '#8b5cf6', g: 'violet' };
+  if (due >= 10) return { k: 'rev', e: 'Révision', t: 'Ta révision du jour est prête', s: `${due} questions à revoir pour ancrer ce que tu as appris.`, b: 'Réviser', c: '#2dd4bf', g: 'teal' };
   if (g.seen < 150) return { k: 'cat', id: least.c.id, e: 'Thème ' + least.c.id, t: least.c.name, s: `Thème le moins travaillé : ${least.s.seen}/${least.s.total} questions vues. Une série de 20 questions t’attend.`, b: 'Commencer', c: cc(least.c.id) };
-  return { k: 'exam', e: 'Examen', t: 'Passe un examen blanc', s: '40 questions en 30 minutes, dans les conditions du jour J.', b: 'Commencer', c: '#a78bfa' };
+  return { k: 'exam', e: 'Examen', t: 'Passe un examen blanc', s: '40 questions en 30 minutes, dans les conditions du jour J.', b: 'Commencer', c: '#a78bfa', g: 'violet' };
 }
 function home() {
   const g = globalStats(), done = S.days[today()] || 0, st = streak(), rd = readiness(), ns = nextStep();
   const prog = pct(g.mastered, Q.length), li = LEVELS.indexOf(rd.level);
   const h = new Date().getHours();
   V().innerHTML = `
-  ${header(h < 18 ? 'Bonjour' : 'Bonsoir', new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}
+  ${header(h < 18 ? 'Bonjour' : 'Bonsoir', new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), '<button class="themebtn mob" aria-label="Changer de thème"></button>')}
   <div class="stagger">
-    <section class="hero" style="--c:${ns.c}">
+    <section class="hero aurora" style="--c:${ns.c};--g1:${ns.g ? GR[ns.g][0] : ns.c};--g2:${ns.g ? GR[ns.g][1] : '#8b5cf6'}">
       <span class="eyebrow"><span class="dot"></span>${ns.e}</span>
       <h2>${esc(ns.t)}</h2><p>${ns.s}</p>
       <div class="row"><button class="btn pri" id="ns-go">${ns.b}${ico('arrow', 'arr')}</button>${ns.k === 'resume' ? '<button class="btn ghost" id="drop">Abandonner</button>' : ''}</div>
     </section>
     <div class="grid g3 kpis" style="margin-top:12px">
-      <a class="card kpi" href="#progres"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
-      <a class="card kpi" href="#progres-pret"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
-      <a class="card kpi" href="#progres"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
+      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
+      <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
+      <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
     </div>
     <div><h3 class="sec">Accès rapide</h3>
-    <div class="list stagger">
-      ${row({ href: '#examen', i: 'timer', c: '#a78bfa', t: 'Examen blanc', s: '40 questions · 30 min · 35/40 pour réussir' })}
-      ${row({ href: '#revision', i: 'repeat', c: '#2dd4bf', t: 'Révision du jour', s: 'Les questions à revoir aujourd’hui', r: dueList().length })}
-      ${row({ href: '#erreurs', i: 'x', c: '#fb7185', t: 'Mes erreurs', s: 'Retravaille les questions ratées', r: errorsList().length })}
-      ${row({ href: '#panneaux', i: 'sign', c: '#f59e0b', t: 'Panneaux de signalisation', s: 'Les familles de panneaux, feux et voyants' })}
+    <div class="tiles stagger">
+      ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
+      ${tile({ href: '#revision', i: 'repeat', g: 'teal', t: 'Révision du jour', s: 'Les questions à revoir', r: dueList().length })}
+      ${tile({ href: '#erreurs', i: 'x', g: 'rose', t: 'Mes erreurs', s: 'Retravaille ce qui coince', r: errorsList().length })}
+      ${tile({ href: '#panneaux', i: 'sign', g: 'amber', t: 'Panneaux', s: 'Familles et quiz' })}
     </div></div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
@@ -333,29 +385,35 @@ function home() {
 
 /* ===== S'entraîner ===== */
 function train(tab = '') {
-  if (!['', 'revisions', 'modes'].includes(tab)) tab = '';
+  if (!['', 'series', 'revisions', 'modes'].includes(tab)) tab = '';
   let body = '';
   if (!tab) body = `<div class="list stagger">${CATS.map(c => { const s = catStats(c.id); return row({ href: '#theme-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${s.seen}/${s.total} vues${s.attempts ? ' · ' + s.rate + ' % de réussite' : ''}`, p: s.cover, r: s.cover + ' %' }); }).join('')}</div>`;
+  if (tab === 'series') {
+    const done = Object.keys(S.sres || {}).filter(k => k.startsWith('mix-')).length;
+    body = `<div class="card aurora" style="--g1:#0ea5e9;--g2:#6366f1;margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3>${SERIES.mix} séries de 40 questions</h3><p class="muted small" style="margin:4px 0 0">Questions de tous les thèmes, comme à l’examen mais sans chrono · ${done}/${SERIES.mix} faites</p></div><div class="toggle" style="margin:0;padding:10px 14px"><span class="small"><b>Correction après chaque question</b></span><button class="sw" id="mx-imm" aria-label="Correction immédiate"></button></div></div></div>
+    ${seriesGrid('mix', SERIES.mix)}`;
+  }
   if (tab === 'revisions') {
     const weak = CATS.map(c => ({ c, s: catStats(c.id) })).filter(x => x.s.attempts >= 5).sort((a, b) => a.s.rate - b.s.rate)[0];
-    body = `<div class="list stagger">
-      ${row({ href: '#revision', i: 'repeat', c: '#2dd4bf', t: 'Révision du jour', s: 'Répétition espacée : chaque question revient au bon moment', r: dueList().length })}
-      ${row({ href: '#erreurs', i: 'x', c: '#fb7185', t: 'Mes erreurs', s: 'Les questions dont la dernière réponse était fausse', r: errorsList().length })}
-      ${row({ href: '#favoris', i: 'star', c: '#eab308', t: 'Mes favoris', s: 'Les questions marquées d’une étoile', r: S.fav.length })}
-      ${weak ? row({ id: 'm-weak', i: 'flag', c: cc(weak.c.id), t: 'Mon point faible', s: `${esc(weak.c.name)} · ${weak.s.rate} % de réussite`, data: `data-c="${weak.c.id}"` }) : ''}
+    body = `<div class="tiles stagger">
+      ${tile({ href: '#revision', i: 'repeat', g: 'teal', t: 'Révision du jour', s: 'Chaque question revient au bon moment', r: dueList().length })}
+      ${tile({ href: '#erreurs', i: 'x', g: 'rose', t: 'Mes erreurs', s: 'Dernière réponse fausse', r: errorsList().length })}
+      ${tile({ href: '#favoris', i: 'star', g: 'gold', t: 'Mes favoris', s: 'Questions marquées d’une étoile', r: S.fav.length })}
+      ${weak ? tile({ id: 'm-weak', i: 'flag', g: 'pink', t: 'Mon point faible', s: `${esc(weak.c.name)} · ${weak.s.rate} %`, data: `data-c="${weak.c.id}"` }) : tile({ href: '#entrainement', i: 'flag', g: 'pink', t: 'Mon point faible', s: 'Apparaît après quelques séries' })}
     </div>`;
   }
-  if (tab === 'modes') body = `<div class="list stagger">
-      ${row({ id: 'm-img', i: 'image', c: '#f472b6', t: 'Questions en images', s: 'Panneaux, situations et voyants · 20 questions' })}
-      ${row({ id: 'm-rand', i: 'shuffle', c: '#38bdf8', t: 'Série aléatoire', s: '20 questions de tous les thèmes' })}
-      ${row({ id: 'm-hard', i: 'flag', c: '#f97316', t: 'Questions difficiles', s: '20 questions parmi les plus piégeuses' })}
-      ${row({ id: 'm-int', i: 'zap', c: '#f59e0b', t: 'Mode intensif', s: '50, 100 ou 200 questions, avec reprise' })}
+  if (tab === 'modes') body = `<div class="tiles stagger">
+      ${tile({ id: 'm-img', i: 'image', g: 'pink', t: 'Questions en images', s: 'Panneaux, situations, voyants' })}
+      ${tile({ id: 'm-rand', i: 'shuffle', g: 'sky', t: 'Série aléatoire', s: '20 questions mélangées' })}
+      ${tile({ id: 'm-hard', i: 'flag', g: 'orange', t: 'Questions difficiles', s: 'Les plus piégeuses' })}
+      ${tile({ id: 'm-int', i: 'zap', g: 'amber', t: 'Mode intensif', s: '50, 100 ou 200 questions' })}
     </div>`;
-  V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
-  ${tabs('entrainement', tab, [['', 'Thèmes'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
+  V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', series: 'Entraîne-toi sur des séries complètes de 40 questions.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
+  ${tabs('entrainement', tab, [['', 'Thèmes'], ['series', 'Séries de 40'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
+  if (tab === 'series') { const sw = $('#mx-imm'); sw.onclick = () => sw.classList.toggle('on'); V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('mix', +b.dataset.n, null, sw.classList.contains('on'))); }
   const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
   on('m-weak', () => go('theme-' + $('#m-weak').dataset.c));
-  on('m-img', () => newSession({ kind: 'train', title: 'Questions en images', qs: weightedPick(Q.filter(q => q.img || PHOTOS.has(q.id)), 20), immediate: true }));
+  on('m-img', () => newSession({ kind: 'train', title: 'Questions en images', qs: weightedPick(Q.filter(q => q.img || PHOTOS.has(q.id) || illustrationFor(q)), 20), immediate: true }));
   on('m-rand', () => newSession({ kind: 'train', title: 'Série aléatoire', qs: weightedPick(Q, 20), immediate: true }));
   on('m-hard', () => newSession({ kind: 'train', title: 'Questions difficiles', qs: weightedPick(Q.filter(q => q.diff === 3), 20), immediate: true }));
   on('m-int', intensive);
@@ -388,11 +446,12 @@ function theme(id) {
   V().style.setProperty('--c', cc(id));
   V().innerHTML = `${back('entrainement', 'Thèmes')}
   <div class="stagger">
-  <div class="card themehead">
-    <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" stroke="#222224" stroke-width="7" fill="none"/><circle class="fg" cx="40" cy="40" r="${R}" stroke="var(--c)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - s.cover / 100)}"/></svg><b>${num(s.cover, '%')}</b></div>
+  <div class="card themehead aurora" style="--g1:${cc(id)};--g2:#8b5cf6">
+    <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" stroke="var(--card2)" stroke-width="7" fill="none"/><circle class="fg" cx="40" cy="40" r="${R}" stroke="var(--c)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - s.cover / 100)}"/></svg><b>${num(s.cover, '%')}</b></div>
     <div style="flex:1"><span class="tag">Thème ${c.id}</span><h1 style="font-size:clamp(22px,3vw,30px);margin-top:6px">${esc(c.name)}</h1><p class="muted small" style="margin:6px 0 0">${s.total} questions · ${s.seen} vues · ${s.mastered} maîtrisées${s.attempts ? ' · ' + s.rate + ' % de réussite' : ''}</p></div>
   </div>
   <div class="grid g2" style="margin-top:12px"><button class="btn pri" id="t-20">Série de 20 questions${ico('arrow', 'arr')}</button><button class="btn" id="t-opt">Personnaliser la série</button></div>
+  <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">Séries du thème · ${SERIES.theme} séries de ${SERIES.themeSize} questions</h3><span class="muted small" style="margin-bottom:10px">${Object.keys(S.sres || {}).filter(k => k.startsWith('theme-' + id + '-')).length}/${SERIES.theme} faites</span></div>${seriesGrid('theme', SERIES.theme, id)}</div>
   <div><h3 class="sec">Sous-thèmes</h3>
   <div class="list stagger">${c.subs.map((sb, i) => { const qs = Q.filter(q => q.cat === id && q.sub === sb), seen = qs.filter(q => S.att[q.id]).length; return row({ data: `data-sub="${i}"`, n: String(i + 1).padStart(2, '0'), t: esc(sb), s: `${seen}/${qs.length} vues`, p: pct(seen, qs.length), c: cc(id) }); }).join('')}</div></div>
   </div>`;
@@ -400,6 +459,7 @@ function theme(id) {
   $('#t-20').onclick = () => start(weightedPick(Q.filter(q => q.cat === id), 20), true);
   V().querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const sb = c.subs[+b.dataset.sub]; start(weightedPick(Q.filter(q => q.cat === id && q.sub === sb), 10), true, c.name + ' · ' + sb); });
   $('#t-opt').onclick = () => themeOptions(c);
+  V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('theme', +b.dataset.n, id, true));
 }
 function themeOptions(c) {
   const id = c.id;
@@ -435,22 +495,24 @@ function examSetup() {
   const ex = S.exams, best = ex.length ? Math.max(...ex.map(e => e.score)) : 0, last5 = ex.slice(-5);
   V().innerHTML = `${header('Examens blancs', 'Les conditions de l’épreuve théorique générale.')}
   <div class="stagger">
-  <section class="hero" style="--c:#a78bfa">
+  <section class="hero aurora" style="--c:#a78bfa;--g1:#4f7cff;--g2:#8b5cf6">
     <div class="examfacts"><div><b>${EXAM.n}</b><span>questions</span></div><div><b>${EXAM.minutes}</b><span>minutes</span></div><div><b>${EXAM.pass}/${EXAM.n}</b><span>pour réussir</span></div></div>
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
-    <button class="btn pri full" style="margin-top:14px" id="e-go">Démarrer l’examen${ico('arrow', 'arr')}</button>
-    <p class="muted small" style="margin:12px 0 0">Questions des 10 thèmes · plusieurs réponses possibles · tu peux revenir sur une question avant de rendre ta copie.</p>
+    <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
+    <p class="muted small" style="margin:12px 0 0">L’examen aléatoire privilégie les questions jamais vues et tes points faibles. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
   <div class="grid g3 kpis" style="margin-top:12px">
     <div class="card kpi"><span>Réussis</span><b>${num(ex.filter(e => e.passed).length)}<small> / ${ex.length}</small></b></div>
     <div class="card kpi"><span>Meilleur score</span><b>${ex.length ? num(best) : '—'}<small>${ex.length ? ' / 40' : ''}</small></b></div>
     <div class="card kpi"><span>Moyenne récente</span><b>${last5.length ? (last5.reduce((a, e) => a + e.score, 0) / last5.length).toFixed(1) : '—'}</b></div>
   </div>
+  <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">${SERIES.exam} examens blancs</h3><span class="muted small" style="margin-bottom:10px">${Object.keys(S.sres || {}).filter(k => k.startsWith('exam-')).length}/${SERIES.exam} faits · vert = réussi</span></div>${seriesGrid('exam', SERIES.exam, null, EXAM.pass)}</div>
   <div><h3 class="sec">Mes résultats</h3>
   ${ex.length ? `<div class="list stagger">${ex.slice().reverse().slice(0, 20).map(e => `<div class="li static" style="--c:${e.passed ? 'var(--ok)' : 'var(--ko)'}"><span class="lic">${ico(e.passed ? 'check' : 'close')}</span><span class="lit"><b>${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}</b><span>${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}</span></span></div>`).join('')}</div>` : `<div class="card empty">${ico('timer')}<div>Tes examens apparaîtront ici.</div></div>`}</div>
   </div>`;
   const sw = $('#e-off'); sw.onclick = () => sw.classList.toggle('on');
-  $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4 });
+  $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc aléatoire', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4 });
+  V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('exam', +b.dataset.n, null, !sw.classList.contains('on')));
 }
 
 /* ===== Panneaux ===== */
@@ -461,11 +523,11 @@ function signsPage(fam) {
   const keys = Object.keys(info).filter(k => info[k][0] === cur && window.SIGNS[k]);
   V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
   <div class="tabs">${fams.map(f => `<a href="#panneaux-${slug(f)}" class="${f === cur ? 'on' : ''}">${f}</a>`).join('')}</div>
-  <div class="signs stagger">${keys.map(k => `<button class="sgn ${isWide(k) ? 'wide' : ''}" data-k="${k}">${window.SIGNS[k]}<span>${esc(info[k][1])}</span></button>`).join('')}</div>`;
+  <div class="signs stagger">${keys.map(k => `<button class="sgn ${isWide(k) ? 'wide' : ''}" data-k="${k}">${sg(k)}<span>${esc(info[k][1])}</span></button>`).join('')}</div>`;
   V().querySelectorAll('.sgn').forEach(b => b.onclick = () => {
     const k = b.dataset.k, [f, name, mean] = info[k];
     const rel = Q.filter(q => q.img === k);
-    dialog(`<div style="display:grid;place-items:center;padding:8px 0 14px"><div style="width:${isWide(k) ? 220 : 150}px">${window.SIGNS[k]}</div></div>
+    dialog(`<div style="display:grid;place-items:center;padding:8px 0 14px"><div style="width:${isWide(k) ? 220 : 150}px">${sg(k)}</div></div>
       <span class="tag">${esc(f)}</span><h3 style="margin-top:8px">${esc(name)}</h3>${mean ? `<p class="muted" style="margin:6px 0 0">${esc(mean)}</p>` : ''}
       <div class="row" style="margin-top:18px"><button class="btn ghost" data-close>Fermer</button>${rel.length ? `<button class="btn pri" id="sg-q" style="flex:1">${plural(rel.length, 'question')} liée${rel.length > 1 ? 's' : ''}</button>` : ''}</div>`, d => {
       const q = d.querySelector('#sg-q'); if (q) q.onclick = () => { closeDialog(); newSession({ kind: 'train', title: name, qs: shuffle(rel), immediate: true }); };
@@ -493,8 +555,8 @@ function signQuiz(mode) {
     const opts = shuffle([k, ...[...same, ...other].slice(0, 3)]);
     V().innerHTML = `<div class="qhead"><a class="icon" href="#panneaux" aria-label="Quitter">${ico('close')}</a><div class="t"><b>${mode === 'name' ? 'Quel est ce panneau ?' : 'Retrouve le panneau'}</b><span>Manche ${i + 1} sur ${rounds.length} · ${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''}</span></div></div>
       <div class="bar qprog"><i style="width:${i / rounds.length * 100}%"></i></div>
-      <div class="qcard anim" id="qc">${mode === 'name' ? `<div class="qimg ${isWide(k) ? '' : 'sq'}">${window.SIGNS[k]}</div>` : ''}
-      <div class="qbody">${mode === 'pick' ? `<p class="qtext">${esc(info[k][1])}</p><p class="hint">${esc(info[k][2] || info[k][0])}</p><div class="sq-opts">${opts.map(o => `<button class="sq-opt" data-k="${o}">${window.SIGNS[o]}</button>`).join('')}</div>`
+      <div class="qcard anim" id="qc">${mode === 'name' ? `<div class="qimg ${isWide(k) ? '' : 'sq'}">${sg(k)}</div>` : ''}
+      <div class="qbody">${mode === 'pick' ? `<p class="qtext">${esc(info[k][1])}</p><p class="hint">${esc(info[k][2] || info[k][0])}</p><div class="sq-opts">${opts.map(o => `<button class="sq-opt" data-k="${o}">${sg(o)}</button>`).join('')}</div>`
       : `<div class="ans">${opts.map((o, j) => `<button class="a" data-k="${o}" style="--i:${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(info[o][1])}</span></button>`).join('')}</div>`}
       <div class="qfoot" id="qf"></div></div></div>`;
     V().querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
@@ -604,6 +666,7 @@ function finish(timeout) {
   const cats = {}; res.forEach(r => { const c = cats[r.q.cat] || (cats[r.q.cat] = [0, 0]); c[1]++; if (r.ok) c[0]++; });
   let passed = null;
   if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats }); }
+  if (ss.key) { S.sres = S.sres || {}; const r = S.sres[ss.key] || { best: 0, n: 0, total: n }; S.sres[ss.key] = { best: Math.max(r.best, score), last: score, n: r.n + 1, total: n, d: Date.now() }; }
   S.series++; S.session = null; save();
   renderResult({ title: ss.title, kind: ss.kind, res, score, n, dur, passed, cats, timeout });
 }
@@ -676,7 +739,7 @@ function favoris() {
 
 /* ===== Progrès ===== */
 function progress(tab = '') {
-  if (!['', 'themes', 'pret'].includes(tab)) tab = '';
+  if (!['', 'themes', 'pret', 'reglages'].includes(tab)) tab = '';
   const g = globalStats(), rd = readiness();
   let body = '';
   if (!tab) {
@@ -690,9 +753,18 @@ function progress(tab = '') {
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>Activité sur 14 jours</h3><div class="hist">${days.map((d, i) => `<div class="${d.v ? 'v' : ''}" style="height:${d.v / maxD * 100}%;--i:${i}" title="${d.k}"><span>${d.v || ''}</span></div>`).join('')}</div></div>
-      <div class="card"><h3>Objectif quotidien</h3><p class="muted small" style="margin:6px 0 14px">${plural(streak(), 'jour')} de suite · ${plural(S.series, 'série')} terminée${S.series > 1 ? 's' : ''}</p><div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n} par jour</button>`).join('')}</div></div>
-    </div>
-    <div class="row" style="margin-top:18px"><button class="btn ghost" id="st-reset">Réinitialiser ma progression</button></div></div>`;
+      <div class="card aurora" style="--g1:#f59e0b;--g2:#f97316"><h3>Régularité</h3><div class="stat" style="margin-top:10px"><b>${num(streak())}</b><span>jour${streak() > 1 ? 's' : ''} de suite · ${plural(S.series, 'série')} terminée${S.series > 1 ? 's' : ''}</span></div><a class="btn" href="#progres-reglages" style="margin-top:14px">Modifier mon objectif</a></div>
+    </div></div>`;
+  }
+  if (tab === 'reglages') {
+    const t = Theme.get();
+    body = `<div class="stagger" style="display:grid;gap:12px">
+      <div class="card"><h3>Apparence</h3><p class="muted small" style="margin:4px 0 12px">Choisis le thème de l’application.</p><div class="seg" id="thm">${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([k, l]) => `<button data-t="${k}" class="${t === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="card"><h3>Objectif quotidien</h3><p class="muted small" style="margin:4px 0 12px">Nombre de questions à faire chaque jour.</p><div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n} par jour</button>`).join('')}</div></div>
+      <div class="card"><h3>Compte</h3><p class="muted small" style="margin:4px 0 12px">${Cloud.user ? 'Connecté : ' + esc(Cloud.user.email) : Cloud.enabled() ? 'Crée un compte gratuit pour sauvegarder ta progression et la retrouver sur tous tes appareils.' : 'Mode invité : ta progression reste sur cet appareil.'}</p>${Cloud.enabled() ? `<button class="btn" id="mac2">${ico('user')}${Cloud.user ? 'Gérer mon compte' : 'Se connecter / créer un compte'}</button>` : ''}</div>
+      <div class="card"><h3>Données</h3><p class="muted small" style="margin:4px 0 12px">Efface toutes tes réponses, examens et favoris.</p><button class="btn danger" id="st-reset">Réinitialiser ma progression</button></div>
+      <p class="small muted"><a href="#confidentialite" style="color:inherit">Confidentialité</a> · <a href="#mentions" style="color:inherit">Mentions légales</a> · Banque de questions version ${DB.version.split('-').reverse().join('/')}</p>
+    </div>`;
   }
   if (tab === 'themes') body = `<div class="list stagger">${CATS.map(c => { const s = catStats(c.id); return row({ href: '#theme-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${s.mastered} maîtrisées · ${s.seen}/${s.total} vues`, p: pct(s.mastered, s.total), r: s.attempts ? s.rate + ' %' : '—' }); }).join('')}</div><p class="muted small" style="margin-top:10px">Barre : questions maîtrisées · pourcentage : taux de réussite.</p>`;
   if (tab === 'pret') {
@@ -704,11 +776,28 @@ function progress(tab = '') {
     <p class="notice">Indicateur explicable, fondé uniquement sur tes résultats réels. Il ne garantit pas la réussite à l’examen.</p></div>`;
   }
   V().innerHTML = `${header('Mes progrès', Cloud.user ? 'Synchronisés avec ton compte.' : 'Enregistrés sur cet appareil. Crée un compte pour les retrouver partout.', Cloud.enabled() ? `<button class="btn" id="mac">${ico('user')}${Cloud.user ? 'Mon compte' : 'Se connecter'}</button>` : '')}
-  ${tabs('progres', tab, [['', 'Résumé'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?']])}${body}`;
+  ${tabs('progres', tab, [['', 'Résumé'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['reglages', 'Réglages']])}${body}`;
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
   const mac = $('#mac'); if (mac) mac.onclick = accountDialog;
+  const mac2 = $('#mac2'); if (mac2) mac2.onclick = accountDialog;
+  V().querySelectorAll('#thm [data-t]').forEach(b => b.onclick = () => { Theme.set(b.dataset.t); route(); });
   const r = $('#st-reset');
   if (r) r.onclick = () => dialog(`<h3>Tout effacer ?</h3><p class="muted small">Réponses, examens, favoris et objectifs seront supprimés${Cloud.user ? ', aussi sur ton compte' : ' de cet appareil'}. Cette action est définitive.</p><div class="row" style="margin-top:16px"><button class="btn ghost" data-close>Annuler</button><button class="btn danger" id="rs" style="flex:1">Effacer</button></div>`, d => d.querySelector('#rs').onclick = () => { S = def(); save(); closeDialog(); route(); });
+}
+
+/* ===== Pages légales ===== */
+function legal(kind) {
+  const blank = t => `<span style="color:var(--warn)">[${t}]</span>`;
+  const conf = `<h2>Données enregistrées</h2><p>Sans compte, ta progression (réponses, examens, favoris, objectif) est enregistrée uniquement dans le navigateur de ton appareil (stockage local). Elle n’est envoyée nulle part.</p>
+    <p>Avec un compte, ton adresse e-mail et ta progression sont enregistrées chez Supabase, notre hébergeur de base de données, afin de synchroniser tes appareils. Chaque utilisateur ne peut accéder qu’à ses propres données.</p>
+    <h2>Finalité</h2><p>Ces données servent uniquement à faire fonctionner l’application : suivi de progression, révisions, statistiques. Elles ne sont ni vendues ni utilisées pour de la publicité.</p>
+    <h2>Cookies</h2><p>L’application n’utilise pas de cookies publicitaires ni de traceurs tiers.</p>
+    <h2>Tes droits</h2><p>Tu peux effacer ta progression à tout moment depuis Progrès › Réglages. Pour supprimer ton compte ou exercer tes droits d’accès, de rectification et d’effacement (RGPD), écris à ${blank('adresse e-mail de contact')}.</p>`;
+  const ment = `<h2>Éditeur</h2><p>${blank('Nom ou raison sociale de l’éditeur')} · ${blank('adresse')} · ${blank('adresse e-mail de contact')}</p>
+    <h2>Hébergement</h2><p>Site hébergé par Vercel Inc. Base de données hébergée par Supabase.</p>
+    <h2>Contenu pédagogique</h2><p>Les questions sont des contenus pédagogiques originaux, non officiels. Elles ne reprennent pas de questions réelles de l’examen du Code de la route et ne remplacent pas une formation en école de conduite. Version de la banque : ${DB.version.split('-').reverse().join('/')}.</p>
+    <h2>Visuels</h2><p>Les panneaux, scènes et voyants associent des dessins originaux et des images de synthèse créées pour l’application.</p>`;
+  V().innerHTML = `${header(kind === 'conf' ? 'Confidentialité' : 'Mentions légales', '')}<div class="card legal">${kind === 'conf' ? conf : ment}</div>`;
 }
 
 /* ===== Compte & synchronisation (Supabase) ===== */
@@ -761,6 +850,7 @@ function merge(a, b) {
   const seen = new Set(); out.exams = [...(b.exams || []), ...(a.exams || [])].filter(e => !seen.has(e.d) && seen.add(e.d)).sort((x, y) => x.d - y.d);
   out.days = Object.assign({}, b.days); for (const k in a.days) out.days[k] = Math.max(a.days[k], out.days[k] || 0);
   out.time = Math.max(a.time || 0, b.time || 0); out.series = Math.max(a.series || 0, b.series || 0);
+  out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.session = a.session;
   return out;
 }
@@ -820,6 +910,8 @@ addEventListener('resize', () => { lastPill = null; movePill(); });
 
 /* ===== Démarrage ===== */
 document.title = CFG.appName + ' — Code de la route gratuit';
+document.addEventListener('click', e => { if (e.target.closest('.themebtn')) { Theme.toggle(); } });
+Theme.apply();
 document.querySelectorAll('.appname').forEach(e => e.textContent = CFG.appName);
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
 renderNav('accueil');

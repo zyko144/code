@@ -48,7 +48,7 @@ GROUPS = {
     'bus': ['Transports en commun', 'Voies réservées'],
     'tractor': ['Véhicules agricoles'],
     'truck': ['Véhicules de livraison'],
-    'intersection': ['Signalisation', 'Priorité à droite', 'Stop', 'Intersections', 'Marquages au sol'],
+    'intersection': ['Signalisation', 'Priorité à droite', 'Stop', 'Intersections', 'Marquages au sol', 'Feux tricolores'],
     'distance': ['Distances de sécurité'],
     'parking': ['Arrêt', 'Stationnement', 'Stationnement interdit'],
     'door': ['Ouverture des portières', 'Protection des passagers'],
