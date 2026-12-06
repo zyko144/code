@@ -14,10 +14,10 @@
 
   // Glyphes
   const arrow = (d, c = K, w = 12) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const walker = (x, y, s = 1, c = K) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" stroke="${c}" stroke-linecap="round" stroke-width="7"><circle cx="0" cy="-34" r="8" stroke="none"/><path d="M0 -22 L-3 4 M-3 4 L-14 30 M-3 4 L10 30 M-2 -16 L-16 -2 M-2 -16 L14 -6" fill="none"/></g>`;
-  const child = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${K}" stroke="${K}" stroke-linecap="round" stroke-width="6"><circle cx="0" cy="-22" r="7" stroke="none"/><path d="M0 -12 L0 8 M0 8 L-8 24 M0 8 L9 24 M0 -8 L-10 4 M0 -8 L10 2" fill="none"/></g>`;
-  const bike = (x, y, s = 1, c = K) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-22" cy="12" r="14"/><circle cx="24" cy="12" r="14"/><path d="M-22 12 L-6 -12 L16 -12 L24 12 M-6 -12 L2 12 L16 -12 M-10 -18 H0 M16 -12 L12 -24 H22"/></g>`;
-  const car = (x, y, s = 1, c = K, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-26" y="-12" width="52" height="20" rx="6" fill="${c}"/><path d="M-16 -12 L-10 -24 H12 L18 -12 Z" fill="${c}"/><circle cx="-14" cy="9" r="7" fill="${c}" stroke="${W}" stroke-width="3"/><circle cx="14" cy="9" r="7" fill="${c}" stroke="${W}" stroke-width="3"/></g>`;
+  const walker = (x, y, s = 1, c = K) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><circle cx="3" cy="-33" r="7.5" stroke="none"/><path d="M1.5 -23 L-2.5 0" stroke-width="10" fill="none"/><path d="M0.5 -19 L-10 -8 L-14 3 M0.5 -19 L10 -10 L17 -4" stroke-width="5.5" fill="none"/><path d="M-2.5 0 L-9 13 L-19 25 M-2.5 0 L6 13 L8 28" stroke-width="7" fill="none"/></g>`;
+  const child = (x, y, s = 1) => walker(x, y, s);
+  const bike = (x, y, s = 1, c = K, rider = false) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><circle cx="-23" cy="14" r="13" stroke-width="5"/><circle cx="23" cy="14" r="13" stroke-width="5"/><path d="M-23 14 L-8 -8 L14 -8 L23 14 M-8 -8 L0 14 L14 -8 M-13 -12 H-3 M14 -8 L11 -18 H18" stroke-width="4.5"/>${rider ? `<circle cx="9" cy="-36" r="6.5" fill="${c}" stroke="none"/><path d="M5 -27 L-6 -10" stroke-width="9"/><path d="M4 -24 L13 -16 L14 -10" stroke-width="4.5"/><path d="M-6 -10 L6 2 L1 14" stroke-width="5.5"/>` : ''}</g>`;
+  const car = (x, y, s = 1, c = K, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-34 6 V-3 Q-34 -9 -27 -10 L-17 -11 L-9 -21 Q-7 -23 -3 -23 H13 Q17 -23 19 -20 L26 -11 L32 -9 Q36 -8 36 -3 V6 Z" fill="${c}"/><path d="M-6 -18 H3 V-12 H-11 Z M7 -18 H14 L19 -12 H7 Z" fill="${W}" opacity=".9"/><circle cx="-19" cy="7" r="7.5" fill="${c}" stroke="${W}" stroke-width="2.5"/><circle cx="20" cy="7" r="7.5" fill="${c}" stroke="${W}" stroke-width="2.5"/></g>`;
   const num = (n, size = 64, c = K) => `<text x="100" y="${100 + size * 0.36}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${size}" fill="${c}">${n}</text>`;
   const txt = (x, y, t, size, c = K, w = 700) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="${w}" font-size="${size}" fill="${c}">${t}</text>`;
 
@@ -27,7 +27,7 @@
   const topCar = (x, y, rot, c = '#E0E0E0', me = false) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-11" y="-20" width="22" height="40" rx="6" fill="${c}" stroke="${me ? '#43B581' : '#111'}" stroke-width="${me ? 3 : 1.5}"/><rect x="-8" y="-12" width="16" height="9" rx="2" fill="#223"/><rect x="-8" y="6" width="16" height="7" rx="2" fill="#223"/></g>`;
   const dash = (x1, y1, x2, y2, c = W, w = 3, da = '12 10') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${da}"/>`;
   const line = (x1, y1, x2, y2, c = W, w = 3) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
-  const label = (x, y, t) => `<g><rect x="${x - t.length * 4 - 6}" y="${y - 13}" width="${t.length * 8 + 12}" height="20" rx="4" fill="rgba(0,0,0,.65)"/>${txt(x, y + 2, t, 13, W, 600)}</g>`;
+  const label = (x, y, t) => { y = Math.max(20, Math.min(y, 188)); return `<g><rect x="${x - t.length * 4 - 6}" y="${y - 13}" width="${t.length * 8 + 12}" height="20" rx="4" fill="rgba(0,0,0,.65)"/>${txt(x, y + 2, t, 13, W, 600)}</g>`; };
   const cross = road('M130 0 H190 V200 H130 Z') + road('M0 70 H320 V130 H0 Z') + dash(160, 0, 160, 66) + dash(160, 134, 160, 200) + dash(0, 100, 126, 100) + dash(194, 100, 320, 100);
 
   // Voyants
@@ -41,20 +41,20 @@
     cassis: tri(`<path d="M50 144 H82 Q100 116 118 144 H150" fill="none" stroke="${K}" stroke-width="10"/>`),
     dos_ane: tri(`<path d="M50 144 H76 Q100 104 124 144 H150" fill="${K}" stroke="${K}" stroke-width="6"/>`),
     retreci: tri(`<path d="M78 150 L86 110 L86 84 M122 150 L114 110 L114 84" fill="none" stroke="${K}" stroke-width="9"/>`),
-    glissant: tri(car(100, 104, 0.9) + arrow('M70 146 Q82 130 94 146 Q106 160 118 140', K, 6) + arrow('M100 150 Q112 134 124 150', K, 6)),
-    pieton: tri(walker(100, 124, 1)),
-    enfants: tri(child(88, 128, 1) + child(114, 132, 0.85)),
-    cyclistes: tri(bike(100, 126, 0.9)),
-    animaux: tri(`<path d="M66 118 Q66 104 80 104 H122 Q130 96 136 100 L140 112 Q132 116 126 114 L124 136 H116 L114 122 H86 L84 136 H76 L74 122 Q66 122 66 118Z" fill="${K}"/>`),
-    animaux_sauv: tri(`<path d="M70 140 L78 118 Q74 110 82 106 L118 104 L126 92 L120 78 L128 80 L132 92 L138 82 L142 86 L134 100 L138 108 L128 112 L124 140 H116 L114 124 H90 L86 140 Z" fill="${K}"/>`),
+    glissant: tri(car(100, 106, 0.85) + arrow('M66 140 Q78 126 88 140 T110 140', K, 5) + arrow('M98 148 Q110 134 120 148 T140 146', K, 5)),
+    pieton: tri(walker(100, 114, 0.95) + `<g fill="${K}"><rect x="66" y="144" width="12" height="6" rx="1"/><rect x="84" y="144" width="12" height="6" rx="1"/><rect x="102" y="144" width="12" height="6" rx="1"/><rect x="120" y="144" width="12" height="6" rx="1"/></g>`),
+    enfants: tri(walker(88, 120, 0.88) + walker(115, 128, 0.66) + arrow('M101 103 L108 110', K, 4)),
+    cyclistes: tri(bike(100, 122, 0.9, K, true)),
+    animaux: tri(`<path d="M62 113 Q60 101 72 99 L116 99 Q122 91 130 93 L136 87 L139 89 L137 96 Q146 101 142 111 L132 113 L131 139 L123 139 L121 121 L86 121 L84 139 L76 139 L74 120 Q63 121 62 113 Z M62 108 Q54 112 56 124" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`),
+    animaux_sauv: tri(`<path d="M60 140 L72 122 Q66 112 76 106 L108 101 L120 90 L117 78 L121 76 L125 86 L130 74 L134 75 L131 88 L135 96 L127 103 L123 113 L139 128 L134 133 L117 119 L94 123 L70 142 Z" fill="${K}" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/>`),
     descente: tri(`<path d="M46 152 L154 152 L46 96 Z" fill="${K}"/>` + txt(76, 144, '10%', 19, W)),
     carrefour: tri(`<path d="M74 92 L126 150 M126 92 L74 150" stroke="${K}" stroke-width="12"/>`),
     feux: tri(`<rect x="86" y="74" width="28" height="78" rx="6" fill="${K}"/><circle cx="100" cy="88" r="8" fill="#E53935"/><circle cx="100" cy="113" r="8" fill="${Y}"/><circle cx="100" cy="138" r="8" fill="#43A047"/>`),
     danger: tri(`<rect x="92" y="78" width="16" height="48" rx="4" fill="${K}"/><circle cx="100" cy="142" r="9" fill="${K}"/>`),
     pn_barrieres: tri(`<path d="M62 152 V96 M138 152 V96" stroke="${K}" stroke-width="7"/><rect x="56" y="102" width="88" height="14" fill="${K}"/><rect x="56" y="126" width="88" height="14" fill="${K}"/><path d="M74 102 h12 v14 h-12z M104 102 h12 v14 h-12z M89 126 h12 v14 h-12z M119 126 h12 v14 h-12z" fill="${W}"/>`),
-    chute_pierres: tri(`<path d="M68 84 L68 152 H132 Z" fill="${K}"/><circle cx="112" cy="104" r="8" fill="${K}"/><circle cx="124" cy="122" r="6" fill="${K}"/><circle cx="104" cy="128" r="7" fill="${K}"/>`),
-    vent: tri(`<path d="M74 80 V152" stroke="${K}" stroke-width="6"/><path d="M76 82 Q110 86 136 102 Q112 100 76 118 Z" fill="${R}" stroke="${K}" stroke-width="3"/>`),
-    travaux: triY(`<g fill="${K}"><circle cx="96" cy="86" r="8"/><path d="M90 98 L82 128 L72 148 H82 L92 130 L100 148 H110 L100 124 L104 104 Z"/><path d="M104 108 L130 92 L134 98 L110 114 Z"/><path d="M122 148 H156 L144 128 Q136 124 130 134 Z"/></g>`),
+    chute_pierres: tri(`<path d="M62 152 L62 96 Q78 104 80 126 L96 152 Z" fill="${K}"/><circle cx="104" cy="112" r="7" fill="${K}"/><circle cx="118" cy="128" r="5.5" fill="${K}"/><circle cx="108" cy="140" r="6.5" fill="${K}"/><circle cx="128" cy="146" r="4.5" fill="${K}"/>`),
+    vent: tri(`<path d="M72 80 V152" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M74 84 L96 88 L96 116 L74 120 Z" fill="${R}"/><path d="M96 88 L117 92 L117 112 L96 116 Z" fill="${W}"/><path d="M117 92 L138 96 L138 108 L117 112 Z" fill="${R}"/><path d="M74 84 L138 96 L138 108 L74 120 Z" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`),
+    travaux: triY(`<g fill="${K}" stroke="${K}" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="86" r="7" stroke="none"/><path d="M89 96 L101 117" stroke-width="10" fill="none"/><path d="M101 117 L92 133 L88 148 M101 117 L111 132 L114 148" stroke-width="6.5" fill="none"/><path d="M92 101 L108 110 M93 102 L104 121" stroke-width="5" fill="none"/><path d="M100 99 L124 136" stroke-width="3.5" fill="none"/><path d="M118 135 L131 130 L135 143 L122 147 Z" stroke-width="1"/><path d="M126 151 Q138 128 152 151 Z" stroke-width="1"/></g>`),
     // PRIORITÉ
     stop: sign(`<path d="M62 8 H138 L192 62 V138 L138 192 H62 L8 138 V62 Z" fill="${R}" stroke="${W}" stroke-width="6"/>` + txt(100, 118, 'STOP', 52, W)),
     cedez: sign(`<path d="M100 186 L10 30 H190 Z" fill="${R}" stroke="${R}" stroke-width="10" stroke-linejoin="round"/><path d="M100 154 L44 52 H156 Z" fill="${W}"/>`),
@@ -70,10 +70,10 @@
     depasser_interdit: ring(car(76, 104, 0.95, '#C8102E') + car(124, 104, 0.95, K)),
     tourner_g_interdit: ring(arrow('M120 150 V104 Q120 84 92 84', K, 13) + `<path d="M96 66 L70 84 L96 102 Z" fill="${K}"/>` + bar),
     tourner_d_interdit: ring(arrow('M80 150 V104 Q80 84 108 84', K, 13) + `<path d="M104 66 L130 84 L104 102 Z" fill="${K}"/>` + bar),
-    demitour_interdit: ring(arrow('M120 150 V92 Q120 66 100 66 Q80 66 80 92 V118', K, 12) + `<path d="M64 110 L80 136 L96 110 Z" fill="${K}"/>` + bar),
+    demitour_interdit: ring(arrow('M118 150 V96 Q118 70 96 70 Q76 70 76 94 V112', K, 13) + `<path d="M60 106 L76 134 L92 106 Z" fill="${K}"/>` + bar),
     stat_interdit: sign(`<circle cx="100" cy="100" r="92" fill="${R}"/><circle cx="100" cy="100" r="72" fill="${B}"/><path d="M50 50 L150 150" stroke="${R}" stroke-width="18"/>`),
     arret_stat_interdit: sign(`<circle cx="100" cy="100" r="92" fill="${R}"/><circle cx="100" cy="100" r="72" fill="${B}"/><path d="M50 50 L150 150 M150 50 L50 150" stroke="${R}" stroke-width="18"/>`),
-    klaxon_interdit: ring(`<path d="M62 92 H86 L128 66 V134 L86 108 H62 Z" fill="${K}"/>` + bar),
+    klaxon_interdit: ring(`<path d="M58 88 H74 L112 64 Q118 100 112 136 L74 112 H58 Z" fill="${K}"/><path d="M122 80 Q132 100 122 120 M132 70 Q148 100 132 130" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>` + bar),
     fin_vit: sign(`<circle cx="100" cy="100" r="92" fill="${W}" stroke="${K}" stroke-width="3"/>` + num(70, 70, '#555') + `<path d="M44 150 L150 44" stroke="${K}" stroke-width="10"/>`),
     fin_interdictions: sign(`<circle cx="100" cy="100" r="92" fill="${W}" stroke="${K}" stroke-width="3"/><g stroke="${K}" stroke-width="5"><path d="M40 136 L136 40"/><path d="M50 146 L146 50"/><path d="M60 156 L156 60"/><path d="M70 164 L164 70"/></g>`),
     interdit_pl: ring(`<rect x="52" y="78" width="70" height="44" fill="${K}"/><path d="M122 92 H140 L150 106 V122 H122 Z" fill="${K}"/><circle cx="72" cy="128" r="9" fill="${K}"/><circle cx="134" cy="128" r="9" fill="${K}"/>`),
@@ -92,14 +92,14 @@
     sens_unique: sq(arrow('M100 170 V70', W, 18) + `<path d="M72 78 L100 40 L128 78 Z" fill="${W}"/>`),
     passage_pieton_ind: sq(`<path d="M100 30 L172 162 H28 Z" fill="${W}"/>` + walker(102, 134, 1.05) + `<path d="M50 150 H150" stroke="${K}" stroke-width="3" stroke-dasharray="12 6"/>`),
     zone30: sign(`<rect x="8" y="20" width="184" height="160" rx="12" fill="${W}" stroke="${K}" stroke-width="3"/><circle cx="100" cy="88" r="52" fill="${R}"/><circle cx="100" cy="88" r="40" fill="${W}"/>` + txt(100, 106, '30', 48, K) + txt(100, 168, 'ZONE', 30, K)),
-    zone_rencontre: sign(`<rect x="8" y="20" width="184" height="160" rx="12" fill="${W}" stroke="${K}" stroke-width="3"/><rect x="20" y="32" width="160" height="104" rx="6" fill="${B}"/>` + walker(70, 112, 0.85, W) + child(104, 118, 0.8).replace(/#111/g, W) + car(146, 118, 0.6, W) + txt(100, 166, '20', 28, R)),
+    zone_rencontre: sign(`<rect x="8" y="20" width="184" height="160" rx="12" fill="${W}" stroke="${K}" stroke-width="3"/><rect x="18" y="30" width="164" height="108" rx="6" fill="${B}"/>` + walker(62, 112, 1, W) + walker(92, 120, .72, W) + car(140, 118, .8, W) + txt(100, 168, 'ZONE DE RENCONTRE', 16, K)),
     autoroute: sq(`<path d="M60 170 L88 60 M140 170 L112 60" stroke="${W}" stroke-width="12"/><path d="M100 170 V140 M100 120 V96 M100 78 V62" stroke="${W}" stroke-width="7"/><path d="M50 58 Q100 22 150 58 V70 H50 Z" fill="${W}"/>`),
     fin_autoroute: sq(`<path d="M60 170 L88 60 M140 170 L112 60" stroke="${W}" stroke-width="12"/><path d="M50 58 Q100 22 150 58 V70 H50 Z" fill="${W}"/><path d="M30 170 L170 30" stroke="${R}" stroke-width="14"/>`),
     route_auto: sq(car(100, 110, 1.9, W)),
     agglo: S('0 0 260 140', `<rect x="6" y="6" width="248" height="128" rx="10" fill="${W}" stroke="${R}" stroke-width="12"/>` + txt(130, 86, 'VILLENEUVE', 34, K)),
     fin_agglo: S('0 0 260 140', `<rect x="6" y="6" width="248" height="128" rx="10" fill="${W}" stroke="${R}" stroke-width="12"/>` + txt(130, 86, 'VILLENEUVE', 34, K) + `<path d="M22 124 L238 16" stroke="${R}" stroke-width="12"/>`),
     hopital: sq(`<rect x="34" y="34" width="132" height="132" fill="${W}"/>` + txt(100, 140, 'H', 112, B)),
-    voie_detresse: sq(`<path d="M80 170 L96 40 H104 L120 170" fill="#c9a36b"/><path d="M60 170 L90 60 M140 170 L110 60" stroke="${W}" stroke-width="6"/>`),
+    voie_detresse: sq(`<path d="M74 176 L92 40 H106 L100 176 Z" fill="${W}"/><path d="M104 176 Q112 120 140 60 L156 66 Q132 120 130 176 Z" fill="#c9a36b"/><g fill="#8a6a3a"><circle cx="128" cy="150" r="3"/><circle cx="134" cy="120" r="3"/><circle cx="142" cy="92" r="3"/><circle cx="120" cy="132" r="2.5"/><circle cx="136" cy="104" r="2.5"/></g>`),
     // FEUX
     feu_rouge: S('0 0 120 240', `<rect x="20" y="10" width="80" height="220" rx="16" fill="#1a1a1a"/><circle cx="60" cy="52" r="26" fill="#FF3B30"/><circle cx="60" cy="120" r="26" fill="#3a3220"/><circle cx="60" cy="188" r="26" fill="#1d3322"/>`),
     feu_orange: S('0 0 120 240', `<rect x="20" y="10" width="80" height="220" rx="16" fill="#1a1a1a"/><circle cx="60" cy="52" r="26" fill="#3a1d1d"/><circle cx="60" cy="120" r="26" fill="#FFB300"/><circle cx="60" cy="188" r="26" fill="#1d3322"/>`),
@@ -107,21 +107,21 @@
     feu_clignotant: S('0 0 120 160', `<rect x="20" y="10" width="80" height="140" rx="16" fill="#1a1a1a"/><circle cx="60" cy="80" r="28" fill="#FFB300"><animate attributeName="opacity" values="1;.15;1" dur="1s" repeatCount="indefinite"/></circle>`),
     feu_pn: S('0 0 240 160', `<rect x="10" y="30" width="220" height="90" rx="45" fill="#1a1a1a"/><circle cx="62" cy="75" r="28" fill="#FF3B30"><animate attributeName="opacity" values="1;.15;1" dur="1s" repeatCount="indefinite"/></circle><circle cx="178" cy="75" r="28" fill="#FF3B30"><animate attributeName="opacity" values=".15;1;.15" dur="1s" repeatCount="indefinite"/></circle>`),
     // VOYANTS
-    v_huile: lamp(`<path d="M40 120 H130 L158 96 L166 104 L138 136 H52 Z" stroke="none"/><path d="M60 120 V104 H96 V120" fill="none" stroke-width="8"/><path d="M168 112 q4 10 0 14 q-4 -4 0 -14z" stroke="none"/>`, '#FF3B30'),
+    v_huile: lamp(`<path d="M40 112 H60 L70 98 H112 L122 108 L160 92 L164 99 L134 130 H40 Z" stroke="none"/><path d="M84 98 V88 H98 V98" fill="none" stroke-width="7"/><path d="M168 108 Q173 118 168 124 Q163 118 168 108 Z" stroke="none"/><rect x="40" y="112" width="10" height="18" stroke="none"/>`, '#FF3B30'),
     v_batterie: lamp(`<rect x="40" y="70" width="120" height="76" rx="6" fill="none" stroke-width="10"/><rect x="58" y="56" width="20" height="14" stroke="none"/><rect x="122" y="56" width="20" height="14" stroke="none"/><path d="M60 106 H82 M120 106 H142 M131 95 V117" stroke-width="8"/>`, '#FF3B30'),
     v_temp: lamp(`<path d="M100 40 V128" stroke-width="12"/><circle cx="100" cy="138" r="16" stroke="none"/><path d="M100 60 H124 M100 82 H124 M100 104 H124" stroke-width="7"/><path d="M50 160 q12 -10 25 0 t25 0 t25 0 t25 0" fill="none" stroke-width="7"/>`, '#FF3B30'),
     v_frein: lamp(`<circle cx="100" cy="100" r="46" fill="none" stroke-width="10"/><path d="M42 64 Q28 100 42 136 M158 64 Q172 100 158 136" fill="none" stroke-width="9"/><text x="100" y="118" text-anchor="middle" font-family="Arial" font-weight="700" font-size="56" stroke="none">!</text>`, '#FF3B30'),
-    v_airbag: lamp(`<circle cx="80" cy="56" r="13" stroke="none"/><path d="M78 74 L70 126 H100 L112 158" fill="none" stroke-width="12" stroke-linecap="round"/><circle cx="134" cy="96" r="26" stroke="none"/>`, '#FF3B30'),
-    v_ceinture: lamp(`<circle cx="100" cy="50" r="14" stroke="none"/><path d="M76 74 H124 V150 H76 Z" stroke="none"/><path d="M70 72 L132 152" stroke="#0d0d0d" stroke-width="10"/>`, '#FF3B30'),
+    v_airbag: lamp(`<circle cx="66" cy="50" r="14" stroke="none"/><path d="M56 70 Q70 64 80 72 L86 116 H112 L118 160 H104 L100 132 H72 Z" stroke="none"/><path d="M84 84 L106 98" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="138" cy="84" r="30" stroke="none"/>`, '#FF3B30'),
+    v_ceinture: lamp(`<circle cx="92" cy="46" r="15" stroke="none"/><path d="M70 72 Q92 64 112 72 L118 128 Q118 140 106 140 H82 L66 166 L54 158 L70 130 Z" stroke="none"/><path d="M78 70 L124 136" stroke="#0d0d0d" stroke-width="12"/><circle cx="118" cy="128" r="9" fill="#0d0d0d" stroke="none"/>`, '#FF3B30'),
     v_moteur: lamp(`<path d="M44 86 H62 V72 H112 L122 82 H142 V100 H156 V82 H164 V140 H156 V122 H142 V140 H84 L70 126 H62 V112 H44 Z" stroke="none"/>`, '#FFB300'),
     v_abs: lamp(`<circle cx="100" cy="100" r="46" fill="none" stroke-width="9"/><path d="M42 64 Q28 100 42 136 M158 64 Q172 100 158 136" fill="none" stroke-width="9"/><text x="100" y="114" text-anchor="middle" font-family="Arial" font-weight="700" font-size="36" stroke="none">ABS</text>`, '#FFB300'),
     v_ab_brouillard: lamp(`<path d="M120 60 Q74 60 74 100 Q74 140 120 140 Z" stroke="none"/><path d="M68 76 H34 M68 100 H34 M68 124 H34" stroke-width="8"/><path d="M50 64 Q60 100 50 136" fill="none" stroke-width="6"/>`, '#FFB300'),
     v_croisement: lamp(`<path d="M86 60 Q140 60 140 100 Q140 140 86 140 Z" stroke="none"/><path d="M76 70 L36 84 M76 96 L36 110 M76 122 L36 136" stroke-width="8"/>`, '#2ECC71'),
     v_route: lamp(`<path d="M86 60 Q140 60 140 100 Q140 140 86 140 Z" stroke="none"/><path d="M76 70 H34 M76 90 H34 M76 110 H34 M76 130 H34" stroke-width="8"/>`, '#2F80ED'),
-    v_esp: lamp(`<rect x="66" y="40" width="68" height="80" rx="14" stroke="none"/><path d="M44 150 q14 -14 28 0 t28 0 M100 166 q14 -14 28 0 t28 0" fill="none" stroke-width="7"/>`, '#FFB300'),
+    v_esp: lamp(`<path d="M62 50 Q66 40 76 40 H124 Q134 40 138 50 L146 76 Q152 80 152 90 V114 H140 V124 H124 V114 H76 V124 H60 V114 H48 V90 Q48 80 54 76 Z" stroke="none"/><rect x="62" y="84" width="16" height="9" rx="3" fill="#0d0d0d" stroke="none"/><rect x="122" y="84" width="16" height="9" rx="3" fill="#0d0d0d" stroke="none"/><path d="M58 150 q10 -12 20 0 t20 0 M102 150 q10 -12 20 0 t20 0" fill="none" stroke-width="7" stroke-linecap="round"/>`, '#FFB300'),
     v_pneus: lamp(`<path d="M50 60 Q46 100 56 140 H144 Q154 100 150 60 Q140 74 100 74 Q60 74 50 60 Z" fill="none" stroke-width="10"/><text x="100" y="128" text-anchor="middle" font-family="Arial" font-weight="700" font-size="50" stroke="none">!</text>`, '#FFB300'),
     // SCÈNES
-    sc_carrefour: sc(cross + topCar(176, 172, 0, '#E0E0E0', true) + topCar(286, 85, -90, '#E05B5B') + label(160, 192 - 180, 'Aucun panneau')),
+    sc_carrefour: sc(cross + topCar(176, 172, 0, '#E0E0E0', true) + topCar(286, 85, -90, '#E05B5B') + label(160, 20, 'Aucun panneau')),
     sc_carrefour_gauche: sc(cross + topCar(176, 172, 0, '#E0E0E0', true) + topCar(34, 115, 90, '#5aa0e0') + label(160, 14, 'Aucun panneau')),
     sc_tourne_gauche: sc(cross + topCar(176, 160, 0, '#E0E0E0', true) + arrow('M176 136 Q176 96 120 88', '#43B581', 5) + topCar(144, 30, 180, '#E05B5B') + label(80, 190, 'Je tourne à gauche')),
     sc_rondpoint: sc(road('M130 0 H190 V200 H130 Z') + road('M0 70 H320 V130 H0 Z') + `<circle cx="160" cy="100" r="62" fill="#3a3a3a"/><circle cx="160" cy="100" r="28" fill="#5b7a3a" stroke="${W}" stroke-width="3"/>` + topCar(176, 182, 0, '#E0E0E0', true) + topCar(206, 84, 200, '#E05B5B') + line(140, 150, 190, 150, W, 3) + label(80, 190, 'Cédez le passage')),

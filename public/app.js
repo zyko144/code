@@ -443,7 +443,7 @@ function signsPage(fam) {
   const slug = f => f.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, '-').replace(/-$/, '');
   const cur = fams.find(f => slug(f) === fam) || fams[0];
   const keys = Object.keys(info).filter(k => info[k][0] === cur && window.SIGNS[k]);
-  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<button class="btn" id="sg-quiz">${ico('image')}Quiz panneaux</button>`)}
+  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
   <div class="tabs">${fams.map(f => `<a href="#panneaux-${slug(f)}" class="${f === cur ? 'on' : ''}">${f}</a>`).join('')}</div>
   <div class="signs stagger">${keys.map(k => `<button class="sgn ${isWide(k) ? 'wide' : ''}" data-k="${k}">${window.SIGNS[k]}<span>${esc(info[k][1])}</span></button>`).join('')}</div>`;
   V().querySelectorAll('.sgn').forEach(b => b.onclick = () => {
@@ -455,7 +455,42 @@ function signsPage(fam) {
       const q = d.querySelector('#sg-q'); if (q) q.onclick = () => { closeDialog(); newSession({ kind: 'train', title: name, qs: shuffle(rel), immediate: true }); };
     });
   });
-  $('#sg-quiz').onclick = () => newSession({ kind: 'train', title: 'Quiz panneaux', qs: weightedPick(Q.filter(q => q.img && !q.img.startsWith('sc_')), 20), immediate: true });
+  $('#sg-q1').onclick = () => signQuiz('name');
+  $('#sg-q2').onclick = () => signQuiz('pick');
+}
+
+/* Quiz panneaux : « Quel est ce panneau ? » ou « Retrouve le panneau » (10 manches) */
+function signQuiz(mode) {
+  const info = window.SIGN_INFO, keys = Object.keys(info).filter(k => window.SIGNS[k]);
+  const rounds = shuffle(keys).slice(0, 10);
+  let i = 0, score = 0;
+  const draw = () => {
+    if (i >= rounds.length) {
+      const good = score >= 8;
+      V().innerHTML = `<div class="card score"><div class="muted" style="font-weight:600">Quiz panneaux</div><div class="big">${num(score)}<small> / ${rounds.length}</small></div><div class="badge ${good ? 'ok' : 'ko'}">${good ? 'Très bien' : 'Continue à t’entraîner'}</div>
+        <div class="row" style="justify-content:center;margin-top:22px"><button class="btn pri" id="sq-again">Rejouer</button><a class="btn ghost" href="#panneaux">Retour aux panneaux</a></div></div>`;
+      animate(); $('#sq-again').onclick = () => signQuiz(mode); if (good) confetti(true); return;
+    }
+    const k = rounds[i], fam = info[k][0];
+    const pool = keys.filter(x => x !== k && info[x][1] !== info[k][1]);
+    const same = shuffle(pool.filter(x => info[x][0] === fam)), other = shuffle(pool.filter(x => info[x][0] !== fam));
+    const opts = shuffle([k, ...[...same, ...other].slice(0, 3)]);
+    V().innerHTML = `<div class="qhead"><a class="icon" href="#panneaux" aria-label="Quitter">${ico('close')}</a><div class="t"><b>${mode === 'name' ? 'Quel est ce panneau ?' : 'Retrouve le panneau'}</b><span>Manche ${i + 1} sur ${rounds.length} · ${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''}</span></div></div>
+      <div class="bar qprog"><i style="width:${i / rounds.length * 100}%"></i></div>
+      <div class="qcard anim" id="qc">${mode === 'name' ? `<div class="qimg ${isWide(k) ? '' : 'sq'}">${window.SIGNS[k]}</div>` : ''}
+      <div class="qbody">${mode === 'pick' ? `<p class="qtext">${esc(info[k][1])}</p><p class="hint">${esc(info[k][2] || info[k][0])}</p><div class="sq-opts">${opts.map(o => `<button class="sq-opt" data-k="${o}">${window.SIGNS[o]}</button>`).join('')}</div>`
+      : `<div class="ans">${opts.map((o, j) => `<button class="a" data-k="${o}" style="--i:${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(info[o][1])}</span></button>`).join('')}</div>`}
+      <div class="qfoot" id="qf"></div></div></div>`;
+    V().querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      const ok = b.dataset.k === k;
+      V().querySelectorAll('[data-k]').forEach(x => { x.disabled = true; if (x.dataset.k === k) x.classList.add('good'); });
+      if (!ok) b.classList.add('bad');
+      if (ok) { score++; confetti(false); } else fail($('#qc'));
+      $('#qf').innerHTML = `${info[k][2] ? `<p class="muted small" style="width:100%;margin:0 0 4px"><b style="color:var(--ink)">${esc(info[k][1])}</b> · ${esc(info[k][2])}</p>` : ''}<button class="btn pri" id="sq-n">${i === rounds.length - 1 ? 'Voir le résultat' : 'Suivant'}${ico('arrow', 'arr')}</button>`;
+      $('#sq-n').onclick = () => { i++; draw(); window.scrollTo(0, 0); };
+    });
+  };
+  draw();
 }
 
 /* ===== Écran de question ===== */
