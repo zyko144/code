@@ -71,7 +71,7 @@ const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose:
 const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
 
 /* ===== Stockage local ===== */
-const def = () => ({ lessons: {}, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ lessons: {}, lquiz: {}, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 /* Les séries de thème sont passées de 20 à 10 questions : les anciens scores ne correspondent plus aux nouvelles séries */
@@ -726,6 +726,7 @@ function favoris() {
 const lessonsOf = cat => LESSONS.lessons.filter(l => l.cat === cat);
 const lkey = l => l.cat + '|' + l.sub;
 const isRead = l => !!(S.lessons || {})[lkey(l)];
+const quizDone = l => (S.lquiz || {})[lkey(l)] != null || !Q.some(q => q.cat === l.cat && q.sub === l.sub);
 function lessonLink(q) {
   const list = lessonsOf(q.cat), i = list.findIndex(l => l.sub === q.sub);
   return i < 0 ? '' : `<a class="lessonlink" href="#lecon-${q.cat}-${i}">${ico('cap')}Revoir le cours « ${esc(q.sub)} »</a>`;
@@ -747,12 +748,33 @@ function coursPage(arg = '') {
 }
 function coursTheme(id) {
   const c = CATS.find(x => x.id === id); if (!c) return coursPage();
-  const list = lessonsOf(id), r = list.filter(isRead).length;
+  const list = lessonsOf(id), r = list.filter(isRead).length, q = list.filter(l => S.lquiz && S.lquiz[lkey(l)] != null).length;
   V().style.setProperty('--c', cc(id));
   V().innerHTML = `${back('cours', 'Cours')}
   <div class="card themehead aurora" style="--g1:${cc(id)};--g2:#8b5cf6"><div style="flex:1"><span class="tag">Thème ${id}</span><h1 style="font-size:clamp(22px,3vw,30px);margin-top:6px">${esc(c.name)}</h1><p class="muted small" style="margin:6px 0 10px">${r}/${list.length} leçons lues</p>${bar(pct(r, list.length), `style="--c:${cc(id)}"`)}</div></div>
-  <div class="list stagger" style="margin-top:12px">${list.map((l, i) => row({ href: `#lecon-${id}-${i}`, n: isRead(l) ? ico('check') : String(i + 1).padStart(2, '0'), c: isRead(l) ? 'var(--ok)' : cc(id), t: esc(l.sub), s: esc(l.sum) })).join('')}</div>
-  <a class="btn full" style="margin-top:12px" href="#theme-${id}">S’entraîner sur ce thème${ico('arrow', 'arr')}</a>`;
+  <button class="card aurora traincta" id="ct-train" style="--g1:${cc(id)};--g2:#8b5cf6">
+    <span class="tci">${ico('book')}</span>
+    <span class="tct"><b>S’entraîner sur ce thème</b><span>Séries de 10 questions sur « ${esc(c.name)} »</span></span>
+    ${ico('arrow', 'arr')}
+  </button>
+  <div class="card advice">${ico('zap')}<p><b>Conseil :</b> lis d’abord les leçons et fais leur mini-quiz, puis entraîne-toi. Tu retiens mieux une règle que tu viens de comprendre. <span class="muted">${r}/${list.length} leçons lues · ${q}/${list.length} mini-quiz faits.</span></p></div>
+  <h3 class="sec">Leçons</h3>
+  <div class="list stagger">${list.map((l, i) => row({ href: `#lecon-${id}-${i}`, n: isRead(l) ? ico('check') : String(i + 1).padStart(2, '0'), c: isRead(l) ? 'var(--ok)' : cc(id), t: esc(l.sub), s: esc(l.sum), r: S.lquiz && S.lquiz[lkey(l)] != null ? `Quiz ${S.lquiz[lkey(l)]}/3` : null })).join('')}</div>`;
+  $('#ct-train').onclick = () => {
+    const todo = list.findIndex(l => !isRead(l) || !quizDone(l));
+    if (todo < 0) return go('theme-' + id);
+    const left = list.filter(l => !isRead(l)).length, leftQ = list.filter(l => !quizDone(l)).length;
+    dialog(`<h3>Avant de t’entraîner</h3>
+      <p class="muted" style="margin:8px 0 14px">Pour bien réussir les questions de ce thème, commence par les cours : lis chaque leçon puis fais son mini-quiz de 3 questions.</p>
+      <div class="advlist">
+        <div class="${left ? '' : 'ok'}">${ico(left ? 'cap' : 'check')}<span>${left ? `${plural(left, 'leçon')} à lire` : 'Toutes les leçons sont lues'}</span></div>
+        <div class="${leftQ ? '' : 'ok'}">${ico(leftQ ? 'note' : 'check')}<span>${leftQ ? `${leftQ} mini-quiz à faire` : 'Tous les mini-quiz sont faits'}</span></div>
+      </div>
+      <div class="row" style="margin-top:18px"><a class="btn pri" href="#lecon-${id}-${todo}" style="flex:1" data-close>Reprendre les cours${ico('arrow', 'arr')}</a></div>
+      <button class="btn ghost full" id="ct-anyway" style="margin-top:8px">M’entraîner quand même</button>`, d => {
+      d.querySelector('#ct-anyway').onclick = () => { closeDialog(); go('theme-' + id); };
+    });
+  };
 }
 function lessonPage(arg) {
   const [cs, is] = String(arg).split('-'), cat = +cs, i = +is, list = lessonsOf(cat), l = list[i], c = CATS.find(x => x.id === cat);
@@ -788,7 +810,7 @@ function lessonPage(arg) {
   let k = 0, score = 0;
   const drawQ = () => {
     const box = $('#lq'); if (!box) return;
-    if (k >= quiz.length) { box.innerHTML = `<div class="card" style="text-align:center"><div class="big2">${score}/${quiz.length}</div><p class="muted small" style="margin:6px 0 0">${score === quiz.length ? 'Parfait, tu as compris l’essentiel.' : 'Relis les points qui coincent, puis entraîne-toi.'}</p></div>`; markRead(); if (score === quiz.length) confetti(false); return; }
+    if (k >= quiz.length) { S.lquiz = S.lquiz || {}; S.lquiz[lkey(l)] = Math.max(score, S.lquiz[lkey(l)] || 0); save(); box.innerHTML = `<div class="card" style="text-align:center"><div class="big2">${score}/${quiz.length}</div><p class="muted small" style="margin:6px 0 0">${score === quiz.length ? 'Parfait, tu as compris l’essentiel.' : 'Relis les points qui coincent, puis entraîne-toi.'}</p></div>`; markRead(); if (score === quiz.length) confetti(false); return; }
     const q = quiz[k], ord = seeded(q.a.map((a, j) => ({ id: String(j), j })), hash(q.id)).map(o => o.j); let sel = [];
     box.innerHTML = `<div class="qcard anim" id="lqc">${imgHTML(q)}<div class="qbody"><div class="hint">Question ${k + 1} sur ${quiz.length} · une ou plusieurs réponses</div><p class="qtext">${esc(q.q)}</p><div class="ans">${ord.map((j, n) => `<button class="a" data-j="${j}" style="--i:${n}"><span class="k">${'ABCDEF'[n]}</span><span>${esc(q.a[j])}</span></button>`).join('')}</div><div class="qfoot"><button class="btn pri" id="lq-v" disabled>Valider</button></div></div></div>`;
     box.querySelectorAll('.a').forEach(b => b.onclick = () => { const j = +b.dataset.j; sel = sel.includes(j) ? sel.filter(x => x !== j) : [...sel, j]; b.classList.toggle('sel'); $('#lq-v').disabled = !sel.length; });
@@ -1005,6 +1027,7 @@ function merge(a, b) {
   out.time = Math.max(a.time || 0, b.time || 0); out.series = Math.max(a.series || 0, b.series || 0);
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.lessons = Object.assign({}, b.lessons, a.lessons);
+  out.lquiz = Object.assign({}, b.lquiz); for (const k in (a.lquiz || {})) out.lquiz[k] = Math.max(a.lquiz[k], out.lquiz[k] || 0);
   out.session = a.session;
   return dropOldTheme(out);
 }
