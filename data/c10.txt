@@ -1,0 +1,446 @@
+C 10
+Q Accident de la route|1|Face à un accident, l'ordre des actions à respecter est :
++ Protéger, Alerter, Secourir
+- Secourir, Alerter, Protéger
+- Alerter, Secourir, Protéger
+I sc_accident
+E La règle « PAS » : protéger pour éviter un sur-accident, alerter les secours, puis secourir les victimes.
+T Retenir « PAS » : Protéger, Alerter, Secourir.
+
+Q Accident de la route|2|J'arrive sur les lieux d'un accident. Mon premier réflexe est de :
++ Me garer en sécurité après l'accident et allumer mes feux de détresse
+- M'arrêter au milieu de la route juste devant les véhicules accidentés
+- Sortir les blessés des véhicules
+I sc_accident
+E On se gare au-delà de l'accident si possible, feux de détresse, gilet enfilé, pour ne pas créer un nouvel accident.
+
+Q Accident de la route|2|Un accident vient de se produire et des secours sont déjà sur place. Je dois :
++ Continuer ma route prudemment sans ralentir excessivement pour regarder
+- M'arrêter pour regarder
+E Ralentir pour observer (« curiosité ») provoque des sur-accidents et gêne les secours.
+
+Q Accident de la route|3|Un accident a eu lieu derrière un virage. Pour protéger, je peux :
++ Demander à des témoins de signaler le danger en amont
++ Placer un triangle avant le virage si c'est sans danger
+- Me placer moi-même au milieu de la chaussée dans le virage
+E L'objectif est d'alerter les usagers suffisamment tôt, sans se mettre en danger.
+
+Q Protéger|1|Protéger consiste à :
++ Baliser les lieux pour éviter un sur-accident
+- Déplacer systématiquement les victimes
+E On allume les feux de détresse, on enfile un gilet et on balise la zone (triangle, témoins).
+
+Q Protéger|2|Pour limiter le risque d'incendie sur les véhicules accidentés, je peux :
++ Couper le contact des véhicules
++ Interdire de fumer à proximité
+- Allumer une cigarette pour me calmer
+E Couper le contact et éloigner toute flamme réduit le risque d'incendie.
+
+Q Protéger|2|Le balisage doit être placé de part et d'autre de l'accident :
++ À une distance d'environ 150 à 200 mètres, quand c'est possible
+- À 2 mètres
+E Le balisage doit permettre aux usagers d'arriver à vitesse réduite.
+
+Q Protéger|3|De nuit, pour éclairer et protéger les lieux d'un accident, je peux :
++ Utiliser les feux de mon véhicule en sécurité
+- Allumer un feu de camp sur la chaussée
+E Les feux d'un véhicule bien placé permettent d'éclairer et de signaler la zone.
+
+Q Alerter|1|Le numéro d'appel d'urgence européen est le :
++ 112
+- 911
+- 100
+E Le 112 fonctionne dans toute l'Union européenne, depuis un téléphone fixe ou mobile.
+
+Q Numéros d'urgence|1|Le numéro du SAMU est le :
++ 15
+- 17
+- 18
+E 15 : SAMU (urgences médicales). 17 : police/gendarmerie. 18 : pompiers. 112 : numéro européen.
+
+Q Numéros d'urgence|1|Le numéro des sapeurs-pompiers est le :
+- 15
+- 17
++ 18
+E Le 18 permet de joindre les sapeurs-pompiers.
+
+Q Numéros d'urgence|1|Le numéro de la police et de la gendarmerie est le :
++ 17
+- 18
+- 15
+E Le 17 permet de joindre la police ou la gendarmerie.
+
+Q Numéros d'urgence|2|Les personnes sourdes ou malentendantes peuvent joindre les secours par :
++ Le 114 (SMS, visio, tchat)
+- Le 115
+- Le 3615
+E Le 114 est le numéro d'urgence accessible par SMS, fax, tchat ou visioconférence.
+
+Q Alerter|2|Lors de l'appel aux secours, je dois indiquer :
++ Le lieu précis de l'accident
++ Le nombre de victimes et leur état apparent
++ Les risques particuliers (incendie, matières dangereuses)
+- Le nom de mon assureur
+E Ces informations permettent aux secours d'envoyer les moyens adaptés.
+
+Q Alerter|2|Lors de l'appel, je raccroche :
++ Quand mon interlocuteur me dit de le faire
+- Dès que j'ai donné le lieu
+E Les secours peuvent poser d'autres questions ou donner des consignes.
+
+Q Alerter|2|Sur autoroute, pour alerter, je peux :
++ Utiliser une borne d'appel d'urgence
++ Appeler le 112
+- Traverser l'autoroute pour chercher de l'aide
+E Les bornes localisent automatiquement l'appelant ; elles se trouvent environ tous les 2 km.
+
+Q Alerter|3|Une plaque orange avec des numéros sur un camion accidenté indique :
++ Un transport de matières dangereuses
+- Le numéro d'immatriculation
+E Le code danger et le numéro de la matière aident les secours à intervenir : on les communique lors de l'alerte.
+
+Q Alerter|3|Pour préciser la localisation sur autoroute, je peux indiquer :
++ Le point kilométrique (bornes) et le sens de circulation
+- La couleur de la glissière
+E Les panneaux de repère kilométrique et le sens de circulation permettent aux secours de vous localiser rapidement.
+
+Q Secourir|2|Une victime est coincée dans un véhicule, sans danger immédiat. Je dois :
++ Ne pas la déplacer et attendre les secours
+- La sortir du véhicule au plus vite
+E Déplacer une victime peut aggraver ses blessures, notamment de la colonne vertébrale.
+
+Q Secourir|2|On déplace une victime uniquement :
++ En cas de danger réel, immédiat et non contrôlable (incendie, risque d'explosion)
+- Pour la mettre plus à l'aise
+E Le dégagement d'urgence est réservé aux situations où la vie de la victime est immédiatement menacée.
+
+Q Secourir|2|Une victime consciente se plaint de froid. Je peux :
++ La couvrir pour la protéger
+- Lui donner de l'alcool pour la réchauffer
+E Couvrir la victime limite le refroidissement ; on ne lui donne jamais à boire ni à manger.
+
+Q Secourir|2|Une victime me demande à boire. Je dois :
++ Refuser de lui donner à boire
+- Lui donner de l'eau
+E Une victime peut devoir être opérée ; boire peut aussi provoquer des complications.
+
+Q Secourir|2|Une victime consciente doit être :
++ Rassurée et surveillée
+- Laissée seule
+E On parle à la victime, on la rassure et on surveille son état jusqu'à l'arrivée des secours.
+
+Q Victime inconsciente|2|Une victime ne répond pas et ne réagit pas, mais respire normalement. Je la place :
++ En position latérale de sécurité (PLS)
+- Sur le dos, jambes surélevées
+- Assise
+E La PLS évite que la langue ou des vomissements bloquent les voies aériennes.
+
+Q Victime inconsciente|2|Pour savoir si une victime respire, je :
++ Bascule doucement sa tête en arrière et observe le ventre et la poitrine pendant 10 secondes au plus
+- Lui donne une claque
+E On libère les voies aériennes puis on regarde, écoute et sent la respiration.
+
+Q Victime inconsciente|3|Une victime ne répond pas et ne respire pas. Je dois :
++ Alerter les secours
++ Commencer un massage cardiaque
++ Utiliser un défibrillateur si disponible
+- La placer en PLS et attendre
+E En cas d'arrêt cardiaque, chaque minute compte : alerter, masser et défibriller.
+
+Q Victime inconsciente|3|Pour un massage cardiaque chez l'adulte, je comprime le thorax :
++ Au centre de la poitrine, à un rythme de 100 à 120 compressions par minute
+- Sur le ventre, lentement
+E Les compressions se font au milieu du thorax, bras tendus, en enfonçant de 5 à 6 cm.
+
+Q Victime inconsciente|2|Le défibrillateur automatisé externe (DAE) :
++ Peut être utilisé par toute personne, il guide vocalement
+- Est réservé aux médecins
+E Le DAE analyse le rythme cardiaque et indique les actions à réaliser.
+
+Q Victime inconsciente|3|Une victime inconsciente est un motard casqué qui respire. En principe :
++ On ne retire pas son casque, sauf si nécessaire pour libérer les voies aériennes
+- On retire toujours le casque immédiatement
+E Le retrait du casque peut aggraver une lésion cervicale. Seule une respiration impossible peut le justifier.
+
+Q Victime inconsciente|2|Une victime inconsciente qui respire et que je place en PLS doit être :
++ Surveillée en permanence jusqu'à l'arrivée des secours
+- Laissée seule
+E Son état peut évoluer : on surveille sa respiration.
+
+Q Hémorragies|2|Une victime saigne abondamment. Je dois :
++ Appuyer fortement sur la plaie
+- Mettre de la glace
+- Ne rien faire
+E La compression directe de la plaie est le geste prioritaire pour arrêter une hémorragie.
+
+Q Hémorragies|2|Pour comprimer une plaie qui saigne, je peux utiliser :
++ Un tissu propre
++ Ma main protégée (gant, sac plastique)
+- Du coton directement sur la plaie
+E On protège ses mains et on appuie avec un tissu propre.
+
+Q Hémorragies|3|Si la compression directe est impossible ou inefficace sur un membre, les secours peuvent recourir :
++ À un garrot, posé entre la plaie et le cœur
+- À l'application de beurre
+E Le garrot est un geste de dernier recours, sa pose devant être notée (heure).
+
+Q Hémorragies|2|Une victime qui saigne abondamment doit être :
++ Allongée
+- Debout
+E La position allongée limite les risques de malaise.
+
+Q Position d'attente|2|Une victime consciente se plaignant de difficultés à respirer peut être placée :
++ En position assise ou demi-assise
+- À plat ventre
+E La position demi-assise facilite la respiration.
+
+Q Position d'attente|2|Une victime consciente qui a très mal au dos après l'accident :
++ Ne doit pas être bougée
+- Doit être assise
+E Une lésion de la colonne vertébrale est possible : on évite tout mouvement.
+
+Q Position d'attente|3|Une victime consciente qui présente une sueur abondante, une pâleur et un malaise peut être :
++ Allongée, en attendant les secours
+- Mise debout pour marcher
+E Allonger la victime limite l'aggravation du malaise.
+
+Q Sécurisation d'un accident|2|Pour éviter un sur-accident, je dois :
++ Signaler l'accident en amont
++ Allumer mes feux de détresse
+- Laisser les portières ouvertes sur la chaussée
+E La signalisation en amont prévient les autres usagers.
+
+Q Sécurisation d'un accident|2|Lors d'un accident sur autoroute, les personnes doivent :
++ Se mettre derrière les glissières de sécurité
+- Rester entre les voies
+E Sur autoroute, le danger de sur-accident est très élevé.
+
+Q Sécurisation d'un accident|3|Un véhicule accidenté est électrique. Je dois :
++ Signaler aux secours que le véhicule est électrique
+- Le recharger
+E Les véhicules électriques présentent des risques spécifiques (batterie haute tension) que les secours doivent connaître.
+
+Q Sécurisation d'un accident|2|Je suis témoin d'un accident. Si les secours ne sont pas sur place, je dois :
++ M'arrêter et porter assistance
+- Poursuivre ma route sans rien faire
+E Ne pas porter assistance à une personne en danger est un délit (non-assistance à personne en danger).
+
+Q Gestes à éviter|2|Il ne faut jamais :
++ Donner à boire à une victime
++ Déplacer une victime sans nécessité
++ Retirer le casque d'un motard sans nécessité
+- Rassurer la victime
+E Ces gestes peuvent aggraver l'état de la victime.
+
+Q Gestes à éviter|2|Il est déconseillé de retirer un objet planté dans une plaie car :
++ Il peut limiter le saignement
+- Il est sans danger
+E Retirer l'objet peut provoquer une hémorragie importante.
+
+Q Gestes à éviter|3|Une victime brûlée : je dois éviter :
++ De retirer les vêtements collés à la peau
+- De refroidir avec de l'eau
+E On refroidit la brûlure à l'eau tempérée, mais on ne retire pas ce qui adhère à la peau.
+
+Q Gestes à éviter|2|Face à une victime en état de choc, il est déconseillé de :
++ La laisser seule
+- La couvrir
+E La présence et la parole rassurent la victime.
+
+Q Comportement face aux victimes|2|Je parle à une victime consciente pour :
++ La rassurer
++ Surveiller son état
+- La faire paniquer
+E Parler calmement rassure la victime et permet de surveiller son niveau de conscience.
+
+Q Comportement face aux victimes|2|Je me présente comme secouriste alors que je ne le suis pas :
++ C'est dangereux : je dois réaliser les gestes que je connais et laisser faire les professionnels
+- C'est utile
+E Il faut agir dans la limite de ses compétences et suivre les consignes des secours.
+
+Q Comportement face aux victimes|2|Après avoir alerté, je reste auprès de la victime :
++ Jusqu'à l'arrivée des secours, si c'est sans danger
+- Seulement 1 minute
+E On surveille la victime et on peut rappeler les secours en cas d'aggravation.
+
+Q Comportement face aux victimes|3|Une victime agitée veut se lever et partir. Je peux :
++ Essayer de la convaincre de rester allongée, en la rassurant
+- La retenir de force violemment
+E On tente de la calmer et on informe les secours de son comportement.
+
+Q Accident de la route|2|Un accident sans gravité apparente entre deux véhicules : les conducteurs doivent :
++ Dégager si possible les véhicules de la chaussée après les avoir photographiés ou marqués
++ Remplir un constat amiable
+- Rester au milieu de la route pour discuter
+E Si les véhicules peuvent rouler et que personne n'est blessé, on dégage la chaussée pour éviter le sur-accident.
+
+Q Accident de la route|3|Un accident implique un camion transportant des matières dangereuses. Je dois :
++ M'éloigner, interdire l'approche et alerter en précisant les codes de la plaque orange
+- M'approcher pour lire de près
+E Les matières dangereuses (toxiques, inflammables) imposent de rester à distance.
+
+Q Protéger|2|Pour protéger une zone d'accident, les témoins peuvent être placés :
++ En amont, sur le bord de la route, pour faire ralentir les usagers
+- Au milieu de la chaussée
+E Les témoins doivent rester en sécurité tout en étant visibles.
+
+Q Alerter|2|Si plusieurs témoins sont présents, il faut :
++ Désigner clairement une personne pour alerter
+- Que chacun suppose que quelqu'un a déjà appelé
+E Désigner une personne évite que personne n'appelle.
+
+Q Numéros d'urgence|2|Le numéro 112 est :
++ Gratuit et accessible depuis un mobile
+- Payant
+E Le 112 est gratuit, accessible même depuis un téléphone verrouillé dans la plupart des cas.
+
+Q Numéros d'urgence|3|L'application « Urgence 114 » permet :
++ De contacter les secours par écrit
+- De réserver une ambulance privée
+E Elle s'adresse aux personnes qui ne peuvent pas téléphoner.
+
+Q Secourir|3|Une victime se plaint d'une douleur au bras après l'accident, sans saignement. Je peux :
++ L'aider à garder le bras immobile dans la position où elle a le moins mal
+- Tirer sur le bras pour le remettre en place
+E On n'essaie jamais de réduire une fracture.
+
+Q Secourir|2|Une victime a été éjectée du véhicule et se trouve sur la chaussée. Si la circulation ne peut être arrêtée, je dois avant tout :
++ Protéger la zone pour éviter qu'elle soit percutée
+- La laisser sans balisage
+E La protection prime : une victime au sol est très difficile à voir.
+
+Q Victime inconsciente|2|Pour vérifier si une victime est consciente, je :
++ Lui pose des questions simples et lui demande de serrer ma main
+- La secoue violemment
+E On évalue la conscience en lui parlant et en lui demandant d'exécuter un geste simple.
+
+Q Victime inconsciente|3|Le massage cardiaque doit être poursuivi :
++ Jusqu'à l'arrivée des secours ou la reprise de la respiration
+- 30 secondes seulement
+E On ne s'arrête pas avant le relais par les secours, sauf reprise d'une respiration normale.
+
+Q Hémorragies|3|Une victime saigne du nez après un choc à la tête. Cela peut être :
++ Le signe d'un traumatisme grave à signaler aux secours
+- Toujours sans importance
+E Un saignement après un choc crânien doit être signalé.
+
+Q Gestes à éviter|3|Une victime inconsciente sur le dos qui respire. La laisser sur le dos présente le risque :
++ Que la langue ou des vomissements obstruent les voies respiratoires
+- Aucun risque
+E C'est pourquoi on la place en position latérale de sécurité.
+
+Q Comportement face aux victimes|1|Après un accident, je suis choqué. Je peux :
++ Demander de l'aide et ne pas reprendre le volant si je ne me sens pas capable
+- Repartir immédiatement à vive allure
+E Le stress après un accident peut altérer la vigilance.
+
+Q Sécurisation d'un accident|3|Je suis impliqué dans un accident sur autoroute et mon véhicule est immobilisé sur une voie. Après avoir allumé mes feux de détresse :
++ Je fais sortir les occupants côté glissière et je les mets à l'abri
+- Je reste dans le véhicule
+E Rester dans un véhicule immobilisé sur une voie d'autoroute est extrêmement dangereux.
+
+Q Protéger|3|Pour se protéger soi-même en tant que secouriste, il faut :
++ Ne jamais s'exposer à un danger (circulation, feu, électricité)
+- Toujours intervenir le plus vite possible quoi qu'il arrive
+E Un sauveteur blessé devient une victime supplémentaire.
+
+Q Alerter|1|Je n'ai pas de réseau pour appeler les secours. Je peux :
++ Essayer le 112, qui peut passer par un autre opérateur
++ Demander à un autre usager d'aller alerter
+- Abandonner les victimes
+E Le 112 peut transiter par un autre réseau mobile disponible.
+
+Q Secourir|1|Les gestes de premiers secours peuvent s'apprendre :
++ Lors d'une formation (PSC1 par exemple)
+- Uniquement en école de médecine
+E Des formations courtes permettent d'apprendre les gestes qui sauvent.
+
+Q Accident de la route|2|Les deux premières minutes après un accident sont importantes car :
++ Certains gestes rapides (alerter, PLS, compression) peuvent sauver des vies
+- Il faut faire des photos
+E Les premières minutes sont décisives, notamment en cas d'arrêt respiratoire ou d'hémorragie.
+
+Q Position d'attente|2|Une victime qui a perdu connaissance quelques secondes et se sent mieux :
++ Doit être examinée par les secours
+- Peut repartir en conduisant
+E Une perte de connaissance, même brève, peut révéler une lésion grave.
+
+Q Numéros d'urgence|2|Je peux appeler le 112 :
++ Dans tous les pays de l'Union européenne
+- Uniquement en France
+E C'est le numéro d'urgence commun à l'Union européenne.
+
+Q Gestes à éviter|2|Il ne faut pas faire marcher une victime qui a eu un choc important car :
++ Elle peut avoir des lésions internes ou de la colonne
+- Cela la réveille
+E Seuls les secours peuvent évaluer la gravité.
+
+Q Comportement face aux victimes|2|Pour protéger l'intimité d'une victime, je peux :
++ Éloigner les curieux
+- Filmer la scène
+E Filmer ou photographier les victimes est irrespectueux et peut être sanctionné.
+
+Q Secourir|2|Le principe de la non-assistance à personne en danger signifie que :
++ Je dois au minimum alerter les secours si je ne peux pas intervenir
+- Je n'ai aucune obligation
+E Toute personne doit porter assistance, sans risque pour elle-même, ne serait-ce qu'en alertant.
+
+Q Sécurisation d'un accident|2|Après un accident, de la fumée sort du capot. Je dois :
++ Faire éloigner tout le monde et alerter les pompiers
+- Ouvrir le capot à mains nues
+E Un début d'incendie peut se propager rapidement.
+
+Q Victime inconsciente|2|Une victime inconsciente qui respire : avant de la mettre en PLS, je dois :
++ Alerter ou faire alerter les secours
+- Lui donner de l'eau
+E L'alerte est indispensable ; la PLS maintient ses voies respiratoires libres en attendant.
+
+Q Protéger|1|Le premier objectif de la protection est :
++ D'éviter que l'accident ne fasse d'autres victimes
+- De réparer les véhicules
+E La protection évite un sur-accident pour les victimes, les témoins et les secours.
+
+Q Hémorragies|2|Une hémorragie est :
++ Un saignement abondant qui ne s'arrête pas spontanément
+- Une petite égratignure
+E L'hémorragie menace la vie : il faut comprimer et alerter immédiatement.
+
+Q Gestes à éviter|2|Il est déconseillé de faire un garrot improvisé si :
++ La compression directe suffit à arrêter le saignement
+- La plaie saigne abondamment malgré la compression
+E La compression manuelle est la première méthode ; le garrot est réservé aux cas où elle est impossible ou inefficace.
+
+Q Alerter|3|En appelant les secours, je donne aussi :
++ Mon numéro de téléphone pour être rappelé
+- Mon adresse personnelle uniquement
+E Les secours doivent pouvoir vous rappeler pour des précisions.
+
+Q Victime inconsciente|3|Chez une victime inconsciente qui respire, la position latérale de sécurité se fait :
++ En tournant la victime d'un bloc sur le côté
+- En la pliant en deux
+E On évite les torsions de la colonne vertébrale.
+
+Q Hémorragies|2|Après avoir comprimé la plaie, je dois :
++ Maintenir la compression jusqu'à l'arrivée des secours
+- Relâcher pour vérifier toutes les 10 secondes
+E Relâcher la pression ferait repartir le saignement.
+
+Q Secourir|2|Une victime consciente a reçu un choc à la tête. Je dois :
++ La surveiller et signaler le choc aux secours
+- La laisser repartir seule en voiture
+E Une lésion cérébrale peut se manifester plus tard.
+
+Q Sécurisation d'un accident|2|Quand les secours arrivent, je dois :
++ Leur transmettre les informations recueillies et suivre leurs consignes
+- Partir sans rien dire
+E Les informations des témoins aident les secours dans leur intervention.
+
+Q Protéger|2|Pour éviter un deuxième accident de nuit, je peux :
++ Agiter une lampe ou un vêtement clair en amont, en restant sur le bas-côté
+- M'allonger sur la route
+E Le but est d'être visible tout en restant en sécurité.
+
+Q Gestes à éviter|3|Il ne faut pas mettre de pommade ou de corps gras sur une brûlure car :
++ Cela peut aggraver la lésion
+- Cela soigne immédiatement
+E On refroidit la brûlure à l'eau et on attend les conseils des secours.

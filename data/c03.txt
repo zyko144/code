@@ -1,0 +1,519 @@
+C 3
+Q Routes en agglomération|1|Ce panneau indique :
++ L'entrée d'une agglomération
+- La sortie d'une agglomération
+- Une direction touristique
+I agglo
+E Le panneau blanc bordé de rouge portant le nom de la commune marque l'entrée en agglomération : la vitesse est limitée à 50 km/h, sauf indication contraire.
+
+Q Routes en agglomération|1|Ce panneau indique :
++ La sortie d'une agglomération
+- L'entrée d'une agglomération
+- Une route barrée
+I fin_agglo
+E Le panneau d'entrée barré d'un trait rouge marque la sortie d'agglomération : les règles hors agglomération s'appliquent.
+
+Q Routes en agglomération|2|Ce qui définit juridiquement une agglomération, c'est :
++ La présence des panneaux d'entrée et de sortie
+- La présence de maisons
+- La présence de trottoirs
+E C'est la signalisation (panneaux d'entrée et de sortie) qui définit l'agglomération, pas la densité de constructions.
+
+Q Routes en agglomération|1|En agglomération, sauf indication contraire, la vitesse maximale est de :
++ 50 km/h
+- 30 km/h
+- 70 km/h
+E La vitesse est limitée à 50 km/h en agglomération ; elle peut être abaissée (30 km/h) ou relevée (70 km/h) par panneau.
+
+Q Routes en agglomération|2|Ce panneau indique :
++ L'entrée d'une zone où la vitesse est limitée à 30 km/h
+- Une limitation à 30 km/h sur 300 mètres seulement
+- Une vitesse minimale de 30 km/h
+I zone30
+E En zone 30, la vitesse est limitée à 30 km/h et les cyclistes peuvent généralement circuler dans les deux sens.
+
+Q Routes en agglomération|2|Dans une zone de rencontre :
++ La vitesse est limitée à 20 km/h
++ Les piétons sont prioritaires et peuvent circuler sur la chaussée
+- La vitesse est limitée à 30 km/h
+I zone_rencontre
+E La zone de rencontre limite la vitesse à 20 km/h et donne la priorité aux piétons, qui peuvent marcher sur la chaussée.
+
+Q Routes en agglomération|3|Dans une aire piétonne, un véhicule autorisé doit circuler :
++ À l'allure du pas
+- À 20 km/h
+- À 30 km/h
+E Dans les aires piétonnes, les rares véhicules autorisés roulent au pas et cèdent le passage aux piétons.
+
+Q Routes hors agglomération|1|Sur une route hors agglomération à double sens sans séparateur central, la vitesse maximale par temps sec est généralement de :
++ 80 km/h
+- 90 km/h
+- 110 km/h
+E Depuis 2018, la vitesse est limitée à 80 km/h sur ces routes ; certains départements ont relevé certaines sections à 90 km/h, indiquées par panneau.
+
+Q Routes hors agglomération|2|Par temps de pluie, sur une route hors agglomération limitée à 80 km/h, je roule au maximum à :
++ 70 km/h
+- 80 km/h
+- 50 km/h
+I sc_pluie
+E Par temps de pluie, les vitesses sont réduites : 80 → 70 km/h ; 90 → 80 km/h ; 110 → 100 km/h ; 130 → 110 km/h.
+
+Q Routes hors agglomération|2|Sur une route hors agglomération signalée à 90 km/h, par temps de pluie, la vitesse maximale est de :
++ 80 km/h
+- 70 km/h
+- 90 km/h
+E Sur les sections relevées à 90 km/h, la vitesse passe à 80 km/h par temps de pluie.
+
+Q Autoroutes|1|Ce panneau indique :
++ Le début d'une autoroute
+- Une route pour automobiles
+- Une voie réservée aux bus
+I autoroute
+E Ce panneau bleu marque l'entrée sur autoroute : vitesse limitée à 130 km/h par temps sec, règles spécifiques.
+
+Q Autoroutes|1|Ce panneau indique :
++ La fin de l'autoroute
+- Une autoroute fermée
+I fin_autoroute
+E Le panneau autoroute barré annonce la fin de l'autoroute.
+
+Q Autoroutes|1|Sur autoroute, par temps sec, la vitesse maximale est de :
++ 130 km/h
+- 110 km/h
+- 150 km/h
+E La vitesse maximale sur autoroute est de 130 km/h par temps sec, 110 km/h par temps de pluie.
+
+Q Autoroutes|1|Sur autoroute, par temps de pluie, la vitesse maximale est de :
+- 130 km/h
++ 110 km/h
+- 90 km/h
+I sc_pluie
+E La pluie impose une réduction : 110 km/h au lieu de 130 km/h.
+
+Q Autoroutes|2|Sur autoroute, il est interdit :
++ De faire demi-tour
++ De faire marche arrière
++ De s'arrêter sur la bande d'arrêt d'urgence sans nécessité
+- De dépasser par la gauche
+E Demi-tour, marche arrière et arrêt hors urgence sont strictement interdits sur autoroute.
+
+Q Autoroutes|2|Sur autoroute, quand la circulation est fluide, la vitesse minimale sur la voie la plus à gauche est de :
++ 80 km/h
+- 50 km/h
+- 110 km/h
+E Sur la voie de gauche, la vitesse minimale est de 80 km/h lorsque la circulation est fluide et par bonne visibilité.
+
+Q Autoroutes|2|Sur une autoroute à 3 voies, je circule normalement :
++ Sur la voie de droite
+- Sur la voie du milieu
+- Sur la voie de gauche
+I sc_autoroute
+E On circule sur la voie la plus à droite et on utilise les voies de gauche uniquement pour dépasser.
+
+Q Autoroutes|2|Pour entrer sur l'autoroute, sur la voie d'accélération :
++ J'adapte ma vitesse à celle des véhicules de la voie de droite
++ Je cède le passage aux véhicules circulant sur l'autoroute
+- Je m'arrête au bout de la voie pour attendre
+E La voie d'accélération sert à prendre de la vitesse pour s'insérer en cédant le passage. On ne s'y arrête que si c'est indispensable.
+
+Q Autoroutes|2|J'ai manqué ma sortie d'autoroute. Je dois :
++ Prendre la sortie suivante
+- Faire marche arrière sur la bande d'arrêt d'urgence
+- Faire demi-tour par le terre-plein
+E La marche arrière et le demi-tour sont interdits sur autoroute ; on prend simplement la sortie suivante.
+
+Q Autoroutes|3|Sur autoroute, les bornes d'appel d'urgence sont espacées d'environ :
++ 2 km
+- 10 km
+- 200 m
+E Des bornes d'appel d'urgence sont installées environ tous les 2 km ; des flèches sur les balises indiquent la plus proche.
+
+Q Autoroutes|3|Les traits de la ligne de rive sur autoroute permettent d'estimer la distance de sécurité. Il faut garder au moins :
++ 2 traits entre moi et le véhicule devant
+- 1 trait
+- 5 traits
+E Sur les sections équipées, laisser au moins 2 traits de rive entre soi et le véhicule précédent correspond à une distance sûre à 130 km/h.
+
+Q Routes à chaussées séparées|2|Sur une route à chaussées séparées par un terre-plein central, hors agglomération, la vitesse maximale par temps sec est généralement de :
++ 110 km/h
+- 90 km/h
+- 130 km/h
+E Les routes à 2 × 2 voies séparées par un terre-plein central sont limitées à 110 km/h (100 km/h par temps de pluie).
+
+Q Routes à chaussées séparées|2|Ce panneau indique :
++ Une route pour automobiles
+- Une autoroute
+- Un parking
+I route_auto
+E La route pour automobiles est réservée aux véhicules motorisés pouvant atteindre une certaine vitesse ; piétons, cyclistes et tracteurs y sont interdits.
+
+Q Routes à chaussées séparées|3|Sur une route pour automobiles, sont interdits :
++ Les piétons
++ Les cyclistes
++ Les tracteurs agricoles
+- Les voitures
+E Comme sur autoroute, les usagers lents ou vulnérables y sont interdits.
+
+Q Virages|1|Ce panneau annonce :
++ Un virage à droite
+- Un virage à gauche
+- Une succession de virages
+I virage_d
+E Le panneau de danger avec une flèche courbe vers la droite annonce un virage à droite.
+
+Q Virages|1|Ce panneau annonce :
++ Un virage à gauche
+- Un virage à droite
+- Un rond-point
+I virage_g
+E Le virage annoncé est à gauche.
+
+Q Virages|1|Ce panneau annonce :
++ Une succession de virages, le premier à droite
+- Un seul virage à gauche
+- Une route sinueuse sans danger
+I double_virage
+E Ce panneau annonce plusieurs virages, le premier dans le sens indiqué par la flèche.
+
+Q Virages|2|Dans un virage, je dois réduire ma vitesse :
++ Avant d'entrer dans le virage
+- Au milieu du virage
+- À la sortie du virage
+E On ralentit avant le virage, en ligne droite. Freiner dans le virage peut faire perdre l'adhérence.
+
+Q Virages|2|Dans un virage à droite sans visibilité, je me place :
++ Sur la droite de ma voie
+- Au milieu de la chaussée
+- Sur la gauche pour mieux voir
+I virage_d
+E Rester à droite évite de se trouver face à un véhicule arrivant en sens inverse.
+
+Q Virages|3|La force qui tend à faire sortir le véhicule d'un virage s'appelle :
++ La force centrifuge
+- La gravité
+- La force de freinage
+E La force centrifuge augmente avec la vitesse au carré : à vitesse double, elle est multipliée par quatre.
+
+Q Virages|3|Si je double ma vitesse dans un virage, la force centrifuge est :
++ Multipliée par 4
+- Multipliée par 2
+- Identique
+E La force centrifuge est proportionnelle au carré de la vitesse.
+
+Q Pentes|1|Ce panneau annonce :
++ Une descente dangereuse
+- Une montée
+- Un parking en pente
+I descente
+E Ce panneau annonce une forte descente ; le pourcentage indique la déclivité.
+
+Q Pentes|2|Dans une longue descente, je dois :
++ Utiliser le frein moteur en rétrogradant
+- Rouler au point mort pour économiser
+- Freiner en continu avec la pédale
+I descente
+E Le frein moteur évite de surchauffer les freins. Rouler au point mort est dangereux et n'économise pas de carburant.
+
+Q Pentes|3|Freiner en permanence dans une longue descente peut provoquer :
++ L'échauffement des freins et une perte d'efficacité
+- Une meilleure adhérence
+E Les freins surchauffés perdent de leur efficacité : c'est le phénomène de « fading ».
+
+Q Pentes|2|Sur une route de montagne étroite, quand le croisement est impossible, en principe :
++ Le véhicule qui descend doit manœuvrer pour laisser passer celui qui monte
+- Le véhicule qui monte doit toujours reculer
+- Le plus rapide passe en premier
+E Le véhicule descendant manœuvre, sauf s'il est plus facile pour le véhicule montant de le faire, par exemple près d'une place d'évitement.
+
+Q Pentes|2|Ce panneau annonce :
++ Un cassis
+- Un dos-d'âne
+- Une route en travaux
+I cassis
+E Le cassis est un creux de la chaussée ; il faut ralentir pour éviter une perte de contrôle.
+
+Q Pentes|1|Ce panneau annonce :
++ Un ralentisseur de type dos-d'âne
+- Un cassis
+- Une montée raide
+I dos_ane
+E Ce panneau signale un ralentisseur surélevé : on réduit sa vitesse, généralement à 30 km/h.
+
+Q Conditions météorologiques|1|Ce panneau annonce :
++ Une chaussée glissante
+- Une route sinueuse
+- Une zone de dérapage contrôlé
+I glissant
+E Le panneau avec un véhicule et des traces sinueuses indique une chaussée particulièrement glissante.
+
+Q Conditions météorologiques|2|Ce panneau annonce :
++ Un risque de vent latéral
+- Une zone d'aéroport
+- Une plage
+I vent
+E La manche à air signale un endroit exposé au vent latéral, souvent sur les ponts ou à la sortie des tranchées.
+
+Q Conditions météorologiques|2|Par fort vent latéral, je dois :
++ Tenir fermement le volant
++ Réduire ma vitesse
+- Rouler près des poids lourds pour être protégé
+I vent
+E Le vent peut déporter le véhicule, surtout en sortie de tunnel, sur les ponts ou en dépassant un poids lourd.
+
+Q Conditions météorologiques|3|En dépassant un poids lourd par vent latéral, je risque :
++ D'être déporté au moment où je sors de la zone abritée par le camion
+- D'être aspiré vers le haut
+E Le camion crée un abri ; en sortant de cette zone, le vent frappe brusquement le véhicule.
+
+Q Pluie|2|L'aquaplaning se produit quand :
++ Une couche d'eau empêche les pneus d'être en contact avec la route
+- Les pneus sont trop gonflés uniquement
+- La route est sèche et chaude
+I sc_pluie
+E À vitesse élevée sur une chaussée inondée, les pneus n'évacuent plus l'eau et le véhicule perd toute adhérence.
+
+Q Pluie|2|En cas d'aquaplaning, je dois :
++ Lever le pied de l'accélérateur
++ Tenir fermement le volant sans braquer
+- Freiner brusquement
+E Il faut relâcher l'accélérateur, garder la trajectoire et éviter de freiner ou de braquer jusqu'au retour de l'adhérence.
+
+Q Pluie|2|Les premières gouttes de pluie après une longue période sèche rendent la chaussée :
++ Particulièrement glissante
+- Plus adhérente
+E L'eau se mélange aux poussières, huiles et gomme accumulées : la route devient très glissante.
+
+Q Pluie|2|Sur route mouillée, la distance de freinage est :
++ Plus longue que sur route sèche
+- Identique
+- Plus courte
+E Sur route mouillée, la distance de freinage augmente fortement (souvent d'environ 50 %, voire davantage).
+
+Q Pluie|3|Sur route mouillée, la distance d'arrêt peut s'estimer par :
++ Le carré du chiffre des dizaines, augmenté de la moitié
+- Le chiffre des dizaines × 3
+- Le double de la vitesse
+E Règle pratique : distance d'arrêt sur sol sec ≈ (dizaines)² ; sur sol mouillé ≈ (dizaines)² + la moitié. À 50 km/h : 25 m sec, environ 37 m mouillé.
+
+Q Neige|1|Ce panneau indique :
++ Les équipements spéciaux (chaînes) sont obligatoires
+- Une roue de secours obligatoire
+- Une zone de manège
+I chaines
+E Ce panneau impose les chaînes à neige (ou dispositifs autorisés) sur au moins deux roues motrices.
+
+Q Neige|2|Avec des chaînes à neige, la vitesse est limitée à :
++ 50 km/h
+- 90 km/h
+- 30 km/h
+E Les chaînes ne doivent pas être utilisées au-delà de 50 km/h.
+
+Q Neige|2|Sur une route enneigée, je dois :
++ Éviter les freinages et accélérations brusques
++ Augmenter fortement les distances de sécurité
+- Rouler sur le frein en permanence
+E Sur la neige, toutes les commandes doivent être utilisées avec douceur. La distance de freinage est multipliée.
+
+Q Neige|3|Les plaques de verglas se forment plus souvent :
++ Sur les ponts
++ Dans les zones ombragées
++ Près des cours d'eau
+- Sur les routes en plein soleil
+E Ponts, sous-bois et zones humides gèlent en premier : il faut s'en méfier dès que la température approche 0 °C.
+
+Q Neige|3|Dans les communes concernées par la « loi Montagne », du 1er novembre au 31 mars :
++ Il faut avoir des pneus hiver ou détenir des chaînes ou chaussettes à neige
+- Les voitures sont interdites
+- La vitesse est limitée à 30 km/h partout
+E Depuis l'hiver 2021-2022, les véhicules doivent être équipés de pneus hiver ou détenir des dispositifs antidérapants dans les zones de montagne désignées par le préfet.
+
+Q Brouillard|2|Quand la visibilité est inférieure à 50 mètres, la vitesse maximale est de :
++ 50 km/h sur toutes les routes
+- 70 km/h
+- 90 km/h sur autoroute
+I sc_brouillard
+E Avec une visibilité inférieure à 50 m (brouillard, chute de neige...), la vitesse est limitée à 50 km/h, même sur autoroute.
+
+Q Brouillard|2|Par brouillard épais, je peux utiliser :
++ Les feux de brouillard avant
++ Les feux de brouillard arrière
+- Les feux de route
+I sc_brouillard
+E Les feux de route se réfléchissent sur le brouillard et éblouissent. On utilise les feux de croisement et les feux de brouillard.
+
+Q Brouillard|3|Le feu de brouillard arrière est autorisé :
++ Par brouillard ou chute de neige
+- Par simple pluie
+- La nuit sur toutes les routes
+I v_ab_brouillard
+E Le feu de brouillard arrière éblouit les autres conducteurs : il est réservé au brouillard et à la chute de neige, pas à la pluie.
+
+Q Brouillard|2|Par temps de brouillard sur autoroute, il faut :
++ Augmenter la distance de sécurité
++ Réduire sa vitesse
+- Rouler au milieu de deux voies
+E Le brouillard réduit la visibilité : il faut ralentir et allonger la distance de sécurité pour éviter les carambolages.
+
+Q Travaux|1|Ce panneau annonce :
++ Des travaux
+- Un chantier interdit au public
+- Une zone de jeux
+I travaux
+E Le panneau triangulaire jaune avec un ouvrier annonce une zone de travaux temporaire.
+
+Q Travaux|2|La couleur jaune d'un panneau ou d'un marquage au sol indique :
++ Une signalisation temporaire
+- Une interdiction permanente
+- Une zone touristique
+I travaux
+E La signalisation temporaire (travaux, déviations) est jaune et prime sur la signalisation permanente.
+
+Q Travaux|2|Un marquage au sol jaune contredit le marquage blanc. Je respecte :
++ Le marquage jaune
+- Le marquage blanc
+E La signalisation temporaire jaune prévaut sur la signalisation permanente.
+
+Q Travaux|2|Dans une zone de travaux, je dois :
++ Ralentir et respecter les limitations temporaires
++ Faire attention aux ouvriers et engins
+- Accélérer pour gêner moins longtemps
+I travaux
+E Les zones de travaux exposent les ouvriers : il faut ralentir et respecter la signalisation spécifique.
+
+Q Travaux|2|Un agent fait signe de s'arrêter avec un piquet mobile rouge (K10). Je dois :
++ M'arrêter
+- Passer prudemment
+- Klaxonner
+E Le piquet K10 présenté face rouge impose l'arrêt ; face verte, il autorise le passage.
+
+Q Visibilité|2|De nuit sur une route non éclairée, sans véhicule devant ou en face, j'utilise :
++ Les feux de route
+- Les feux de position seuls
+- Les feux de brouillard arrière
+I sc_nuit
+E Les feux de route éclairent loin ; ils doivent être remplacés par les feux de croisement à l'approche d'un véhicule.
+
+Q Visibilité|2|Je croise un véhicule de nuit. Je dois :
++ Passer en feux de croisement
+- Garder mes feux de route
+- Éteindre tous mes feux
+I sc_nuit
+E Les feux de route éblouissent : on passe en feux de croisement lors d'un croisement ou quand on suit un véhicule.
+
+Q Visibilité|2|En tunnel, il est obligatoire :
++ D'allumer les feux de croisement
+- D'allumer les feux de route
+- D'éteindre ses feux
+E Dans un tunnel, les feux de croisement sont obligatoires, même s'il est éclairé.
+
+Q Visibilité|3|Au sommet d'une côte sans visibilité, il est interdit :
++ De dépasser
++ De faire demi-tour
+- De rouler à droite
+E Sans visibilité, un véhicule peut surgir en face : dépasser, faire demi-tour ou stationner y sont interdits.
+
+Q Visibilité|2|Le soleil rasant face à moi m'éblouit. Je dois :
++ Baisser le pare-soleil et ralentir
+- Accélérer pour sortir de la zone
+- Fermer un œil
+E Le soleil rasant réduit fortement la visibilité : on se protège et on adapte sa vitesse.
+
+Q Chaussées glissantes|2|Les feuilles mortes sur la chaussée :
++ Peuvent la rendre glissante
+- Améliorent l'adhérence
+I glissant
+E Les feuilles mouillées forment une couche glissante, comparable à une chaussée verglacée.
+
+Q Chaussées glissantes|2|Les marquages au sol peints sont :
++ Plus glissants par temps de pluie
+- Toujours plus adhérents
+E La peinture réduit l'adhérence, surtout mouillée : prudence avec les deux-roues et au freinage.
+
+Q Chaussées glissantes|3|Sur une chaussée glissante, l'ESP :
++ Aide à garder la trajectoire mais ne supprime pas les lois physiques
+- Permet de rouler aussi vite que sur route sèche
+E Les aides électroniques limitent les dérapages mais ne remplacent pas une vitesse adaptée.
+
+Q Chaussées glissantes|2|Je roule sur des gravillons. Je dois :
++ Ralentir et éviter les mouvements brusques
+- Accélérer pour passer vite
+E Les gravillons réduisent l'adhérence et peuvent être projetés sur les autres véhicules.
+
+Q Zones dangereuses|1|Ce panneau annonce :
++ Des chutes de pierres possibles
+- Une carrière
+- Un glissement de terrain sur le côté uniquement
+I chute_pierres
+E Ce panneau signale un risque de chute de pierres ou de présence de pierres sur la chaussée.
+
+Q Zones dangereuses|1|Ce panneau annonce :
++ Une chaussée rétrécie
+- Un pont
+- Une voie réservée
+I retreci
+E La chaussée devient plus étroite : il faut ralentir et se méfier du croisement.
+
+Q Zones dangereuses|1|Ce panneau annonce :
++ Un danger non précisé par un autre panneau
+- Une fin d'interdiction
+- Un poste de secours
+I danger
+E Le point d'exclamation signale un danger particulier, souvent précisé par un panonceau.
+
+Q Zones dangereuses|2|Ce panneau annonce :
++ Un passage à niveau muni de barrières
+- Un passage à niveau sans barrière
+- Une gare routière
+I pn_barrieres
+E Ce panneau annonce un passage à niveau avec barrières ou demi-barrières.
+
+Q Zones dangereuses|2|À un passage à niveau, les feux rouges clignotent. Je dois :
++ M'arrêter
+- Passer rapidement avant le train
+- Klaxonner et passer
+I feu_pn
+E Le feu rouge clignotant au passage à niveau impose l'arrêt absolu : un train approche.
+
+Q Zones dangereuses|3|Mon véhicule tombe en panne sur un passage à niveau. Je dois en priorité :
++ Faire évacuer tous les occupants
+- Rester dans le véhicule en attendant le train
+- Chercher la cause de la panne
+E Évacuer immédiatement, s'éloigner des voies, puis alerter avec le téléphone d'urgence s'il existe ou le 112.
+
+Q Zones dangereuses|2|Je ne m'engage sur un passage à niveau que si :
++ Je suis sûr de pouvoir le dégager immédiatement
+- Les barrières commencent à descendre
+E Il est interdit de s'engager si la sortie n'est pas dégagée : un embouteillage peut immobiliser le véhicule sur les voies.
+
+Q Zones dangereuses|1|Ce panneau annonce :
++ Un passage d'animaux domestiques
+- Une ferme à visiter
+- Un marché aux bestiaux
+I animaux
+E Ce panneau signale des animaux domestiques (troupeaux) pouvant traverser la route.
+
+Q Zones dangereuses|1|Ce panneau annonce :
++ Un passage d'animaux sauvages
+- Une zone de chasse autorisée
+- Un zoo
+I animaux_sauv
+E Le cerf signale un passage fréquent d'animaux sauvages, surtout à l'aube et au crépuscule.
+
+Q Zones dangereuses|3|Un animal sauvage surgit devant moi à vitesse élevée. Il est généralement recommandé :
++ De freiner fortement en gardant la trajectoire
+- De donner un grand coup de volant pour l'éviter
+E Un écart brusque peut entraîner une sortie de route ou une collision frontale, souvent plus graves que le choc avec l'animal.
+
+Q Routes en agglomération|2|Ce panneau indique :
++ Une voie sans issue (impasse)
+- Un parking
+- Une route barrée temporairement
+I impasse
+E Le panneau d'impasse indique une voie sans issue pour les véhicules.
+
+Q Routes en agglomération|2|Ce panneau indique :
++ Une voie à sens unique
+- Une direction obligatoire
+- Une voie réservée aux bus
+I sens_unique
+E Le carré bleu avec une flèche blanche indique que la voie est à sens unique.

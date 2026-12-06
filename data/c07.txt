@@ -1,0 +1,448 @@
+C 7
+Q Pneumatiques|1|La profondeur minimale légale des rainures d'un pneu de voiture est de :
++ 1,6 mm
+- 0,5 mm
+- 5 mm
+E En dessous de 1,6 mm (repérée par les témoins d'usure), le pneu doit être remplacé.
+
+Q Pneumatiques|2|Des pneus usés entraînent :
++ Un risque accru d'aquaplaning
++ Une distance de freinage plus longue sur sol mouillé
+- Une meilleure adhérence
+E Les rainures évacuent l'eau : usées, elles ne remplissent plus leur rôle.
+
+Q Pneumatiques|2|Les témoins d'usure d'un pneu sont :
++ De petits bossages au fond des rainures
+- Des lignes colorées sur le flanc
+E Quand la bande de roulement arrive au niveau des témoins, le pneu atteint la limite légale.
+
+Q Pneumatiques|2|Sur un même essieu, les pneus doivent être :
++ De même dimension, même type et usure proche
+- Totalement différents pour équilibrer
+E Des pneus différents sur un même essieu déséquilibrent le véhicule au freinage et en virage.
+
+Q Pneumatiques|3|Les pneus hiver sont plus efficaces que les pneus été :
++ En dessous d'environ 7 °C
+- Uniquement sur la neige épaisse
+- À partir de 25 °C
+E La gomme des pneus hiver reste souple par temps froid et améliore l'adhérence, même sur route sèche.
+
+Q Pneumatiques|3|Le marquage « 3PMSF » (montagne à trois pics avec flocon) sur un pneu indique :
++ Un pneu hiver homologué
+- Un pneu de compétition
+E Ce marquage certifie les performances sur neige ; il est reconnu pour l'obligation hivernale en zone de montagne.
+
+Q Pneumatiques|2|Une hernie (bosse) sur le flanc d'un pneu signifie :
++ Que le pneu est endommagé et doit être remplacé
+- Qu'il est trop gonflé
+E Une hernie traduit une rupture de la structure interne : risque d'éclatement.
+
+Q Pneumatiques|2|Une roue de secours « galette » :
++ Est limitée en vitesse (souvent 80 km/h) et à un usage temporaire
+- Peut être utilisée indéfiniment
+E Les roues de secours temporaires ne doivent être utilisées que pour rejoindre un garage.
+
+Q Pression des pneus|1|La pression des pneus se vérifie :
++ À froid
+- Après un long trajet sur autoroute
+E La pression augmente avec la chaleur : la mesure fiable se fait pneus froids.
+
+Q Pression des pneus|2|Des pneus sous-gonflés provoquent :
++ Une augmentation de la consommation
++ Une usure plus rapide
++ Un risque d'éclatement
+- Une meilleure tenue de route
+E Le sous-gonflage échauffe le pneu, augmente la consommation et dégrade la tenue de route.
+
+Q Pression des pneus|2|La pression recommandée est indiquée :
++ Sur une étiquette dans la portière ou la trappe à carburant, et dans le carnet d'entretien
+- Sur le pneu uniquement, en valeur à respecter
+E Le constructeur indique la pression recommandée selon la charge.
+
+Q Pression des pneus|2|Il est conseillé de vérifier la pression des pneus :
++ Environ une fois par mois et avant un long trajet
+- Une fois tous les 5 ans
+E Les pneus perdent naturellement de la pression au fil du temps.
+
+Q Pression des pneus|3|Si le véhicule est chargé (vacances), la pression doit :
++ Être adaptée selon les indications du constructeur, souvent augmentée
+- Être diminuée
+E Les constructeurs prévoient souvent une pression plus élevée en charge.
+
+Q Pression des pneus|2|Ce voyant indique :
++ Un problème de pression des pneus
+- Un problème de freinage
+I v_pneus
+E Ce voyant orange signale une baisse de pression détectée sur au moins un pneu.
+
+Q Freinage|1|Ce voyant rouge indique :
++ Une anomalie du système de freinage ou le frein de stationnement serré
+- Un pneu crevé
+I v_frein
+E Si ce voyant reste allumé frein desserré, il faut s'arrêter : niveau de liquide de frein bas ou défaillance.
+
+Q Freinage|2|Un niveau de liquide de frein qui baisse rapidement peut indiquer :
++ Une fuite ou des plaquettes très usées
+- Un réservoir trop rempli
+E Le niveau baisse légèrement avec l'usure des plaquettes ; une baisse rapide doit faire consulter un garagiste.
+
+Q Freinage|2|Le liquide de frein doit être remplacé :
++ Périodiquement, car il absorbe l'humidité
+- Jamais
+E Le liquide de frein vieillit et perd de son efficacité ; le constructeur fixe la périodicité (souvent tous les 2 ans).
+
+Q Freinage|3|La pédale de frein est spongieuse et s'enfonce plus que d'habitude. Cela peut révéler :
++ De l'air dans le circuit ou une fuite
+- Des pneus trop gonflés
+E Une pédale molle est un signal d'alerte : il faut faire contrôler le freinage sans tarder.
+
+Q Freinage|2|Des bruits métalliques au freinage indiquent souvent :
++ Des plaquettes usées
+- Un excès d'huile moteur
+E Le grincement métallique signale souvent des plaquettes arrivées en fin de vie.
+
+Q Freinage|2|Après avoir roulé dans une grande flaque d'eau profonde, je dois :
++ Freiner légèrement à plusieurs reprises pour sécher les freins
+- Accélérer fortement
+E Des freins mouillés perdent temporairement de leur efficacité.
+
+Q ABS|1|L'ABS permet :
++ D'éviter le blocage des roues lors d'un freinage d'urgence
++ De garder la possibilité de diriger le véhicule en freinant
+- De toujours réduire la distance de freinage
+E L'ABS empêche les roues de se bloquer pour garder le contrôle de la direction ; il ne réduit pas toujours la distance de freinage.
+
+Q ABS|2|Avec l'ABS, en cas de freinage d'urgence, je dois :
++ Appuyer fortement et maintenir la pression sur la pédale
+- Pomper sur la pédale
+E Avec ABS, on freine fort et on maintient l'appui : le système régule seul. Des vibrations dans la pédale sont normales.
+
+Q ABS|2|Le voyant ABS orange reste allumé en roulant. Cela signifie :
++ Que l'ABS ne fonctionne plus mais que le freinage classique reste assuré
+- Que les freins ne fonctionnent plus du tout
+I v_abs
+E Le freinage reste possible sans assistance ABS : il faut faire réparer rapidement.
+
+Q ABS|3|Lors d'un freinage d'urgence avec ABS, je ressens des vibrations dans la pédale. C'est :
++ Normal, c'est le fonctionnement du système
+- Une panne, je dois relâcher
+E Les vibrations indiquent que l'ABS module la pression de freinage.
+
+Q Direction|2|Le volant vibre à vitesse élevée. Cela peut indiquer :
++ Un déséquilibrage des roues
+- Un manque d'huile moteur
+E L'équilibrage des roues corrige les vibrations ressenties dans le volant.
+
+Q Direction|2|Le véhicule tire d'un côté en ligne droite. Cela peut indiquer :
++ Un défaut de parallélisme ou une pression de pneus inégale
+- Une batterie faible
+E Il faut vérifier la pression des pneus puis faire contrôler la géométrie (parallélisme).
+
+Q Direction|2|La direction assistée tombe en panne. Je peux :
++ Diriger le véhicule, mais avec beaucoup plus d'effort
+- Ne plus du tout diriger le véhicule
+E Sans assistance, la direction reste fonctionnelle mais devient lourde, surtout à faible vitesse.
+
+Q Direction|3|Une usure irrégulière des pneus avant peut signaler :
++ Un problème de géométrie (parallélisme)
+- Un niveau d'huile trop haut
+E Un mauvais parallélisme use les pneus de façon irrégulière.
+
+Q Éclairage|1|Ce voyant vert indique :
++ Les feux de croisement sont allumés
+- Les feux de route sont allumés
+- Les feux de brouillard sont allumés
+I v_croisement
+E Le voyant vert aux rayons inclinés correspond aux feux de croisement.
+
+Q Éclairage|1|Ce voyant bleu indique :
++ Les feux de route sont allumés
+- Les feux de croisement sont allumés
+I v_route
+E Le voyant bleu aux rayons horizontaux indique les feux de route ; il rappelle de passer en croisement en présence d'autres usagers.
+
+Q Éclairage|2|Ce voyant orange indique :
++ Le feu de brouillard arrière est allumé
+- Les feux de croisement sont allumés
+I v_ab_brouillard
+E Ce voyant rappelle que le feu de brouillard arrière éblouissant est allumé : on l'éteint dès que la visibilité s'améliore.
+
+Q Éclairage|2|Les feux de croisement éclairent la route sur environ :
++ 30 mètres
+- 100 mètres
+- 300 mètres
+E Les feux de croisement éclairent environ 30 m sans éblouir ; les feux de route au moins 100 m.
+
+Q Éclairage|2|Les feux de route éclairent la route sur au moins :
++ 100 mètres
+- 30 mètres
+- 10 mètres
+E Les feux de route permettent de voir loin, mais éblouissent les autres usagers.
+
+Q Éclairage|2|Le réglage de la hauteur des phares (correcteur) doit être modifié :
++ Quand le véhicule est chargé
+- Uniquement en hiver
+E Un véhicule chargé à l'arrière lève l'avant : les feux éblouissent si on ne les abaisse pas.
+
+Q Éclairage|2|De jour, les feux diurnes :
++ Rendent le véhicule plus visible
+- Remplacent les feux de croisement la nuit
+E Les feux de jour améliorent la visibilité du véhicule mais ne suffisent pas la nuit ou dans un tunnel.
+
+Q Éclairage|2|Une ampoule de feu stop grillée :
++ Empêche les autres usagers de voir mon freinage
+- N'a aucune importance
+E Les feux stop préviennent les conducteurs suivants : une ampoule grillée doit être remplacée rapidement.
+
+Q Éclairage|3|Les feux de détresse peuvent être utilisés en roulant :
++ Pour avertir d'un ralentissement brusque ou d'un danger, par exemple en bouchon sur autoroute
+- Pour stationner en double file
+E Les feux de détresse signalent un danger ; ils ne justifient jamais un stationnement interdit.
+
+Q Éclairage|2|Pour être vu par temps de pluie de jour, j'allume :
++ Les feux de croisement
+- Les feux de brouillard arrière
+E Par pluie, les feux de croisement améliorent la visibilité du véhicule. Le feu de brouillard arrière est réservé au brouillard et à la neige.
+
+Q Voyants du tableau de bord|1|Un voyant rouge au tableau de bord signifie :
++ Une alerte importante : il faut s'arrêter dès que possible
+- Une simple information
+E Rouge : danger ou dysfonctionnement grave. Orange : anomalie à faire vérifier. Vert/bleu : fonctionnement.
+
+Q Voyants du tableau de bord|1|Un voyant orange signifie généralement :
++ Une anomalie à faire vérifier rapidement
+- Qu'il faut s'arrêter immédiatement
+- Un système en marche normale
+E Le voyant orange alerte sur un dysfonctionnement non immédiatement dangereux.
+
+Q Voyants du tableau de bord|2|Ce voyant rouge indique :
++ Une pression d'huile moteur insuffisante
+- Le niveau de carburant bas
+I v_huile
+E Il faut s'arrêter et couper le moteur : sans pression d'huile, le moteur peut casser.
+
+Q Voyants du tableau de bord|2|Ce voyant rouge indique :
++ Un problème de charge de la batterie
+- Un problème de climatisation
+I v_batterie
+E L'alternateur ne recharge plus la batterie : il faut rapidement faire vérifier le circuit de charge.
+
+Q Voyants du tableau de bord|2|Ce voyant rouge indique :
++ Une température du liquide de refroidissement trop élevée
+- Une température extérieure élevée
+I v_temp
+E Le moteur surchauffe : il faut s'arrêter et laisser refroidir avant de vérifier le niveau.
+
+Q Voyants du tableau de bord|2|Ce voyant indique :
++ Une anomalie du système airbag
+- Un passager mal installé
+I v_airbag
+E Allumé en roulant, il signale que les airbags peuvent ne pas fonctionner : il faut faire contrôler le système.
+
+Q Voyants du tableau de bord|2|Ce voyant orange indique :
++ Une anomalie du moteur ou du système antipollution
+- Un problème de pneus
+I v_moteur
+E Le voyant moteur (diagnostic) signale un défaut moteur ou antipollution à faire vérifier rapidement.
+
+Q Voyants du tableau de bord|1|Ce voyant rouge indique :
++ Qu'une ceinture n'est pas bouclée
+- Un problème de siège
+I v_ceinture
+E Le témoin de ceinture rappelle à chaque occupant de s'attacher.
+
+Q Voyants du tableau de bord|2|Ce voyant orange qui clignote en virage indique :
++ Que l'ESP intervient pour corriger la trajectoire
+- Une panne de moteur
+I v_esp
+E Le clignotement montre que l'adhérence est limitée et que l'ESP agit : il faut ralentir.
+
+Q Niveaux des liquides|1|Le niveau d'huile moteur se vérifie :
++ Moteur froid, véhicule sur un sol plat
+- Moteur chaud, en pente
+E Moteur arrêté depuis quelques minutes et véhicule à plat : la mesure est fiable.
+
+Q Niveaux des liquides|2|Le niveau d'huile doit se situer :
++ Entre les repères minimum et maximum de la jauge
+- Au-dessus du maximum
+E Trop peu d'huile abîme le moteur ; trop d'huile peut aussi l'endommager.
+
+Q Niveaux des liquides|2|Il ne faut jamais ouvrir le bouchon du circuit de refroidissement :
++ Moteur chaud, car le liquide sous pression peut brûler
+- Moteur froid
+E Le liquide chaud est sous pression : risque de brûlure grave.
+
+Q Niveaux des liquides|2|Le liquide de refroidissement sert à :
++ Évacuer la chaleur du moteur
+- Lubrifier le moteur
+E Le liquide de refroidissement maintient la température de fonctionnement du moteur et protège contre le gel.
+
+Q Niveaux des liquides|1|Le liquide lave-glace doit être :
++ Adapté à la saison (antigel en hiver)
+- Remplacé par de l'eau savonneuse en hiver
+E Un liquide antigel évite qu'il gèle dans le réservoir et sur le pare-brise.
+
+Q Niveaux des liquides|3|Le niveau de liquide de frein se vérifie :
++ Sur le réservoir transparent, entre les repères min et max
+- Avec la jauge à huile
+E Le réservoir de liquide de frein est gradué ; un niveau bas doit alerter.
+
+Q Entretien|2|L'entretien du véhicule selon le carnet du constructeur permet :
++ De garantir la sécurité
++ De limiter la pollution et la consommation
+- D'éviter le contrôle technique
+E Un véhicule bien entretenu est plus sûr, plus économe et moins polluant.
+
+Q Entretien|2|Des balais d'essuie-glace usés :
++ Laissent des traces et réduisent la visibilité
+- N'ont aucun effet
+E Des balais en bon état sont indispensables par temps de pluie.
+
+Q Entretien|2|Un pare-brise fissuré dans le champ de vision du conducteur :
++ Doit être réparé ou remplacé
+- Peut être conservé indéfiniment
+E Une fissure réduit la visibilité et fragilise le pare-brise ; c'est un défaut relevé au contrôle technique.
+
+Q Entretien|3|La courroie de distribution :
++ Doit être changée selon la périodicité du constructeur, sa rupture pouvant casser le moteur
+- Ne s'use jamais
+E La rupture de la courroie de distribution peut endommager gravement le moteur.
+
+Q Entretien|2|Les rétroviseurs doivent être réglés :
++ Avant de démarrer
+- En roulant sur autoroute
+E Le réglage des rétroviseurs et du siège se fait à l'arrêt, avant de partir.
+
+Q Amortisseurs|2|Des amortisseurs usés entraînent :
++ Un allongement de la distance de freinage
++ Une moins bonne tenue de route
+- Une consommation plus faible
+E Les amortisseurs maintiennent les roues en contact avec la route ; usés, ils dégradent freinage et stabilité.
+
+Q Amortisseurs|2|Un signe d'usure des amortisseurs est :
++ Une caisse qui rebondit plusieurs fois après une bosse
+- Un bruit d'essuie-glace
+E Un véhicule qui oscille longtemps après une bosse a des amortisseurs fatigués.
+
+Q Amortisseurs|3|Les amortisseurs usés augmentent le risque :
++ D'aquaplaning et de perte d'adhérence
+- De panne de batterie
+E Avec des amortisseurs usés, les pneus perdent plus facilement le contact avec la chaussée.
+
+Q Batterie|2|Une batterie faible se manifeste souvent par :
++ Un démarrage difficile, surtout par temps froid
+- Une consommation d'huile
+E Le froid réduit les performances de la batterie.
+
+Q Batterie|3|Pour démarrer avec une batterie de secours (câbles), on relie :
++ Le + au + et le − à une masse métallique du véhicule en panne
+- Le + au − directement
+E On respecte l'ordre de branchement indiqué par le constructeur pour éviter les étincelles près de la batterie.
+
+Q Batterie|2|Laisser les feux allumés moteur coupé peut :
++ Décharger la batterie
+- Recharger la batterie
+E Sans moteur, l'alternateur ne recharge pas : la batterie se vide.
+
+Q Équipements mécaniques|2|Le frein moteur consiste à :
++ Ralentir en relâchant l'accélérateur, une vitesse engagée
+- Utiliser le frein à main en roulant
+E Le frein moteur ralentit le véhicule sans user les freins, notamment en descente.
+
+Q Équipements mécaniques|2|Le régulateur de vitesse :
++ Maintient une vitesse choisie par le conducteur
+- Freine automatiquement devant un obstacle dans tous les cas
+E Le régulateur maintient une vitesse constante ; le conducteur reste responsable et doit surveiller la route.
+
+Q Équipements mécaniques|2|Le limiteur de vitesse :
++ Empêche de dépasser une vitesse choisie
+- Maintient la vitesse sans toucher l'accélérateur
+E Le limiteur fixe un plafond : le conducteur accélère et freine librement en dessous.
+
+Q Équipements mécaniques|3|Le régulateur de vitesse est déconseillé :
++ Sur route glissante
++ En circulation dense
+- Sur autoroute dégagée par temps sec
+E Sur chaussée glissante ou en trafic dense, le régulateur peut retarder la réaction du conducteur.
+
+Q Équipements mécaniques|2|L'embrayage sert à :
++ Désaccoupler le moteur des roues pour changer de vitesse
+- Freiner le véhicule
+E L'embrayage permet de passer les vitesses et de démarrer en douceur.
+
+Q Équipements mécaniques|2|Un échappement percé :
++ Augmente le bruit et peut laisser entrer des gaz dangereux
+- Améliore les performances
+E Un échappement défectueux est bruyant, polluant et potentiellement dangereux.
+
+Q Équipements mécaniques|3|Rouler longtemps « au point mort » en descente :
++ Est dangereux car on perd le frein moteur
+- Économise beaucoup de carburant
+E Au point mort, il n'y a plus de frein moteur ; avec une vitesse engagée et le pied levé, les moteurs modernes consomment peu ou rien.
+
+Q Éclairage|3|Un phare mal réglé trop haut :
++ Éblouit les autres usagers
+- Améliore la sécurité de tous
+E Le réglage de la hauteur des feux évite l'éblouissement.
+
+Q Voyants du tableau de bord|3|Le voyant de pression d'huile s'allume en roulant. Je dois :
++ M'arrêter dès que possible et couper le moteur
+- Continuer jusqu'à destination
+I v_huile
+E Continuer à rouler sans pression d'huile peut détruire le moteur.
+
+Q Voyants du tableau de bord|2|Le voyant de température s'allume. Je dois :
++ M'arrêter et laisser refroidir le moteur
+- Ouvrir le bouchon du radiateur immédiatement
+I v_temp
+E On attend le refroidissement avant de vérifier le niveau du liquide.
+
+Q Entretien|2|Les pneus, les freins et l'éclairage doivent être vérifiés :
++ Régulièrement par le conducteur
+- Uniquement au contrôle technique
+E Le contrôle technique tous les 2 ans ne suffit pas : le conducteur doit vérifier régulièrement l'état de son véhicule.
+
+Q Pneumatiques|3|Les pneus quatre saisons :
++ Sont un compromis utilisable toute l'année
+- Sont interdits en France
+E Les pneus toutes saisons portant le marquage 3PMSF sont reconnus comme pneus hiver.
+
+Q Freinage|3|Le freinage d'urgence assisté (AFU) :
++ Détecte un freinage d'urgence et augmente la pression de freinage
+- Remplace la pédale de frein
+E L'AFU aide le conducteur qui n'appuie pas assez fort lors d'un freinage d'urgence.
+
+Q Direction|1|Un pneu crevé à l'avant en roulant entraîne :
++ Un déport du véhicule du côté du pneu crevé
+- Aucun effet
+E Il faut tenir fermement le volant, relâcher l'accélérateur et ralentir progressivement.
+
+Q Pneumatiques|2|Les pneus doivent être contrôlés visuellement :
++ Régulièrement, pour détecter coupures, hernies et usure
+- Uniquement lors du contrôle technique
+E Un examen régulier permet de détecter les défauts avant qu'ils ne deviennent dangereux.
+
+Q Freinage|2|Le frein de stationnement électrique :
++ S'utilise comme un frein à main, via un bouton
+- Ne fonctionne qu'en marche
+E Il immobilise le véhicule à l'arrêt ; il peut souvent servir de frein de secours.
+
+Q Éclairage|2|Les clignotants clignotent beaucoup plus vite que d'habitude. Cela signifie souvent :
++ Qu'une ampoule de clignotant est grillée
+- Que la batterie est neuve
+E Le clignotement rapide est un signal de défaut d'ampoule sur de nombreux véhicules.
+
+Q Équipements mécaniques|2|L'avertisseur sonore doit :
++ Fonctionner correctement
+- Être retiré du véhicule
+E L'avertisseur est un équipement obligatoire, utilisé avec modération.
+
+Q Entretien|3|Le désembuage efficace du pare-brise se fait notamment avec :
++ La climatisation, qui assèche l'air
+- Les vitres fermées et la ventilation coupée
+E L'air sec de la climatisation désembue rapidement.
+
+Q Amortisseurs|2|Les amortisseurs se vérifient :
++ Lors de l'entretien et au contrôle technique
+- Jamais
+E Leur usure progressive est souvent peu perceptible par le conducteur.

@@ -1,0 +1,466 @@
+C 4
+Q Piétons|1|Un piéton s'engage sur le passage piéton devant moi. Je dois :
++ M'arrêter pour le laisser traverser
+- Klaxonner pour qu'il se dépêche
+- Passer derrière lui sans ralentir
+I sc_pieton
+E Le piéton engagé ou manifestant clairement son intention de traverser est prioritaire. Refuser la priorité coûte 6 points.
+
+Q Piétons|2|Un piéton attend au bord du trottoir en regardant la route, devant un passage piéton. Je dois :
++ M'arrêter pour le laisser traverser
+- Continuer car il n'est pas encore engagé
+I pieton
+E Le piéton qui manifeste clairement son intention de traverser est prioritaire, même s'il n'a pas encore posé le pied sur la chaussée.
+
+Q Piétons|1|Ce panneau annonce :
++ Un passage pour piétons
+- Une zone piétonne
+- Une rue interdite aux piétons
+I pieton
+E Ce panneau de danger annonce un passage piéton : on ralentit et on se prépare à s'arrêter.
+
+Q Piétons|2|Ce panneau carré bleu indique :
++ L'emplacement d'un passage pour piétons
+- Une zone de rencontre
+- Un trottoir réservé
+I passage_pieton_ind
+E Ce panneau d'indication signale l'emplacement exact d'un passage piéton.
+
+Q Piétons|2|Un piéton traverse en dehors d'un passage piéton. Je dois :
++ Le laisser traverser et adapter ma conduite
+- Accélérer car il est en tort
+E Même en dehors d'un passage, le conducteur doit faire preuve de prudence et ne jamais mettre un piéton en danger.
+
+Q Piétons|2|Je tourne à droite et un piéton traverse la rue dans laquelle je m'engage. Je dois :
++ Lui céder le passage
+- Passer avant lui car je tourne
+E En tournant, le conducteur doit céder le passage aux piétons qui traversent la chaussée dans laquelle il s'engage.
+
+Q Piétons|3|Pour dépasser un piéton marchant au bord de la route hors agglomération, l'écart latéral minimal est de :
++ 1,50 m
+- 0,50 m
+- 3 m
+E L'écart minimal est de 1 m en agglomération et de 1,50 m hors agglomération.
+
+Q Piétons|3|Hors agglomération, sans trottoir, les piétons doivent normalement marcher :
++ Sur le bord gauche de la chaussée, face aux véhicules
+- Sur le bord droit, dans le sens de la circulation
+E Marcher à gauche permet de voir arriver les véhicules, sauf si cela compromet leur sécurité.
+
+Q Piétons|2|Un véhicule est arrêté devant un passage piéton sur la voie à côté de la mienne. Je dois :
++ Ralentir fortement et me préparer à m'arrêter, un piéton peut être masqué
+- Le dépasser rapidement
+I sc_pieton
+E Un véhicule arrêté peut cacher un piéton qui traverse : c'est une situation à haut risque.
+
+Q Piétons|2|La nuit, un piéton habillé en sombre est visible à environ :
++ 30 mètres avec les feux de croisement
+- 150 mètres
+- 500 mètres
+E Habillé en sombre, un piéton n'est vu qu'à une trentaine de mètres ; avec des vêtements clairs ou réfléchissants, beaucoup plus loin.
+
+Q Enfants|1|Ce panneau annonce :
++ Un endroit fréquenté par des enfants
+- Une crèche
+- Une aire de jeux interdite
+I enfants
+E Ce panneau signale la proximité d'une école, d'une aire de jeux ou d'un lieu fréquenté par des enfants.
+
+Q Enfants|2|Un ballon traverse la route devant moi. Je dois :
++ Ralentir et m'attendre à voir surgir un enfant
+- Continuer sans changer ma vitesse
+E Un enfant risque de courir après le ballon sans regarder : il faut anticiper.
+
+Q Enfants|2|Les enfants sont des usagers vulnérables car :
++ Ils sont petits et peu visibles
++ Ils évaluent mal les distances et les vitesses
++ Leur comportement est imprévisible
+- Ils sont toujours accompagnés
+E Les enfants n'ont pas la même perception du danger que les adultes : leur champ visuel est réduit et leur comportement spontané.
+
+Q Enfants|2|Près d'un car scolaire à l'arrêt avec ses feux de détresse allumés, je dois :
++ Ralentir fortement et redoubler de prudence
+- Klaxonner pour prévenir les enfants
+E Des enfants peuvent traverser devant ou derrière le car. Les feux de détresse signalent la montée ou la descente d'élèves.
+
+Q Enfants|3|Un enfant à vélo de moins de 12 ans doit porter :
++ Un casque attaché, qu'il soit conducteur ou passager
+- Un gilet jaune uniquement
+- Rien d'obligatoire
+E Le casque est obligatoire pour les cyclistes de moins de 12 ans, conducteurs ou passagers.
+
+Q Enfants|2|Un enfant de moins de 8 ans peut circuler à vélo :
++ Sur le trottoir, à l'allure du pas, sans gêner les piétons
+- Sur l'autoroute
+- Uniquement sur la chaussée
+E Les enfants de moins de 8 ans peuvent rouler à vélo sur les trottoirs, à l'allure du pas et sans gêner les piétons.
+
+Q Cyclistes|1|Ce panneau annonce :
++ Un débouché de cyclistes
+- Une piste cyclable obligatoire
+- Un magasin de vélos
+I cyclistes
+E Ce panneau de danger signale un endroit où des cyclistes peuvent surgir.
+
+Q Cyclistes|1|Ce panneau indique :
++ Une piste ou bande cyclable obligatoire
+- Une voie interdite aux cyclistes
+- Une location de vélos
+I piste_cyclable
+E Le disque bleu au vélo blanc rend la piste obligatoire pour les cyclistes et l'interdit aux autres véhicules.
+
+Q Cyclistes|2|Pour dépasser un cycliste en agglomération, je dois laisser un écart latéral d'au moins :
++ 1 mètre
+- 50 cm
+- 2 mètres
+I sc_velo
+E L'écart minimal est de 1 m en agglomération et 1,50 m hors agglomération.
+
+Q Cyclistes|2|Pour dépasser un cycliste hors agglomération, l'écart latéral minimal est de :
+- 1 mètre
++ 1,50 mètre
+- 3 mètres
+I sc_velo
+E Hors agglomération, l'écart est porté à 1,50 m.
+
+Q Cyclistes|2|Pour dépasser un cycliste, je peux chevaucher une ligne continue :
++ Oui, si la visibilité est suffisante et que je respecte l'écart latéral
+- Non, jamais
+I sc_ligne_continue
+E Le Code autorise le chevauchement d'une ligne continue pour dépasser un cycliste, si la visibilité permet de le faire sans danger.
+
+Q Cyclistes|2|Un « sas vélo » devant un feu tricolore est :
++ Une zone réservée aux cyclistes, où les voitures ne doivent pas s'arrêter
+- Une zone de stationnement
+- Une voie réservée aux bus
+E Les automobilistes doivent s'arrêter à la première ligne, avant le sas réservé aux cyclistes.
+
+Q Cyclistes|3|Le panonceau « cédez-le-passage cycliste » sous un feu rouge permet aux cyclistes :
++ De franchir le feu rouge pour aller dans la direction indiquée, en cédant le passage
+- De griller tous les feux rouges
+E Avec ce panonceau, les cyclistes peuvent tourner ou aller tout droit au feu rouge, en cédant le passage aux autres usagers.
+
+Q Cyclistes|2|Dans une rue à sens unique en zone 30, un cycliste vient en face. C'est :
++ Normal : le double-sens cyclable y est généralisé, sauf interdiction
+- Une infraction à signaler
+E En zone 30 et en zone de rencontre, les rues à sens unique sont en principe à double sens pour les cyclistes.
+
+Q Cyclistes|2|Un cycliste devant moi s'écarte de la bordure :
++ C'est normal, il peut éviter un obstacle ou une portière
+- Je klaxonne pour qu'il reprenne sa place
+E Les cyclistes s'écartent souvent du bord pour éviter un obstacle : il faut anticiper ces écarts.
+
+Q Cyclistes|2|Avant de tourner à droite, je vérifie la présence d'un cycliste :
++ Dans mon rétroviseur droit et mon angle mort
+- Uniquement devant moi
+E Un cycliste peut remonter par la droite : il faut contrôler rétroviseur et angle mort avant de tourner.
+
+Q Cyclistes|3|Un cycliste peut-il rouler à deux de front ?
++ Oui, sauf la nuit ou quand un véhicule veut le dépasser, où il doit se mettre en file
+- Non, jamais
+- Oui, en permanence
+E Les cyclistes peuvent rouler à deux de front de jour, mais doivent se placer en file la nuit et lorsqu'un véhicule veut dépasser.
+
+Q Motocyclistes|2|Les motocyclistes sont vulnérables car :
++ Ils sont moins visibles
++ Ils n'ont pas de carrosserie pour les protéger
+- Ils roulent toujours lentement
+E Les deux-roues motorisés sont difficiles à repérer et très exposés en cas de choc.
+
+Q Motocyclistes|2|Une moto arrive en face, je veux tourner à gauche. Je dois :
++ Évaluer sa vitesse avec prudence car elle est souvent sous-estimée
+- Tourner car une moto peut toujours freiner
+E La silhouette étroite d'une moto fait souvent sous-estimer sa vitesse et sa distance.
+
+Q Motocyclistes|2|Les gants pour les motocyclistes sont :
++ Obligatoires
+- Facultatifs
+E Depuis 2016, le port de gants certifiés est obligatoire pour les conducteurs et passagers de deux-roues motorisés.
+
+Q Motocyclistes|3|Les motocyclistes doivent rouler de jour :
++ Avec les feux de croisement allumés
+- Sans aucun feu
+E Les motos doivent circuler de jour avec les feux de croisement (ou feux diurnes) pour être plus visibles.
+
+Q Motocyclistes|2|Avant de changer de file dans un embouteillage, je dois être attentif :
++ Aux deux-roues qui peuvent circuler entre les files
+- Uniquement aux voitures
+E Les motos peuvent circuler entre les files : on contrôle rétroviseurs et angle mort avant de déboîter.
+
+Q Trottinettes|2|Une trottinette électrique ne doit pas dépasser :
++ 25 km/h
+- 45 km/h
+- 6 km/h
+E Les engins de déplacement personnel motorisés (EDPM) sont bridés à 25 km/h.
+
+Q Trottinettes|2|L'âge minimum pour conduire une trottinette électrique est de :
++ 14 ans
+- 8 ans
+- 18 ans
+E Depuis 2023, l'âge minimum pour utiliser un EDPM est fixé à 14 ans.
+
+Q Trottinettes|2|En agglomération, une trottinette électrique peut circuler :
++ Sur les pistes et bandes cyclables quand elles existent
+- Sur les trottoirs, comme les piétons
+- Sur l'autoroute
+E Les trottinettes électriques sont interdites sur les trottoirs (sauf autorisation locale) et doivent emprunter les aménagements cyclables quand ils existent.
+
+Q Trottinettes|3|Sur une trottinette électrique, on peut transporter :
++ Personne : l'usage est strictement individuel
+- Un passager adulte
+- Un enfant de moins de 10 ans
+E Le transport de passager sur un EDPM est interdit.
+
+Q Trottinettes|2|Une trottinette électrique est-elle soumise à l'obligation d'assurance ?
++ Oui, une responsabilité civile est obligatoire
+- Non, jamais
+E Les EDPM sont des véhicules terrestres à moteur : leurs utilisateurs doivent être assurés.
+
+Q Personnes âgées|2|Les personnes âgées sont vulnérables car :
++ Elles peuvent avoir une mobilité et une audition réduites
++ Elles traversent plus lentement
+- Elles sont toujours imprudentes
+E Avec l'âge, la vue, l'ouïe et la mobilité diminuent : il faut leur laisser le temps de traverser.
+
+Q Personnes âgées|2|Une personne âgée commence à traverser lentement au feu vert pour moi. Je dois :
++ Attendre qu'elle ait fini de traverser
+- Klaxonner
+- La contourner
+E Un piéton engagé doit pouvoir terminer sa traversée en sécurité.
+
+Q Personnes à mobilité réduite|2|Une personne avec une canne blanche s'apprête à traverser. Cela signifie :
++ Qu'elle est aveugle ou malvoyante
+- Qu'elle est âgée
+- Qu'elle est blessée
+E La canne blanche signale une personne malvoyante : on s'arrête et on la laisse traverser sans klaxonner.
+
+Q Personnes à mobilité réduite|2|Stationner sur une place réservée aux personnes handicapées sans carte est :
++ Interdit et puni d'une amende de 135 €
+- Autorisé moins de 5 minutes
+E Ce stationnement est très gênant : 135 € d'amende et mise en fourrière possible.
+
+Q Personnes à mobilité réduite|3|Un fauteuil roulant électrique circule sur la chaussée faute de trottoir praticable. Je dois :
++ Le dépasser prudemment avec un écart suffisant
+- Klaxonner pour qu'il monte sur le trottoir
+E Les personnes en fauteuil peuvent utiliser la chaussée quand le trottoir est inaccessible ; on les dépasse avec prudence.
+
+Q Véhicules prioritaires|1|Un véhicule de pompiers arrive derrière moi avec sirène et feux bleus. Je dois :
++ Faciliter son passage en me rangeant
+- Accélérer pour rester devant
+- M'arrêter au milieu de la voie
+E Les véhicules d'intérêt général prioritaires (pompiers, police, SAMU) doivent pouvoir passer : on se range dès que possible.
+
+Q Véhicules prioritaires|2|Les véhicules d'intérêt général prioritaires utilisent :
++ Des feux bleus et un avertisseur spécial à deux tons
+- Un gyrophare orange
+- Les feux de détresse
+E Feux bleus et sirène deux tons : ils sont prioritaires et peuvent déroger aux règles de circulation.
+
+Q Véhicules prioritaires|2|Un véhicule avec un gyrophare orange (dépanneuse, chasse-neige) :
++ Signale un danger ou une gêne, mais n'est pas prioritaire
+- Est toujours prioritaire
+E Le feu spécial orange avertit d'un véhicule lent, encombrant ou en intervention. Il demande de la prudence.
+
+Q Véhicules prioritaires|3|Sur autoroute, en cas de bouchon, le bon réflexe recommandé est de :
++ Laisser un couloir de circulation entre les voies pour les secours
+- Me mettre sur la bande d'arrêt d'urgence
+E Créer un « corridor » entre la voie de gauche et les autres permet aux secours de passer rapidement.
+
+Q Véhicules prioritaires|2|Je suis arrêté à un feu rouge et une ambulance prioritaire arrive derrière moi. Je peux :
++ M'avancer prudemment pour lui laisser le passage si c'est sans danger
+- Rester immobile en toutes circonstances
+E On facilite le passage des prioritaires, en restant prudent : on ne met jamais d'autres usagers en danger.
+
+Q Transports en commun|2|En agglomération, un bus signale son intention de quitter son arrêt. Je dois :
++ Ralentir et le laisser partir
+- Accélérer pour passer avant
+I sc_bus
+E En agglomération, les conducteurs doivent faciliter le départ des véhicules de transport en commun qui quittent leur arrêt.
+
+Q Transports en commun|2|Un bus est arrêté à un arrêt. Je dois me méfier :
++ Des piétons qui peuvent traverser devant le bus
+- Uniquement du bus lui-même
+I sc_bus
+E Des passagers descendus peuvent traverser en sortant devant le bus, masqués par celui-ci.
+
+Q Transports en commun|2|Une voie réservée aux bus est généralement signalée par :
++ Un marquage au sol « BUS » et un panneau spécifique
+- Une ligne jaune continue uniquement
+E Les couloirs de bus sont indiqués par un marquage au sol « BUS » et un panneau. Il est interdit d'y circuler ou stationner.
+
+Q Transports en commun|3|Le tramway, en dehors des carrefours réglementés :
++ Bénéficie généralement de la priorité
+- Doit céder le passage aux voitures
+E Le tramway a une forte inertie et ne peut pas éviter un obstacle. Il est prioritaire, sauf signalisation contraire.
+
+Q Transports en commun|2|Le tramway ne peut pas :
++ Dévier de sa trajectoire
++ S'arrêter sur une courte distance
+- Klaxonner
+E Le tramway circule sur rails et son freinage est long : il faut être très vigilant à ses abords.
+
+Q Véhicules agricoles|2|Un tracteur agricole roule lentement devant moi. Je dois :
++ Rester patient et dépasser seulement si la visibilité et la place le permettent
+- Le dépasser immédiatement, même en virage
+E Les engins agricoles sont lents et larges : on dépasse avec prudence, uniquement si la visibilité est suffisante.
+
+Q Véhicules agricoles|3|Un engin agricole peut avoir une largeur importante. Lors d'un croisement sur route étroite, je dois :
++ Ralentir et serrer à droite, voire m'arrêter
+- Garder ma position au milieu
+E Les engins agricoles peuvent dépasser 2,55 m de large : il faut faciliter le croisement.
+
+Q Véhicules agricoles|2|De la boue est présente sur la chaussée près d'une exploitation agricole. Je dois :
++ Ralentir car la chaussée peut être glissante
+- Accélérer pour éviter de m'enliser
+E La boue réduit l'adhérence et peut provoquer un dérapage.
+
+Q Véhicules de livraison|2|Un véhicule de livraison est arrêté en double file. Avant de le contourner :
++ Je vérifie qu'aucun piéton ne surgit devant lui
++ Je contrôle la circulation en sens inverse et derrière moi
+- Je klaxonne longuement
+E Un véhicule arrêté masque les piétons et le livreur ; on le contourne prudemment.
+
+Q Véhicules de livraison|2|Un poids lourd tourne à droite à une intersection. Il peut :
++ Se déporter vers la gauche avant de tourner
+- Tourner sans aucune manœuvre
+E Les poids lourds se déportent pour tourner : il ne faut pas se placer à leur droite.
+
+Q Véhicules de livraison|2|Les zones rouges autour d'un poids lourd représentent :
++ Ses angles morts
+- Les zones de stationnement autorisé
+I sc_pl_angle
+E Le conducteur de poids lourd ne voit pas les usagers placés dans ces zones, notamment à droite. Un autocollant « angles morts » le rappelle.
+
+Q Véhicules de livraison|3|Les poids lourds de plus de 3,5 t doivent porter :
++ Un autocollant signalant leurs angles morts
+- Un gyrophare bleu
+E Depuis 2021, un autocollant « angles morts » est obligatoire à l'arrière et sur les côtés des véhicules lourds.
+
+Q Usagers vulnérables|2|Les usagers vulnérables sont :
++ Les piétons
++ Les cyclistes
++ Les motocyclistes
+- Les conducteurs de poids lourds
+E Les usagers vulnérables sont ceux qui ne sont pas protégés par une carrosserie.
+
+Q Usagers vulnérables|2|À l'approche d'un usager vulnérable, la meilleure attitude est :
++ Ralentir et anticiper ses réactions
+- Klaxonner pour l'avertir
+E Anticiper et réduire sa vitesse permet de réagir à un comportement imprévu.
+
+Q Usagers vulnérables|3|Un choc à 50 km/h avec un piéton est :
++ Souvent mortel
+- Généralement sans gravité
+E Un piéton percuté à 50 km/h a un risque de décès bien plus élevé qu'à 30 km/h.
+
+Q Usagers vulnérables|2|Je m'apprête à ouvrir ma portière côté chaussée. Je vérifie d'abord :
++ L'arrivée de cyclistes ou de deux-roues
+- Uniquement les voitures
+I sc_portiere
+E Une portière ouverte brusquement peut faire chuter un cycliste. On contrôle rétroviseur et angle mort.
+
+Q Motocyclistes|2|Le casque est obligatoire :
++ Pour les conducteurs et passagers de deux-roues motorisés
+- Seulement hors agglomération
+E Le casque homologué et attaché est obligatoire en toutes circonstances pour les deux-roues motorisés.
+
+Q Cyclistes|3|De nuit hors agglomération, un cycliste doit porter :
++ Un gilet rétroréfléchissant
+- Un casque de moto
+E Hors agglomération, la nuit ou par mauvaise visibilité, les cyclistes doivent porter un gilet rétroréfléchissant.
+
+Q Piétons|2|Le passage piéton se trouve juste après une intersection. Pendant que je tourne, je dois :
++ Garder une vitesse faible pour pouvoir m'arrêter
+- Accélérer en sortie de virage
+E En tournant, on rencontre souvent un passage piéton : il faut rester à faible vitesse.
+
+Q Transports en commun|2|Je peux circuler sur une voie réservée aux bus :
+- Toujours, si elle est vide
++ Non, sauf exception signalée (taxis, vélos...)
+E Les voies réservées sont interdites aux autres véhicules, sauf ceux autorisés par panonceau.
+
+Q Véhicules prioritaires|3|Un véhicule de police non prioritaire (sans feux ni sirène) arrive derrière moi. Il :
++ Doit respecter les mêmes règles que les autres usagers
+- Est toujours prioritaire
+E La priorité n'existe que lorsque les dispositifs spéciaux (feux bleus et sirène) sont utilisés.
+
+Q Personnes âgées|2|Au volant, des conducteurs âgés peuvent :
++ Avoir des réactions plus lentes
+- Être toujours plus dangereux que les jeunes
+E Les capacités évoluent avec l'âge ; il faut rester tolérant et anticiper.
+
+Q Usagers vulnérables|2|Dans un rond-point, un cycliste roule devant moi. Je dois :
++ Rester derrière lui jusqu'à ce que le dépassement soit sûr
+- Le dépasser dans l'anneau en le serrant
+E Dépasser un cycliste dans un rond-point est dangereux : il peut changer de trajectoire pour sortir.
+
+Q Enfants|2|Je circule près d'une école à l'heure de la sortie des classes. Je dois :
++ Rouler lentement et être prêt à m'arrêter
+- Klaxonner pour avertir
+I enfants
+E Les enfants peuvent surgir entre les voitures : vitesse réduite et vigilance maximale.
+
+Q Piétons|3|Un piéton me voit-il toujours quand je le vois ?
++ Non, il peut ne pas me voir (capuche, téléphone, éblouissement)
+- Oui, toujours
+E Il ne faut jamais supposer qu'un piéton a perçu le véhicule ; on anticipe son erreur.
+
+Q Piétons|2|Des piétons sortent d'un bus scolaire hors agglomération. Je dois :
++ Ralentir fortement et être prêt à m'arrêter
+- Klaxonner pour qu'ils restent sur le bord
+E Les enfants peuvent traverser de manière imprévisible à la descente du car.
+
+Q Piétons|3|Un piéton traverse au feu rouge pour les piétons alors que mon feu est vert. Je dois :
++ Le laisser traverser en sécurité
+- Passer car j'ai le feu vert
+E Même en tort, un piéton doit être protégé : le conducteur ne doit jamais le mettre en danger.
+
+Q Cyclistes|2|Un cycliste tend le bras gauche. Il indique :
++ Son intention de tourner à gauche
+- Qu'il me salue
+E Les cyclistes signalent leurs changements de direction en tendant le bras.
+
+Q Cyclistes|2|Un cycliste circule sur une bande cyclable à ma droite et je tourne à droite. Je dois :
++ Le laisser passer avant de tourner
+- Tourner devant lui
+E Il faut contrôler son rétroviseur et son angle mort, puis céder le passage au cycliste.
+
+Q Motocyclistes|2|Par temps de pluie, un motard :
++ Peut avoir une adhérence réduite et freiner plus tard
+- Freine toujours mieux qu'une voiture
+E Sur sol mouillé, les deux-roues sont plus exposés aux pertes d'adhérence : on augmente les distances.
+
+Q Trottinettes|3|Une trottinette électrique peut circuler hors agglomération :
++ Uniquement sur les voies vertes et pistes cyclables, sauf autorisation spécifique
+- Sur toutes les routes, y compris les routes nationales
+E Hors agglomération, les EDPM sont en principe limités aux voies vertes et pistes cyclables.
+
+Q Véhicules prioritaires|2|Un véhicule de secours arrive en sens inverse avec gyrophare bleu et sirène sur une route étroite. Je dois :
++ Serrer à droite et ralentir, voire m'arrêter
+- Continuer normalement
+E On facilite toujours le passage des véhicules prioritaires.
+
+Q Véhicules agricoles|2|Un tracteur s'apprête à tourner à gauche vers un champ. Je dois :
++ Ne pas le dépasser et attendre qu'il ait tourné
+- Le dépasser par la gauche rapidement
+E Le dépasser au moment où il tourne pourrait provoquer une collision.
+
+Q Transports en commun|2|Un tramway approche d'une intersection non équipée de feux. Je dois :
++ Le laisser passer
+- Passer devant lui s'il est loin
+E Le tramway ne peut pas s'arrêter rapidement et a généralement la priorité.
+
+Q Usagers vulnérables|3|Dans un virage hors agglomération, je rattrape un groupe de cyclistes. Je dois :
++ Attendre une portion de route avec une bonne visibilité pour dépasser
+- Dépasser dans le virage en klaxonnant
+E Le dépassement d'un groupe demande de la distance et de la visibilité.
+
+Q Personnes à mobilité réduite|2|Une personne en fauteuil roulant traverse lentement. Je dois :
++ Patienter sans klaxonner
+- La contourner au plus près
+E Elle doit pouvoir traverser en toute sécurité.
+
+Q Enfants|3|Des enfants jouent au bord du trottoir. Je dois :
++ Ralentir et me tenir prêt à freiner
+- Garder ma vitesse
+E Un enfant peut se précipiter sur la chaussée à tout moment.

@@ -1,0 +1,511 @@
+C 1
+Q Documents obligatoires|1|Lors d'un contrôle routier, quels documents dois-je pouvoir présenter pour une voiture ?
++ Mon permis de conduire
++ Le certificat d'immatriculation du véhicule
+- La facture d'achat du véhicule
+- Mon dernier bulletin de salaire
+E Le conducteur doit présenter son permis et le certificat d'immatriculation (ex-carte grise). La facture d'achat n'est pas exigée.
+
+Q Documents obligatoires|2|Depuis avril 2024, dois-je coller la vignette verte d'assurance sur mon pare-brise ?
+- Oui, sinon je risque une amende
++ Non, elle a été supprimée
+- Seulement sur autoroute
+E Depuis le 1er avril 2024, la vignette et la carte verte sont supprimées pour les véhicules immatriculés : les forces de l'ordre consultent le Fichier des véhicules assurés (FVA).
+T L'assurance reste obligatoire : seul le justificatif papier a disparu.
+
+Q Assurance automobile|1|L'assurance minimale obligatoire pour circuler avec une voiture est :
++ La responsabilité civile (assurance « au tiers »)
+- L'assurance tous risques
+- L'assurance vol et incendie
+E Tout véhicule terrestre à moteur doit être couvert au minimum par une assurance responsabilité civile, qui indemnise les dommages causés aux autres.
+
+Q Assurance automobile|2|L'assurance « au tiers » rembourse :
++ Les dommages que je cause aux autres
+- Les dommages subis par mon propre véhicule dans un accident où je suis responsable
+- Le vol de mon véhicule
+E La responsabilité civile couvre les dégâts causés aux tiers. Les dommages à son propre véhicule nécessitent des garanties complémentaires.
+
+Q Assurance automobile|2|Un véhicule stationné dans un garage privé et qui ne roule jamais doit-il être assuré ?
++ Oui, tout véhicule terrestre à moteur en état de circuler doit être assuré
+- Non, seulement s'il circule
+E L'obligation d'assurance concerne le véhicule lui-même, même à l'arrêt : il peut causer un dommage (incendie, déplacement accidentel).
+
+Q Assurance automobile|3|Conduire sans assurance est :
++ Un délit
+- Une simple contravention de 1re classe
+- Autorisé pendant 30 jours après l'achat
+E Le défaut d'assurance est un délit, puni d'une forte amende, et pouvant entraîner suspension du permis et confiscation du véhicule.
+
+Q Contrôle technique|1|Le premier contrôle technique d'une voiture neuve doit être effectué :
++ Dans les 6 mois précédant le 4e anniversaire de sa première immatriculation
+- Après 2 ans
+- Après 10 ans
+E Le premier contrôle technique a lieu dans les 6 mois avant les 4 ans du véhicule, puis tous les 2 ans.
+
+Q Contrôle technique|1|Après le premier contrôle technique, la périodicité est de :
+- 1 an
++ 2 ans
+- 5 ans
+E Une voiture particulière passe le contrôle technique tous les 2 ans après le premier.
+
+Q Contrôle technique|2|Le contrôle technique impose une contre-visite. Je dispose de :
++ 2 mois pour faire réparer et repasser
+- 1 semaine
+- 1 an
+E En cas de défaillance majeure, la contre-visite doit être faite dans un délai de 2 mois.
+
+Q Contrôle technique|3|Une défaillance critique est relevée au contrôle technique. Le véhicule peut circuler :
++ Seulement jusqu'à minuit le jour du contrôle
+- Pendant 2 mois sans restriction
+- Indéfiniment si je suis prudent
+E Une défaillance critique limite l'usage du véhicule au jour du contrôle (jusqu'à minuit), le temps de rejoindre un garage.
+
+Q Permis de conduire|1|Le permis B permet de conduire :
++ Une voiture de 9 places maximum, conducteur compris
+- Un autocar
+- Un poids lourd de 19 tonnes
+E Le permis B autorise les véhicules de moins de 3,5 t de PTAC et de 9 places maximum, conducteur compris.
+
+Q Permis de conduire|2|Avec le permis B, le PTAC maximal du véhicule conduit est de :
++ 3,5 tonnes
+- 7,5 tonnes
+- 12 tonnes
+E Le permis B est limité aux véhicules dont le PTAC ne dépasse pas 3 500 kg.
+
+Q Permis de conduire|1|Depuis 2024, à partir de quel âge peut-on obtenir le permis B en France ?
++ 17 ans
+- 16 ans
+- 18 ans uniquement
+E Depuis le 1er janvier 2024, il est possible de passer et d'obtenir le permis B dès 17 ans.
+
+Q Permis de conduire|2|L'apprentissage anticipé de la conduite (AAC) peut débuter à :
++ 15 ans
+- 12 ans
+- 18 ans
+E La conduite accompagnée (AAC) est possible dès 15 ans, après une formation initiale en auto-école.
+
+Q Permis de conduire|2|Le permis de conduire de catégorie B a une durée de validité administrative (titre au format carte) de :
++ 15 ans pour le titre, sans examen à refaire
+- 2 ans
+- À vie, sans jamais renouveler le titre
+E Le titre sécurisé au format carte bancaire est valable 15 ans : il faut renouveler le document, sans repasser l'examen.
+
+Q Permis de conduire|3|Je conduis alors que mon permis est suspendu. C'est :
++ Un délit
+- Une contravention sans conséquence
+- Autorisé pour aller travailler
+E Conduire malgré une suspension est un délit pouvant entraîner prison, amende et retrait de points.
+
+Q Perte de points|1|Le permis à points comporte au maximum :
++ 12 points
+- 10 points
+- 20 points
+E Un conducteur confirmé dispose d'un capital maximum de 12 points.
+
+Q Perte de points|2|Combien de points peut-on perdre au maximum pour une seule infraction ?
++ 6 points
+- 12 points
+- 3 points
+E Une seule infraction retire au maximum 6 points. En cas de plusieurs infractions simultanées, on peut perdre jusqu'à 8 points.
+
+Q Perte de points|3|Plusieurs infractions sont commises en même temps. Le retrait de points maximal est de :
++ 8 points
+- 6 points
+- 12 points
+E Lorsque plusieurs infractions sont constatées simultanément, le retrait cumulé est plafonné à 8 points.
+
+Q Perte de points|2|Depuis 2024, un excès de vitesse de moins de 5 km/h entraîne :
++ Une amende mais aucun retrait de point
+- Un retrait de 1 point
+- Aucune sanction
+E Depuis le 1er janvier 2024, les excès inférieurs à 5 km/h ne retirent plus de point, mais l'amende reste due.
+
+Q Perte de points|2|Un excès de vitesse compris entre 20 et 29 km/h entraîne un retrait de :
+- 1 point
++ 2 points
+- 4 points
+E Barème : 5 à 19 km/h = 1 point ; 20 à 29 = 2 points ; 30 à 39 = 3 points ; 40 à 49 = 4 points ; 50 et plus = 6 points.
+
+Q Perte de points|2|Un excès de vitesse de 40 km/h au-dessus de la limite fait perdre :
+- 2 points
+- 3 points
++ 4 points
+E Un excès entre 40 et 49 km/h retire 4 points et peut entraîner une suspension du permis.
+
+Q Perte de points|3|Un excès de vitesse de 50 km/h ou plus entraîne :
++ Le retrait de 6 points
++ Une possible suspension du permis
+- Un simple avertissement
+E Le grand excès de vitesse (50 km/h et plus) retire 6 points et peut s'accompagner d'une suspension et de la confiscation du véhicule.
+
+Q Perte de points|1|Téléphoner avec un téléphone tenu en main au volant fait perdre :
++ 3 points
+- 1 point
+- 6 points
+E L'usage du téléphone tenu en main est puni d'une amende de 135 € et d'un retrait de 3 points.
+
+Q Perte de points|2|Ne pas porter sa ceinture de sécurité entraîne un retrait de :
++ 3 points
+- 1 point
+- Aucun point
+E Le non-port de la ceinture est sanctionné par 135 € d'amende et 3 points.
+
+Q Perte de points|2|Franchir un feu rouge fait perdre :
+- 2 points
++ 4 points
+- 6 points
+E Le franchissement d'un feu rouge fixe est puni de 4 points et 135 € d'amende.
+
+Q Perte de points|2|Ne pas marquer l'arrêt à un panneau stop fait perdre :
++ 4 points
+- 1 point
+- 2 points
+I stop
+E Le non-respect de l'arrêt au stop est sanctionné par 4 points et 135 € d'amende.
+
+Q Perte de points|2|Ne pas céder le passage à un piéton engagé sur un passage piéton fait perdre :
+- 2 points
+- 4 points
++ 6 points
+I sc_pieton
+E Le refus de priorité à un piéton est puni de 6 points et 135 € d'amende.
+
+Q Perte de points|3|Conduire avec un taux d'alcool de 0,6 g/L dans le sang (conducteur confirmé) entraîne :
++ Un retrait de 6 points
+- Un retrait de 2 points
+- Rien, le seuil est 0,8 g/L
+E Entre 0,5 et 0,8 g/L, c'est une contravention : 135 € et 6 points. Au-delà de 0,8 g/L, c'est un délit.
+
+Q Perte de points|3|Si j'ai perdu un seul point, il sera récupéré automatiquement :
++ Après 6 mois sans nouvelle infraction entraînant un retrait de points
+- Après 1 mois
+- Jamais
+E Un point perdu pour une infraction n'enlevant qu'un point est restitué au bout de 6 mois sans nouvelle infraction.
+
+Q Perte de points|2|Un stage de sensibilisation à la sécurité routière permet de récupérer :
++ Jusqu'à 4 points
+- 12 points
+- 1 point
+E Le stage volontaire permet de récupérer jusqu'à 4 points, dans la limite du capital maximal, une fois par an au maximum.
+
+Q Perte de points|2|À quelle fréquence peut-on faire un stage volontaire de récupération de points ?
++ Une fois par an au maximum
+- Une fois par mois
+- Sans limite
+E Un stage volontaire de récupération de points ne peut être suivi qu'une fois par période d'un an.
+
+Q Perte de points|2|Mon permis n'a plus aucun point. Il est :
++ Invalidé
+- Suspendu 1 mois seulement
+- Toujours valable
+E Un solde de points nul entraîne l'invalidation du permis (lettre 48SI) : il faut attendre un délai avant de repasser le permis.
+
+Q Jeune conducteur|1|Le permis probatoire commence avec un capital de :
++ 6 points
+- 12 points
+- 3 points
+E Le jeune conducteur commence avec 6 points et peut atteindre 12 points à la fin de la période probatoire, sans infraction.
+
+Q Jeune conducteur|2|La période probatoire dure (sans conduite accompagnée) :
+- 1 an
+- 2 ans
++ 3 ans
+E Sans AAC, la période probatoire dure 3 ans ; elle est réduite à 2 ans après une conduite accompagnée.
+
+Q Jeune conducteur|2|Après une conduite accompagnée (AAC), la période probatoire dure :
++ 2 ans
+- 3 ans
+- 6 mois
+E L'AAC réduit la période probatoire à 2 ans, avec un gain de 3 points par an sans infraction.
+
+Q Jeune conducteur|3|Sans infraction, un jeune conducteur issu de la filière classique gagne chaque année :
++ 2 points
+- 3 points
+- 6 points
+E Filière classique : +2 points par an pendant 3 ans (6 → 12). Après AAC : +3 points par an pendant 2 ans.
+
+Q Jeune conducteur|2|Le taux d'alcool maximal autorisé pour un conducteur en permis probatoire est de :
++ 0,2 g/L de sang
+- 0,5 g/L de sang
+- 0,8 g/L de sang
+E Pour les permis probatoires, le seuil est de 0,2 g/L de sang (0,10 mg/L d'air expiré), soit en pratique zéro verre.
+
+Q Jeune conducteur|1|Le disque « A » à l'arrière du véhicule est obligatoire :
++ Pendant la période probatoire
+- Seulement la première semaine
+- Pour tous les conducteurs
+E Le disque « A » signale un conducteur en période probatoire et doit être apposé à l'arrière du véhicule pendant toute cette période.
+
+Q Jeune conducteur|2|Sur autoroute, un conducteur en permis probatoire ne doit pas dépasser :
+- 130 km/h
++ 110 km/h
+- 90 km/h
+E En probatoire : 110 km/h sur autoroute, 100 km/h sur les routes à 110, 80 km/h sur les autres routes hors agglomération.
+
+Q Jeune conducteur|3|Sur une route à chaussées séparées limitée à 110 km/h, un jeune conducteur roule au maximum à :
++ 100 km/h
+- 110 km/h
+- 80 km/h
+E La limitation est abaissée à 100 km/h pour les conducteurs en période probatoire sur les routes normalement limitées à 110 km/h.
+
+Q Jeune conducteur|3|En période probatoire, une infraction me fait perdre 3 points. Je suis obligé de :
++ Suivre un stage de sensibilisation dans les 4 mois
+- Repasser le permis immédiatement
+- Rien de particulier
+E Un jeune conducteur qui perd 3 points ou plus en une fois doit suivre un stage obligatoire dans les 4 mois.
+
+Q Infractions|2|Le délit de fuite consiste à :
++ Quitter le lieu d'un accident que j'ai causé ou auquel j'ai participé sans m'arrêter
+- Rouler trop vite sur autoroute
+- Stationner sur un trottoir
+E Le délit de fuite est le fait de ne pas s'arrêter après avoir causé ou occasionné un accident, pour échapper à sa responsabilité.
+
+Q Infractions|2|Le chevauchement d'une ligne continue fait perdre :
++ 1 point
+- 3 points
+- Aucun point
+I sc_ligne_continue
+E Chevaucher une ligne continue retire 1 point ; la franchir en retire 3.
+
+Q Infractions|2|Franchir une ligne continue fait perdre :
+- 1 point
++ 3 points
+- 6 points
+I sc_ligne_continue
+E Le franchissement d'une ligne continue est sanctionné par 135 € d'amende et 3 points.
+
+Q Infractions|1|Conduire avec des écouteurs ou un casque audio est :
++ Interdit
+- Autorisé si le volume est bas
+- Autorisé en agglomération
+E Tout dispositif placé dans l'oreille ou sur l'oreille (écouteurs, oreillettes, casque) est interdit en conduisant : 135 € et 3 points.
+
+Q Infractions|2|Le stationnement sur un passage piéton est considéré comme :
++ Très gênant
+- Autorisé moins de 2 minutes
+- Abusif uniquement la nuit
+E Stationner sur un passage piéton est un stationnement très gênant, puni d'une amende de 135 € et d'une possible mise en fourrière.
+
+Q Infractions|3|Le stationnement abusif correspond à un stationnement ininterrompu au même endroit de plus de :
++ 7 jours
+- 24 heures
+- 1 mois
+E Un véhicule laissé au même endroit sur la voie publique pendant plus de 7 jours consécutifs est en stationnement abusif.
+
+Q Sanctions|2|Une amende forfaitaire de 4e classe s'élève à :
++ 135 €
+- 35 €
+- 1 500 €
+E Classes : 1re 11 €, 2e 35 €, 3e 68 €, 4e 135 €. La 5e classe relève du tribunal (jusqu'à 1 500 €).
+
+Q Sanctions|3|Si je paie une amende forfaitaire de 135 € rapidement (dans les 15 jours en cas d'envoi postal), je paie :
++ Une amende minorée de 90 €
+- Toujours 135 €
+- 45 €
+E Pour la plupart des contraventions de 4e classe, le paiement dans le délai de minoration ramène l'amende à 90 €.
+
+Q Sanctions|3|Une amende non payée dans les délais devient majorée. Pour une amende de 135 €, elle passe à :
++ 375 €
+- 150 €
+- 1 000 €
+E L'amende forfaitaire de 135 € devient majorée à 375 € faute de paiement ou de contestation dans les délais.
+
+Q Sanctions|2|Qui peut décider d'une suspension administrative du permis immédiatement après une infraction grave ?
++ Le préfet
+- Le maire
+- L'assureur
+E Le préfet peut prononcer une suspension administrative, avant tout jugement, notamment après un grand excès de vitesse ou une alcoolémie délictuelle.
+
+Q Sanctions|3|Une rétention immédiate du permis par les forces de l'ordre dure au maximum :
++ 72 heures (120 h dans certains cas), le temps que le préfet décide
+- 1 an
+- 15 minutes
+E La rétention est une mesure conservatoire de 72 heures (120 heures si analyses), pendant laquelle le préfet peut prononcer une suspension.
+
+Q Sanctions|2|Le refus de se soumettre au dépistage d'alcoolémie est :
++ Un délit, puni comme la conduite en état alcoolique
+- Autorisé
+- Une simple amende de 35 €
+E Le refus de dépistage est un délit sanctionné comme une alcoolémie délictuelle : 6 points, amende, suspension possible.
+
+Q Responsabilité du conducteur|2|Un passager adulte ne porte pas sa ceinture. Qui est sanctionné ?
++ Le passager lui-même
+- Le conducteur
+- Personne
+E Le passager majeur est personnellement responsable du port de sa ceinture. Le conducteur est responsable des passagers mineurs.
+
+Q Responsabilité du conducteur|2|Un passager de 12 ans n'est pas attaché. Qui est sanctionné ?
++ Le conducteur
+- L'enfant
+- Les parents uniquement
+E Le conducteur est responsable du port de la ceinture ou du dispositif de retenue des passagers mineurs.
+
+Q Responsabilité du conducteur|2|Un radar automatique flashe mon véhicule mais c'est un ami qui conduisait. Je dois :
++ Désigner le conducteur réel
+- Payer et perdre les points moi-même obligatoirement
+- Ne rien faire
+E Le titulaire du certificat d'immatriculation peut désigner le conducteur. Pour une personne morale, la désignation est obligatoire.
+
+Q Responsabilité du conducteur|3|En cas d'accident, le constat amiable :
++ Sert à décrire les circonstances pour les assureurs
+- Détermine la sanction pénale
+- Doit être signé par un policier
+E Le constat amiable décrit l'accident et permet aux assureurs de déterminer les responsabilités. Il est signé par les conducteurs.
+
+Q Responsabilité du conducteur|3|Après avoir signé un constat amiable, puis-je le modifier ?
++ Non, une fois signé par les deux parties, il ne doit plus être modifié
+- Oui, à tout moment
+- Oui, si l'autre conducteur n'est pas prévenu
+E Après signature, le constat ne doit plus être modifié. On peut cependant envoyer une lettre complémentaire à son assureur.
+
+Q Responsabilité du conducteur|2|Je dois envoyer le constat amiable à mon assureur dans un délai de :
++ 5 jours ouvrés
+- 1 mois
+- 1 an
+E Le constat doit être transmis à l'assureur sous 5 jours ouvrés.
+
+Q Réglementation administrative|2|Après un déménagement, je dois modifier l'adresse sur le certificat d'immatriculation dans un délai de :
++ 1 mois
+- 1 an
+- 3 mois
+E Le changement d'adresse doit être déclaré dans le mois qui suit le déménagement.
+
+Q Réglementation administrative|2|J'achète un véhicule d'occasion. Je dois le faire immatriculer à mon nom dans un délai de :
++ 1 mois
+- 6 mois
+- 1 semaine
+E L'acheteur dispose d'un mois pour faire établir le certificat d'immatriculation à son nom.
+
+Q Réglementation administrative|2|Lors de la vente de mon véhicule de plus de 4 ans, je dois remettre à l'acheteur :
++ Un certificat de cession
++ Un procès-verbal de contrôle technique de moins de 6 mois
++ Le certificat d'immatriculation barré
+- Mon permis de conduire
+E Le vendeur remet le certificat de cession, la carte grise barrée avec mention « vendu le » et un contrôle technique de moins de 6 mois.
+
+Q Réglementation administrative|3|Le certificat de situation administrative (non-gage) sert à :
++ Vérifier que le véhicule n'est pas gagé ni opposé à la vente
+- Prouver qu'il est assuré
+- Remplacer le contrôle technique
+E Ce document indique notamment l'absence de gage et d'opposition au transfert du certificat d'immatriculation.
+
+Q Réglementation administrative|2|Les plaques d'immatriculation doivent être :
++ Lisibles et propres
++ À l'avant et à l'arrière de la voiture
+- Uniquement à l'arrière
+E Une voiture porte une plaque à l'avant et à l'arrière, toujours lisibles. Une plaque illisible est sanctionnée.
+
+Q Documents obligatoires|2|La conduite accompagnée exige à bord :
++ Le livret d'apprentissage
++ Un accompagnateur titulaire du permis B depuis au moins 5 ans
+- Un moniteur diplômé à chaque trajet
+E En AAC, l'accompagnateur doit avoir le permis B depuis au moins 5 ans et le livret d'apprentissage doit être à bord.
+
+Q Documents obligatoires|3|Je ne peux pas présenter mon permis lors d'un contrôle mais je l'ai bien. Je dois :
++ Le présenter dans un délai de 5 jours au service indiqué
+- Repasser le permis
+- Rien, c'est sans conséquence
+E En cas de non-présentation, le conducteur dispose de 5 jours pour présenter le document au service de police ou de gendarmerie désigné.
+
+Q Infractions|3|Conduire avec un permis ne correspondant pas à la catégorie du véhicule est :
++ Assimilé à une conduite sans permis
+- Toléré pour les petits trajets
+- Une infraction de 1re classe
+E Conduire un véhicule sans détenir la catégorie de permis correspondante revient à conduire sans permis : c'est un délit.
+
+Q Infractions|2|Le dépassement par la droite d'un véhicule qui ne tourne pas à gauche, hors files ininterrompues, est :
++ Interdit et retire 3 points
+- Toujours autorisé
+- Autorisé sur autoroute
+E Sauf exceptions (véhicule qui tourne à gauche, files ininterrompues), dépasser par la droite est interdit : 135 € et 3 points.
+
+Q Infractions|2|Circuler sur la bande d'arrêt d'urgence sans nécessité est sanctionné par :
++ 135 € et 3 points
+- Un avertissement oral
+- 11 €
+I sc_autoroute
+E La circulation sur la bande d'arrêt d'urgence est interdite hors urgence : 135 € et 3 points.
+
+Q Infractions|3|Un détecteur de radar dans le véhicule est :
++ Interdit : 1 500 € d'amende maximum et 6 points
+- Autorisé
+- Autorisé seulement hors agglomération
+E Les détecteurs de radars sont interdits (jusqu'à 1 500 €, 6 points et confiscation). Les avertisseurs de zones de danger restent autorisés.
+
+Q Sanctions|3|La conduite avec un taux d'alcool supérieur ou égal à 0,8 g/L de sang est punie jusqu'à :
++ 2 ans d'emprisonnement et 4 500 € d'amende
+- 135 € d'amende seulement
+- 1 point de retrait
+E À partir de 0,8 g/L de sang (0,40 mg/L d'air expiré), c'est un délit : jusqu'à 2 ans de prison, 4 500 €, 6 points et suspension.
+
+Q Sanctions|3|Un éthylotest antidémarrage (EAD) peut être imposé :
++ Par le préfet ou le juge après une infraction liée à l'alcool
+- Par l'assureur seul
+- À tous les jeunes conducteurs
+E Le préfet ou le tribunal peuvent obliger un conducteur à ne conduire qu'un véhicule équipé d'un EAD.
+
+Q Responsabilité du conducteur|1|Qui est responsable du respect du Code de la route pendant la conduite ?
++ Le conducteur
+- Le propriétaire du véhicule s'il est passager
+- Le passager avant
+E Le conducteur est responsable de la conduite de son véhicule et du respect des règles.
+
+Q Responsabilité du conducteur|2|En cas d'accident sans blessé, est-il obligatoire d'appeler la police ?
+- Oui, toujours
++ Non, un constat amiable suffit si les conducteurs sont d'accord
+- Oui, sauf la nuit
+E Sans blessé et sans délit, un constat amiable suffit. On appelle les secours s'il y a des blessés ou si la situation est dangereuse.
+
+Q Infractions|2|Rouler à une vitesse anormalement basse sans raison, gênant la circulation, est :
++ Sanctionnable
+- Toujours recommandé
+- Obligatoire sur autoroute
+E Il est interdit de gêner la marche normale des autres véhicules en circulant à une vitesse anormalement réduite sans raison valable.
+
+Q Permis de conduire|3|Je réussis l'examen pratique. Je peux conduire seul :
++ Avec le certificat d'examen du permis de conduire (CEPC), valable 4 mois, en attendant mon titre
+- Seulement après réception du titre par la poste
+- Pas avant 1 an
+E Le CEPC permet de conduire pendant 4 mois en attendant la fabrication du titre de permis.
+
+Q Contrôle technique|2|Le contrôle technique sert à vérifier :
++ L'état des éléments de sécurité du véhicule
++ Les émissions polluantes
+- La propreté de l'habitacle
+E Le contrôle technique vérifie les organes de sécurité (freinage, direction, éclairage...) et les émissions polluantes.
+
+Q Réglementation administrative|2|Une modification notable de mon véhicule (puissance, structure) doit :
++ Être déclarée et peut nécessiter une nouvelle homologation
+- Rester secrète
+- Être signalée uniquement au voisin
+E Toute transformation notable doit être déclarée et l'assureur informé ; sinon le véhicule n'est plus conforme et l'assurance peut refuser d'indemniser.
+
+Q Assurance automobile|3|Le Fonds de garantie des assurances obligatoires (FGAO) indemnise notamment :
++ Les victimes d'un conducteur non assuré ou non identifié
+- Les conducteurs ayant perdu des points
+- Les amendes de stationnement
+E Le FGAO indemnise les victimes d'accidents causés par des conducteurs non assurés ou en fuite.
+
+Q Assurance automobile|2|Avant de prêter ma voiture, je dois vérifier :
++ Que mon contrat d'assurance couvre le conducteur occasionnel
++ Que la personne a un permis valide
+- Que la personne a le même âge que moi
+E Certains contrats limitent le prêt ou appliquent une franchise. Le conducteur doit avoir un permis valide pour la catégorie.
+
+Q Jeune conducteur|2|En période probatoire, sur une route hors agglomération limitée à 80 km/h, je roule au maximum à :
++ 80 km/h
+- 70 km/h
+- 90 km/h
+E Les limitations jeunes conducteurs concernent les routes à 90, 110 et 130 km/h. Sur une route à 80 km/h, la limite reste 80 km/h.
+
+Q Infractions|3|Utiliser un téléphone tenu en main en conduisant en même temps qu'une autre infraction (excès de vitesse, feu rouge...) peut entraîner :
++ Une rétention immédiate du permis
+- Une remise de points
+- Aucune conséquence supplémentaire
+E Depuis 2020, l'usage du téléphone tenu en main associé à certaines infractions permet aux forces de l'ordre de retenir immédiatement le permis.
+
+Q Sanctions|2|Les images d'un radar « vitesse moyenne » (tronçon) calculent :
++ La vitesse moyenne entre deux points de contrôle
+- Uniquement la vitesse au point d'entrée
+- La consommation du véhicule
+E Le radar tronçon mesure le temps de passage entre deux points et en déduit la vitesse moyenne.

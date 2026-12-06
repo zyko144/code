@@ -1,0 +1,10 @@
+{
+  "name": "CodeRoute — Code de la route gratuit",
+  "short_name": "CodeRoute",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f10",
+  "theme_color": "#0f0f10",
+  "lang": "fr",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
