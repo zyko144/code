@@ -143,6 +143,7 @@ function record(q, sel, ms) {
   if (ok) { a.ok++; a.cerr = 0; a.box = Math.min(a.box + 1, 5); a.due = Date.now() + INTERVALS[a.box] * DAY; }
   else { a.ko++; a.cerr++; a.box = 0; a.due = Date.now() + 10 * 6e4; }
   S.days[today()] = (S.days[today()] || 0) + 1;
+  S.dayok = S.dayok || {}; const dk = S.dayok[today()] || (S.dayok[today()] = [0, 0]); dk[1]++; if (ok) dk[0]++;
   S.time += Math.min(ms || 0, 3 * 6e4);
   return ok;
 }
@@ -205,7 +206,7 @@ function newSession(o) {
 
 /* ===== Effets : confettis, erreur, animations ===== */
 const cv = $('#confetti'), cx = cv.getContext('2d');
-let parts = [], raf = 0;
+let parts = [], raf = 0, confTimer = 0;
 function confetti(big) {
   if (reduced) return;
   const dpr = devicePixelRatio || 1;
@@ -300,12 +301,12 @@ function movePill() {
 let timerId = 0;
 function route() {
   clearInterval(timerId);
-  parts = []; closeDialog();
+  parts = []; clearTimeout(confTimer); closeDialog();
   const h = (location.hash || '#accueil').slice(1);
   let [v, arg] = h.split(/-(.+)/);
   if (v === 'themes') v = 'entrainement';
   if (v === 'stats') v = 'progres';
-  const views = { accueil: home, entrainement: () => train(arg), theme: () => theme(+arg), examen: examSetup, panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
+  const views = { accueil: home, entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), revision, erreurs, favoris, jouer: () => S.session ? play() : home() };
   if (!views[v]) v = 'accueil';
   V().style.removeProperty('--c');
   renderNav(v);
@@ -370,6 +371,7 @@ function home() {
       <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
       <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
     </div>
+    ${(() => { const r = toReview(); if (!r.weak.length) return ''; return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">À revoir en priorité</h3><a href="#progres-revoir" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">Tout voir ›</a></div><div class="list">${r.weak.slice(0, 3).map(o => row({ href: '#progres-revoir', n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: esc(CATS.find(c => c.id === o.cat).name), p: o.rate })).join('')}</div></div>`; })()}
     <div><h3 class="sec">Accès rapide</h3>
     <div class="tiles stagger">
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
@@ -491,7 +493,8 @@ function themeOptions(c) {
 }
 
 /* ===== Examens ===== */
-function examSetup() {
+function examSetup(arg) {
+  if (arg && arg.startsWith('r')) return examReview(+arg.slice(1));
   const ex = S.exams, best = ex.length ? Math.max(...ex.map(e => e.score)) : 0, last5 = ex.slice(-5);
   V().innerHTML = `${header('Examens blancs', 'Les conditions de l’épreuve théorique générale.')}
   <div class="stagger">
@@ -507,12 +510,26 @@ function examSetup() {
     <div class="card kpi"><span>Moyenne récente</span><b>${last5.length ? (last5.reduce((a, e) => a + e.score, 0) / last5.length).toFixed(1) : '—'}</b></div>
   </div>
   <div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">${SERIES.exam} examens blancs</h3><span class="muted small" style="margin-bottom:10px">${Object.keys(S.sres || {}).filter(k => k.startsWith('exam-')).length}/${SERIES.exam} faits · vert = réussi</span></div>${seriesGrid('exam', SERIES.exam, null, EXAM.pass)}</div>
+  ${ex.length >= 1 ? `<div style="margin-top:12px">${chartCard('ch2', [['exam', 'Examens']])}</div>` : ''}
   <div><h3 class="sec">Mes résultats</h3>
-  ${ex.length ? `<div class="list stagger">${ex.slice().reverse().slice(0, 20).map(e => `<div class="li static" style="--c:${e.passed ? 'var(--ok)' : 'var(--ko)'}"><span class="lic">${ico(e.passed ? 'check' : 'close')}</span><span class="lit"><b>${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}</b><span>${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}</span></span></div>`).join('')}</div>` : `<div class="card empty">${ico('timer')}<div>Tes examens apparaîtront ici.</div></div>`}</div>
+  ${ex.length ? `<div class="list stagger">${ex.slice().reverse().slice(0, 30).map(e => e.items ? row({ href: '#examen-r' + e.d, i: e.passed ? 'check' : 'close', c: e.passed ? 'var(--ok)' : 'var(--ko)', t: `${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}`, s: `${esc(e.title || 'Examen blanc')} · ${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}`, r: 'Revoir' }) : `<div class="li static" style="--c:${e.passed ? 'var(--ok)' : 'var(--ko)'}"><span class="lic">${ico(e.passed ? 'check' : 'close')}</span><span class="lit"><b>${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}</b><span>${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}</span></span></div>`).join('')}</div>` : `<div class="card empty">${ico('timer')}<div>Tes examens apparaîtront ici.</div></div>`}</div>
   </div>`;
   const sw = $('#e-off'); sw.onclick = () => sw.classList.toggle('on');
   $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc aléatoire', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4 });
   V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('exam', +b.dataset.n, null, !sw.classList.contains('on')));
+  mountChart('ch2', [['exam']]);
+}
+function examReview(d) {
+  const e = S.exams.find(x => x.d === d);
+  if (!e || !e.items) { V().innerHTML = `${back('examen', 'Examens')}<div class="card empty">Cet examen n’a pas de détail enregistré.</div>`; return; }
+  const res = e.items.map(([id, sel]) => ({ q: byId[id], sel })).filter(r => r.q).map(r => Object.assign(r, { ok: isRight(r.q, r.sel) }));
+  const wrong = res.filter(r => !r.ok);
+  V().innerHTML = `${back('examen', 'Examens')}${header(`${e.score}/${e.total} · ${e.passed ? 'Réussi' : 'Échec'}`, `${esc(e.title || 'Examen blanc')} · ${new Date(e.d).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })} · ${fmtTime(e.dur / 1000)}`, wrong.length ? `<button class="btn pri" id="xr-err">Retravailler mes ${wrong.length} erreur${wrong.length > 1 ? 's' : ''}</button>` : '')}
+  <div class="row" style="justify-content:flex-end"><div class="chips" id="xr-f"><button class="chip on" data-v="ko">Erreurs</button><button class="chip" data-v="all">Toutes</button></div></div>
+  <div class="rev stagger" id="xr-l"></div>`;
+  const list = f => { $('#xr-l').innerHTML = res.map((r, i) => (f === 'all' || !r.ok) ? reviewItem(r.q, r.sel, r.ok, i + 1) : '').join('') || '<div class="empty">Aucune erreur dans cet examen.</div>'; animate($('#xr-l').parentNode); };
+  list('ko'); chipGroup($('#xr-f')); $('#xr-f').addEventListener('change', () => list($('#xr-f .on').dataset.v));
+  if (wrong.length) $('#xr-err').onclick = () => newSession({ kind: 'train', title: 'Erreurs de l’examen', qs: wrong.map(r => r.q), immediate: true });
 }
 
 /* ===== Panneaux ===== */
@@ -665,7 +682,7 @@ function finish(timeout) {
   const score = res.filter(r => r.ok).length, n = res.length;
   const cats = {}; res.forEach(r => { const c = cats[r.q.cat] || (cats[r.q.cat] = [0, 0]); c[1]++; if (r.ok) c[0]++; });
   let passed = null;
-  if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats }); }
+  if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats, title: ss.title, items: res.map(r => [r.q.id, r.sel]) }); }
   if (ss.key) { S.sres = S.sres || {}; const r = S.sres[ss.key] || { best: 0, n: 0, total: n }; S.sres[ss.key] = { best: Math.max(r.best, score), last: score, n: r.n + 1, total: n, d: Date.now() }; }
   S.series++; S.session = null; save();
   renderResult({ title: ss.title, kind: ss.kind, res, score, n, dur, passed, cats, timeout });
@@ -701,7 +718,7 @@ function renderResult(R) {
   if (wrong.length) $('#r-err').onclick = () => newSession({ kind: 'train', title: 'Revoir mes erreurs', qs: wrong.map(r => r.q), immediate: true });
   $('#r-again').onclick = () => go(R.kind === 'exam' ? 'examen' : S.recentCat ? 'theme-' + S.recentCat : 'entrainement');
   V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); window.scrollTo(0, 0);
-  if (good) { confetti(true); setTimeout(() => confetti(true), 500); } else if (R.kind === 'exam') fail(V().querySelector('.score'));
+  if (good) { confetti(true); confTimer = setTimeout(() => confetti(true), 500); } else if (R.kind === 'exam') fail(V().querySelector('.score'));
 }
 function reviewItem(q, sel, ok, n) {
   const t = thumb(q);
@@ -737,9 +754,65 @@ function favoris() {
   V().querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.fav = S.fav.filter(x => x !== b.dataset.rm); save(); route(); });
 }
 
+/* ===== Courbe des scores ===== */
+function chartData(kind) {
+  if (kind === 'exam') return S.exams.slice(-30).map(e => ({ y: e.score, max: e.total, c: e.passed ? 'var(--ok)' : 'var(--ko)', label: new Date(e.d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + (e.title || 'Examen') + ' · ' + e.score + '/' + e.total }));
+  if (kind === 'series') return Object.entries(S.sres || {}).filter(([k]) => !k.startsWith('exam-')).map(([k, r]) => r).filter(r => r.d).sort((a, b) => a.d - b.d).slice(-30).map(r => { const p = pct(r.last ?? r.best, r.total); return { y: p, max: 100, c: p >= 80 ? 'var(--ok)' : p >= 60 ? 'var(--warn)' : 'var(--ko)', label: new Date(r.d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + p + ' %' }; });
+  const out = [];
+  for (let i = 29; i >= 0; i--) { const k = today(new Date(Date.now() - i * DAY)), v = (S.dayok || {})[k]; if (v && v[1]) out.push({ y: pct(v[0], v[1]), max: 100, c: pct(v[0], v[1]) >= 80 ? 'var(--ok)' : pct(v[0], v[1]) >= 60 ? 'var(--warn)' : 'var(--ko)', label: new Date(Date.now() - i * DAY).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + pct(v[0], v[1]) + ' % sur ' + v[1] + ' questions' }); }
+  return out;
+}
+function chartCard(id, kinds) {
+  return `<div class="card chartcard"><div class="row" style="justify-content:space-between"><h3>Évolution de mes résultats</h3>${kinds.length < 2 ? '' : `<div class="seg sm" id="${id}-seg">${kinds.map(([k, t], i) => `<button data-k="${k}" class="${i ? '' : 'on'}">${t}</button>`).join('')}</div>`}</div><p class="muted small" id="${id}-sub" style="margin:4px 0 0"></p><div class="chart" id="${id}"><svg></svg><div class="tip2" hidden></div></div></div>`;
+}
+function mountChart(id, kinds) {
+  const box = document.getElementById(id); if (!box) return;
+  let kind = kinds[0][0];
+  const ro = new ResizeObserver(() => draw());
+  const subs = { exam: 'Score sur 40 de tes derniers examens blancs · ligne pointillée = seuil de réussite (35)', series: 'Score en % de tes dernières séries d’entraînement', day: 'Taux de bonnes réponses par jour sur 30 jours' };
+  const draw = () => {
+    if (!box.isConnected) { ro.disconnect(); return; }
+    const pts = chartData(kind), svg = box.querySelector('svg'), tip = box.querySelector('.tip2');
+    const sub = document.getElementById(id + '-sub'); if (sub) sub.textContent = subs[kind];
+    const W = box.clientWidth, H = box.clientHeight;
+    if (pts.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--ink3)" font-size="14">${pts.length ? 'Encore un résultat et ta courbe apparaît' : 'Ta courbe apparaîtra après tes premiers résultats'}</text>`; return; }
+    const max = pts[0].max, pl = 34, pr = 14, pt = 16, pb = 22, iw = W - pl - pr, ih = H - pt - pb;
+    const X = i => pl + (pts.length === 1 ? iw / 2 : i * iw / (pts.length - 1)), Y = v => pt + ih - v / max * ih;
+    const ticks = max === 40 ? [0, 10, 20, 30, 40] : [0, 25, 50, 75, 100];
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join(' ');
+    const thr = kind === 'exam' ? EXAM.pass : 80;
+    svg.innerHTML = `<defs><linearGradient id="${id}-l" x1="0" x2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="${id}-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/><stop offset="1" stop-color="#4f7cff" stop-opacity="0"/></linearGradient></defs>
+      ${ticks.map(t => `<line x1="${pl}" x2="${W - pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${pl - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink3)">${t}</text>`).join('')}
+      <line x1="${pl}" x2="${W - pr}" y1="${Y(thr)}" y2="${Y(thr)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+      <path d="${d} L${X(pts.length - 1)} ${pt + ih} L${X(0)} ${pt + ih} Z" fill="url(#${id}-a)" class="area"/>
+      <path d="${d}" fill="none" stroke="url(#${id}-l)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="line"/>
+      ${pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="${W < 420 ? 4 : 5}" fill="${p.c}" stroke="var(--card)" stroke-width="2" class="dot" style="--i:${i}"/>`).join('')}`;
+    box.onpointermove = e => {
+      const r = box.getBoundingClientRect(), x = e.clientX - r.left;
+      let k = 0, best = 1e9; pts.forEach((p, i) => { const dd = Math.abs(X(i) - x); if (dd < best) { best = dd; k = i; } });
+      tip.hidden = false; tip.textContent = pts[k].label;
+      tip.style.left = Math.min(Math.max(X(k), 70), W - 70) + 'px'; tip.style.top = (Y(pts[k].y) - 12) + 'px';
+    };
+    box.onpointerleave = () => tip.hidden = true;
+  };
+  ro.observe(box);
+  document.querySelectorAll(`#${id}-seg button`).forEach(b => b.onclick = () => { document.querySelectorAll(`#${id}-seg button`).forEach(x => x.classList.remove('on')); b.classList.add('on'); kind = b.dataset.k; draw(); });
+}
+
+/* ===== Ce que je dois revoir ===== */
+function toReview() {
+  const subs = {};
+  Q.forEach(q => { const a = S.att[q.id], k = q.cat + '|' + q.sub; const o = subs[k] || (subs[k] = { cat: q.cat, sub: q.sub, n: 0, ok: 0, qs: [], seen: 0 }); o.qs.push(q); if (a) { o.n += a.n; o.ok += a.ok; o.seen++; } });
+  const all = Object.values(subs);
+  const weak = all.filter(o => o.n >= 3).map(o => Object.assign(o, { rate: pct(o.ok, o.n) })).filter(o => o.rate < 75).sort((a, b) => a.rate - b.rate);
+  const never = all.filter(o => !o.seen);
+  const stubborn = Q.filter(q => { const a = S.att[q.id]; return a && a.lastOk === false && a.ko >= 2; });
+  return { weak, never, stubborn };
+}
+
 /* ===== Progrès ===== */
 function progress(tab = '') {
-  if (!['', 'themes', 'pret', 'reglages'].includes(tab)) tab = '';
+  if (!['', 'revoir', 'themes', 'pret', 'reglages'].includes(tab)) tab = '';
   const g = globalStats(), rd = readiness();
   let body = '';
   if (!tab) {
@@ -751,10 +824,32 @@ function progress(tab = '') {
       <div class="card stat"><b>${num(g.mastered)}</b><span>maîtrisées</span></div>
       <div class="card stat"><b>${fmtDur(S.time)}</b><span>d’apprentissage</span></div>
     </div>
+    <div style="margin-top:12px">${chartCard('ch1', [['exam', 'Examens'], ['series', 'Séries'], ['day', 'Par jour']])}</div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>Activité sur 14 jours</h3><div class="hist">${days.map((d, i) => `<div class="${d.v ? 'v' : ''}" style="height:${d.v / maxD * 100}%;--i:${i}" title="${d.k}"><span>${d.v || ''}</span></div>`).join('')}</div></div>
       <div class="card aurora" style="--g1:#f59e0b;--g2:#f97316"><h3>Régularité</h3><div class="stat" style="margin-top:10px"><b>${num(streak())}</b><span>jour${streak() > 1 ? 's' : ''} de suite · ${plural(S.series, 'série')} terminée${S.series > 1 ? 's' : ''}</span></div><a class="btn" href="#progres-reglages" style="margin-top:14px">Modifier mon objectif</a></div>
     </div></div>`;
+  }
+  if (tab === 'revoir') {
+    const r = toReview(), due = dueList().length, cname = id => CATS.find(c => c.id === id).name;
+    const plan = [];
+    if (due) plan.push(['repeat', 'teal', `Fais ta révision du jour (${due} question${due > 1 ? 's' : ''})`, '#revision']);
+    if (r.weak[0]) plan.push(['flag', 'rose', `Retravaille « ${esc(r.weak[0].sub)} » (${r.weak[0].rate} %)`, null, 'w0']);
+    if (r.never[0]) plan.push(['book', 'sky', `Découvre « ${esc(r.never[0].sub)} », jamais travaillé`, null, 'n0']);
+    plan.push(['timer', 'violet', 'Passe un examen blanc pour faire le point', '#examen']);
+    body = `<div class="stagger">
+      <div class="card aurora" style="--g1:#4f7cff;--g2:#8b5cf6"><h3>Ton plan pour aujourd’hui</h3><div class="plan">${plan.slice(0, 4).map((p, i) => `<${p[3] ? `a href="${p[3]}"` : `button data-plan="${p[4]}"`} class="planrow" style="--g1:${GR[p[1]][0]};--g2:${GR[p[1]][1]}"><span class="pn">${i + 1}</span><span>${p[2]}</span>${ico('chev', 'chev')}</${p[3] ? 'a' : 'button'}>`).join('')}</div></div>
+      <div><h3 class="sec">Sous-thèmes à retravailler</h3>${r.weak.length ? `<div class="list">${r.weak.slice(0, 12).map((o, i) => row({ data: `data-w="${i}"`, n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: `${esc(cname(o.cat))} · ${o.ok}/${o.n} bonnes réponses`, p: o.rate })).join('')}</div>` : `<div class="card empty">${ico('check')}<div>${Object.keys(S.att).length ? 'Aucun sous-thème sous 75 % de réussite. Continue comme ça.' : 'Fais quelques séries : tes points faibles apparaîtront ici.'}</div></div>`}</div>
+      ${r.stubborn.length ? `<div><h3 class="sec">Questions ratées plusieurs fois</h3><div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="stat" style="flex:1"><b>${num(r.stubborn.length)}</b><span>question${r.stubborn.length > 1 ? 's' : ''} qui te résistent</span></div><button class="btn pri" id="rv-stub">Les retravailler</button></div></div>` : ''}
+      ${r.never.length ? `<div><h3 class="sec">Jamais travaillés · ${r.never.length} sous-thèmes</h3><div class="list">${r.never.slice(0, 8).map((o, i) => row({ data: `data-nv="${i}"`, n: o.qs.length, c: cc(o.cat), t: esc(o.sub), s: `${esc(cname(o.cat))} · ${o.qs.length} questions` })).join('')}</div></div>` : ''}
+    </div>`;
+    setTimeout(() => {
+      const go10 = (o) => newSession({ kind: 'train', title: o.sub, qs: weightedPick(o.qs, 10), immediate: true, cat: o.cat });
+      V().querySelectorAll('[data-w]').forEach(b => b.onclick = () => go10(r.weak[+b.dataset.w]));
+      V().querySelectorAll('[data-nv]').forEach(b => b.onclick = () => go10(r.never[+b.dataset.nv]));
+      V().querySelectorAll('[data-plan]').forEach(b => b.onclick = () => go10(b.dataset.plan === 'w0' ? r.weak[0] : r.never[0]));
+      const st = $('#rv-stub'); if (st) st.onclick = () => newSession({ kind: 'train', title: 'Questions qui résistent', qs: shuffle(r.stubborn).slice(0, 20), immediate: true });
+    });
   }
   if (tab === 'reglages') {
     const t = Theme.get();
@@ -776,7 +871,8 @@ function progress(tab = '') {
     <p class="notice">Indicateur explicable, fondé uniquement sur tes résultats réels. Il ne garantit pas la réussite à l’examen.</p></div>`;
   }
   V().innerHTML = `${header('Mes progrès', Cloud.user ? 'Synchronisés avec ton compte.' : 'Enregistrés sur cet appareil. Crée un compte pour les retrouver partout.', Cloud.enabled() ? `<button class="btn" id="mac">${ico('user')}${Cloud.user ? 'Mon compte' : 'Se connecter'}</button>` : '')}
-  ${tabs('progres', tab, [['', 'Résumé'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['reglages', 'Réglages']])}${body}`;
+  ${tabs('progres', tab, [['', 'Résumé'], ['revoir', 'À revoir'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['reglages', 'Réglages']])}${body}`;
+  if (!tab) mountChart('ch1', [['exam'], ['series'], ['day']]);
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
   const mac = $('#mac'); if (mac) mac.onclick = accountDialog;
   const mac2 = $('#mac2'); if (mac2) mac2.onclick = accountDialog;
@@ -849,6 +945,7 @@ function merge(a, b) {
   out.fav = [...new Set([...(b.fav || []), ...(a.fav || [])])];
   const seen = new Set(); out.exams = [...(b.exams || []), ...(a.exams || [])].filter(e => !seen.has(e.d) && seen.add(e.d)).sort((x, y) => x.d - y.d);
   out.days = Object.assign({}, b.days); for (const k in a.days) out.days[k] = Math.max(a.days[k], out.days[k] || 0);
+  out.dayok = Object.assign({}, b.dayok); for (const k in (a.dayok || {})) { const x = a.dayok[k], y = out.dayok[k]; if (!y || x[1] > y[1]) out.dayok[k] = x; }
   out.time = Math.max(a.time || 0, b.time || 0); out.series = Math.max(a.series || 0, b.series || 0);
   out.sres = Object.assign({}, b.sres); for (const k in (a.sres || {})) { const x = a.sres[k], y = out.sres[k]; if (!y || x.n > y.n || x.best > y.best) out.sres[k] = Object.assign({}, y, x, { best: Math.max(x.best, y ? y.best : 0), n: Math.max(x.n, y ? y.n : 0) }); }
   out.session = a.session;

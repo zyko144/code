@@ -71,7 +71,8 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Examen aléatoire « intelligent » : privilégie les questions jamais vues, ratées et les thèmes faibles.
 - Correction stricte : une question à plusieurs réponses n'est juste que si toutes les bonnes réponses sont cochées, et elles seules.
 - Répétition espacée (boîtes 0 à 5 : 0, 1, 3, 7, 15, 30 jours), pages Mes erreurs, Mes favoris, Révision du jour.
-- Progrès : résumé, thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.
+- Progrès : résumé avec courbe animée (examens / séries / réussite par jour), « À revoir » (plan du jour, sous-thèmes sous 75 %, questions ratées plusieurs fois, sous-thèmes jamais travaillés), thèmes, « Suis-je prêt ? » (critères explicables, jamais de probabilité inventée), réglages.
+- Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
 - Mode invité (localStorage `coderoute_v1`). Avec un compte Supabase, la progression est synchronisée dans `user_progress`, et la fusion avec la progression locale se fait toujours après confirmation.
 - Effets : confettis si juste, tremblement + flash rouge + vibration si faux, transitions, compteurs animés. Tout est coupé si `prefers-reduced-motion` est activé.
 
@@ -117,7 +118,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
 - [ ] Atteindre 1 500 questions, en priorité des situations illustrées par photo (« Dans cette situation, je dois… »), avec au moins 30 % de questions à plusieurs réponses.
 - [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
-- [ ] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
+- [x] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
 
 **P2 : finitions et croissance**
 - [ ] Tests automatisés (`node --test`) : correction stricte, contenu fixe des séries, 4 questions par thème, répétition espacée, fusion des progressions.
