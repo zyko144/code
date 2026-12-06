@@ -142,5 +142,29 @@
     sc_pl_angle: sc(road('M0 50 H320 V150 H0 Z') + `<rect x="120" y="106" width="120" height="34" rx="3" fill="#ddd"/><rect x="240" y="108" width="26" height="30" rx="3" fill="#bbb"/>` + `<path d="M266 140 L320 170 L320 110 Z M120 140 L60 170 L60 110 Z" fill="${R}" opacity=".35"/>` + bike(290, 160, 0.3, W) + label(160, 30, 'Angles morts du poids lourd')),
     sc_portiere: sc(road('M0 40 H320 V160 H0 Z') + `<rect x="0" y="160" width="320" height="40" fill="#9a9a9a"/>` + topCar(150, 140, 90, '#E0E0E0', true) + `<path d="M140 126 L128 104" stroke="#E0E0E0" stroke-width="5"/>` + bike(70, 108, 0.35, W) + label(160, 24, 'J’ouvre ma portière')),
   };
+  // Marquages de bordure : une image distincte pour chaque type de ligne.
+  const curbScene = marking => sc(road('M0 40 H320 V150 H0 Z') +
+    `<rect y="150" width="320" height="50" fill="#c6cbd2"/>` +
+    dash(0, 85, 320, 85, W, 3, '24 18') + marking + topCar(210, 118, 90, '#5b8def'));
+  L.sc_jaune_continue = curbScene(line(0, 147, 320, 147, Y, 5));
+  L.sc_jaune_discontinue = curbScene(dash(0, 147, 320, 147, Y, 5, '22 14'));
+  // Coupe de profil : l'avant est à gauche, le siège du petit enfant regarde l'arrière.
+  L.sc_siege_dos_route = S('0 0 320 200', `<rect width="320" height="200" fill="#e6edf7"/>
+    <path d="M14 155 V108 L51 94 L86 46 H231 L289 99 L307 114 V160 H14" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+    <path d="M69 94 L96 55 H139 V94 Z M153 55 H220 L266 94 H153 Z" fill="#c7e9f4"/>
+    <path d="M28 161 H299" stroke="#64748b" stroke-width="5"/>
+    <circle cx="63" cy="169" r="18" fill="#334155"/><circle cx="263" cy="169" r="18" fill="#334155"/>
+    <path d="M101 143 H147 L151 92" fill="none" stroke="#94a3b8" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="118" cy="88" r="11" fill="#cbd5e1"/>
+    <path d="M126 104 L131 130 H109 L100 146 M124 112 L95 119" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="82" cy="118" rx="5" ry="13" fill="none" stroke="#475569" stroke-width="4"/>
+    <path d="M210 149 H282 V106" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M205 86 Q217 86 220 109 L232 135 Q249 145 267 137 L274 148 H216 L200 93 Z" fill="#5b8def" stroke="#2558a8" stroke-width="3"/>
+    <circle cx="233" cy="104" r="10" fill="#f5b873"/>
+    <path d="M241 102 L246 105 L241 108" fill="#f5b873"/>
+    <path d="M231 117 L241 134 L259 134 M238 121 L250 124" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M225 116 L240 134" stroke="#f8fafc" stroke-width="4"/>
+    <path d="M68 26 H27 L36 19 M27 26 L36 33" fill="none" stroke="#475569" stroke-width="3"/>
+    <text x="80" y="31" font-family="Arial,sans-serif" font-size="13" fill="#334155">Avant du véhicule</text>`);
   window.SIGNS = L;
 })();

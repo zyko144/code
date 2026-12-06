@@ -15,6 +15,8 @@ public/                 site statique servi par Vercel (aucune étape de build)
   questions.json        banque générée (ne pas modifier à la main)
   images/questions/     photos des questions (Q0001.webp…)
   images/manifest.json  liste des questions qui ont une photo
+  images/scenes/        illustrations originales WebP partagées par situation
+  images/illustrations.json  associations et descriptions des visuels complémentaires
   sw.js manifest.webmanifest   PWA (installable, hors connexion)
 data/c01.txt … c10.txt  source des questions (1 fichier par thème)
 scripts/build.py        contrôle qualité + génère questions.json, supabase/seed.sql, images-a-generer.csv
@@ -40,6 +42,8 @@ Puis : `python3 scripts/build.py` (refuse les doublons, questions sans bonne ré
 
 ## Ajouter les photos (ChatGPT ou autre)
 
+Toutes les questions disposent désormais d'un visuel : les panneaux et schémas existants, complétés par des scènes réalistes et des dessins colorés. Les questions proches partagent une illustration adaptée à leur sujet. Les sources, prompts et commandes de vérification sont documentés dans `public/images/README.md`.
+
 1. Ouvrir `images-a-generer.csv` : chaque ligne donne l'id, la question et un prompt prêt à coller.
 2. Générer l'image, l'exporter en **WebP 1280×720**, la nommer `Q0123.webp` et la placer dans `public/images/questions/`.
 3. Ajouter l'id dans `public/images/manifest.json`, par exemple `["Q0123", "Q0456"]`.
@@ -59,4 +63,4 @@ Importer le dépôt sur vercel.com (Add New > Project). `vercel.json` sert direc
 
 ## Licence des visuels
 
-Tous les visuels sont dessinés en SVG pour ce projet. Ne pas importer d'images issues d'autres plateformes de Code.
+Les panneaux et schémas sont dessinés en SVG pour ce projet. Les 85 scènes WebP complémentaires sont des créations originales générées avec ImageGen (photos synthétiques et dessins colorés) ; les questions proches partagent une scène. Les prompts et les associations sont conservés dans `scripts/illustrations.json` et `scripts/illustration-overrides.json`. Ne pas importer d'images issues d'autres plateformes de Code.

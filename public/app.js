@@ -55,7 +55,7 @@ function save() {
   Cloud.schedule();
 }
 
-let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set();
+let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {};
 
 /* ===== Données ===== */
 async function loadData() {
@@ -70,6 +70,7 @@ async function loadData() {
   Q = DB.questions; CATS = DB.categories;
   Q.forEach(q => byId[q.id] = q);
   try { const m = await fetch('images/manifest.json'); if (m.ok) (await m.json()).forEach(id => PHOTOS.add(id)); } catch (e) { }
+  try { const m = await fetch('images/illustrations.json'); if (m.ok) ILLUSTRATIONS = await m.json(); } catch (e) { }
   route();
   Cloud.init();
 }
@@ -266,11 +267,26 @@ const go = h => { if (location.hash === '#' + h) route(); else location.hash = h
 const V = () => $('#view');
 
 const isWide = k => /^(sc_|agglo|fin_agglo|feu_pn)/.test(k);
+function illustrationFor(q) {
+  if (q.img && window.SIGNS[q.img]) return null;
+  const exact = ILLUSTRATIONS[q.id];
+  if (exact && exact.question === q.q) return exact;
+  return ILLUSTRATIONS.$byText?.[q.q] || ILLUSTRATIONS.$bySub?.[q.sub] || null;
+}
 function imgHTML(q) {
   if (PHOTOS.has(q.id)) return `<div class="qimg photo"><img src="images/questions/${q.id}.webp" alt="" loading="eager" decoding="async"></div>`;
+  const illustration = illustrationFor(q);
+  if (illustration && illustration.src) return `<div class="qimg photo"><img src="${esc(illustration.src)}" alt="${esc(illustration.alt)}" width="1280" height="720" loading="eager" decoding="async"></div>`;
+  if (illustration && illustration.svg && window.SIGNS[illustration.svg]) return `<div class="qimg ${isWide(illustration.svg) ? '' : 'sq'}">${window.SIGNS[illustration.svg]}</div>`;
   return q.img && window.SIGNS[q.img] ? `<div class="qimg ${isWide(q.img) ? '' : 'sq'}">${window.SIGNS[q.img]}</div>` : '';
 }
-const thumb = q => PHOTOS.has(q.id) ? `<img src="images/questions/${q.id}.webp" alt="" loading="lazy">` : (q.img && window.SIGNS[q.img]) || '';
+const thumb = q => {
+  if (PHOTOS.has(q.id)) return `<img src="images/questions/${q.id}.webp" alt="" loading="lazy">`;
+  const illustration = illustrationFor(q);
+  if (illustration && illustration.src) return `<img src="${esc(illustration.src)}" alt="" loading="lazy" decoding="async">`;
+  const key = illustration && illustration.svg || q.img;
+  return key && window.SIGNS[key] || '';
+};
 const tabs = (base, cur, items) => `<div class="tabs">${items.map(([k, t]) => `<a href="#${base}${k ? '-' + k : ''}" class="${cur === k ? 'on' : ''}">${t}</a>`).join('')}</div>`;
 const row = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="li" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--c:${o.c || 'var(--ink2)'}"><span class="lic">${o.n != null ? o.n : ico(o.i)}</span><span class="lit"><b>${o.t}</b>${o.s ? `<span>${o.s}</span>` : ''}${o.p != null ? bar(o.p) : ''}</span>${o.r != null ? `<span class="lir">${o.r}</span>` : ''}${ico('chev', 'chev')}</${o.href ? 'a' : 'button'}>`;
 const back = (h, t) => `<a href="#${h}" class="backlink">${ico('left')}${t}</a>`;

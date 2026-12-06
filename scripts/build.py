@@ -22,6 +22,7 @@ def norm(t):
 # clés d'images existantes (lecture de signs.js)
 src = open("public/signs.js", encoding="utf-8").read()
 keys = set(re.findall(r"^\s{4}([a-z0-9_]+):", src, re.M)) | set(re.findall(r"\b(v(?:30|50|70|80|90|110|130)):", src))
+keys |= set(re.findall(r"\bL\.([a-z0-9_]+)\s*=", src))
 
 errors, qs = [], []
 for path in sorted(glob.glob("data/c*.txt")):
@@ -114,3 +115,7 @@ with open("images-a-generer.csv", "w", encoding="utf-8", newline="") as f:
         prompt = STYLE + f"Scène illustrant : « {q['q']} » La situation doit permettre de comprendre que la bonne réponse est : {right}. Ne pas écrire la réponse dans l'image."
         w.writerow([q["id"], CATS[q["cat"]-1][2], q["sub"], "haute" if situ else "normale", img, q["q"], prompt, q["id"] + ".webp"])
 print("OK -> images-a-generer.csv")
+
+# Conserve les associations de visuels lors d'une reconstruction de la banque.
+from build_illustrations import build as build_illustrations
+build_illustrations()
