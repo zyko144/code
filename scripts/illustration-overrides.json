@@ -1521,6 +1521,6 @@
     "svg": "sc_feux_eteints"
   },
   "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :": {
-    "svg": "sc_distance"
+    "scene": "country"
   }
 }

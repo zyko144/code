@@ -3685,8 +3685,8 @@
     "question": "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :"
   },
   "Q0932": {
-    "svg": "sc_distance",
-    "alt": "Dépassements",
+    "src": "images/scenes/country.webp",
+    "alt": "Route à double sens hors agglomération",
     "question": "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :"
   },
   "Q0933": {
@@ -6190,8 +6190,8 @@
       "alt": "Feux tricolores"
     },
     "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :": {
-      "svg": "sc_distance",
-      "alt": "Dépassements"
+      "src": "images/scenes/country.webp",
+      "alt": "Route à double sens hors agglomération"
     },
     "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois :": {
       "src": "images/scenes/distance.webp",
