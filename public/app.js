@@ -22,6 +22,7 @@ const fmtDur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ICON = {
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H19"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
@@ -186,11 +187,15 @@ function seriesQs(kind, n, cat) {
   return seeded(out, hash(kind + '#' + n));
 }
 const skey = (kind, n, cat) => kind === 'theme' ? `theme-${cat}-${n}` : `${kind}-${n}`;
+/* Séries de 40 : à faire dans l'ordre, la suivante se débloque quand la précédente est terminée */
+const seriesLocked = (kind, n) => kind === 'mix' && n > 1 && !(S.sres || {})['mix-' + (n - 1)];
 function seriesGrid(kind, total, cat, pass) {
   return `<div class="sgrid stagger">${Array.from({ length: total }, (_, i) => {
     const n = i + 1, r = (S.sres || {})[skey(kind, n, cat)];
+    if (seriesLocked(kind, n)) return `<button class="sn locked" data-n="${n}" aria-disabled="true" aria-label="Série ${n} verrouillée"><b>${n}</b><span>${ico('lock')}</span></button>`;
     const st = !r ? '' : (pass ? r.best >= pass : r.best / r.total >= .8) ? 'good' : 'bad';
-    return `<button class="sn ${st}" data-n="${n}"><b>${n}</b><span>${r ? r.best + '/' + r.total : '—'}</span></button>`;
+    const nx = !r && kind === 'mix' ? ' next' : '';
+    return `<button class="sn ${st}${nx}" data-n="${n}"><b>${n}</b><span>${r ? r.best + '/' + r.total : '—'}</span></button>`;
   }).join('')}</div>`;
 }
 function startSeries(kind, n, cat, immediate) {
@@ -358,6 +363,22 @@ function nextStep() {
   if (g.seen < 150) return { k: 'cat', id: least.c.id, e: 'Thème ' + least.c.id, t: least.c.name, s: `Thème le moins travaillé : ${least.s.seen}/${least.s.total} questions vues. Une série de 20 questions t’attend.`, b: 'Commencer', c: cc(least.c.id) };
   return { k: 'exam', e: 'Examen', t: 'Passe un examen blanc', s: '40 questions en 30 minutes, dans les conditions du jour J.', b: 'Commencer', c: '#a78bfa', g: 'violet' };
 }
+function lastScores() {
+  const items = Object.entries(S.sres || {}).filter(([, r]) => r.d).map(([k, r]) => {
+    const [kind, a, b] = k.split('-');
+    const score = r.last ?? r.best, p = pct(score, r.total);
+    let t, href, pass;
+    if (kind === 'exam') { t = `Examen blanc n°${a}`; pass = score >= EXAM.pass; const e = S.exams.slice().reverse().find(x => x.title === t); href = e ? '#examen-r' + e.d : '#examen'; }
+    else if (kind === 'mix') { t = `Série de 40 n°${a}`; pass = p >= 80; href = '#entrainement-series'; }
+    else { const c = CATS.find(x => x.id === +a); t = `${c ? c.name : 'Thème'} · série ${b}`; pass = p >= 80; href = '#theme-' + a; }
+    return { d: r.d, t, href, score, total: r.total, p, pass };
+  }).sort((x, y) => y.d - x.d).slice(0, 4);
+  if (!items.length) return '';
+  const when = d => { const days = Math.round((new Date(today()) - new Date(today(new Date(d)))) / DAY); return days <= 0 ? 'Aujourd’hui' : days === 1 ? 'Hier' : new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); };
+  const ex = S.exams, best = ex.length ? Math.max(...ex.map(e => e.score)) : null;
+  return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">Derniers scores</h3><a href="#progres" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">${best != null ? `Meilleur examen ${best}/${EXAM.n} · ` : ''}Tout voir ›</a></div>
+  <div class="list">${items.map(o => row({ href: o.href, n: `<span class="scn">${o.score}<small>/${o.total}</small></span>`, c: o.pass ? 'var(--ok)' : o.p >= 60 ? 'var(--warn)' : 'var(--ko)', t: esc(o.t), s: `${when(o.d)} · ${o.pass ? 'réussi' : o.p + ' %'}`, p: o.p })).join('')}</div></div>`;
+}
 function home() {
   const g = globalStats(), done = S.days[today()] || 0, st = streak(), rd = readiness(), ns = nextStep();
   const prog = pct(g.mastered, Q.length), li = LEVELS.indexOf(rd.level);
@@ -376,6 +397,7 @@ function home() {
       <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
     </div>
     ${(() => { const r = toReview(); if (!r.weak.length) return ''; return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h3 class="sec">À revoir en priorité</h3><a href="#progres-revoir" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">Tout voir ›</a></div><div class="list">${r.weak.slice(0, 3).map(o => row({ href: '#progres-revoir', n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: esc(CATS.find(c => c.id === o.cat).name), p: o.rate })).join('')}</div></div>`; })()}
+    ${lastScores()}
     <div><h3 class="sec">Accès rapide</h3>
     <div class="tiles stagger">
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
@@ -396,7 +418,7 @@ function train(tab = '') {
   if (!tab) body = `<div class="list stagger">${CATS.map(c => { const s = catStats(c.id); return row({ href: '#theme-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${s.seen}/${s.total} vues${s.attempts ? ' · ' + s.rate + ' % de réussite' : ''}`, p: s.cover, r: s.cover + ' %' }); }).join('')}</div>`;
   if (tab === 'series') {
     const done = Object.keys(S.sres || {}).filter(k => k.startsWith('mix-')).length;
-    body = `<div class="card aurora" style="--g1:#0ea5e9;--g2:#6366f1;margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3>${SERIES.mix} séries de 40 questions</h3><p class="muted small" style="margin:4px 0 0">Questions de tous les thèmes, comme à l’examen mais sans chrono · ${done}/${SERIES.mix} faites</p></div><div class="toggle" style="margin:0;padding:10px 14px"><span class="small"><b>Correction après chaque question</b></span><button class="sw" id="mx-imm" aria-label="Correction immédiate"></button></div></div></div>
+    body = `<div class="card aurora" style="--g1:#0ea5e9;--g2:#6366f1;margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3>${SERIES.mix} séries de 40 questions</h3><p class="muted small" style="margin:4px 0 0">Questions de tous les thèmes, sans chrono. Fais-les dans l’ordre : chaque série terminée débloque la suivante · ${done}/${SERIES.mix} faites</p></div><div class="toggle" style="margin:0;padding:10px 14px"><span class="small"><b>Correction après chaque question</b></span><button class="sw" id="mx-imm" aria-label="Correction immédiate"></button></div></div></div>
     ${seriesGrid('mix', SERIES.mix)}`;
   }
   if (tab === 'revisions') {
@@ -416,7 +438,7 @@ function train(tab = '') {
     </div>`;
   V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', series: 'Entraîne-toi sur des séries complètes de 40 questions.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
   ${tabs('entrainement', tab, [['', 'Thèmes'], ['series', 'Séries de 40'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
-  if (tab === 'series') { const sw = $('#mx-imm'); sw.onclick = () => sw.classList.toggle('on'); V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('mix', +b.dataset.n, null, sw.classList.contains('on'))); }
+  if (tab === 'series') { const sw = $('#mx-imm'); sw.onclick = () => sw.classList.toggle('on'); V().querySelectorAll('.sn').forEach(b => b.onclick = () => { const n = +b.dataset.n; if (seriesLocked('mix', n)) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return toast(`Termine d’abord la série n°${n - 1}`); } startSeries('mix', n, null, sw.classList.contains('on')); }); }
   const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
   on('m-weak', () => go('theme-' + $('#m-weak').dataset.c));
   on('m-img', () => newSession({ kind: 'train', title: 'Questions en images', qs: weightedPick(Q.filter(q => q.img || PHOTOS.has(q.id) || illustrationFor(q)), 20), immediate: true }));
