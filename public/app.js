@@ -498,8 +498,19 @@ function route() {
   try { const h = V().querySelector('h1'); const wp = document.getElementById('wco-page'); if (wp) wp.textContent = h ? h.textContent.trim() : ''; } catch (e) { }
   Theme.apply();
   if (v !== 'jouer') { V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); }
-  window.scrollTo(0, 0);
+  toTop();
 }
+/* Remonter en haut de page de façon fiable sur mobile (iOS ignore parfois scrollTo pendant l'élan du défilement) */
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { }
+function toTop(smooth) {
+  const f = () => { window.scrollTo({ top: 0, left: 0, behavior: smooth ? 'smooth' : 'instant' }); if (!smooth) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } };
+  f(); if (!smooth) { requestAnimationFrame(f); setTimeout(f, 80); setTimeout(f, 250); }
+}
+/* Appuyer sur l'onglet où l'on est déjà remonte en haut, comme dans les applis */
+document.addEventListener('click', e => {
+  const a = e.target.closest('#bnav a, #sidenav a'); if (!a) return;
+  if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#accueil' && !location.hash)) { e.preventDefault(); toTop(true); }
+});
 addEventListener('hashchange', route);
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 const V = () => $('#view');
