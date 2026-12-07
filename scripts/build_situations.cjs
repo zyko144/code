@@ -120,7 +120,7 @@ const extraNotes=[
 ];
 fs.mkdirSync(path.join(root,'public/images/situations'),{recursive:true});
 rows.forEach((r,i)=>{
-  assets[r.key]=draw(r,i);
+  assets[r.key]=r.override ? read(r.override).replace(/\r\n/g, '\n') : draw(r,i);
   const hash = crypto.createHash('sha256').update(assets[r.key]).digest('hex');
   if (hash !== r.reviewSha256) throw Error(`Scène ${r.key} modifiée : nouvelle inspection visuelle nécessaire avant activation.`);
   fs.writeFileSync(path.join(root,'public/images/situations',r.key+'.svg'),assets[r.key]);

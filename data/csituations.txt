@@ -661,11 +661,11 @@ Q Intersections|3|Je tourne à gauche à une intersection. Une moto me suit et v
 P Voiture prête à tourner à gauche, moto dans le rétroviseur gauche
 E Le contrôle du rétroviseur et de l'angle mort évite de couper la route à un deux-roues.
 
-Q Feux tricolores|2|Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :
+Q Feux tricolores|2|Le feu est rouge, mais une flèche jaune clignotante vers la droite est allumée sous le feu. Dans cette situation :
 + Je peux tourner à droite en cédant le passage aux piétons et aux autres véhicules
 - Je dois rester arrêté
 - Je peux passer tout droit
-P Feu rouge avec une flèche verte clignotante vers la droite en dessous
+P Feu rouge avec une flèche jaune clignotante vers la droite en dessous
 E Le feu vert clignotant en flèche autorise le mouvement indiqué, en cédant le passage.
 
 Q Feux tricolores|2|Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :

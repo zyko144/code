@@ -3474,169 +3474,418 @@
     "alt": "Assistance et réconfort d’une victime",
     "question": "Il ne faut pas mettre de pommade ou de corps gras sur une brûlure car :"
   },
+  "Q0848": {
+    "src": "images/questions/Q0848-a5819c675ea1.webp",
+    "alt": "J'arrive à un carrefour sans panneau ni feu. Une voiture arrive par la rue de droite. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "J'arrive à un carrefour sans panneau ni feu. Une voiture arrive par la rue de droite. Dans cette situation, je dois :"
+  },
   "Q0849": {
-    "svg": "sc_chemin_terre",
-    "alt": "Priorité à droite",
+    "src": "images/questions/Q0849-d53c271c941f.webp",
+    "alt": "Je circule sur une route sans signalisation. Un véhicule sort d'un chemin de terre à ma droite. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je circule sur une route sans signalisation. Un véhicule sort d'un chemin de terre à ma droite. Dans cette situation :"
   },
+  "Q0850": {
+    "src": "images/questions/Q0850-daf5f2043ea7.webp",
+    "alt": "J'arrive à un cédez-le-passage. La route que je vais couper est libre à gauche mais une moto arrive à droite. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "J'arrive à un cédez-le-passage. La route que je vais couper est libre à gauche mais une moto arrive à droite. Dans cette situation, je dois :"
+  },
+  "Q0851": {
+    "src": "images/questions/Q0851-320de042e8e3.webp",
+    "alt": "J'arrive à un stop. Aucun véhicule n'est visible. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "J'arrive à un stop. Aucun véhicule n'est visible. Dans cette situation, je dois :"
+  },
+  "Q0852": {
+    "src": "images/questions/Q0852-2ac7b790de9f.webp",
+    "alt": "Le feu passe à l'orange alors que je suis à 5 mètres de la ligne, à 50 km/h. Dans cette situation, je",
+    "kind": "question-photo",
+    "question": "Le feu passe à l'orange alors que je suis à 5 mètres de la ligne, à 50 km/h. Dans cette situation, je :"
+  },
+  "Q0853": {
+    "src": "images/questions/Q0853-55834c44b620.webp",
+    "alt": "Le feu vient de passer au vert mais un piéton termine sa traversée devant moi. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Le feu vient de passer au vert mais un piéton termine sa traversée devant moi. Dans cette situation, je dois :"
+  },
+  "Q0854": {
+    "src": "images/questions/Q0854-9d2e3b022e09.webp",
+    "alt": "Le feu est vert mais la voiture devant moi est bloquée au milieu du carrefour. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Le feu est vert mais la voiture devant moi est bloquée au milieu du carrefour. Dans cette situation, je dois :"
+  },
+  "Q0855": {
+    "src": "images/questions/Q0855-853c4250f6dc.webp",
+    "alt": "Je veux tourner à gauche au feu vert. Une voiture arrive en face et va tout droit. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je veux tourner à gauche au feu vert. Une voiture arrive en face et va tout droit. Dans cette situation, je dois :"
+  },
+  "Q0856": {
+    "src": "images/questions/Q0856-04cd8d31752b.webp",
+    "alt": "J'arrive à un rond-point signalé par un cédez-le-passage. Une voiture circule déjà dans l'anneau à ma gauche. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "J'arrive à un rond-point signalé par un cédez-le-passage. Une voiture circule déjà dans l'anneau à ma gauche. Dans cette situation, je dois :"
+  },
+  "Q0857": {
+    "src": "images/questions/Q0857-6a858539cedf.webp",
+    "alt": "Dans le rond-point, je prends la deuxième sortie. Juste avant ma sortie, je dois",
+    "kind": "question-photo",
+    "question": "Dans le rond-point, je prends la deuxième sortie. Juste avant ma sortie, je dois :"
+  },
+  "Q0858": {
+    "src": "images/questions/Q0858-85d94ec09658.webp",
+    "alt": "Je suis derrière un camion lent sur une route à double sens. La ligne au sol est continue. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je suis derrière un camion lent sur une route à double sens. La ligne au sol est continue. Dans cette situation, je dois :"
+  },
+  "Q0859": {
+    "src": "images/questions/Q0859-1511b830e1b5.webp",
+    "alt": "Une ligne discontinue à traits longs apparaît devant moi alors que je commence à dépasser. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Une ligne discontinue à traits longs apparaît devant moi alors que je commence à dépasser. Dans cette situation :"
+  },
   "Q0860": {
-    "svg": "sc_depassement_face",
-    "alt": "Dépassements",
+    "src": "images/questions/Q0860-17fe951e3a4a.webp",
+    "alt": "Je dépasse une voiture et un véhicule apparaît en face plus vite que prévu. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je dépasse une voiture et un véhicule apparaît en face plus vite que prévu. Dans cette situation, je dois :"
   },
   "Q0861": {
-    "svg": "sc_tourne_gauche",
-    "alt": "Dépassements",
+    "src": "images/questions/Q0861-1417a6aaf33c.webp",
+    "alt": "La voiture devant moi met son clignotant à gauche et se place au centre de la chaussée. Dans cette situation, je peux",
+    "kind": "question-photo",
     "question": "La voiture devant moi met son clignotant à gauche et se place au centre de la chaussée. Dans cette situation, je peux :"
   },
+  "Q0862": {
+    "src": "images/questions/Q0862-2a79bb0b691f.webp",
+    "alt": "Il pleut fort sur la route. Le véhicule devant moi est à environ une seconde. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Il pleut fort sur la route. Le véhicule devant moi est à environ une seconde. Dans cette situation, je dois :"
+  },
+  "Q0863": {
+    "src": "images/questions/Q0863-92f6ad014b75.webp",
+    "alt": "Je vois ce panneau sur une route que je ne connais pas, il fait nuit et il pleut. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je vois ce panneau sur une route que je ne connais pas, il fait nuit et il pleut. Dans cette situation :"
+  },
+  "Q0864": {
+    "src": "images/questions/Q0864-cc1ba82f905d.webp",
+    "alt": "Sur autoroute, je rattrape un véhicule plus lent sur la voie de droite. La voie de gauche est libre. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Sur autoroute, je rattrape un véhicule plus lent sur la voie de droite. La voie de gauche est libre. Dans cette situation :"
+  },
+  "Q0865": {
+    "src": "images/questions/Q0865-1809c9a427d4.webp",
+    "alt": "Sur autoroute, j'ai fini de dépasser. La voie de droite est libre. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Sur autoroute, j'ai fini de dépasser. La voie de droite est libre. Dans cette situation, je dois :"
+  },
   "Q0866": {
-    "src": "images/scenes/truck.webp",
-    "alt": "Gabarit et visibilité d’un poids lourd",
+    "src": "images/questions/Q0866-86a524c6dada.webp",
+    "alt": "En ville, un livreur est arrêté en double file devant moi. Personne n'arrive en face. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "En ville, un livreur est arrêté en double file devant moi. Personne n'arrive en face. Dans cette situation, je dois :"
   },
   "Q0867": {
-    "svg": "sc_rabattement",
-    "alt": "Marquages au sol",
+    "src": "images/questions/Q0867-d2de1a54336f.webp",
+    "alt": "Une flèche de rabattement apparaît sur la chaussée devant moi. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une flèche de rabattement apparaît sur la chaussée devant moi. Dans cette situation, je dois :"
   },
   "Q0868": {
-    "src": "images/scenes/bus.webp",
-    "alt": "Transports en commun",
+    "src": "images/questions/Q0868-d6e54c83c11c.webp",
+    "alt": "Je suis dans un bouchon en ville. Le couloir de bus à ma droite est libre. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je suis dans un bouchon en ville. Le couloir de bus à ma droite est libre. Dans cette situation :"
   },
   "Q0869": {
-    "svg": "sc_agent_arret",
-    "alt": "Signalisation",
+    "src": "images/questions/Q0869-62f761b0f290.webp",
+    "alt": "Un agent de police me fait signe de m'arrêter alors que le feu est vert. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un agent de police me fait signe de m'arrêter alors que le feu est vert. Dans cette situation :"
   },
   "Q0870": {
-    "src": "images/scenes/mountain.webp",
-    "alt": "Route de montagne et pente",
+    "src": "images/questions/Q0870-5a49333f5c46.webp",
+    "alt": "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois :"
   },
+  "Q0871": {
+    "src": "images/questions/Q0871-b5e66c8a1bda.webp",
+    "alt": "Un piéton attend au bord du passage piéton et regarde la route. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Un piéton attend au bord du passage piéton et regarde la route. Dans cette situation, je dois :"
+  },
   "Q0872": {
-    "src": "images/scenes/pedestrian.webp",
-    "alt": "Piéton à proximité d’un passage piéton",
+    "src": "images/questions/Q0872-354d37847417.webp",
+    "alt": "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois :"
   },
   "Q0873": {
-    "src": "images/scenes/children.webp",
-    "alt": "Enfants près de la chaussée",
+    "src": "images/questions/Q0873-5f05cf33e077.webp",
+    "alt": "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois :"
   },
   "Q0874": {
-    "svg": "sc_bus",
-    "alt": "Enfants",
+    "src": "images/questions/Q0874-b0470d4b600f.webp",
+    "alt": "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :"
   },
+  "Q0875": {
+    "src": "images/questions/Q0875-6e9bd3fa1e9d.webp",
+    "alt": "Je suis derrière un cycliste hors agglomération sur une route à double sens. Personne n'arrive en face. Pour le dépasser, je dois",
+    "kind": "question-photo",
+    "question": "Je suis derrière un cycliste hors agglomération sur une route à double sens. Personne n'arrive en face. Pour le dépasser, je dois :"
+  },
   "Q0876": {
-    "svg": "sc_sas_velo",
-    "alt": "Cyclistes",
+    "src": "images/questions/Q0876-7c23a1ab3faf.webp",
+    "alt": "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois :"
   },
   "Q0877": {
-    "src": "images/scenes/blindspot.webp",
-    "alt": "Contrôle du rétroviseur et de l’angle mort",
+    "src": "images/questions/Q0877-075b3b2c139e.webp",
+    "alt": "Je veux tourner à droite. Un cycliste roule sur la bande cyclable à ma droite. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je veux tourner à droite. Un cycliste roule sur la bande cyclable à ma droite. Dans cette situation, je dois :"
   },
   "Q0878": {
-    "src": "images/scenes/blindspot.webp",
-    "alt": "Contrôle du rétroviseur et de l’angle mort",
+    "src": "images/questions/Q0878-24cc6b96d8b2.webp",
+    "alt": "Dans un embouteillage, je veux changer de file. Dans cette situation, je dois d'abord",
+    "kind": "question-photo",
     "question": "Dans un embouteillage, je veux changer de file. Dans cette situation, je dois d'abord :"
   },
   "Q0879": {
-    "src": "images/scenes/elderly.webp",
-    "alt": "Usagers âgés près d’un passage piéton",
+    "src": "images/questions/Q0879-d2e883f2727c.webp",
+    "alt": "Une personne âgée traverse lentement hors du passage piéton. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une personne âgée traverse lentement hors du passage piéton. Dans cette situation, je dois :"
   },
   "Q0880": {
-    "src": "images/scenes/emergency.webp",
-    "alt": "Véhicule de secours",
+    "src": "images/questions/Q0880-030622a06b4d.webp",
+    "alt": "J'entends une sirène deux tons et je vois une ambulance aux feux bleus dans mon rétroviseur. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "J'entends une sirène deux tons et je vois une ambulance aux feux bleus dans mon rétroviseur. Dans cette situation, je dois :"
   },
   "Q0881": {
-    "src": "images/scenes/tow.webp",
-    "alt": "Dépanneuse avec gyrophare orange",
+    "src": "images/questions/Q0881-324889dd48cd.webp",
+    "alt": "Une dépanneuse avec un gyrophare orange est arrêtée sur la bande d'arrêt d'urgence. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une dépanneuse avec un gyrophare orange est arrêtée sur la bande d'arrêt d'urgence. Dans cette situation :"
   },
+  "Q0882": {
+    "src": "images/questions/Q0882-f876a67a200a.webp",
+    "alt": "En agglomération, le bus devant moi met son clignotant pour quitter son arrêt. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "En agglomération, le bus devant moi met son clignotant pour quitter son arrêt. Dans cette situation, je dois :"
+  },
   "Q0883": {
-    "src": "images/scenes/tram.webp",
-    "alt": "Tramway à une intersection",
+    "src": "images/questions/Q0883-b67591970e88.webp",
+    "alt": "Un tramway arrive à un croisement non équipé de feux. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un tramway arrive à un croisement non équipé de feux. Dans cette situation, je dois :"
   },
   "Q0884": {
-    "src": "images/scenes/tractor.webp",
-    "alt": "Engin agricole sur route",
+    "src": "images/questions/Q0884-ce201be75824.webp",
+    "alt": "Un tracteur roule lentement devant moi dans un virage. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un tracteur roule lentement devant moi dans un virage. Dans cette situation, je dois :"
   },
+  "Q0885": {
+    "src": "images/questions/Q0885-8d8d04de9b56.webp",
+    "alt": "Un poids lourd tourne à droite à un carrefour. Un cycliste attend à sa droite. Dans cette situation, le danger principal est",
+    "kind": "question-photo",
+    "question": "Un poids lourd tourne à droite à un carrefour. Un cycliste attend à sa droite. Dans cette situation, le danger principal est :"
+  },
   "Q0886": {
-    "src": "images/scenes/scooter.webp",
-    "alt": "Trottinette électrique",
+    "src": "images/questions/Q0886-fe5fd32b5f0b.webp",
+    "alt": "Une trottinette électrique roule sur la piste cyclable que je vais couper en tournant. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une trottinette électrique roule sur la piste cyclable que je vais couper en tournant. Dans cette situation, je dois :"
   },
+  "Q0887": {
+    "src": "images/questions/Q0887-55650145f851.webp",
+    "alt": "J'arrive à ce virage serré sans visibilité. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "J'arrive à ce virage serré sans visibilité. Dans cette situation, je dois :"
+  },
+  "Q0888": {
+    "src": "images/questions/Q0888-3ce28b66f630.webp",
+    "alt": "Le brouillard est très épais, je vois à moins de 50 mètres. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Le brouillard est très épais, je vois à moins de 50 mètres. Dans cette situation, je dois :"
+  },
+  "Q0889": {
+    "src": "images/questions/Q0889-0595e1ca6cfa.webp",
+    "alt": "Une grande flaque recouvre la chaussée devant moi sur l'autoroute. Dans cette situation, pour éviter l'aquaplaning",
+    "kind": "question-photo",
+    "question": "Une grande flaque recouvre la chaussée devant moi sur l'autoroute. Dans cette situation, pour éviter l'aquaplaning :"
+  },
+  "Q0890": {
+    "src": "images/questions/Q0890-2451ac73561b.webp",
+    "alt": "Mon véhicule part en aquaplaning, le volant devient léger. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Mon véhicule part en aquaplaning, le volant devient léger. Dans cette situation, je dois :"
+  },
   "Q0891": {
-    "src": "images/scenes/snow.webp",
-    "alt": "Conduite sur route enneigée",
+    "src": "images/questions/Q0891-35bc8258d48b.webp",
+    "alt": "La route est enneigée et je dois freiner pour un feu rouge. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "La route est enneigée et je dois freiner pour un feu rouge. Dans cette situation, je dois :"
   },
+  "Q0892": {
+    "src": "images/questions/Q0892-7bfce6e5504c.webp",
+    "alt": "Un panneau impose les chaînes à neige. Je n'ai ni chaînes ni pneus hiver. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Un panneau impose les chaînes à neige. Je n'ai ni chaînes ni pneus hiver. Dans cette situation :"
+  },
+  "Q0893": {
+    "src": "images/questions/Q0893-7923d747cd99.webp",
+    "alt": "De nuit sur une route non éclairée, une voiture arrive en face. J'ai mes feux de route allumés. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "De nuit sur une route non éclairée, une voiture arrive en face. J'ai mes feux de route allumés. Dans cette situation, je dois :"
+  },
   "Q0894": {
-    "src": "images/scenes/sun.webp",
-    "alt": "Éblouissement par le soleil rasant",
+    "src": "images/questions/Q0894-57e650dd44ee.webp",
+    "alt": "Je suis ébloui par le soleil couchant face à moi. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je suis ébloui par le soleil couchant face à moi. Dans cette situation, je dois :"
   },
+  "Q0895": {
+    "src": "images/questions/Q0895-a4084cd3f24c.webp",
+    "alt": "Je traverse une zone de travaux. Un marquage jaune contredit le marquage blanc. Dans cette situation, je suis",
+    "kind": "question-photo",
+    "question": "Je traverse une zone de travaux. Un marquage jaune contredit le marquage blanc. Dans cette situation, je suis :"
+  },
   "Q0896": {
-    "src": "images/scenes/works.webp",
-    "alt": "Chantier et balisage temporaire",
+    "src": "images/questions/Q0896-f63092c589be.webp",
+    "alt": "Un agent de chantier présente un piquet rouge. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un agent de chantier présente un piquet rouge. Dans cette situation, je dois :"
   },
+  "Q0897": {
+    "src": "images/questions/Q0897-f8c24d510767.webp",
+    "alt": "Les feux rouges du passage à niveau se mettent à clignoter alors que je m'approche. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Les feux rouges du passage à niveau se mettent à clignoter alors que je m'approche. Dans cette situation, je dois :"
+  },
+  "Q0898": {
+    "src": "images/questions/Q0898-4d81c516fb56.webp",
+    "alt": "Une file de voitures bloque la sortie du passage à niveau. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Une file de voitures bloque la sortie du passage à niveau. Dans cette situation, je dois :"
+  },
+  "Q0899": {
+    "src": "images/questions/Q0899-4b5d591cd401.webp",
+    "alt": "Un cerf traverse la route devant moi de nuit, en forêt. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Un cerf traverse la route devant moi de nuit, en forêt. Dans cette situation :"
+  },
+  "Q0900": {
+    "src": "images/questions/Q0900-a83888e77d1e.webp",
+    "alt": "J'entre dans une zone de rencontre. Des piétons marchent sur la chaussée. Dans cette situation",
+    "kind": "question-photo",
+    "question": "J'entre dans une zone de rencontre. Des piétons marchent sur la chaussée. Dans cette situation :"
+  },
   "Q0901": {
-    "src": "images/scenes/motorway.webp",
-    "alt": "Circulation sur autoroute",
+    "src": "images/questions/Q0901-71ac494afa7a.webp",
+    "alt": "J'arrive au bout de la voie d'insertion de l'autoroute. La voie de droite est chargée. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "J'arrive au bout de la voie d'insertion de l'autoroute. La voie de droite est chargée. Dans cette situation, je dois :"
   },
+  "Q0902": {
+    "src": "images/questions/Q0902-b907c6e6013f.webp",
+    "alt": "En sortie de tunnel sur un pont, je sens que le vent pousse fortement la voiture. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "En sortie de tunnel sur un pont, je sens que le vent pousse fortement la voiture. Dans cette situation, je dois :"
+  },
+  "Q0903": {
+    "src": "images/questions/Q0903-ffca0d560cd5.webp",
+    "alt": "Je me gare dans une rue en descente, le long d'un trottoir. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je me gare dans une rue en descente, le long d'un trottoir. Dans cette situation, je dois :"
+  },
+  "Q0904": {
+    "src": "images/questions/Q0904-1779a4130b62.webp",
+    "alt": "Je suis garé et je veux sortir côté chaussée. Un cycliste approche. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je suis garé et je veux sortir côté chaussée. Un cycliste approche. Dans cette situation, je dois :"
+  },
   "Q0905": {
-    "src": "images/scenes/pedestrian.webp",
-    "alt": "Piéton à proximité d’un passage piéton",
+    "src": "images/questions/Q0905-400cb52e6a3c.webp",
+    "alt": "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation :"
   },
   "Q0906": {
-    "src": "images/scenes/triangle.webp",
-    "alt": "Triangle de présignalisation",
+    "src": "images/questions/Q0906-1266922b8df5.webp",
+    "alt": "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord",
+    "kind": "question-photo",
     "question": "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :"
   },
+  "Q0907": {
+    "src": "images/questions/Q0907-bcd91cdcf97d.webp",
+    "alt": "Je tombe en panne sur l'autoroute. Dans cette situation, mes passagers doivent",
+    "kind": "question-photo",
+    "question": "Je tombe en panne sur l'autoroute. Dans cette situation, mes passagers doivent :"
+  },
   "Q0908": {
-    "svg": "sc_jaune_continue",
-    "alt": "Arrêt",
+    "src": "images/questions/Q0908-c9c44290d6d7.webp",
+    "alt": "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation :"
   },
+  "Q0909": {
+    "src": "images/questions/Q0909-77f37ca1f506.webp",
+    "alt": "J'arrive sur un accident qui vient de se produire, sans secours sur place. Dans cette situation, je dois d'abord",
+    "kind": "question-photo",
+    "question": "J'arrive sur un accident qui vient de se produire, sans secours sur place. Dans cette situation, je dois d'abord :"
+  },
   "Q0910": {
-    "src": "images/scenes/call.webp",
-    "alt": "Appel aux secours depuis un lieu sûr",
+    "src": "images/questions/Q0910-71b007a63a28.webp",
+    "alt": "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer",
+    "kind": "question-photo",
     "question": "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer :"
   },
   "Q0911": {
-    "src": "images/scenes/accident.webp",
-    "alt": "Secours sur les lieux d’un accident",
+    "src": "images/questions/Q0911-73ead2d6459b.webp",
+    "alt": "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :"
   },
   "Q0912": {
-    "src": "images/scenes/dressing.webp",
-    "alt": "Matériel de protection et de premiers secours",
+    "src": "images/questions/Q0912-d952863c5716.webp",
+    "alt": "Une victime saigne abondamment du bras. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une victime saigne abondamment du bras. Dans cette situation, je dois :"
   },
   "Q0913": {
-    "src": "images/scenes/accident.webp",
-    "alt": "Secours sur les lieux d’un accident",
+    "src": "images/questions/Q0913-34069366cd82.webp",
+    "alt": "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :"
   },
+  "Q0914": {
+    "src": "images/questions/Q0914-73a4e06b3158.webp",
+    "alt": "Un accident a lieu sur l'autoroute devant moi. Je m'arrête pour aider. Dans cette situation, les personnes valides doivent",
+    "kind": "question-photo",
+    "question": "Un accident a lieu sur l'autoroute devant moi. Je m'arrête pour aider. Dans cette situation, les personnes valides doivent :"
+  },
   "Q0915": {
-    "src": "images/scenes/night.webp",
-    "alt": "Visibilité et éclairage de nuit",
+    "src": "images/questions/Q0915-6c03ee1ede8d.webp",
+    "alt": "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :"
   },
   "Q0916": {
-    "src": "images/scenes/phone.webp",
-    "alt": "Téléphone et distraction au volant",
+    "src": "images/questions/Q0916-6b1b875f2e8e.webp",
+    "alt": "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je",
+    "kind": "question-photo",
     "question": "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je :"
   },
   "Q0917": {
@@ -3645,18 +3894,27 @@
     "question": "J'ai bu trois verres à une fête et je dois rentrer en voiture. Dans cette situation :"
   },
   "Q0918": {
-    "src": "images/scenes/town.webp",
-    "alt": "Circulation en ville",
+    "src": "images/questions/Q0918-f3f224c90ac2.webp",
+    "alt": "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :"
   },
   "Q0921": {
-    "src": "images/scenes/tyre.webp",
-    "alt": "Vérification de l’état d’un pneumatique",
+    "src": "images/questions/Q0921-3af0b4e11019.webp",
+    "alt": "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois :"
   },
+  "Q0922": {
+    "src": "images/questions/Q0922-9b69e3f1a02f.webp",
+    "alt": "Dans une longue descente de montagne, je sens une odeur de brûlé venant des freins. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Dans une longue descente de montagne, je sens une odeur de brûlé venant des freins. Dans cette situation :"
+  },
   "Q0923": {
-    "src": "images/scenes/airbag.webp",
-    "alt": "Protection par les airbags",
+    "src": "images/questions/Q0923-6ac4700a4ea2.webp",
+    "alt": "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois :"
   },
   "Q0924": {
@@ -3664,124 +3922,195 @@
     "alt": "Triangle de présignalisation",
     "question": "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :"
   },
+  "Q0925": {
+    "src": "images/questions/Q0925-c5d5be42ba8d.webp",
+    "alt": "Le feu passe au rouge 200 mètres devant moi. Dans cette situation, pour économiser du carburant",
+    "kind": "question-photo",
+    "question": "Le feu passe au rouge 200 mètres devant moi. Dans cette situation, pour économiser du carburant :"
+  },
   "Q0926": {
     "src": "images/scenes/eco.webp",
     "alt": "Conduite souple et anticipation",
     "question": "J'attends un passager devant chez lui pendant 5 minutes. Dans cette situation :"
   },
+  "Q0927": {
+    "src": "images/questions/Q0927-3911d0091de0.webp",
+    "alt": "Je circule sur une route prioritaire signalée par un losange jaune. Une voiture arrive par la droite à une intersection. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je circule sur une route prioritaire signalée par un losange jaune. Une voiture arrive par la droite à une intersection. Dans cette situation :"
+  },
+  "Q0928": {
+    "src": "images/questions/Q0928-5c7e7af426e8.webp",
+    "alt": "Je vois ce panneau puis une intersection où un vélo arrive de droite. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je vois ce panneau puis une intersection où un vélo arrive de droite. Dans cette situation, je dois :"
+  },
   "Q0929": {
-    "src": "images/scenes/blindspot.webp",
-    "alt": "Contrôle du rétroviseur et de l’angle mort",
+    "src": "images/questions/Q0929-9d1d576bdc72.webp",
+    "alt": "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner",
+    "kind": "question-photo",
     "question": "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :"
   },
   "Q0930": {
-    "src": "images/scenes/town.webp",
-    "alt": "Circulation en ville",
-    "question": "Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :"
+    "src": "images/questions/Q0930-bbea9d76d88b.webp",
+    "alt": "Le feu est rouge, mais une flèche jaune clignotante vers la droite est allumée sous le feu. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Le feu est rouge, mais une flèche jaune clignotante vers la droite est allumée sous le feu. Dans cette situation :"
   },
   "Q0931": {
-    "svg": "sc_feux_eteints",
-    "alt": "Feux tricolores",
+    "src": "images/questions/Q0931-86cbb38e1f22.webp",
+    "alt": "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation",
+    "kind": "question-photo",
     "question": "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :"
   },
   "Q0932": {
-    "src": "images/scenes/country.webp",
-    "alt": "Route à double sens hors agglomération",
+    "src": "images/questions/Q0932-2da89f21a0c3.webp",
+    "alt": "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :"
   },
   "Q0933": {
-    "src": "images/scenes/distance.webp",
-    "alt": "Espacement entre les véhicules",
+    "src": "images/questions/Q0933-34166992ec82.webp",
+    "alt": "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois :"
   },
   "Q0934": {
-    "src": "images/scenes/motorway.webp",
-    "alt": "Circulation sur autoroute",
+    "src": "images/questions/Q0934-38146347e0fb.webp",
+    "alt": "Sur autoroute, je vois au loin que la circulation s'arrête brusquement. Dans cette situation, je peux",
+    "kind": "question-photo",
     "question": "Sur autoroute, je vois au loin que la circulation s'arrête brusquement. Dans cette situation, je peux :"
   },
   "Q0935": {
-    "src": "images/scenes/children.webp",
-    "alt": "Enfants près de la chaussée",
+    "src": "images/questions/Q0935-13bbcf910871.webp",
+    "alt": "Je roule en ville et un enfant à vélo zigzague sur la chaussée devant moi. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Je roule en ville et un enfant à vélo zigzague sur la chaussée devant moi. Dans cette situation, je dois :"
   },
+  "Q0936": {
+    "src": "images/questions/Q0936-ab9271dc90bc.webp",
+    "alt": "Une ligne continue est doublée d'une ligne discontinue de mon côté. Dans cette situation, je peux",
+    "kind": "question-photo",
+    "question": "Une ligne continue est doublée d'une ligne discontinue de mon côté. Dans cette situation, je peux :"
+  },
+  "Q0937": {
+    "src": "images/questions/Q0937-feb74413deb0.webp",
+    "alt": "Je sors d'une agglomération par une route à double sens sans séparateur et sans panneau de limitation. Dans cette situation, je roule au maximum à",
+    "kind": "question-photo",
+    "question": "Je sors d'une agglomération par une route à double sens sans séparateur et sans panneau de limitation. Dans cette situation, je roule au maximum à :"
+  },
   "Q0938": {
-    "src": "images/scenes/pedestrian.webp",
-    "alt": "Piéton à proximité d’un passage piéton",
+    "src": "images/questions/Q0938-571af9071649.webp",
+    "alt": "Une voiture est arrêtée devant un passage piéton sur la voie à côté de la mienne. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une voiture est arrêtée devant un passage piéton sur la voie à côté de la mienne. Dans cette situation, je dois :"
   },
   "Q0939": {
-    "src": "images/scenes/night.webp",
-    "alt": "Visibilité et éclairage de nuit",
+    "src": "images/questions/Q0939-bba358230c8a.webp",
+    "alt": "La nuit, je vois une silhouette sombre au bord de la route de campagne. Dans cette situation",
+    "kind": "question-photo",
     "question": "La nuit, je vois une silhouette sombre au bord de la route de campagne. Dans cette situation :"
   },
   "Q0940": {
-    "src": "images/scenes/cane.webp",
-    "alt": "Personne avec une canne blanche",
+    "src": "images/questions/Q0940-b6a08f10933b.webp",
+    "alt": "Une personne avec une canne blanche s'arrête au bord du trottoir. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une personne avec une canne blanche s'arrête au bord du trottoir. Dans cette situation :"
   },
   "Q0941": {
-    "src": "images/scenes/blindspot.webp",
-    "alt": "Contrôle du rétroviseur et de l’angle mort",
+    "src": "images/questions/Q0941-9d24b72ac2b2.webp",
+    "alt": "Je suis à l'arrêt en stationnement et je veux repartir. Un cycliste arrive derrière moi. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je suis à l'arrêt en stationnement et je veux repartir. Un cycliste arrive derrière moi. Dans cette situation :"
   },
   "Q0942": {
-    "src": "images/scenes/motorcycle.webp",
-    "alt": "Motocycliste équipé",
+    "src": "images/questions/Q0942-588b2028ee78.webp",
+    "alt": "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation :"
   },
   "Q0943": {
-    "src": "images/scenes/emergency.webp",
-    "alt": "Véhicule de secours",
+    "src": "images/questions/Q0943-89e3127d1753.webp",
+    "alt": "Je suis arrêté au feu rouge. Un camion de pompiers sirène hurlante arrive derrière moi. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je suis arrêté au feu rouge. Un camion de pompiers sirène hurlante arrive derrière moi. Dans cette situation :"
   },
+  "Q0944": {
+    "src": "images/questions/Q0944-fc69907ded09.webp",
+    "alt": "Je suis à droite d'un poids lourd qui met son clignotant à droite. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je suis à droite d'un poids lourd qui met son clignotant à droite. Dans cette situation :"
+  },
+  "Q0945": {
+    "src": "images/questions/Q0945-2bfdf3ed8b36.webp",
+    "alt": "Je passe devant une école à l'heure de la sortie. Dans cette situation, je dois",
+    "kind": "question-photo",
+    "question": "Je passe devant une école à l'heure de la sortie. Dans cette situation, je dois :"
+  },
   "Q0946": {
-    "src": "images/scenes/snow.webp",
-    "alt": "Conduite sur route enneigée",
+    "src": "images/questions/Q0946-3544907af20f.webp",
+    "alt": "Il gèle et je traverse un pont à l'ombre. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Il gèle et je traverse un pont à l'ombre. Dans cette situation, je dois :"
   },
   "Q0947": {
-    "src": "images/scenes/works.webp",
-    "alt": "Chantier et balisage temporaire",
+    "src": "images/questions/Q0947-308ba8ac7482.webp",
+    "alt": "Des gravillons recouvrent la route après des travaux. Dans cette situation",
+    "kind": "question-photo",
     "question": "Des gravillons recouvrent la route après des travaux. Dans cette situation :"
   },
+  "Q0948": {
+    "src": "images/questions/Q0948-209f20905663.webp",
+    "alt": "Un panneau d'animaux sauvages est suivi d'une forêt, il fait nuit. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Un panneau d'animaux sauvages est suivi d'une forêt, il fait nuit. Dans cette situation :"
+  },
   "Q0949": {
-    "src": "images/scenes/motorway.webp",
-    "alt": "Circulation sur autoroute",
+    "src": "images/questions/Q0949-270f7d6b5a92.webp",
+    "alt": "J'ai manqué ma sortie sur l'autoroute. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "J'ai manqué ma sortie sur l'autoroute. Dans cette situation, je dois :"
   },
   "Q0950": {
-    "src": "images/scenes/tunnel.webp",
-    "alt": "Circulation dans un tunnel",
+    "src": "images/questions/Q0950-879a4a2f00c7.webp",
+    "alt": "J'entre dans un tunnel en plein jour. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "J'entre dans un tunnel en plein jour. Dans cette situation, je dois :"
   },
   "Q0951": {
-    "src": "images/scenes/parking.webp",
-    "alt": "Stationnement dans un emplacement",
+    "src": "images/questions/Q0951-5ecf5ecd8bd8.webp",
+    "alt": "Je me gare en montée le long d'un trottoir. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je me gare en montée le long d'un trottoir. Dans cette situation :"
   },
   "Q0952": {
-    "src": "images/scenes/parking.webp",
-    "alt": "Stationnement dans un emplacement",
+    "src": "images/questions/Q0952-474ee19c5d83.webp",
+    "alt": "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :"
   },
   "Q0953": {
-    "src": "images/scenes/accident.webp",
-    "alt": "Secours sur les lieux d’un accident",
+    "src": "images/questions/Q0953-fb2f6736bcb4.webp",
+    "alt": "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger",
+    "kind": "question-photo",
     "question": "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :"
   },
   "Q0954": {
-    "src": "images/scenes/accident.webp",
-    "alt": "Secours sur les lieux d’un accident",
+    "src": "images/questions/Q0954-7be53bde3071.webp",
+    "alt": "Une victime consciente a froid et tremble. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une victime consciente a froid et tremble. Dans cette situation :"
   },
   "Q0955": {
-    "src": "images/scenes/accident.webp",
-    "alt": "Secours sur les lieux d’un accident",
+    "src": "images/questions/Q0955-86abd3c3be11.webp",
+    "alt": "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois",
+    "kind": "question-photo",
     "question": "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :"
   },
   "Q0956": {
-    "src": "images/scenes/motorway.webp",
-    "alt": "Circulation sur autoroute",
+    "src": "images/questions/Q0956-a54c93f259d1.webp",
+    "alt": "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation",
+    "kind": "question-photo",
     "question": "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :"
   },
   "Q0957": {
@@ -3789,14 +4118,28 @@
     "alt": "Médicaments et conduite",
     "question": "Mon médicament porte un pictogramme rouge de niveau 3. Je dois aller travailler en voiture. Dans cette situation :"
   },
+  "Q0958": {
+    "src": "images/questions/Q0958-99b655c1481c.webp",
+    "alt": "De jour, sous une forte pluie, des voitures me croisent. Dans cette situation, j'allume",
+    "kind": "question-photo",
+    "question": "De jour, sous une forte pluie, des voitures me croisent. Dans cette situation, j'allume :"
+  },
   "Q0960": {
-    "src": "images/scenes/eco.webp",
-    "alt": "Conduite souple et anticipation",
+    "src": "images/questions/Q0960-ce54b2246f54.webp",
+    "alt": "Je monte une côte avec le régulateur de vitesse enclenché. Dans cette situation, pour consommer moins",
+    "kind": "question-photo",
     "question": "Je monte une côte avec le régulateur de vitesse enclenché. Dans cette situation, pour consommer moins :"
   },
+  "Q1045": {
+    "src": "images/questions/Q1045-9bbaeb529e46.webp",
+    "alt": "J'arrive à un carrefour sans aucune signalisation. Une voiture arrive à ma droite et un cycliste à ma gauche. Dans cette situation",
+    "kind": "question-photo",
+    "question": "J'arrive à un carrefour sans aucune signalisation. Une voiture arrive à ma droite et un cycliste à ma gauche. Dans cette situation :"
+  },
   "Q1046": {
-    "src": "images/scenes/intersection.webp",
-    "alt": "Observation d’une intersection",
+    "src": "images/questions/Q1046-163b812da502.webp",
+    "alt": "Dans un carrefour à priorité à droite, le véhicule de droite me fait un appel de phares. Dans cette situation",
+    "kind": "question-photo",
     "question": "Dans un carrefour à priorité à droite, le véhicule de droite me fait un appel de phares. Dans cette situation :"
   },
   "Q1048": {
@@ -3809,10 +4152,23 @@
     "alt": "Observation d’une intersection",
     "question": "Un panneau triangulaire avec une flèche noire épaisse verticale m'indique que je suis prioritaire au prochain carrefour. Après ce carrefour :"
   },
+  "Q1051": {
+    "src": "images/questions/Q1051-d0e29a2014be.webp",
+    "alt": "J'arrive à un panneau cédez-le-passage. La visibilité est bonne et la route est libre. Dans cette situation",
+    "kind": "question-photo",
+    "question": "J'arrive à un panneau cédez-le-passage. La visibilité est bonne et la route est libre. Dans cette situation :"
+  },
   "Q1052": {
-    "src": "images/scenes/intersection.webp",
-    "alt": "Observation d’une intersection",
+    "src": "images/questions/Q1052-0a19e65de371.webp",
+    "alt": "À un cédez-le-passage, un camion stationné cache la vue à gauche. Dans cette situation",
+    "kind": "question-photo",
     "question": "À un cédez-le-passage, un camion stationné cache la vue à gauche. Dans cette situation :"
+  },
+  "Q1053": {
+    "src": "images/questions/Q1053-30cc7e24e7e6.webp",
+    "alt": "Au stop, je marque l'arrêt mais une haie me cache la route de droite. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Au stop, je marque l'arrêt mais une haie me cache la route de droite. Dans cette situation :"
   },
   "Q1054": {
     "src": "images/scenes/intersection.webp",
@@ -3823,6 +4179,12 @@
     "src": "images/scenes/intersection.webp",
     "alt": "Observation d’une intersection",
     "question": "Griller un feu rouge peut entraîner :"
+  },
+  "Q1057": {
+    "src": "images/questions/Q1057-12345d4efaae.webp",
+    "alt": "Le feu est vert mais le carrefour est encombré par des voitures arrêtées. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Le feu est vert mais le carrefour est encombré par des voitures arrêtées. Dans cette situation :"
   },
   "Q1059": {
     "src": "images/scenes/intersection.webp",
@@ -3839,6 +4201,12 @@
     "alt": "Observation d’une intersection",
     "question": "Les indications d'un agent de circulation et celles d'un feu se contredisent. Je respecte :"
   },
+  "Q1063": {
+    "src": "images/questions/Q1063-b0bda2b12b5b.webp",
+    "alt": "J'arrive à un rond-point avec un panneau cédez-le-passage à l'entrée. Dans cette situation",
+    "kind": "question-photo",
+    "question": "J'arrive à un rond-point avec un panneau cédez-le-passage à l'entrée. Dans cette situation :"
+  },
   "Q1064": {
     "src": "images/scenes/intersection.webp",
     "alt": "Observation d’une intersection",
@@ -3854,9 +4222,16 @@
     "alt": "Observation d’une intersection",
     "question": "Un carrefour giratoire n'a pas de panneau cédez-le-passage à l'entrée. Dans ce cas :"
   },
+  "Q1067": {
+    "src": "images/questions/Q1067-df16c7c12696.webp",
+    "alt": "Je veux dépasser une voiture sur une route à double sens. Avant de déboîter, je dois vérifier",
+    "kind": "question-photo",
+    "question": "Je veux dépasser une voiture sur une route à double sens. Avant de déboîter, je dois vérifier :"
+  },
   "Q1068": {
-    "src": "images/scenes/country.webp",
-    "alt": "Route à double sens hors agglomération",
+    "src": "images/questions/Q1068-f869a7d287f7.webp",
+    "alt": "Pendant un dépassement, je découvre une voiture qui arrive en face plus vite que prévu. Dans cette situation",
+    "kind": "question-photo",
     "question": "Pendant un dépassement, je découvre une voiture qui arrive en face plus vite que prévu. Dans cette situation :"
   },
   "Q1069": {
@@ -3874,9 +4249,16 @@
     "alt": "Route à double sens hors agglomération",
     "question": "Sur une route bordée d'une ligne continue, je peux franchir cette ligne pour dépasser :"
   },
+  "Q1074": {
+    "src": "images/questions/Q1074-d8e0c25e490c.webp",
+    "alt": "Je suis derrière un bus qui s'arrête à un arrêt en agglomération et met son clignotant gauche pour repartir. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je suis derrière un bus qui s'arrête à un arrêt en agglomération et met son clignotant gauche pour repartir. Dans cette situation :"
+  },
   "Q1075": {
-    "src": "images/scenes/country.webp",
-    "alt": "Route à double sens hors agglomération",
+    "src": "images/questions/Q1075-af3a27345b2d.webp",
+    "alt": "Sur une route étroite, je croise un camion. Dans cette situation",
+    "kind": "question-photo",
     "question": "Sur une route étroite, je croise un camion. Dans cette situation :"
   },
   "Q1081": {
@@ -3905,8 +4287,9 @@
     "question": "Je dois augmenter ma distance de sécurité :"
   },
   "Q1092": {
-    "src": "images/scenes/distance.webp",
-    "alt": "Espacement entre les véhicules",
+    "src": "images/questions/Q1092-68d4c1867811.webp",
+    "alt": "Un véhicule me suit de beaucoup trop près. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un véhicule me suit de beaucoup trop près. Dans cette situation :"
   },
   "Q1093": {
@@ -3939,6 +4322,12 @@
     "alt": "Tramway à une intersection",
     "question": "Un tramway arrive à une intersection sans signalisation particulière. En principe :"
   },
+  "Q1120": {
+    "src": "images/questions/Q1120-d2c56a86f0de.webp",
+    "alt": "Dans une rue où les cyclistes sont autorisés à circuler à contresens (double sens cyclable), je dois",
+    "kind": "question-photo",
+    "question": "Dans une rue où les cyclistes sont autorisés à circuler à contresens (double sens cyclable), je dois :"
+  },
   "Q1122": {
     "src": "images/scenes/motorway.webp",
     "alt": "Circulation sur autoroute",
@@ -3965,29 +4354,74 @@
     "question": "Refuser la priorité à un piéton engagé ou qui manifeste son intention de traverser entraîne :"
   },
   "Q1127": {
-    "src": "images/scenes/pedestrian.webp",
-    "alt": "Piéton à proximité d’un passage piéton",
+    "src": "images/questions/Q1127-15ef9eee6c81.webp",
+    "alt": "Un piéton traverse en dehors d'un passage piéton, à quelques mètres devant moi. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un piéton traverse en dehors d'un passage piéton, à quelques mètres devant moi. Dans cette situation :"
+  },
+  "Q1128": {
+    "src": "images/questions/Q1128-fca57ef78146.webp",
+    "alt": "Un bus est arrêté de l'autre côté de la rue et des voyageurs en descendent. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Un bus est arrêté de l'autre côté de la rue et des voyageurs en descendent. Dans cette situation :"
+  },
+  "Q1129": {
+    "src": "images/questions/Q1129-c210f553b54b.webp",
+    "alt": "La nuit, hors agglomération, je distingue un piéton marchant sur le bord de la route. Dans cette situation",
+    "kind": "question-photo",
+    "question": "La nuit, hors agglomération, je distingue un piéton marchant sur le bord de la route. Dans cette situation :"
+  },
+  "Q1130": {
+    "src": "images/questions/Q1130-3cefa17baced.webp",
+    "alt": "Je tourne à droite au feu vert. Des piétons traversent la rue dans laquelle je m'engage. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je tourne à droite au feu vert. Des piétons traversent la rue dans laquelle je m'engage. Dans cette situation :"
   },
   "Q1131": {
     "src": "images/scenes/pedestrian.webp",
     "alt": "Piéton à proximité d’un passage piéton",
     "question": "Sur une route sans trottoir, les piétons marchent en principe :"
   },
+  "Q1133": {
+    "src": "images/questions/Q1133-80c2424b777b.webp",
+    "alt": "Je longe une école à l'heure de la sortie des classes. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Je longe une école à l'heure de la sortie des classes. Dans cette situation :"
+  },
   "Q1134": {
-    "src": "images/scenes/children.webp",
-    "alt": "Enfants près de la chaussée",
+    "src": "images/questions/Q1134-28261ca1ffed.webp",
+    "alt": "Un ballon traverse la rue devant ma voiture. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un ballon traverse la rue devant ma voiture. Dans cette situation :"
   },
   "Q1135": {
-    "svg": "sc_bus",
-    "alt": "Enfants",
+    "src": "images/questions/Q1135-1627c2b63a03.webp",
+    "alt": "Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation :"
   },
   "Q1137": {
     "src": "images/scenes/children.webp",
     "alt": "Enfants près de la chaussée",
     "question": "Les enfants de moins de 12 ans à vélo doivent porter un casque :"
+  },
+  "Q1138": {
+    "src": "images/questions/Q1138-4f53ae6d2abc.webp",
+    "alt": "Je veux ouvrir ma portière côté rue après m'être garé. Avant d'ouvrir",
+    "kind": "question-photo",
+    "question": "Je veux ouvrir ma portière côté rue après m'être garé. Avant d'ouvrir :"
+  },
+  "Q1139": {
+    "src": "images/questions/Q1139-c32c580b87a9.webp",
+    "alt": "Un cycliste roule devant moi et tend le bras gauche. Il veut",
+    "kind": "question-photo",
+    "question": "Un cycliste roule devant moi et tend le bras gauche. Il veut :"
+  },
+  "Q1140": {
+    "src": "images/questions/Q1140-91732d1d4775.webp",
+    "alt": "Je dépasse un groupe de cyclistes sur une route de campagne. Je dois",
+    "kind": "question-photo",
+    "question": "Je dépasse un groupe de cyclistes sur une route de campagne. Je dois :"
   },
   "Q1141": {
     "src": "images/scenes/bicycle.webp",
@@ -4000,8 +4434,9 @@
     "question": "Un cycliste roule au milieu de sa voie avant un rétrécissement. Il a le droit de le faire :"
   },
   "Q1144": {
-    "src": "images/scenes/motorcycle.webp",
-    "alt": "Motocycliste équipé",
+    "src": "images/questions/Q1144-db6fbf58e3eb.webp",
+    "alt": "Dans une file de voitures arrêtées, une moto remonte entre les files. Dans cette situation",
+    "kind": "question-photo",
     "question": "Dans une file de voitures arrêtées, une moto remonte entre les files. Dans cette situation :"
   },
   "Q1145": {
@@ -4015,8 +4450,9 @@
     "question": "Pour un motard, le port de gants certifiés est :"
   },
   "Q1147": {
-    "src": "images/scenes/scooter.webp",
-    "alt": "Trottinette électrique",
+    "src": "images/questions/Q1147-7dfe7ade44cf.webp",
+    "alt": "Une trottinette électrique circule sur la piste cyclable à ma droite. Avant de tourner à droite",
+    "kind": "question-photo",
     "question": "Une trottinette électrique circule sur la piste cyclable à ma droite. Avant de tourner à droite :"
   },
   "Q1148": {
@@ -4030,23 +4466,27 @@
     "question": "La vitesse maximale par construction d'une trottinette électrique est de :"
   },
   "Q1150": {
-    "src": "images/scenes/elderly.webp",
-    "alt": "Usagers âgés près d’un passage piéton",
+    "src": "images/questions/Q1150-4e1fa3fbb253.webp",
+    "alt": "Une personne âgée traverse lentement devant moi alors que mon feu passe au vert. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une personne âgée traverse lentement devant moi alors que mon feu passe au vert. Dans cette situation :"
   },
   "Q1151": {
-    "src": "images/scenes/cane.webp",
-    "alt": "Personne avec une canne blanche",
+    "src": "images/questions/Q1151-dc651e2b5012.webp",
+    "alt": "Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation :"
   },
   "Q1152": {
-    "src": "images/scenes/emergency.webp",
-    "alt": "Véhicule de secours",
+    "src": "images/questions/Q1152-a658a47d2529.webp",
+    "alt": "Une ambulance arrive derrière moi avec sirène et gyrophare dans une rue étroite. Dans cette situation",
+    "kind": "question-photo",
     "question": "Une ambulance arrive derrière moi avec sirène et gyrophare dans une rue étroite. Dans cette situation :"
   },
   "Q1154": {
-    "src": "images/scenes/emergency.webp",
-    "alt": "Véhicule de secours",
+    "src": "images/questions/Q1154-65ded70b61cd.webp",
+    "alt": "Un véhicule de pompiers arrive au carrefour avec sirène et gyrophare alors que j'ai le feu vert. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un véhicule de pompiers arrive au carrefour avec sirène et gyrophare alors que j'ai le feu vert. Dans cette situation :"
   },
   "Q1155": {
@@ -4055,13 +4495,15 @@
     "question": "Un véhicule de dépannage avec un gyrophare orange est arrêté sur le bord de la route. Il signale :"
   },
   "Q1156": {
-    "src": "images/scenes/emergency.webp",
-    "alt": "Véhicule de secours",
+    "src": "images/questions/Q1156-f68b23de65ac.webp",
+    "alt": "Sur une route à plusieurs voies, une voiture de police arrêtée sur l'accotement allume ses feux spéciaux. Dans cette situation",
+    "kind": "question-photo",
     "question": "Sur une route à plusieurs voies, une voiture de police arrêtée sur l'accotement allume ses feux spéciaux. Dans cette situation :"
   },
   "Q1157": {
-    "src": "images/scenes/tram.webp",
-    "alt": "Tramway à une intersection",
+    "src": "images/questions/Q1157-6702545163a8.webp",
+    "alt": "Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation :"
   },
   "Q1158": {
@@ -4070,18 +4512,21 @@
     "question": "Une voie de bus à contresens est matérialisée à ma gauche. Je dois :"
   },
   "Q1159": {
-    "src": "images/scenes/tractor.webp",
-    "alt": "Engin agricole sur route",
+    "src": "images/questions/Q1159-027cf7346182.webp",
+    "alt": "Je suis derrière un tracteur lent sur une route sinueuse. Dans cette situation",
+    "kind": "question-photo",
     "question": "Je suis derrière un tracteur lent sur une route sinueuse. Dans cette situation :"
   },
   "Q1160": {
-    "src": "images/scenes/tractor.webp",
-    "alt": "Engin agricole sur route",
+    "src": "images/questions/Q1160-dc3dd6aa73cd.webp",
+    "alt": "De la terre recouvre la chaussée à la sortie d'un champ. Dans cette situation",
+    "kind": "question-photo",
     "question": "De la terre recouvre la chaussée à la sortie d'un champ. Dans cette situation :"
   },
   "Q1161": {
-    "src": "images/scenes/truck.webp",
-    "alt": "Gabarit et visibilité d’un poids lourd",
+    "src": "images/questions/Q1161-029de74e6ee3.webp",
+    "alt": "Une camionnette de livraison est arrêtée en double file. Je la dépasse",
+    "kind": "question-photo",
     "question": "Une camionnette de livraison est arrêtée en double file. Je la dépasse :"
   },
   "Q1164": {
@@ -4090,8 +4535,9 @@
     "question": "Sont considérés comme usagers vulnérables :"
   },
   "Q1165": {
-    "src": "images/scenes/country.webp",
-    "alt": "Route à double sens hors agglomération",
+    "src": "images/questions/Q1165-ffb0fdaebc7a.webp",
+    "alt": "Un cavalier à cheval circule sur le bord de la route. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un cavalier à cheval circule sur le bord de la route. Dans cette situation :"
   },
   "Q1167": {
@@ -4109,10 +4555,22 @@
     "alt": "Circulation sur autoroute",
     "question": "Sur autoroute, je ressens de la fatigue. Je dois :"
   },
+  "Q1175": {
+    "src": "images/questions/Q1175-ec7227a737c9.webp",
+    "alt": "À l'approche d'un virage serré, je dois",
+    "kind": "question-photo",
+    "question": "À l'approche d'un virage serré, je dois :"
+  },
   "Q1178": {
     "src": "images/scenes/curve.webp",
     "alt": "Approche d’un virage",
     "question": "Dans un virage, la force qui pousse la voiture vers l'extérieur augmente quand :"
+  },
+  "Q1179": {
+    "src": "images/questions/Q1179-6a06310306d8.webp",
+    "alt": "Dans une longue descente de montagne, pour ne pas faire chauffer les freins",
+    "kind": "question-photo",
+    "question": "Dans une longue descente de montagne, pour ne pas faire chauffer les freins :"
   },
   "Q1181": {
     "src": "images/scenes/mountain.webp",
@@ -4120,8 +4578,9 @@
     "question": "En montée, la distance de freinage :"
   },
   "Q1182": {
-    "src": "images/scenes/rain.webp",
-    "alt": "Chaussée mouillée sous la pluie",
+    "src": "images/questions/Q1182-99cdae53602f.webp",
+    "alt": "Il commence à pleuvoir après une longue période sèche. La chaussée devient",
+    "kind": "question-photo",
     "question": "Il commence à pleuvoir après une longue période sèche. La chaussée devient :"
   },
   "Q1186": {
@@ -4130,9 +4589,16 @@
     "question": "Avant de partir, ma voiture est couverte de neige. Je dois :"
   },
   "Q1187": {
-    "src": "images/scenes/snow.webp",
-    "alt": "Conduite sur route enneigée",
+    "src": "images/questions/Q1187-9b6315fade32.webp",
+    "alt": "Un engin de déneigement circule devant moi. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un engin de déneigement circule devant moi. Dans cette situation :"
+  },
+  "Q1190": {
+    "src": "images/questions/Q1190-401687e5db87.webp",
+    "alt": "Par brouillard, je dois",
+    "kind": "question-photo",
+    "question": "Par brouillard, je dois :"
   },
   "Q1191": {
     "src": "images/scenes/works.webp",
@@ -4140,8 +4606,9 @@
     "question": "Un ouvrier fait tourner un panneau « K10 » face rouge vers moi. Je dois :"
   },
   "Q1193": {
-    "src": "images/scenes/night.webp",
-    "alt": "Visibilité et éclairage de nuit",
+    "src": "images/questions/Q1193-f7fc2e666ab6.webp",
+    "alt": "Le soleil bas m'éblouit en fin de journée. Je dois",
+    "kind": "question-photo",
     "question": "Le soleil bas m'éblouit en fin de journée. Je dois :"
   },
   "Q1194": {
@@ -4150,14 +4617,21 @@
     "question": "Mon pare-brise est sale et rayé. La nuit, cela peut :"
   },
   "Q1195": {
-    "src": "images/scenes/rain.webp",
-    "alt": "Chaussée mouillée sous la pluie",
+    "src": "images/questions/Q1195-47ed02aeb391.webp",
+    "alt": "En automne, des feuilles mortes recouvrent la route. Je dois",
+    "kind": "question-photo",
     "question": "En automne, des feuilles mortes recouvrent la route. Je dois :"
   },
   "Q1196": {
     "src": "images/scenes/rain.webp",
     "alt": "Chaussée mouillée sous la pluie",
     "question": "Le verglas se forme en priorité :"
+  },
+  "Q1198": {
+    "src": "images/questions/Q1198-08a756504954.webp",
+    "alt": "Les feux rouges clignotants d'un passage à niveau s'allument. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Les feux rouges clignotants d'un passage à niveau s'allument. Dans cette situation :"
   },
   "Q1199": {
     "src": "images/scenes/railway.webp",
@@ -4178,6 +4652,12 @@
     "src": "images/scenes/railway.webp",
     "alt": "Approche d’un passage à niveau",
     "question": "Un incendie se déclare dans un tunnel devant moi. Je dois :"
+  },
+  "Q1205": {
+    "src": "images/questions/Q1205-e65c7ad21fbc.webp",
+    "alt": "Un chevreuil traverse devant moi la nuit. Dans cette situation",
+    "kind": "question-photo",
+    "question": "Un chevreuil traverse devant moi la nuit. Dans cette situation :"
   },
   "Q1206": {
     "src": "images/scenes/licence.webp",
@@ -4450,8 +4930,9 @@
     "question": "Un message arrive sur mon téléphone pendant que je conduis. Je dois :"
   },
   "Q1260": {
-    "src": "images/scenes/distance.webp",
-    "alt": "Espacement entre les véhicules",
+    "src": "images/questions/Q1260-08f1ff2cabca.webp",
+    "alt": "Un conducteur me colle et me fait des appels de phares sur une route nationale. Dans cette situation",
+    "kind": "question-photo",
     "question": "Un conducteur me colle et me fait des appels de phares sur une route nationale. Dans cette situation :"
   },
   "Q1261": {
@@ -4500,8 +4981,9 @@
     "question": "Laisser sa voiture stationnée au même endroit de la voie publique pendant plus de 7 jours consécutifs est :"
   },
   "Q1272": {
-    "src": "images/scenes/parking.webp",
-    "alt": "Stationnement dans un emplacement",
+    "src": "images/questions/Q1272-4a5a7dd2a8c5.webp",
+    "alt": "Pour faire un créneau, je dois avant tout",
+    "kind": "question-photo",
     "question": "Pour faire un créneau, je dois avant tout :"
   },
   "Q1273": {
@@ -4744,6 +5226,12 @@
     "alt": "Équipement de protection à deux roues",
     "question": "Le gilet airbag pour motard :"
   },
+  "Q1333": {
+    "src": "images/questions/Q1333-d44f9bcc4fb4.webp",
+    "alt": "Je m'arrête pour porter secours après un accident. Je gare ma voiture",
+    "kind": "question-photo",
+    "question": "Je m'arrête pour porter secours après un accident. Je gare ma voiture :"
+  },
   "Q1334": {
     "src": "images/scenes/accident.webp",
     "alt": "Secours sur les lieux d’un accident",
@@ -4969,14 +5457,70 @@
     "alt": "Covoiturage et déplacements partagés",
     "question": "Pour réduire l'impact environnemental de mes déplacements, je peux :"
   },
+  "Q1379": {
+    "src": "images/questions/Q1379-c3d44ec7b245.webp",
+    "alt": "Dans cette situation, à ce carrefour sans signalisation, un bus arrive à ma droite et un piéton traverse la rue dans laquelle je veux tourner à droite. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, à ce carrefour sans signalisation, un bus arrive à ma droite et un piéton traverse la rue dans laquelle je veux tourner à droite. Je dois :"
+  },
   "Q1380": {
-    "src": "images/scenes/intersection.webp",
-    "alt": "Observation d’une intersection",
+    "src": "images/questions/Q1380-da79ac57f114.webp",
+    "alt": "Dans cette situation, je suis sur une route prioritaire et un véhicule venant de droite s'engage sans s'arrêter. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, je suis sur une route prioritaire et un véhicule venant de droite s'engage sans s'arrêter. Je dois :"
   },
+  "Q1381": {
+    "src": "images/questions/Q1381-24fd8fdeea86.webp",
+    "alt": "Dans cette situation, le feu est éteint et un panneau stop est fixé sur le même poteau. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, le feu est éteint et un panneau stop est fixé sur le même poteau. Je dois :"
+  },
+  "Q1382": {
+    "src": "images/questions/Q1382-4f65fd8192e9.webp",
+    "alt": "Dans cette situation, un panneau cédez-le-passage est placé à l'entrée du giratoire et une moto circule sur l'anneau à ma gauche. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, un panneau cédez-le-passage est placé à l'entrée du giratoire et une moto circule sur l'anneau à ma gauche. Je dois :"
+  },
+  "Q1383": {
+    "src": "images/questions/Q1383-edea3e0c34d3.webp",
+    "alt": "Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois :"
+  },
+  "Q1384": {
+    "src": "images/questions/Q1384-7017f23d929a.webp",
+    "alt": "Dans cette situation, le feu passe au rouge alors que je suis déjà au milieu du carrefour, bloqué par un bouchon. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, le feu passe au rouge alors que je suis déjà au milieu du carrefour, bloqué par un bouchon. Je dois :"
+  },
+  "Q1385": {
+    "src": "images/questions/Q1385-79a507a254bc.webp",
+    "alt": "Dans cette situation, je veux tourner à gauche et un cycliste me suit. Avant de tourner, je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je veux tourner à gauche et un cycliste me suit. Avant de tourner, je dois :"
+  },
+  "Q1386": {
+    "src": "images/questions/Q1386-a87209a2426b.webp",
+    "alt": "Dans cette situation, j'arrive à une intersection en T avec un stop. La route à droite est cachée par un mur. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, j'arrive à une intersection en T avec un stop. La route à droite est cachée par un mur. Je dois :"
+  },
+  "Q1387": {
+    "src": "images/questions/Q1387-eaa442441e2e.webp",
+    "alt": "Dans cette situation, sur une route à double sens, je suis derrière un camion qui roule à 70 km/h. Une ligne discontinue me permet de dépasser mais un virage approche à 200 m. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, sur une route à double sens, je suis derrière un camion qui roule à 70 km/h. Une ligne discontinue me permet de dépasser mais un virage approche à 200 m. Je dois :"
+  },
+  "Q1388": {
+    "src": "images/questions/Q1388-e4f0361cbed6.webp",
+    "alt": "Dans cette situation, je suis sur autoroute, voie de droite. Un véhicule lent est devant moi et une voiture arrive vite sur la voie de gauche. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je suis sur autoroute, voie de droite. Un véhicule lent est devant moi et une voiture arrive vite sur la voie de gauche. Je dois :"
+  },
   "Q1389": {
-    "src": "images/scenes/country.webp",
-    "alt": "Route à double sens hors agglomération",
+    "src": "images/questions/Q1389-e5f40ee4415c.webp",
+    "alt": "Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois :"
   },
   "Q1390": {
@@ -4994,19 +5538,52 @@
     "alt": "Espacement entre les véhicules",
     "question": "Par rapport à une route sèche, sur route mouillée, la distance de freinage est environ :"
   },
+  "Q1393": {
+    "src": "images/questions/Q1393-6279a5663a1e.webp",
+    "alt": "Dans cette situation, une ligne continue sépare les voies et un véhicule est arrêté en panne sur ma voie. Je peux",
+    "kind": "question-photo",
+    "question": "Dans cette situation, une ligne continue sépare les voies et un véhicule est arrêté en panne sur ma voie. Je peux :"
+  },
   "Q1397": {
-    "src": "images/scenes/pedestrian.webp",
-    "alt": "Piéton à proximité d’un passage piéton",
+    "src": "images/questions/Q1397-9684e9700400.webp",
+    "alt": "Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois :"
   },
+  "Q1398": {
+    "src": "images/questions/Q1398-b983bf4b9154.webp",
+    "alt": "Dans cette situation, une zone de rencontre commence. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, une zone de rencontre commence. Je dois :"
+  },
+  "Q1399": {
+    "src": "images/questions/Q1399-7a60398edc4a.webp",
+    "alt": "Dans cette situation, un enfant à vélo zigzague sur le trottoir près de la route. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, un enfant à vélo zigzague sur le trottoir près de la route. Je dois :"
+  },
+  "Q1400": {
+    "src": "images/questions/Q1400-b63a713be257.webp",
+    "alt": "Dans cette situation, je suis arrêté au feu rouge et un cycliste attend dans le sas vélo devant moi. Au vert",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je suis arrêté au feu rouge et un cycliste attend dans le sas vélo devant moi. Au vert :"
+  },
+  "Q1401": {
+    "src": "images/questions/Q1401-f5059b84c808.webp",
+    "alt": "Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois :"
+  },
   "Q1402": {
-    "src": "images/scenes/night.webp",
-    "alt": "Visibilité et éclairage de nuit",
+    "src": "images/questions/Q1402-acbe4e521b57.webp",
+    "alt": "Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir",
+    "kind": "question-photo",
     "question": "Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir :"
   },
   "Q1403": {
-    "src": "images/scenes/scooter.webp",
-    "alt": "Trottinette électrique",
+    "src": "images/questions/Q1403-1cb058d30c16.webp",
+    "alt": "Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois :"
   },
   "Q1404": {
@@ -5015,38 +5592,81 @@
     "question": "Sont des véhicules d'intérêt général prioritaires lorsqu'ils utilisent leurs avertisseurs spéciaux :"
   },
   "Q1405": {
-    "src": "images/scenes/tram.webp",
-    "alt": "Tramway à une intersection",
+    "src": "images/questions/Q1405-321419bd17b6.webp",
+    "alt": "Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux",
+    "kind": "question-photo",
     "question": "Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux :"
   },
   "Q1406": {
-    "src": "images/scenes/night.webp",
-    "alt": "Visibilité et éclairage de nuit",
+    "src": "images/questions/Q1406-7113cd0e2689.webp",
+    "alt": "Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois :"
   },
   "Q1407": {
-    "src": "images/scenes/motorway.webp",
-    "alt": "Circulation sur autoroute",
+    "src": "images/questions/Q1407-9534958f25e0.webp",
+    "alt": "Dans cette situation, sur autoroute, des panneaux lumineux affichent un bouchon à 2 km. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, sur autoroute, des panneaux lumineux affichent un bouchon à 2 km. Je dois :"
   },
+  "Q1408": {
+    "src": "images/questions/Q1408-e338508b1a20.webp",
+    "alt": "Dans cette situation, je m'insère sur l'autoroute mais aucun espace n'est disponible sur la voie de droite. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je m'insère sur l'autoroute mais aucun espace n'est disponible sur la voie de droite. Je dois :"
+  },
+  "Q1409": {
+    "src": "images/questions/Q1409-99fedea508d4.webp",
+    "alt": "Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois :"
+  },
+  "Q1410": {
+    "src": "images/questions/Q1410-789c0c08da0b.webp",
+    "alt": "Dans cette situation, en montagne, je descends une longue pente avec des épingles. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, en montagne, je descends une longue pente avec des épingles. Je dois :"
+  },
+  "Q1411": {
+    "src": "images/questions/Q1411-6464edc79eb1.webp",
+    "alt": "Dans cette situation, il pleut fort sur l'autoroute et les camions projettent beaucoup d'eau. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, il pleut fort sur l'autoroute et les camions projettent beaucoup d'eau. Je dois :"
+  },
+  "Q1412": {
+    "src": "images/questions/Q1412-9bceaa8f76f7.webp",
+    "alt": "Dans cette situation, la visibilité est de 40 mètres sur l'autoroute. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, la visibilité est de 40 mètres sur l'autoroute. Je dois :"
+  },
   "Q1413": {
-    "src": "images/scenes/snow.webp",
-    "alt": "Conduite sur route enneigée",
+    "src": "images/questions/Q1413-4c15c01d758d.webp",
+    "alt": "Dans cette situation, il neige et la route n'est pas encore salée. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, il neige et la route n'est pas encore salée. Je dois :"
   },
   "Q1414": {
-    "src": "images/scenes/tunnel.webp",
-    "alt": "Circulation dans un tunnel",
+    "src": "images/questions/Q1414-fddaa2d40318.webp",
+    "alt": "Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois :"
   },
+  "Q1415": {
+    "src": "images/questions/Q1415-cbabe6106fb7.webp",
+    "alt": "Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir",
+    "kind": "question-photo",
+    "question": "Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir :"
+  },
   "Q1416": {
-    "src": "images/scenes/tunnel.webp",
-    "alt": "Circulation dans un tunnel",
+    "src": "images/questions/Q1416-7f0b4a64408e.webp",
+    "alt": "Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois",
+    "kind": "question-photo",
     "question": "Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois :"
   },
   "Q1417": {
-    "src": "images/scenes/parking.webp",
-    "alt": "Stationnement dans un emplacement",
+    "src": "images/questions/Q1417-ac6c98688444.webp",
+    "alt": "Dans cette situation, je veux me garer sur un emplacement libre entre une sortie de garage et un passage piéton. Je peux",
+    "kind": "question-photo",
     "question": "Dans cette situation, je veux me garer sur un emplacement libre entre une sortie de garage et un passage piéton. Je peux :"
   },
   "Q1418": {
@@ -5058,6 +5678,12 @@
     "src": "images/scenes/parking.webp",
     "alt": "Stationnement dans un emplacement",
     "question": "Je m'arrête pour faire monter un passager en double file. Cet arrêt est :"
+  },
+  "Q1420": {
+    "src": "images/questions/Q1420-7a4e7cc5e1f3.webp",
+    "alt": "Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois :"
   },
   "Q1422": {
     "src": "images/scenes/tyre.webp",
@@ -5078,6 +5704,12 @@
     "src": "images/scenes/seatbelt.webp",
     "alt": "Passager portant sa ceinture",
     "question": "En cas de choc, la ceinture de sécurité :"
+  },
+  "Q1430": {
+    "src": "images/questions/Q1430-2556c1df4ccf.webp",
+    "alt": "Dans cette situation, un enfant de 4 ans est installé à l'arrière avec la ceinture adulte seule. C'est",
+    "kind": "question-photo",
+    "question": "Dans cette situation, un enfant de 4 ans est installé à l'arrière avec la ceinture adulte seule. C'est :"
   },
   "Q1433": {
     "src": "images/scenes/licence.webp",
@@ -5154,10 +5786,22 @@
     "alt": "Émissions liées au trafic",
     "question": "Le pot catalytique :"
   },
+  "Q1448": {
+    "src": "images/questions/Q1448-58fbca2a8e46.webp",
+    "alt": "Dans cette situation, une victime est allongée, ne répond pas, mais sa poitrine se soulève régulièrement. Je dois",
+    "kind": "question-photo",
+    "question": "Dans cette situation, une victime est allongée, ne répond pas, mais sa poitrine se soulève régulièrement. Je dois :"
+  },
   "Q1449": {
     "src": "images/scenes/call.webp",
     "alt": "Appel aux secours depuis un lieu sûr",
     "question": "Je suis seul sur les lieux d'un accident avec une victime qui ne respire pas. Je dois d'abord :"
+  },
+  "Q1450": {
+    "src": "images/questions/Q1450-a1bb3caa20fb.webp",
+    "alt": "Dans cette situation, de nuit, un accident s'est produit après un virage. Pour baliser, la personne qui signale doit",
+    "kind": "question-photo",
+    "question": "Dans cette situation, de nuit, un accident s'est produit après un virage. Pour baliser, la personne qui signale doit :"
   },
   "Q1451": {
     "src": "images/scenes/dressing.webp",
@@ -7649,321 +8293,978 @@
       "src": "images/scenes/firstaid.webp",
       "alt": "Assistance et réconfort d’une victime"
     },
+    "J'arrive à un carrefour sans panneau ni feu. Une voiture arrive par la rue de droite. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0848-a5819c675ea1.webp",
+      "alt": "J'arrive à un carrefour sans panneau ni feu. Une voiture arrive par la rue de droite. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
     "Je circule sur une route sans signalisation. Un véhicule sort d'un chemin de terre à ma droite. Dans cette situation :": {
-      "svg": "sc_chemin_terre",
-      "alt": "Priorité à droite"
+      "src": "images/questions/Q0849-d53c271c941f.webp",
+      "alt": "Je circule sur une route sans signalisation. Un véhicule sort d'un chemin de terre à ma droite. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "J'arrive à un cédez-le-passage. La route que je vais couper est libre à gauche mais une moto arrive à droite. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0850-daf5f2043ea7.webp",
+      "alt": "J'arrive à un cédez-le-passage. La route que je vais couper est libre à gauche mais une moto arrive à droite. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "J'arrive à un stop. Aucun véhicule n'est visible. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0851-320de042e8e3.webp",
+      "alt": "J'arrive à un stop. Aucun véhicule n'est visible. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Le feu passe à l'orange alors que je suis à 5 mètres de la ligne, à 50 km/h. Dans cette situation, je :": {
+      "src": "images/questions/Q0852-2ac7b790de9f.webp",
+      "alt": "Le feu passe à l'orange alors que je suis à 5 mètres de la ligne, à 50 km/h. Dans cette situation, je",
+      "kind": "question-photo"
+    },
+    "Le feu vient de passer au vert mais un piéton termine sa traversée devant moi. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0853-55834c44b620.webp",
+      "alt": "Le feu vient de passer au vert mais un piéton termine sa traversée devant moi. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Le feu est vert mais la voiture devant moi est bloquée au milieu du carrefour. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0854-9d2e3b022e09.webp",
+      "alt": "Le feu est vert mais la voiture devant moi est bloquée au milieu du carrefour. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je veux tourner à gauche au feu vert. Une voiture arrive en face et va tout droit. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0855-853c4250f6dc.webp",
+      "alt": "Je veux tourner à gauche au feu vert. Une voiture arrive en face et va tout droit. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "J'arrive à un rond-point signalé par un cédez-le-passage. Une voiture circule déjà dans l'anneau à ma gauche. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0856-04cd8d31752b.webp",
+      "alt": "J'arrive à un rond-point signalé par un cédez-le-passage. Une voiture circule déjà dans l'anneau à ma gauche. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Dans le rond-point, je prends la deuxième sortie. Juste avant ma sortie, je dois :": {
+      "src": "images/questions/Q0857-6a858539cedf.webp",
+      "alt": "Dans le rond-point, je prends la deuxième sortie. Juste avant ma sortie, je dois",
+      "kind": "question-photo"
+    },
+    "Je suis derrière un camion lent sur une route à double sens. La ligne au sol est continue. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0858-85d94ec09658.webp",
+      "alt": "Je suis derrière un camion lent sur une route à double sens. La ligne au sol est continue. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Une ligne discontinue à traits longs apparaît devant moi alors que je commence à dépasser. Dans cette situation :": {
+      "src": "images/questions/Q0859-1511b830e1b5.webp",
+      "alt": "Une ligne discontinue à traits longs apparaît devant moi alors que je commence à dépasser. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je dépasse une voiture et un véhicule apparaît en face plus vite que prévu. Dans cette situation, je dois :": {
-      "svg": "sc_depassement_face",
-      "alt": "Dépassements"
+      "src": "images/questions/Q0860-17fe951e3a4a.webp",
+      "alt": "Je dépasse une voiture et un véhicule apparaît en face plus vite que prévu. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "La voiture devant moi met son clignotant à gauche et se place au centre de la chaussée. Dans cette situation, je peux :": {
-      "svg": "sc_tourne_gauche",
-      "alt": "Dépassements"
+      "src": "images/questions/Q0861-1417a6aaf33c.webp",
+      "alt": "La voiture devant moi met son clignotant à gauche et se place au centre de la chaussée. Dans cette situation, je peux",
+      "kind": "question-photo"
+    },
+    "Il pleut fort sur la route. Le véhicule devant moi est à environ une seconde. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0862-2a79bb0b691f.webp",
+      "alt": "Il pleut fort sur la route. Le véhicule devant moi est à environ une seconde. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je vois ce panneau sur une route que je ne connais pas, il fait nuit et il pleut. Dans cette situation :": {
+      "src": "images/questions/Q0863-92f6ad014b75.webp",
+      "alt": "Je vois ce panneau sur une route que je ne connais pas, il fait nuit et il pleut. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Sur autoroute, je rattrape un véhicule plus lent sur la voie de droite. La voie de gauche est libre. Dans cette situation :": {
+      "src": "images/questions/Q0864-cc1ba82f905d.webp",
+      "alt": "Sur autoroute, je rattrape un véhicule plus lent sur la voie de droite. La voie de gauche est libre. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Sur autoroute, j'ai fini de dépasser. La voie de droite est libre. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0865-1809c9a427d4.webp",
+      "alt": "Sur autoroute, j'ai fini de dépasser. La voie de droite est libre. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "En ville, un livreur est arrêté en double file devant moi. Personne n'arrive en face. Dans cette situation, je dois :": {
-      "src": "images/scenes/truck.webp",
-      "alt": "Gabarit et visibilité d’un poids lourd"
+      "src": "images/questions/Q0866-86a524c6dada.webp",
+      "alt": "En ville, un livreur est arrêté en double file devant moi. Personne n'arrive en face. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Une flèche de rabattement apparaît sur la chaussée devant moi. Dans cette situation, je dois :": {
-      "svg": "sc_rabattement",
-      "alt": "Marquages au sol"
+      "src": "images/questions/Q0867-d2de1a54336f.webp",
+      "alt": "Une flèche de rabattement apparaît sur la chaussée devant moi. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je suis dans un bouchon en ville. Le couloir de bus à ma droite est libre. Dans cette situation :": {
-      "src": "images/scenes/bus.webp",
-      "alt": "Transports en commun"
+      "src": "images/questions/Q0868-d6e54c83c11c.webp",
+      "alt": "Je suis dans un bouchon en ville. Le couloir de bus à ma droite est libre. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un agent de police me fait signe de m'arrêter alors que le feu est vert. Dans cette situation :": {
-      "svg": "sc_agent_arret",
-      "alt": "Signalisation"
+      "src": "images/questions/Q0869-62f761b0f290.webp",
+      "alt": "Un agent de police me fait signe de m'arrêter alors que le feu est vert. Dans cette situation",
+      "kind": "question-photo"
     },
     "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois :": {
-      "src": "images/scenes/mountain.webp",
-      "alt": "Route de montagne et pente"
+      "src": "images/questions/Q0870-5a49333f5c46.webp",
+      "alt": "Sur une route étroite, une voiture arrive en face et nous ne pouvons pas nous croiser facilement. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Un piéton attend au bord du passage piéton et regarde la route. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0871-b5e66c8a1bda.webp",
+      "alt": "Un piéton attend au bord du passage piéton et regarde la route. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois :": {
-      "src": "images/scenes/pedestrian.webp",
-      "alt": "Piéton à proximité d’un passage piéton"
+      "src": "images/questions/Q0872-354d37847417.webp",
+      "alt": "Je tourne à droite dans une rue. Un piéton traverse cette rue au passage piéton. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois :": {
-      "src": "images/scenes/children.webp",
-      "alt": "Enfants près de la chaussée"
+      "src": "images/questions/Q0873-5f05cf33e077.webp",
+      "alt": "Un ballon roule sur la chaussée devant moi entre deux voitures garées. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois :": {
-      "svg": "sc_bus",
-      "alt": "Enfants"
+      "src": "images/questions/Q0874-b0470d4b600f.webp",
+      "alt": "Un car scolaire est arrêté de l'autre côté de la route, feux de détresse allumés. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je suis derrière un cycliste hors agglomération sur une route à double sens. Personne n'arrive en face. Pour le dépasser, je dois :": {
+      "src": "images/questions/Q0875-6e9bd3fa1e9d.webp",
+      "alt": "Je suis derrière un cycliste hors agglomération sur une route à double sens. Personne n'arrive en face. Pour le dépasser, je dois",
+      "kind": "question-photo"
     },
     "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois :": {
-      "svg": "sc_sas_velo",
-      "alt": "Cyclistes"
+      "src": "images/questions/Q0876-7c23a1ab3faf.webp",
+      "alt": "À un feu rouge, je vois un sas vélo devant la ligne d'arrêt. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je veux tourner à droite. Un cycliste roule sur la bande cyclable à ma droite. Dans cette situation, je dois :": {
-      "src": "images/scenes/blindspot.webp",
-      "alt": "Contrôle du rétroviseur et de l’angle mort"
+      "src": "images/questions/Q0877-075b3b2c139e.webp",
+      "alt": "Je veux tourner à droite. Un cycliste roule sur la bande cyclable à ma droite. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Dans un embouteillage, je veux changer de file. Dans cette situation, je dois d'abord :": {
-      "src": "images/scenes/blindspot.webp",
-      "alt": "Contrôle du rétroviseur et de l’angle mort"
+      "src": "images/questions/Q0878-24cc6b96d8b2.webp",
+      "alt": "Dans un embouteillage, je veux changer de file. Dans cette situation, je dois d'abord",
+      "kind": "question-photo"
     },
     "Une personne âgée traverse lentement hors du passage piéton. Dans cette situation, je dois :": {
-      "src": "images/scenes/elderly.webp",
-      "alt": "Usagers âgés près d’un passage piéton"
+      "src": "images/questions/Q0879-d2e883f2727c.webp",
+      "alt": "Une personne âgée traverse lentement hors du passage piéton. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "J'entends une sirène deux tons et je vois une ambulance aux feux bleus dans mon rétroviseur. Dans cette situation, je dois :": {
-      "src": "images/scenes/emergency.webp",
-      "alt": "Véhicule de secours"
+      "src": "images/questions/Q0880-030622a06b4d.webp",
+      "alt": "J'entends une sirène deux tons et je vois une ambulance aux feux bleus dans mon rétroviseur. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Une dépanneuse avec un gyrophare orange est arrêtée sur la bande d'arrêt d'urgence. Dans cette situation :": {
-      "src": "images/scenes/tow.webp",
-      "alt": "Dépanneuse avec gyrophare orange"
+      "src": "images/questions/Q0881-324889dd48cd.webp",
+      "alt": "Une dépanneuse avec un gyrophare orange est arrêtée sur la bande d'arrêt d'urgence. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "En agglomération, le bus devant moi met son clignotant pour quitter son arrêt. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0882-f876a67a200a.webp",
+      "alt": "En agglomération, le bus devant moi met son clignotant pour quitter son arrêt. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Un tramway arrive à un croisement non équipé de feux. Dans cette situation, je dois :": {
-      "src": "images/scenes/tram.webp",
-      "alt": "Tramway à une intersection"
+      "src": "images/questions/Q0883-b67591970e88.webp",
+      "alt": "Un tramway arrive à un croisement non équipé de feux. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Un tracteur roule lentement devant moi dans un virage. Dans cette situation, je dois :": {
-      "src": "images/scenes/tractor.webp",
-      "alt": "Engin agricole sur route"
+      "src": "images/questions/Q0884-ce201be75824.webp",
+      "alt": "Un tracteur roule lentement devant moi dans un virage. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Un poids lourd tourne à droite à un carrefour. Un cycliste attend à sa droite. Dans cette situation, le danger principal est :": {
+      "src": "images/questions/Q0885-8d8d04de9b56.webp",
+      "alt": "Un poids lourd tourne à droite à un carrefour. Un cycliste attend à sa droite. Dans cette situation, le danger principal est",
+      "kind": "question-photo"
     },
     "Une trottinette électrique roule sur la piste cyclable que je vais couper en tournant. Dans cette situation, je dois :": {
-      "src": "images/scenes/scooter.webp",
-      "alt": "Trottinette électrique"
+      "src": "images/questions/Q0886-fe5fd32b5f0b.webp",
+      "alt": "Une trottinette électrique roule sur la piste cyclable que je vais couper en tournant. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "J'arrive à ce virage serré sans visibilité. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0887-55650145f851.webp",
+      "alt": "J'arrive à ce virage serré sans visibilité. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Le brouillard est très épais, je vois à moins de 50 mètres. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0888-3ce28b66f630.webp",
+      "alt": "Le brouillard est très épais, je vois à moins de 50 mètres. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Une grande flaque recouvre la chaussée devant moi sur l'autoroute. Dans cette situation, pour éviter l'aquaplaning :": {
+      "src": "images/questions/Q0889-0595e1ca6cfa.webp",
+      "alt": "Une grande flaque recouvre la chaussée devant moi sur l'autoroute. Dans cette situation, pour éviter l'aquaplaning",
+      "kind": "question-photo"
+    },
+    "Mon véhicule part en aquaplaning, le volant devient léger. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0890-2451ac73561b.webp",
+      "alt": "Mon véhicule part en aquaplaning, le volant devient léger. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "La route est enneigée et je dois freiner pour un feu rouge. Dans cette situation, je dois :": {
-      "src": "images/scenes/snow.webp",
-      "alt": "Conduite sur route enneigée"
+      "src": "images/questions/Q0891-35bc8258d48b.webp",
+      "alt": "La route est enneigée et je dois freiner pour un feu rouge. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Un panneau impose les chaînes à neige. Je n'ai ni chaînes ni pneus hiver. Dans cette situation :": {
+      "src": "images/questions/Q0892-7bfce6e5504c.webp",
+      "alt": "Un panneau impose les chaînes à neige. Je n'ai ni chaînes ni pneus hiver. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "De nuit sur une route non éclairée, une voiture arrive en face. J'ai mes feux de route allumés. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0893-7923d747cd99.webp",
+      "alt": "De nuit sur une route non éclairée, une voiture arrive en face. J'ai mes feux de route allumés. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je suis ébloui par le soleil couchant face à moi. Dans cette situation, je dois :": {
-      "src": "images/scenes/sun.webp",
-      "alt": "Éblouissement par le soleil rasant"
+      "src": "images/questions/Q0894-57e650dd44ee.webp",
+      "alt": "Je suis ébloui par le soleil couchant face à moi. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je traverse une zone de travaux. Un marquage jaune contredit le marquage blanc. Dans cette situation, je suis :": {
+      "src": "images/questions/Q0895-a4084cd3f24c.webp",
+      "alt": "Je traverse une zone de travaux. Un marquage jaune contredit le marquage blanc. Dans cette situation, je suis",
+      "kind": "question-photo"
     },
     "Un agent de chantier présente un piquet rouge. Dans cette situation, je dois :": {
-      "src": "images/scenes/works.webp",
-      "alt": "Chantier et balisage temporaire"
+      "src": "images/questions/Q0896-f63092c589be.webp",
+      "alt": "Un agent de chantier présente un piquet rouge. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Les feux rouges du passage à niveau se mettent à clignoter alors que je m'approche. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0897-f8c24d510767.webp",
+      "alt": "Les feux rouges du passage à niveau se mettent à clignoter alors que je m'approche. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Une file de voitures bloque la sortie du passage à niveau. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0898-4d81c516fb56.webp",
+      "alt": "Une file de voitures bloque la sortie du passage à niveau. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Un cerf traverse la route devant moi de nuit, en forêt. Dans cette situation :": {
+      "src": "images/questions/Q0899-4b5d591cd401.webp",
+      "alt": "Un cerf traverse la route devant moi de nuit, en forêt. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "J'entre dans une zone de rencontre. Des piétons marchent sur la chaussée. Dans cette situation :": {
+      "src": "images/questions/Q0900-a83888e77d1e.webp",
+      "alt": "J'entre dans une zone de rencontre. Des piétons marchent sur la chaussée. Dans cette situation",
+      "kind": "question-photo"
     },
     "J'arrive au bout de la voie d'insertion de l'autoroute. La voie de droite est chargée. Dans cette situation, je dois :": {
-      "src": "images/scenes/motorway.webp",
-      "alt": "Circulation sur autoroute"
+      "src": "images/questions/Q0901-71ac494afa7a.webp",
+      "alt": "J'arrive au bout de la voie d'insertion de l'autoroute. La voie de droite est chargée. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "En sortie de tunnel sur un pont, je sens que le vent pousse fortement la voiture. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0902-b907c6e6013f.webp",
+      "alt": "En sortie de tunnel sur un pont, je sens que le vent pousse fortement la voiture. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je me gare dans une rue en descente, le long d'un trottoir. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0903-ffca0d560cd5.webp",
+      "alt": "Je me gare dans une rue en descente, le long d'un trottoir. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je suis garé et je veux sortir côté chaussée. Un cycliste approche. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0904-1779a4130b62.webp",
+      "alt": "Je suis garé et je veux sortir côté chaussée. Un cycliste approche. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation :": {
-      "src": "images/scenes/pedestrian.webp",
-      "alt": "Piéton à proximité d’un passage piéton"
+      "src": "images/questions/Q0905-400cb52e6a3c.webp",
+      "alt": "Je cherche une place. Il reste un espace juste avant un passage piéton. Dans cette situation",
+      "kind": "question-photo"
     },
     "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord :": {
-      "src": "images/scenes/triangle.webp",
-      "alt": "Triangle de présignalisation"
+      "src": "images/questions/Q0906-1266922b8df5.webp",
+      "alt": "Ma voiture tombe en panne sur le bord d'une route de campagne. Dans cette situation, je dois d'abord",
+      "kind": "question-photo"
+    },
+    "Je tombe en panne sur l'autoroute. Dans cette situation, mes passagers doivent :": {
+      "src": "images/questions/Q0907-bcd91cdcf97d.webp",
+      "alt": "Je tombe en panne sur l'autoroute. Dans cette situation, mes passagers doivent",
+      "kind": "question-photo"
     },
     "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation :": {
-      "svg": "sc_jaune_continue",
-      "alt": "Arrêt"
+      "src": "images/questions/Q0908-c9c44290d6d7.webp",
+      "alt": "Je dépose un ami devant chez lui. Seule une ligne jaune continue longe le trottoir. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "J'arrive sur un accident qui vient de se produire, sans secours sur place. Dans cette situation, je dois d'abord :": {
+      "src": "images/questions/Q0909-77f37ca1f506.webp",
+      "alt": "J'arrive sur un accident qui vient de se produire, sans secours sur place. Dans cette situation, je dois d'abord",
+      "kind": "question-photo"
     },
     "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer :": {
-      "src": "images/scenes/call.webp",
-      "alt": "Appel aux secours depuis un lieu sûr"
+      "src": "images/questions/Q0910-71b007a63a28.webp",
+      "alt": "Sur les lieux d'un accident, je vais appeler les secours. Dans cette situation, je dois indiquer",
+      "kind": "question-photo"
     },
     "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois :": {
-      "src": "images/scenes/accident.webp",
-      "alt": "Secours sur les lieux d’un accident"
+      "src": "images/questions/Q0911-73ead2d6459b.webp",
+      "alt": "Une victime ne répond pas mais respire normalement. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Une victime saigne abondamment du bras. Dans cette situation, je dois :": {
-      "src": "images/scenes/dressing.webp",
-      "alt": "Matériel de protection et de premiers secours"
+      "src": "images/questions/Q0912-d952863c5716.webp",
+      "alt": "Une victime saigne abondamment du bras. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation :": {
-      "src": "images/scenes/accident.webp",
-      "alt": "Secours sur les lieux d’un accident"
+      "src": "images/questions/Q0913-34069366cd82.webp",
+      "alt": "Un motard est au sol, conscient, casque sur la tête. Il veut enlever son casque. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un accident a lieu sur l'autoroute devant moi. Je m'arrête pour aider. Dans cette situation, les personnes valides doivent :": {
+      "src": "images/questions/Q0914-73a4e06b3158.webp",
+      "alt": "Un accident a lieu sur l'autoroute devant moi. Je m'arrête pour aider. Dans cette situation, les personnes valides doivent",
+      "kind": "question-photo"
     },
     "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois :": {
-      "src": "images/scenes/night.webp",
-      "alt": "Visibilité et éclairage de nuit"
+      "src": "images/questions/Q0915-6c03ee1ede8d.webp",
+      "alt": "Après 2 heures de route de nuit, je bâille souvent et mes yeux piquent. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je :": {
-      "src": "images/scenes/phone.webp",
-      "alt": "Téléphone et distraction au volant"
+      "src": "images/questions/Q0916-6b1b875f2e8e.webp",
+      "alt": "Mon téléphone sonne alors que je conduis en ville. Dans cette situation, je",
+      "kind": "question-photo"
     },
     "J'ai bu trois verres à une fête et je dois rentrer en voiture. Dans cette situation :": {
       "src": "images/scenes/alcohol.webp",
       "alt": "Alcool et conduite"
     },
     "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois :": {
-      "src": "images/scenes/town.webp",
-      "alt": "Circulation en ville"
+      "src": "images/questions/Q0918-f3f224c90ac2.webp",
+      "alt": "Un conducteur me fait une queue de poisson et klaxonne. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois :": {
-      "src": "images/scenes/tyre.webp",
-      "alt": "Vérification de l’état d’un pneumatique"
+      "src": "images/questions/Q0921-3af0b4e11019.webp",
+      "alt": "En roulant, j'entends un bruit sourd et la voiture tire fortement à droite. Un pneu vient de crever. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Dans une longue descente de montagne, je sens une odeur de brûlé venant des freins. Dans cette situation :": {
+      "src": "images/questions/Q0922-9b69e3f1a02f.webp",
+      "alt": "Dans une longue descente de montagne, je sens une odeur de brûlé venant des freins. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois :": {
-      "src": "images/scenes/airbag.webp",
-      "alt": "Protection par les airbags"
+      "src": "images/questions/Q0923-6ac4700a4ea2.webp",
+      "alt": "Je transporte un bébé dans un siège dos à la route à l'avant. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je dois sortir de ma voiture en panne sur le bord d'une route. Mon gilet est dans le coffre. Dans cette situation :": {
       "src": "images/scenes/triangle.webp",
       "alt": "Triangle de présignalisation"
     },
+    "Le feu passe au rouge 200 mètres devant moi. Dans cette situation, pour économiser du carburant :": {
+      "src": "images/questions/Q0925-c5d5be42ba8d.webp",
+      "alt": "Le feu passe au rouge 200 mètres devant moi. Dans cette situation, pour économiser du carburant",
+      "kind": "question-photo"
+    },
     "J'attends un passager devant chez lui pendant 5 minutes. Dans cette situation :": {
       "src": "images/scenes/eco.webp",
       "alt": "Conduite souple et anticipation"
     },
-    "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :": {
-      "src": "images/scenes/blindspot.webp",
-      "alt": "Contrôle du rétroviseur et de l’angle mort"
+    "Je circule sur une route prioritaire signalée par un losange jaune. Une voiture arrive par la droite à une intersection. Dans cette situation :": {
+      "src": "images/questions/Q0927-3911d0091de0.webp",
+      "alt": "Je circule sur une route prioritaire signalée par un losange jaune. Une voiture arrive par la droite à une intersection. Dans cette situation",
+      "kind": "question-photo"
     },
-    "Le feu est rouge, mais une flèche verte clignotante vers la droite est allumée sous le feu. Dans cette situation :": {
-      "src": "images/scenes/town.webp",
-      "alt": "Circulation en ville"
+    "Je vois ce panneau puis une intersection où un vélo arrive de droite. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0928-5c7e7af426e8.webp",
+      "alt": "Je vois ce panneau puis une intersection où un vélo arrive de droite. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner :": {
+      "src": "images/questions/Q0929-9d1d576bdc72.webp",
+      "alt": "Je tourne à gauche à une intersection. Une moto me suit et veut me dépasser par la gauche. Dans cette situation, avant de tourner",
+      "kind": "question-photo"
+    },
+    "Le feu est rouge, mais une flèche jaune clignotante vers la droite est allumée sous le feu. Dans cette situation :": {
+      "src": "images/questions/Q0930-bbea9d76d88b.webp",
+      "alt": "Le feu est rouge, mais une flèche jaune clignotante vers la droite est allumée sous le feu. Dans cette situation",
+      "kind": "question-photo"
     },
     "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation :": {
-      "svg": "sc_feux_eteints",
-      "alt": "Feux tricolores"
+      "src": "images/questions/Q0931-86cbb38e1f22.webp",
+      "alt": "Les feux tricolores sont éteints à un carrefour sans autre panneau. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation :": {
-      "src": "images/scenes/country.webp",
-      "alt": "Route à double sens hors agglomération"
+      "src": "images/questions/Q0932-2da89f21a0c3.webp",
+      "alt": "Je suis sur une route à double sens avec une ligne discontinue. Un camion lent est devant moi et j'aperçois le sommet d'une côte. Dans cette situation",
+      "kind": "question-photo"
     },
     "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois :": {
-      "src": "images/scenes/distance.webp",
-      "alt": "Espacement entre les véhicules"
+      "src": "images/questions/Q0933-34166992ec82.webp",
+      "alt": "Sur l'autoroute, un véhicule se rabat juste devant moi. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Sur autoroute, je vois au loin que la circulation s'arrête brusquement. Dans cette situation, je peux :": {
-      "src": "images/scenes/motorway.webp",
-      "alt": "Circulation sur autoroute"
+      "src": "images/questions/Q0934-38146347e0fb.webp",
+      "alt": "Sur autoroute, je vois au loin que la circulation s'arrête brusquement. Dans cette situation, je peux",
+      "kind": "question-photo"
     },
     "Je roule en ville et un enfant à vélo zigzague sur la chaussée devant moi. Dans cette situation, je dois :": {
-      "src": "images/scenes/children.webp",
-      "alt": "Enfants près de la chaussée"
+      "src": "images/questions/Q0935-13bbcf910871.webp",
+      "alt": "Je roule en ville et un enfant à vélo zigzague sur la chaussée devant moi. Dans cette situation, je dois",
+      "kind": "question-photo"
+    },
+    "Une ligne continue est doublée d'une ligne discontinue de mon côté. Dans cette situation, je peux :": {
+      "src": "images/questions/Q0936-ab9271dc90bc.webp",
+      "alt": "Une ligne continue est doublée d'une ligne discontinue de mon côté. Dans cette situation, je peux",
+      "kind": "question-photo"
+    },
+    "Je sors d'une agglomération par une route à double sens sans séparateur et sans panneau de limitation. Dans cette situation, je roule au maximum à :": {
+      "src": "images/questions/Q0937-feb74413deb0.webp",
+      "alt": "Je sors d'une agglomération par une route à double sens sans séparateur et sans panneau de limitation. Dans cette situation, je roule au maximum à",
+      "kind": "question-photo"
     },
     "Une voiture est arrêtée devant un passage piéton sur la voie à côté de la mienne. Dans cette situation, je dois :": {
-      "src": "images/scenes/pedestrian.webp",
-      "alt": "Piéton à proximité d’un passage piéton"
+      "src": "images/questions/Q0938-571af9071649.webp",
+      "alt": "Une voiture est arrêtée devant un passage piéton sur la voie à côté de la mienne. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "La nuit, je vois une silhouette sombre au bord de la route de campagne. Dans cette situation :": {
-      "src": "images/scenes/night.webp",
-      "alt": "Visibilité et éclairage de nuit"
+      "src": "images/questions/Q0939-bba358230c8a.webp",
+      "alt": "La nuit, je vois une silhouette sombre au bord de la route de campagne. Dans cette situation",
+      "kind": "question-photo"
     },
     "Une personne avec une canne blanche s'arrête au bord du trottoir. Dans cette situation :": {
-      "src": "images/scenes/cane.webp",
-      "alt": "Personne avec une canne blanche"
+      "src": "images/questions/Q0940-b6a08f10933b.webp",
+      "alt": "Une personne avec une canne blanche s'arrête au bord du trottoir. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je suis à l'arrêt en stationnement et je veux repartir. Un cycliste arrive derrière moi. Dans cette situation :": {
-      "src": "images/scenes/blindspot.webp",
-      "alt": "Contrôle du rétroviseur et de l’angle mort"
+      "src": "images/questions/Q0941-9d24b72ac2b2.webp",
+      "alt": "Je suis à l'arrêt en stationnement et je veux repartir. Un cycliste arrive derrière moi. Dans cette situation",
+      "kind": "question-photo"
     },
     "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation :": {
-      "src": "images/scenes/motorcycle.webp",
-      "alt": "Motocycliste équipé"
+      "src": "images/questions/Q0942-588b2028ee78.webp",
+      "alt": "Une moto arrive en face. Je veux tourner à gauche. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je suis arrêté au feu rouge. Un camion de pompiers sirène hurlante arrive derrière moi. Dans cette situation :": {
-      "src": "images/scenes/emergency.webp",
-      "alt": "Véhicule de secours"
+      "src": "images/questions/Q0943-89e3127d1753.webp",
+      "alt": "Je suis arrêté au feu rouge. Un camion de pompiers sirène hurlante arrive derrière moi. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je suis à droite d'un poids lourd qui met son clignotant à droite. Dans cette situation :": {
+      "src": "images/questions/Q0944-fc69907ded09.webp",
+      "alt": "Je suis à droite d'un poids lourd qui met son clignotant à droite. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je passe devant une école à l'heure de la sortie. Dans cette situation, je dois :": {
+      "src": "images/questions/Q0945-2bfdf3ed8b36.webp",
+      "alt": "Je passe devant une école à l'heure de la sortie. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Il gèle et je traverse un pont à l'ombre. Dans cette situation, je dois :": {
-      "src": "images/scenes/snow.webp",
-      "alt": "Conduite sur route enneigée"
+      "src": "images/questions/Q0946-3544907af20f.webp",
+      "alt": "Il gèle et je traverse un pont à l'ombre. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Des gravillons recouvrent la route après des travaux. Dans cette situation :": {
-      "src": "images/scenes/works.webp",
-      "alt": "Chantier et balisage temporaire"
+      "src": "images/questions/Q0947-308ba8ac7482.webp",
+      "alt": "Des gravillons recouvrent la route après des travaux. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un panneau d'animaux sauvages est suivi d'une forêt, il fait nuit. Dans cette situation :": {
+      "src": "images/questions/Q0948-209f20905663.webp",
+      "alt": "Un panneau d'animaux sauvages est suivi d'une forêt, il fait nuit. Dans cette situation",
+      "kind": "question-photo"
     },
     "J'ai manqué ma sortie sur l'autoroute. Dans cette situation, je dois :": {
-      "src": "images/scenes/motorway.webp",
-      "alt": "Circulation sur autoroute"
+      "src": "images/questions/Q0949-270f7d6b5a92.webp",
+      "alt": "J'ai manqué ma sortie sur l'autoroute. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "J'entre dans un tunnel en plein jour. Dans cette situation, je dois :": {
-      "src": "images/scenes/tunnel.webp",
-      "alt": "Circulation dans un tunnel"
+      "src": "images/questions/Q0950-879a4a2f00c7.webp",
+      "alt": "J'entre dans un tunnel en plein jour. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Je me gare en montée le long d'un trottoir. Dans cette situation :": {
-      "src": "images/scenes/parking.webp",
-      "alt": "Stationnement dans un emplacement"
+      "src": "images/questions/Q0951-5ecf5ecd8bd8.webp",
+      "alt": "Je me gare en montée le long d'un trottoir. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation :": {
-      "src": "images/scenes/parking.webp",
-      "alt": "Stationnement dans un emplacement"
+      "src": "images/questions/Q0952-474ee19c5d83.webp",
+      "alt": "Je m'arrête 2 minutes pour acheter du pain. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger :": {
-      "src": "images/scenes/accident.webp",
-      "alt": "Secours sur les lieux d’un accident"
+      "src": "images/questions/Q0953-fb2f6736bcb4.webp",
+      "alt": "Un accident vient d'avoir lieu juste après un virage. Dans cette situation, pour protéger",
+      "kind": "question-photo"
     },
     "Une victime consciente a froid et tremble. Dans cette situation :": {
-      "src": "images/scenes/accident.webp",
-      "alt": "Secours sur les lieux d’un accident"
+      "src": "images/questions/Q0954-7be53bde3071.webp",
+      "alt": "Une victime consciente a froid et tremble. Dans cette situation",
+      "kind": "question-photo"
     },
     "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois :": {
-      "src": "images/scenes/accident.webp",
-      "alt": "Secours sur les lieux d’un accident"
+      "src": "images/questions/Q0955-86abd3c3be11.webp",
+      "alt": "Une victime ne répond pas et ne respire pas. Dans cette situation, je dois",
+      "kind": "question-photo"
     },
     "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation :": {
-      "src": "images/scenes/motorway.webp",
-      "alt": "Circulation sur autoroute"
+      "src": "images/questions/Q0956-a54c93f259d1.webp",
+      "alt": "Sur l'autoroute, je me surprends à ne plus me souvenir des derniers kilomètres. Dans cette situation",
+      "kind": "question-photo"
     },
     "Mon médicament porte un pictogramme rouge de niveau 3. Je dois aller travailler en voiture. Dans cette situation :": {
       "src": "images/scenes/medicine.webp",
       "alt": "Médicaments et conduite"
     },
+    "De jour, sous une forte pluie, des voitures me croisent. Dans cette situation, j'allume :": {
+      "src": "images/questions/Q0958-99b655c1481c.webp",
+      "alt": "De jour, sous une forte pluie, des voitures me croisent. Dans cette situation, j'allume",
+      "kind": "question-photo"
+    },
     "Je monte une côte avec le régulateur de vitesse enclenché. Dans cette situation, pour consommer moins :": {
-      "src": "images/scenes/eco.webp",
-      "alt": "Conduite souple et anticipation"
+      "src": "images/questions/Q0960-ce54b2246f54.webp",
+      "alt": "Je monte une côte avec le régulateur de vitesse enclenché. Dans cette situation, pour consommer moins",
+      "kind": "question-photo"
+    },
+    "J'arrive à un carrefour sans aucune signalisation. Une voiture arrive à ma droite et un cycliste à ma gauche. Dans cette situation :": {
+      "src": "images/questions/Q1045-9bbaeb529e46.webp",
+      "alt": "J'arrive à un carrefour sans aucune signalisation. Une voiture arrive à ma droite et un cycliste à ma gauche. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Dans un carrefour à priorité à droite, le véhicule de droite me fait un appel de phares. Dans cette situation :": {
+      "src": "images/questions/Q1046-163b812da502.webp",
+      "alt": "Dans un carrefour à priorité à droite, le véhicule de droite me fait un appel de phares. Dans cette situation",
+      "kind": "question-photo"
     },
     "Je sors d'un parking de supermarché pour rejoindre la route. Une voiture arrive sur ma gauche. Dans cette situation :": {
       "src": "images/scenes/parking.webp",
       "alt": "Stationnement dans un emplacement"
     },
+    "J'arrive à un panneau cédez-le-passage. La visibilité est bonne et la route est libre. Dans cette situation :": {
+      "src": "images/questions/Q1051-d0e29a2014be.webp",
+      "alt": "J'arrive à un panneau cédez-le-passage. La visibilité est bonne et la route est libre. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "À un cédez-le-passage, un camion stationné cache la vue à gauche. Dans cette situation :": {
+      "src": "images/questions/Q1052-0a19e65de371.webp",
+      "alt": "À un cédez-le-passage, un camion stationné cache la vue à gauche. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Au stop, je marque l'arrêt mais une haie me cache la route de droite. Dans cette situation :": {
+      "src": "images/questions/Q1053-30cc7e24e7e6.webp",
+      "alt": "Au stop, je marque l'arrêt mais une haie me cache la route de droite. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Le feu est vert mais le carrefour est encombré par des voitures arrêtées. Dans cette situation :": {
+      "src": "images/questions/Q1057-12345d4efaae.webp",
+      "alt": "Le feu est vert mais le carrefour est encombré par des voitures arrêtées. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "J'arrive à un rond-point avec un panneau cédez-le-passage à l'entrée. Dans cette situation :": {
+      "src": "images/questions/Q1063-b0bda2b12b5b.webp",
+      "alt": "J'arrive à un rond-point avec un panneau cédez-le-passage à l'entrée. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je veux dépasser une voiture sur une route à double sens. Avant de déboîter, je dois vérifier :": {
+      "src": "images/questions/Q1067-df16c7c12696.webp",
+      "alt": "Je veux dépasser une voiture sur une route à double sens. Avant de déboîter, je dois vérifier",
+      "kind": "question-photo"
+    },
+    "Pendant un dépassement, je découvre une voiture qui arrive en face plus vite que prévu. Dans cette situation :": {
+      "src": "images/questions/Q1068-f869a7d287f7.webp",
+      "alt": "Pendant un dépassement, je découvre une voiture qui arrive en face plus vite que prévu. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je suis derrière un bus qui s'arrête à un arrêt en agglomération et met son clignotant gauche pour repartir. Dans cette situation :": {
+      "src": "images/questions/Q1074-d8e0c25e490c.webp",
+      "alt": "Je suis derrière un bus qui s'arrête à un arrêt en agglomération et met son clignotant gauche pour repartir. Dans cette situation",
+      "kind": "question-photo"
+    },
     "Sur une route étroite, je croise un camion. Dans cette situation :": {
-      "src": "images/scenes/country.webp",
-      "alt": "Route à double sens hors agglomération"
+      "src": "images/questions/Q1075-af3a27345b2d.webp",
+      "alt": "Sur une route étroite, je croise un camion. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un véhicule me suit de beaucoup trop près. Dans cette situation :": {
+      "src": "images/questions/Q1092-68d4c1867811.webp",
+      "alt": "Un véhicule me suit de beaucoup trop près. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un tramway arrive à une intersection sans signalisation particulière. En principe :": {
       "src": "images/scenes/tram.webp",
       "alt": "Tramway à une intersection"
     },
+    "Dans une rue où les cyclistes sont autorisés à circuler à contresens (double sens cyclable), je dois :": {
+      "src": "images/questions/Q1120-d2c56a86f0de.webp",
+      "alt": "Dans une rue où les cyclistes sont autorisés à circuler à contresens (double sens cyclable), je dois",
+      "kind": "question-photo"
+    },
+    "Un piéton traverse en dehors d'un passage piéton, à quelques mètres devant moi. Dans cette situation :": {
+      "src": "images/questions/Q1127-15ef9eee6c81.webp",
+      "alt": "Un piéton traverse en dehors d'un passage piéton, à quelques mètres devant moi. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un bus est arrêté de l'autre côté de la rue et des voyageurs en descendent. Dans cette situation :": {
+      "src": "images/questions/Q1128-fca57ef78146.webp",
+      "alt": "Un bus est arrêté de l'autre côté de la rue et des voyageurs en descendent. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "La nuit, hors agglomération, je distingue un piéton marchant sur le bord de la route. Dans cette situation :": {
+      "src": "images/questions/Q1129-c210f553b54b.webp",
+      "alt": "La nuit, hors agglomération, je distingue un piéton marchant sur le bord de la route. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je tourne à droite au feu vert. Des piétons traversent la rue dans laquelle je m'engage. Dans cette situation :": {
+      "src": "images/questions/Q1130-3cefa17baced.webp",
+      "alt": "Je tourne à droite au feu vert. Des piétons traversent la rue dans laquelle je m'engage. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je longe une école à l'heure de la sortie des classes. Dans cette situation :": {
+      "src": "images/questions/Q1133-80c2424b777b.webp",
+      "alt": "Je longe une école à l'heure de la sortie des classes. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un ballon traverse la rue devant ma voiture. Dans cette situation :": {
+      "src": "images/questions/Q1134-28261ca1ffed.webp",
+      "alt": "Un ballon traverse la rue devant ma voiture. Dans cette situation",
+      "kind": "question-photo"
+    },
     "Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation :": {
-      "svg": "sc_bus",
-      "alt": "Enfants"
+      "src": "images/questions/Q1135-1627c2b63a03.webp",
+      "alt": "Un car de ramassage scolaire est arrêté avec ses feux de détresse allumés. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je veux ouvrir ma portière côté rue après m'être garé. Avant d'ouvrir :": {
+      "src": "images/questions/Q1138-4f53ae6d2abc.webp",
+      "alt": "Je veux ouvrir ma portière côté rue après m'être garé. Avant d'ouvrir",
+      "kind": "question-photo"
+    },
+    "Un cycliste roule devant moi et tend le bras gauche. Il veut :": {
+      "src": "images/questions/Q1139-c32c580b87a9.webp",
+      "alt": "Un cycliste roule devant moi et tend le bras gauche. Il veut",
+      "kind": "question-photo"
+    },
+    "Je dépasse un groupe de cyclistes sur une route de campagne. Je dois :": {
+      "src": "images/questions/Q1140-91732d1d4775.webp",
+      "alt": "Je dépasse un groupe de cyclistes sur une route de campagne. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans une file de voitures arrêtées, une moto remonte entre les files. Dans cette situation :": {
+      "src": "images/questions/Q1144-db6fbf58e3eb.webp",
+      "alt": "Dans une file de voitures arrêtées, une moto remonte entre les files. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Une trottinette électrique circule sur la piste cyclable à ma droite. Avant de tourner à droite :": {
+      "src": "images/questions/Q1147-7dfe7ade44cf.webp",
+      "alt": "Une trottinette électrique circule sur la piste cyclable à ma droite. Avant de tourner à droite",
+      "kind": "question-photo"
+    },
+    "Une personne âgée traverse lentement devant moi alors que mon feu passe au vert. Dans cette situation :": {
+      "src": "images/questions/Q1150-4e1fa3fbb253.webp",
+      "alt": "Une personne âgée traverse lentement devant moi alors que mon feu passe au vert. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation :": {
-      "src": "images/scenes/cane.webp",
-      "alt": "Personne avec une canne blanche"
+      "src": "images/questions/Q1151-dc651e2b5012.webp",
+      "alt": "Un piéton avec une canne blanche s'apprête à traverser. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Une ambulance arrive derrière moi avec sirène et gyrophare dans une rue étroite. Dans cette situation :": {
+      "src": "images/questions/Q1152-a658a47d2529.webp",
+      "alt": "Une ambulance arrive derrière moi avec sirène et gyrophare dans une rue étroite. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un véhicule de pompiers arrive au carrefour avec sirène et gyrophare alors que j'ai le feu vert. Dans cette situation :": {
+      "src": "images/questions/Q1154-65ded70b61cd.webp",
+      "alt": "Un véhicule de pompiers arrive au carrefour avec sirène et gyrophare alors que j'ai le feu vert. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un véhicule de dépannage avec un gyrophare orange est arrêté sur le bord de la route. Il signale :": {
       "src": "images/scenes/tow.webp",
       "alt": "Dépanneuse avec gyrophare orange"
     },
+    "Sur une route à plusieurs voies, une voiture de police arrêtée sur l'accotement allume ses feux spéciaux. Dans cette situation :": {
+      "src": "images/questions/Q1156-f68b23de65ac.webp",
+      "alt": "Sur une route à plusieurs voies, une voiture de police arrêtée sur l'accotement allume ses feux spéciaux. Dans cette situation",
+      "kind": "question-photo"
+    },
     "Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation :": {
-      "src": "images/scenes/tram.webp",
-      "alt": "Tramway à une intersection"
+      "src": "images/questions/Q1157-6702545163a8.webp",
+      "alt": "Un tramway arrive en sens inverse dans une rue étroite. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Je suis derrière un tracteur lent sur une route sinueuse. Dans cette situation :": {
+      "src": "images/questions/Q1159-027cf7346182.webp",
+      "alt": "Je suis derrière un tracteur lent sur une route sinueuse. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "De la terre recouvre la chaussée à la sortie d'un champ. Dans cette situation :": {
+      "src": "images/questions/Q1160-dc3dd6aa73cd.webp",
+      "alt": "De la terre recouvre la chaussée à la sortie d'un champ. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Une camionnette de livraison est arrêtée en double file. Je la dépasse :": {
+      "src": "images/questions/Q1161-029de74e6ee3.webp",
+      "alt": "Une camionnette de livraison est arrêtée en double file. Je la dépasse",
+      "kind": "question-photo"
     },
     "Un cavalier à cheval circule sur le bord de la route. Dans cette situation :": {
-      "src": "images/scenes/country.webp",
-      "alt": "Route à double sens hors agglomération"
+      "src": "images/questions/Q1165-ffb0fdaebc7a.webp",
+      "alt": "Un cavalier à cheval circule sur le bord de la route. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "À l'approche d'un virage serré, je dois :": {
+      "src": "images/questions/Q1175-ec7227a737c9.webp",
+      "alt": "À l'approche d'un virage serré, je dois",
+      "kind": "question-photo"
+    },
+    "Dans une longue descente de montagne, pour ne pas faire chauffer les freins :": {
+      "src": "images/questions/Q1179-6a06310306d8.webp",
+      "alt": "Dans une longue descente de montagne, pour ne pas faire chauffer les freins",
+      "kind": "question-photo"
+    },
+    "Il commence à pleuvoir après une longue période sèche. La chaussée devient :": {
+      "src": "images/questions/Q1182-99cdae53602f.webp",
+      "alt": "Il commence à pleuvoir après une longue période sèche. La chaussée devient",
+      "kind": "question-photo"
+    },
+    "Un engin de déneigement circule devant moi. Dans cette situation :": {
+      "src": "images/questions/Q1187-9b6315fade32.webp",
+      "alt": "Un engin de déneigement circule devant moi. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Par brouillard, je dois :": {
+      "src": "images/questions/Q1190-401687e5db87.webp",
+      "alt": "Par brouillard, je dois",
+      "kind": "question-photo"
+    },
+    "Le soleil bas m'éblouit en fin de journée. Je dois :": {
+      "src": "images/questions/Q1193-f7fc2e666ab6.webp",
+      "alt": "Le soleil bas m'éblouit en fin de journée. Je dois",
+      "kind": "question-photo"
+    },
+    "En automne, des feuilles mortes recouvrent la route. Je dois :": {
+      "src": "images/questions/Q1195-47ed02aeb391.webp",
+      "alt": "En automne, des feuilles mortes recouvrent la route. Je dois",
+      "kind": "question-photo"
+    },
+    "Les feux rouges clignotants d'un passage à niveau s'allument. Dans cette situation :": {
+      "src": "images/questions/Q1198-08a756504954.webp",
+      "alt": "Les feux rouges clignotants d'un passage à niveau s'allument. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Un chevreuil traverse devant moi la nuit. Dans cette situation :": {
+      "src": "images/questions/Q1205-e65c7ad21fbc.webp",
+      "alt": "Un chevreuil traverse devant moi la nuit. Dans cette situation",
+      "kind": "question-photo"
     },
     "Un conducteur me colle et me fait des appels de phares sur une route nationale. Dans cette situation :": {
-      "src": "images/scenes/distance.webp",
-      "alt": "Espacement entre les véhicules"
+      "src": "images/questions/Q1260-08f1ff2cabca.webp",
+      "alt": "Un conducteur me colle et me fait des appels de phares sur une route nationale. Dans cette situation",
+      "kind": "question-photo"
+    },
+    "Pour faire un créneau, je dois avant tout :": {
+      "src": "images/questions/Q1272-4a5a7dd2a8c5.webp",
+      "alt": "Pour faire un créneau, je dois avant tout",
+      "kind": "question-photo"
+    },
+    "Je m'arrête pour porter secours après un accident. Je gare ma voiture :": {
+      "src": "images/questions/Q1333-d44f9bcc4fb4.webp",
+      "alt": "Je m'arrête pour porter secours après un accident. Je gare ma voiture",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, à ce carrefour sans signalisation, un bus arrive à ma droite et un piéton traverse la rue dans laquelle je veux tourner à droite. Je dois :": {
+      "src": "images/questions/Q1379-c3d44ec7b245.webp",
+      "alt": "Dans cette situation, à ce carrefour sans signalisation, un bus arrive à ma droite et un piéton traverse la rue dans laquelle je veux tourner à droite. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je suis sur une route prioritaire et un véhicule venant de droite s'engage sans s'arrêter. Je dois :": {
+      "src": "images/questions/Q1380-da79ac57f114.webp",
+      "alt": "Dans cette situation, je suis sur une route prioritaire et un véhicule venant de droite s'engage sans s'arrêter. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, le feu est éteint et un panneau stop est fixé sur le même poteau. Je dois :": {
+      "src": "images/questions/Q1381-24fd8fdeea86.webp",
+      "alt": "Dans cette situation, le feu est éteint et un panneau stop est fixé sur le même poteau. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, un panneau cédez-le-passage est placé à l'entrée du giratoire et une moto circule sur l'anneau à ma gauche. Je dois :": {
+      "src": "images/questions/Q1382-4f65fd8192e9.webp",
+      "alt": "Dans cette situation, un panneau cédez-le-passage est placé à l'entrée du giratoire et une moto circule sur l'anneau à ma gauche. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois :": {
+      "src": "images/questions/Q1383-edea3e0c34d3.webp",
+      "alt": "Dans cette situation, le feu est vert mais un agent fait signe de s'arrêter. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, le feu passe au rouge alors que je suis déjà au milieu du carrefour, bloqué par un bouchon. Je dois :": {
+      "src": "images/questions/Q1384-7017f23d929a.webp",
+      "alt": "Dans cette situation, le feu passe au rouge alors que je suis déjà au milieu du carrefour, bloqué par un bouchon. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je veux tourner à gauche et un cycliste me suit. Avant de tourner, je dois :": {
+      "src": "images/questions/Q1385-79a507a254bc.webp",
+      "alt": "Dans cette situation, je veux tourner à gauche et un cycliste me suit. Avant de tourner, je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, j'arrive à une intersection en T avec un stop. La route à droite est cachée par un mur. Je dois :": {
+      "src": "images/questions/Q1386-a87209a2426b.webp",
+      "alt": "Dans cette situation, j'arrive à une intersection en T avec un stop. La route à droite est cachée par un mur. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, sur une route à double sens, je suis derrière un camion qui roule à 70 km/h. Une ligne discontinue me permet de dépasser mais un virage approche à 200 m. Je dois :": {
+      "src": "images/questions/Q1387-eaa442441e2e.webp",
+      "alt": "Dans cette situation, sur une route à double sens, je suis derrière un camion qui roule à 70 km/h. Une ligne discontinue me permet de dépasser mais un virage approche à 200 m. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je suis sur autoroute, voie de droite. Un véhicule lent est devant moi et une voiture arrive vite sur la voie de gauche. Je dois :": {
+      "src": "images/questions/Q1388-e4f0361cbed6.webp",
+      "alt": "Dans cette situation, je suis sur autoroute, voie de droite. Un véhicule lent est devant moi et une voiture arrive vite sur la voie de gauche. Je dois",
+      "kind": "question-photo"
     },
     "Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois :": {
-      "src": "images/scenes/country.webp",
-      "alt": "Route à double sens hors agglomération"
+      "src": "images/questions/Q1389-e5f40ee4415c.webp",
+      "alt": "Dans cette situation, un obstacle est sur ma voie et un véhicule arrive en face. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, une ligne continue sépare les voies et un véhicule est arrêté en panne sur ma voie. Je peux :": {
+      "src": "images/questions/Q1393-6279a5663a1e.webp",
+      "alt": "Dans cette situation, une ligne continue sépare les voies et un véhicule est arrêté en panne sur ma voie. Je peux",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois :": {
+      "src": "images/questions/Q1397-9684e9700400.webp",
+      "alt": "Dans cette situation, un véhicule est arrêté devant un passage piéton sur la voie de gauche. Je suis sur la voie de droite. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, une zone de rencontre commence. Je dois :": {
+      "src": "images/questions/Q1398-b983bf4b9154.webp",
+      "alt": "Dans cette situation, une zone de rencontre commence. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, un enfant à vélo zigzague sur le trottoir près de la route. Je dois :": {
+      "src": "images/questions/Q1399-7a60398edc4a.webp",
+      "alt": "Dans cette situation, un enfant à vélo zigzague sur le trottoir près de la route. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je suis arrêté au feu rouge et un cycliste attend dans le sas vélo devant moi. Au vert :": {
+      "src": "images/questions/Q1400-b63a713be257.webp",
+      "alt": "Dans cette situation, je suis arrêté au feu rouge et un cycliste attend dans le sas vélo devant moi. Au vert",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois :": {
+      "src": "images/questions/Q1401-f5059b84c808.webp",
+      "alt": "Dans cette situation, un cycliste roule à ma droite sur une bande cyclable et je veux tourner à droite. Je dois",
+      "kind": "question-photo"
     },
     "Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir :": {
-      "src": "images/scenes/night.webp",
-      "alt": "Visibilité et éclairage de nuit"
+      "src": "images/questions/Q1402-acbe4e521b57.webp",
+      "alt": "Dans cette situation, de nuit, je vois au loin un seul phare. Il peut s'agir",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois :": {
+      "src": "images/questions/Q1403-1cb058d30c16.webp",
+      "alt": "Dans cette situation, une trottinette électrique arrive vite sur la piste cyclable pendant que je sors d'un parking. Je dois",
+      "kind": "question-photo"
     },
     "Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux :": {
-      "src": "images/scenes/tram.webp",
-      "alt": "Tramway à une intersection"
+      "src": "images/questions/Q1405-321419bd17b6.webp",
+      "alt": "Dans cette situation, un tramway arrive à un carrefour avec feux et mon feu est vert. Je peux",
+      "kind": "question-photo"
     },
     "Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois :": {
-      "src": "images/scenes/night.webp",
-      "alt": "Visibilité et éclairage de nuit"
+      "src": "images/questions/Q1406-7113cd0e2689.webp",
+      "alt": "Dans cette situation, de nuit, j'aperçois un cycliste sans éclairage. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, sur autoroute, des panneaux lumineux affichent un bouchon à 2 km. Je dois :": {
+      "src": "images/questions/Q1407-9534958f25e0.webp",
+      "alt": "Dans cette situation, sur autoroute, des panneaux lumineux affichent un bouchon à 2 km. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je m'insère sur l'autoroute mais aucun espace n'est disponible sur la voie de droite. Je dois :": {
+      "src": "images/questions/Q1408-e338508b1a20.webp",
+      "alt": "Dans cette situation, je m'insère sur l'autoroute mais aucun espace n'est disponible sur la voie de droite. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois :": {
+      "src": "images/questions/Q1409-99fedea508d4.webp",
+      "alt": "Dans cette situation, je sors d'un virage et un tracteur roule lentement juste après. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, en montagne, je descends une longue pente avec des épingles. Je dois :": {
+      "src": "images/questions/Q1410-789c0c08da0b.webp",
+      "alt": "Dans cette situation, en montagne, je descends une longue pente avec des épingles. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, il pleut fort sur l'autoroute et les camions projettent beaucoup d'eau. Je dois :": {
+      "src": "images/questions/Q1411-6464edc79eb1.webp",
+      "alt": "Dans cette situation, il pleut fort sur l'autoroute et les camions projettent beaucoup d'eau. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, la visibilité est de 40 mètres sur l'autoroute. Je dois :": {
+      "src": "images/questions/Q1412-9bceaa8f76f7.webp",
+      "alt": "Dans cette situation, la visibilité est de 40 mètres sur l'autoroute. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, il neige et la route n'est pas encore salée. Je dois :": {
+      "src": "images/questions/Q1413-4c15c01d758d.webp",
+      "alt": "Dans cette situation, il neige et la route n'est pas encore salée. Je dois",
+      "kind": "question-photo"
     },
     "Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois :": {
-      "src": "images/scenes/tunnel.webp",
-      "alt": "Circulation dans un tunnel"
+      "src": "images/questions/Q1414-fddaa2d40318.webp",
+      "alt": "Dans cette situation, je suis ébloui en sortant d'un tunnel en plein soleil. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir :": {
+      "src": "images/questions/Q1415-cbabe6106fb7.webp",
+      "alt": "Dans cette situation, les barrières d'un passage à niveau se lèvent après le passage d'un train. Je peux repartir",
+      "kind": "question-photo"
     },
     "Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois :": {
-      "src": "images/scenes/tunnel.webp",
-      "alt": "Circulation dans un tunnel"
+      "src": "images/questions/Q1416-7f0b4a64408e.webp",
+      "alt": "Dans cette situation, je suis arrêté dans un tunnel à cause d'un bouchon. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je veux me garer sur un emplacement libre entre une sortie de garage et un passage piéton. Je peux :": {
+      "src": "images/questions/Q1417-ac6c98688444.webp",
+      "alt": "Dans cette situation, je veux me garer sur un emplacement libre entre une sortie de garage et un passage piéton. Je peux",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois :": {
+      "src": "images/questions/Q1420-7a4e7cc5e1f3.webp",
+      "alt": "Dans cette situation, je suis garé côté chaussée et une voiture approche dans mon rétroviseur. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, un enfant de 4 ans est installé à l'arrière avec la ceinture adulte seule. C'est :": {
+      "src": "images/questions/Q1430-2556c1df4ccf.webp",
+      "alt": "Dans cette situation, un enfant de 4 ans est installé à l'arrière avec la ceinture adulte seule. C'est",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, une victime est allongée, ne répond pas, mais sa poitrine se soulève régulièrement. Je dois :": {
+      "src": "images/questions/Q1448-58fbca2a8e46.webp",
+      "alt": "Dans cette situation, une victime est allongée, ne répond pas, mais sa poitrine se soulève régulièrement. Je dois",
+      "kind": "question-photo"
+    },
+    "Dans cette situation, de nuit, un accident s'est produit après un virage. Pour baliser, la personne qui signale doit :": {
+      "src": "images/questions/Q1450-a1bb3caa20fb.webp",
+      "alt": "Dans cette situation, de nuit, un accident s'est produit après un virage. Pour baliser, la personne qui signale doit",
+      "kind": "question-photo"
     }
   }
 }

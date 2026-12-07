@@ -61,7 +61,7 @@ R Orange clignotant : prudence, avec les règles de priorité normales.
 R Au vert, je ne m'engage que si je peux dégager l'intersection.
 V feu_orange
 X Je tourne à gauche au vert : je laisse passer les véhicules d'en face et les piétons.
-! Une flèche verte clignotante autorise le mouvement indiqué en cédant le passage.
+! Une flèche jaune clignotante autorise le mouvement indiqué en cédant le passage.
 S Rouge = stop. Orange = stop si possible. Vert = je passe si c'est libre.
 
 L Intersections

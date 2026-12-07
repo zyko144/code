@@ -434,7 +434,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "af37cfeb9809b68f3e76cfb8019c8fe7f9d5bde2562e7e21b88e68d158adf9a0"
+    "reviewSha256": "2a425cfc013b74b0e9426503ba34d84d7e2d3a42663b715b4db88ab510bcd375",
+    "override": "data/situation-overrides/sc_quiz_23.svg"
   },
   {
     "key": "sc_quiz_24",
@@ -510,7 +511,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "53f2aaa730b586c61c7e5204ec55230235db86f0274996098dc426733d6a3550"
+    "reviewSha256": "e091137bd1fdf7b5b52f8de71504df1e494d7caf2718575de70c68c7f9a4d09a",
+    "override": "data/situation-overrides/sc_quiz_27.svg"
   },
   {
     "key": "sc_quiz_28",
@@ -548,7 +550,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "0bc489cd8ea29d0b93366d9890ede6f84021b707f865cd114a95d03c65866b72"
+    "reviewSha256": "99210354ca885d1d0b96be9ec31294e94779ac46c4785786d8b0f660bd2aa634",
+    "override": "data/situation-overrides/sc_quiz_29.svg"
   },
   {
     "key": "sc_quiz_30",
@@ -662,7 +665,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "80b3658e2c12e0d41cfab04a142c0e2937f2fd680393eb2daf5f992f552cf349"
+    "reviewSha256": "412c0297f24856fbf54dfe9496a6963a221d3b64109eca3752bce4b659faa86e",
+    "override": "data/situation-overrides/sc_quiz_35.svg"
   },
   {
     "key": "sc_quiz_36",
@@ -681,7 +685,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "1eee4a94ba48f8dac24567748c6f23435f028bdbca1150950cfb4a932f1dc0ce"
+    "reviewSha256": "d576fcd54cd4a10f0addcae05f72222daee52ec92316d92be8d1ea0e4b497454",
+    "override": "data/situation-overrides/sc_quiz_36.svg"
   },
   {
     "key": "sc_quiz_37",
@@ -1023,7 +1028,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "e9f26cfd06b7c20fa5119cbb698a545787c0ee462571cfbfee6b5ce109085fe3"
+    "reviewSha256": "9f02dfb46a55bdc9028292f7bc023fa782c74488f66b3529fb9c477559ec811f",
+    "override": "data/situation-overrides/sc_quiz_54.svg"
   },
   {
     "key": "sc_quiz_55",
@@ -1061,7 +1067,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "0f56411bddf2839c4f5c6070cb4817cfe26d4c983e0dfb867505a71f113a1100"
+    "reviewSha256": "bbc0c78eeb331971ff88b6f98168372736116c2869d2f17c70f5050341078a29",
+    "override": "data/situation-overrides/sc_quiz_56.svg"
   },
   {
     "key": "sc_quiz_57",
@@ -1080,7 +1087,8 @@
       "signalisation",
       "règle applicable"
     ],
-    "reviewSha256": "bedaa86bf5238ca86a69b2172464c72fe429097e6539d73cb72b72399250325a"
+    "reviewSha256": "8fce6ff884e393e743c61577d49a3746c145c9eea2070838e0732ea7132bcbda",
+    "override": "data/situation-overrides/sc_quiz_57.svg"
   },
   {
     "key": "sc_quiz_58",

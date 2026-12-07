@@ -109,10 +109,13 @@ print("OK -> supabase/seed.sql")
 import csv
 STYLE = ("Photo réaliste, vue depuis le siège conducteur d'une voiture en France, format paysage 16:9, "
          "lumière naturelle, aucun texte lisible ni logo, panneaux conformes à la signalisation française. ")
+from build_illustrations import PHOTOS as VERIFIED_PHOTOS
 with open("images-a-generer.csv", "w", encoding="utf-8", newline="") as f:
     w = csv.writer(f, delimiter=";")
     w.writerow(["id", "theme", "sous_theme", "priorite", "visuel_actuel", "question", "prompt_chatgpt", "nom_du_fichier"])
     for q in qs:
+        if q['q'] in VERIFIED_PHOTOS:
+            continue
         img = q.get("img") or ""
         situ = img.startswith("sc_") or "situation" in q["q"].lower() or "photo" in q
         if not (situ or q["sub"] in ("Piétons", "Cyclistes", "Intersections", "Autoroutes", "Brouillard", "Pluie", "Neige", "Accident de la route", "Stationnement en pente", "Virages", "Dépassements")):
@@ -175,6 +178,8 @@ for ln, raw in enumerate(open("data/fiches.txt", encoding="utf-8"), 1):
     else: lerr.append(f"data/fiches.txt:{ln} tag inconnu {tag!r}")
 if lerr:
     print("\n".join(lerr)); sys.exit(1)
+from build_lesson_photos import apply as apply_lesson_photos
+apply_lesson_photos(lessons)
 json.dump({"version": out["version"], "lessons": lessons, "fiches": fiches}, open("public/lessons.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(f"OK -> public/lessons.json ({len(lessons)} cours, {len(fiches)} fiches)")
 

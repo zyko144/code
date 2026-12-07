@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Relie chaque question sans visuel à une illustration locale, sans toucher la banque."""
-import json
+import json, hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,9 +85,22 @@ GROUPS = {
 }
 BY_SUB = {sub: slug for slug, subs in GROUPS.items() for sub in subs}
 OVERRIDES = json.loads((ROOT / 'scripts/illustration-overrides.json').read_text(encoding='utf-8'))
+PHOTO_LEDGER = ROOT / 'data/question-photos.json'
+PHOTOS = {}
+if PHOTO_LEDGER.exists():
+    for photo in json.loads(PHOTO_LEDGER.read_text(encoding='utf-8')):
+        if photo['reviewStatus'] != 'accepted':
+            continue
+        file = ROOT / 'public' / photo['src']
+        if hashlib.sha256(file.read_bytes()).hexdigest() != photo['sha256']:
+            raise ValueError(f"Photo modifiée sans revue : {photo['src']}")
+        PHOTOS[photo['question']] = {k: photo[k] for k in ['src', 'alt']}
+        PHOTOS[photo['question']]['kind'] = 'question-photo'
 
 def illustration_for(question):
     """L'enonce reste stable meme si une insertion decale tous les identifiants."""
+    if question['q'] in PHOTOS:
+        return dict(PHOTOS[question['q']])
     if question.get('img'):
         return None
     override = OVERRIDES.get(question['q'], {})
@@ -110,7 +123,7 @@ def build():
     # dans questions.json avant la prochaine reconstruction du manifeste.
     result['$bySub'] = {sub: dict(ASSETS[slug]) for sub, slug in BY_SUB.items()}
     result['$byText'] = {q['q']: illustration_for(q) for q in questions
-                        if q['q'] in OVERRIDES and not q.get('img')}
+                        if q['q'] in PHOTOS or (q['q'] in OVERRIDES and not q.get('img'))}
     target = ROOT / 'public/images/illustrations.json'
     target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{count} illustrations associees, {len(questions)} questions couvertes avec les SVG existants.')

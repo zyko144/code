@@ -62,6 +62,26 @@ assert(vm.runInContext('imgHTML(q)', context).includes('tyre.webp'));
 context.PHOTOS.add('Q0001'); context.q = questions[0];
 assert(vm.runInContext('imgHTML(q)', context).includes('images/questions/Q0001.webp'), 'Priorité des photos individuelles');
 const sourceSigns = JSON.parse(read('images/signs/sources.json'));
+// Les nouvelles photos suivent le texte, même si les identifiants changent.
+const questionPhotos = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/question-photos.json'), 'utf8'));
+for (const photo of questionPhotos) {
+  const original = questions.find(q => q.q === photo.question);
+  assert(original, `Question photographiée absente : ${photo.question}`);
+  context.q = { ...original, id: 'Q_SHIFTED' };
+  assert(vm.runInContext('imgHTML(q)', context).includes(photo.src), `Photo perdue après renumérotation : ${original.id}`);
+  context.q = { ...original, q: 'Une autre question de pneumatiques', sub: 'Pneumatiques', img: null };
+  assert(!vm.runInContext('imgHTML(q)', context).includes(photo.src), `Photo attribuée au mauvais texte : ${original.id}`);
+}
+const lessons = JSON.parse(read('lessons.json')).lessons;
+const lessonPhotos = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/lesson-photos.json'), 'utf8'));
+const lessonManifest = JSON.parse(read('images/lessons/manifest.json'));
+for (const photo of lessonPhotos) {
+  const lesson = lessons.find(l => l.cat === photo.cat && l.sub === photo.sub);
+  assert.equal(lesson?.photo?.src, photo.src, `Photo de leçon mal associée : ${photo.sub}`);
+  assert(lessonManifest.includes(path.basename(photo.src)));
+  assert(fs.existsSync(path.join(root, photo.src)));
+}
+assert.equal(lessonManifest.length, lessonPhotos.length);
 for (const [key, source] of Object.entries(sourceSigns)) {
   assert(context.SIGN_FILES.has(key));
   assert.equal(source.reviewStatus, 'visually-reviewed');

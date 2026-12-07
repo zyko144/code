@@ -620,3 +620,5 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
   .dlg, .onb { padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: max(18px, env(safe-area-inset-bottom)) }
   .toast { bottom: calc(90px + env(safe-area-inset-bottom)) }
 }
+.lessonphoto { margin: 20px 0; overflow: hidden; border-radius: 16px; background: var(--card) }
+.lessonphoto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain }

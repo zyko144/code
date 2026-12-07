@@ -1,2 +1,4 @@
 # Conserver exactement les fichiers sources dont l'empreinte est revue.
 public/images/signs/*.svg -text
+
+data/situation-overrides/*.svg text eol=lf

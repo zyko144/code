@@ -552,6 +552,8 @@ const V = () => $('#view');
 
 const isWide = k => /^(sc_|agglo|fin_agglo|feu_pn)/.test(k);
 function illustrationFor(q) {
+  const photo = ILLUSTRATIONS.$byText?.[q.q];
+  if (photo?.kind === 'question-photo') return photo;
   if (q.img && window.SIGNS[q.img]) return null;
   const exact = ILLUSTRATIONS[q.id];
   if (exact && exact.question === q.q) return exact;
@@ -1240,8 +1242,7 @@ function lessonPage(arg) {
     <span class="tag">Thème ${cat} · Leçon ${i + 1} sur ${list.length}</span>
     <h1 class="words" style="font-size:clamp(26px,3.6vw,38px);margin:8px 0 12px">${words(esc(l.sub))}</h1>
     <p class="lead">${esc(l.intro)}</p>
-    ${LESSON_IMGS.has(lessonImgFile(l)) ? `<img class="limg" src="images/lessons/${lessonImgFile(l)}" alt="Illustration de la leçon ${esc(l.sub)}" loading="lazy" width="1280" height="720">` : ''}
-    ${l.img && window.SIGNS[l.img] ? `<div class="qimg ${isWide(l.img) ? '' : 'sq'} lessonimg">${sg(l.img)}</div>` : ''}
+    ${l.photo ? `<figure class="lessonphoto"><img src="${esc(l.photo.src)}" alt="${esc(l.photo.alt)}" width="1280" height="720" decoding="async"></figure>` : l.img && window.SIGNS[l.img] ? `<div class="qimg ${isWide(l.img) ? '' : 'sq'} lessonimg">${sg(l.img)}</div>` : ''}
     <div class="stagger">
       <section class="card"><h2>L’essentiel</h2><ol class="rules">${l.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
       ${l.ex.length ? `<section class="card exc"><h2>Exemple</h2>${l.ex.map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}
