@@ -8,7 +8,7 @@
 **Drivo** (nom choisi le 07/12/2026, anciennement CodeRoute ; affiché via `public/config.js`, `manifest.webmanifest`, `index.html`) est une plateforme **100 % gratuite** pour apprendre le Code de la route français et préparer l'examen théorique général (ETG).
 Modèles à suivre pour la logique et l'organisation : **Code Rousseau, Stych, En Voiture Simone**. Le contenu, le design et les visuels sont originaux : on ne copie jamais leurs questions, textes ni images.
 
-- En ligne : **https://drivo-code.vercel.app** (site de présentation : `/site`). Vercel, projet `drivo` (ex-`coderoute`), équipe `wsdf`. L'ancienne adresse https://coderoute-silk.vercel.app marche toujours (ne pas la rediriger : la progression invitée est liée à l'adresse). `drivo.vercel.app` et `drivo-app.vercel.app` appartiennent à d'autres. Chaque push sur `main` est mis en ligne automatiquement.
+- En ligne : **https://drivo-code.vercel.app** : la racine redirige vers le site de présentation `/site` (script en tête de `index.html`), sauf appli installée, `?source=app` (start_url, boutons « Ouvrir l'appli ») ou lien avec `#` (défis, amis, transfert, connexion). Supabase Auth : Site URL = drivo-code, Redirect URLs = drivo-code/** et coderoute-silk/** (réglé le 07/12/2026). Vercel, projet `drivo` (ex-`coderoute`), équipe `wsdf`. L'ancienne adresse https://coderoute-silk.vercel.app marche toujours (ne pas la rediriger : la progression invitée est liée à l'adresse). `drivo.vercel.app` et `drivo-app.vercel.app` appartiennent à d'autres. Chaque push sur `main` est mis en ligne automatiquement.
 - Dépôt : `zyko144/code`.
 - Base de données : Supabase, projet `mumzklxcyeycpzzlngdr`. Ce projet est **sur un autre compte** que celui relié à Claude : les outils MCP Supabase n'y ont pas accès. Le SQL doit être exécuté par le propriétaire dans le SQL Editor.
 
@@ -86,7 +86,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
   - Révision express `#express` : 5 questions (à revoir, puis erreurs, puis aléatoire), ouverte par la notification de rappel.
   - Mes points faibles `#faibles` : 10 sous-thèmes les plus ratés (`weakSubs`) avec 3 règles et le piège de la leçon, entraînement ciblé, impression.
   - Date d'examen `S.examDate` (Réglages) : compte à rebours sur l'accueil, objectif conseillé `goalEff()` = questions non maîtrisées / jours restants (plafond 150, jamais sous `S.goal`).
-  - Lecture vocale (`Speech`, speechSynthesis fr-FR) : bouton haut-parleur pendant les questions, « Écouter » dans les corrections.
+  - Lecture vocale (`Speech`, speechSynthesis fr-FR ; voix française choisie via `onvoiceschanged`, texte découpé en phrases, références gardées pour éviter le bug de Chrome, message d'aide si aucun son au bout de 2,5 s) : bouton haut-parleur pendant les questions, « Écouter » dans les corrections.
   - Défi entre amis `#defi-<base64url>` : le lien contient pseudo, titre, score et ids des questions ; résultat comparé (`challengeBanner`). Sans serveur.
   - Changer d'appareil sans compte : `transfer_put` / `transfer_take` (code 8 caractères, 30 min, usage unique), Réglages › Envoyer / Recevoir, lien `#transfert-CODE`.
   - Amis `#amis` (compte requis) : profil (`profile_me`, pseudo, code ami 6 caractères), `friend_add`, `friend_remove`, classement `friends_board` calculé côté serveur depuis `user_progress` (`progress_summary`).
