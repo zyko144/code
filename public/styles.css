@@ -694,3 +694,22 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .ta { min-height: 80px; padding: 10px 14px; resize: vertical; line-height: 1.45 }
 .eqc { display: grid; place-items: center; width: 44px; height: 46px; flex: none }
 .eqc input { width: 22px; height: 22px; accent-color: #6d6cfb }
+
+/* Glossaire */
+.gll { display: grid; gap: 10px }
+.gl b { font-size: 16px } .gl p { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; line-height: 1.55 }
+/* Distance d'arrêt */
+.rng { width: 100%; margin-top: 14px; accent-color: #6d6cfb; height: 32px }
+.arbar { display: flex; height: 22px; border-radius: 8px; overflow: hidden; background: var(--bg2) }
+.arbar i { display: block; height: 100%; transition: width .3s var(--ease) }
+.arbar .r { background: #f59e0b } .arbar .f { background: #6d6cfb }
+.rlegend i.ar1 { background: #f59e0b } .rlegend i.ar2 { background: #6d6cfb }
+/* Jour J */
+.li.jj.done b { text-decoration: line-through; color: var(--ink2) }
+.rsb { display: grid; gap: 6px; justify-items: start; text-align: left; cursor: pointer; color: inherit; font: inherit; padding: 20px }
+.rsb svg { width: 28px; height: 28px; color: #8b5cf6 } .rsb.ok svg { color: var(--ok) }
+.rsb b { font-size: 18px }
+/* Jeu 60 s */
+.jgh { display: flex; justify-content: space-between; font-size: 20px; font-variant-numeric: tabular-nums }
+.jgsign { width: 46%; max-width: 190px; margin: 6px auto 18px } .jgsign.wide { width: 86%; max-width: 360px }
+.jgsign svg, .jgsign img { width: 100%; height: auto; display: block }

@@ -24,5 +24,19 @@ export default async function handler(req, res) {
     try { await webpush.sendNotification(s.sub, payload, { TTL: 4 * 3600, urgency: 'normal' }); sent++; }
     catch (e) { if (e.statusCode === 404 || e.statusCode === 410) { gone++; await rpc('push_delete', { p_endpoint: s.endpoint }); } }
   }));
-  res.status(200).json({ hour, day, total: subs.length, sent, gone });
+  // à 18 h : veille de l'examen et lendemain (note ton résultat)
+  const extra = { veille: 0, lendemain: 0 };
+  if (hour === 18) {
+    const msgs = {
+      veille: { title: 'Drivo', body: 'Examen demain : relis tes points faibles et dors bien. Bonne chance !', url: './#faibles' },
+      lendemain: { title: 'Drivo', body: 'Alors, ce code ? Note ton résultat dans l’appli.', url: './#resultat' }
+    };
+    for (const kind of ['veille', 'lendemain']) {
+      const rr = await rpc('push_exam_due', { p_secret: process.env.PUSH_SECRET, p_day: day, p_kind: kind });
+      if (!rr.ok) continue;
+      const list = await rr.json();
+      await Promise.all(list.map(async s => { try { await webpush.sendNotification(s.sub, JSON.stringify(msgs[kind]), { TTL: 6 * 3600 }); extra[kind]++; } catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await rpc('push_delete', { p_endpoint: s.endpoint }); } }));
+    }
+  }
+  res.status(200).json({ hour, day, total: subs.length, sent, gone, extra });
 }

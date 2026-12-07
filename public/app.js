@@ -119,6 +119,7 @@ const Remind = {
     const r = await this.rpc('push_upsert', { p_endpoint: j.endpoint, p_sub: j, p_hour: (S.remind || {}).hour ?? 18 });
     S.remind = Object.assign({}, S.remind, { ep: j.endpoint, synced: today() });
     if ((S.days[today()] || 0) > 0) await this.touch(true);
+    if (S.examDate) await this.rpc('push_set_exam', { p_endpoint: j.endpoint, p_date: S.examDate });
     save();
     return !!(r && r.ok);
   },
@@ -501,7 +502,7 @@ const NAV = [
   ['Suivi', [['progres', 'Mes progrès', 'chart'], ['amis', 'Amis', 'users']]],
 ];
 const BNAV = [['accueil', 'Accueil', 'home'], ['cours', 'Cours', 'cap'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens', 'timer'], ['progres', 'Progrès', 'chart']];
-const PARENT = { pieges: 'entrainement', cartes: 'cours', faibles: 'entrainement', express: '', defi: '', amis: 'progres', admin: 'progres', transfert: 'progres', lecon: 'cours', fiche: 'cours', panneaux: 'cours', theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
+const PARENT = { glossaire: 'cours', arret: 'cours', jeu: 'cours', jour: 'cours', resultat: '', pieges: 'entrainement', cartes: 'cours', faibles: 'entrainement', express: '', defi: '', amis: 'progres', admin: 'progres', transfert: 'progres', lecon: 'cours', fiche: 'cours', panneaux: 'cours', theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
 function renderNav(cur) {
   const side = cur in PARENT && PARENT[cur] && !['revision', 'erreurs', 'favoris', 'panneaux'].includes(cur) ? PARENT[cur] : cur;
   $('#sidenav').innerHTML = '<div class="pill" id="pill"></div>' + (Cloud.admin ? [...NAV, ['Admin', [['admin', 'Espace admin', 'shield']]]] : NAV).map(([sec, items]) => (sec ? `<div class="navsec">${sec}</div>` : '') + items.map(([k, t, i, cnt]) => {
@@ -531,7 +532,7 @@ function route() {
   let [v, arg] = h.split(/-(.+)/);
   if (v === 'themes') v = 'entrainement';
   if (v === 'stats') v = 'progres';
-  const views = { accueil: home, cours: () => coursPage(arg), lecon: () => lessonPage(arg), fiche: () => fichePage(arg), entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), installer: installPage, revision, erreurs, favoris, express, faibles, pieges, cartes, defi: () => defiPage(arg), transfert: () => transfertPage(arg), amis: () => amis(arg), admin: () => adminPage(arg), jouer: () => S.session ? play() : home() };
+  const views = { accueil: home, cours: () => coursPage(arg), lecon: () => lessonPage(arg), fiche: () => fichePage(arg), entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), installer: installPage, revision, erreurs, favoris, express, faibles, pieges, cartes, glossaire, arret, jeu, jour: jourJ, resultat: resultatPage, defi: () => defiPage(arg), transfert: () => transfertPage(arg), amis: () => amis(arg), admin: () => adminPage(arg), jouer: () => S.session ? play() : home() };
   if (!views[v]) v = 'accueil';
   V().style.removeProperty('--c');
   renderNav(v);
@@ -675,6 +676,7 @@ function train(tab = '') {
       ${tile({ href: '#pieges', i: 'flag', g: 'rose', t: 'Questions pièges', s: 'Les plus ratées par les membres' })}
       ${tile({ href: '#express', i: 'zap', g: 'gold', t: 'Révision express', s: '5 questions · 2 minutes' })}
       ${tile({ href: '#cartes', i: 'sign', g: 'teal', t: 'Cartes panneaux', s: 'Retourne la carte, retiens le panneau' })}
+      ${tile({ href: '#jeu', i: 'zap', g: 'orange', t: 'Panneaux en 60 s', s: S.signRecord ? 'Ton record : ' + S.signRecord : 'Bats ton record' })}
     </div>`;
   V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', series: 'Entraîne-toi sur des séries complètes de 40 questions.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
   ${tabs('entrainement', tab, [['', 'Thèmes'], ['series', 'Séries de 40'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
@@ -752,6 +754,7 @@ function examSetup(arg) {
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
     <div class="toggle"><span><b>20 secondes par question</b><span class="muted small">Comme le jour J : passage automatique, sans retour en arrière</span></span><button class="sw ${S.perQ ? 'on' : ''}" id="e-pq" aria-label="20 secondes par question"></button></div>
     <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
+    <a class="btn ghost full" style="margin-top:10px" href="#jour-j">${ico('check')}Le jour de l’examen : quoi apporter</a>
     <button class="btn full" style="margin-top:10px" id="e-real">${ico('timer')}Conditions réelles : 20 s par question</button>
     <p class="muted small" style="margin:12px 0 0">Comme à l’examen, la plupart des questions sont des situations ou des questions à plusieurs réponses. L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
@@ -794,7 +797,7 @@ function signsPage(fam) {
   const slug = f => f.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, '-').replace(/-$/, '');
   const cur = fams.find(f => slug(f) === fam) || fams[0];
   const keys = Object.keys(info).filter(k => info[k][0] === cur && window.SIGNS[k]);
-  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><a class="btn pri" href="#cartes">${ico('layers')}Cartes mémo</a><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
+  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><a class="btn pri" href="#cartes">${ico('layers')}Cartes mémo</a><a class="btn" href="#jeu">${ico('zap')}Jeu 60 s</a><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
   <div class="tabs">${fams.map(f => `<a href="#panneaux-${slug(f)}" class="${f === cur ? 'on' : ''}">${f}</a>`).join('')}</div>
   <div class="signs stagger">${keys.map(k => `<button class="sgn ${isWide(k) ? 'wide' : ''}" data-k="${k}">${sg(k)}<span>${esc(info[k][1])}</span></button>`).join('')}</div>`;
   V().querySelectorAll('.sgn').forEach(b => b.onclick = () => {
@@ -1007,6 +1010,7 @@ function renderResult(R) {
     <div class="row" style="justify-content:center;margin-top:24px">
       ${wrong.length ? `<button class="btn pri" id="r-err">Revoir mes erreurs (${wrong.length})</button>` : ''}
       <button class="btn" id="r-again">${R.kind === 'exam' ? 'Refaire un examen' : 'Nouvelle série'}</button>
+      ${R.n >= 10 ? `<button class="btn" id="r-img">${ico('image')}Partager en image</button>` : ''}
       ${R.n >= 5 ? `<button class="btn" id="r-defi">${ico('users')}${R.ch ? 'Renvoyer le défi' : 'Défier un ami'}</button>` : ''}
       <a class="btn ghost" href="#accueil">Accueil</a>
     </div>
@@ -1020,6 +1024,7 @@ function renderResult(R) {
   list(wrong.length ? 'ko' : 'all'); chipGroup($('#r-f')); $('#r-f').addEventListener('change', () => list($('#r-f .on').dataset.v));
   if (wrong.length) $('#r-err').onclick = () => newSession({ kind: 'train', title: 'Revoir mes erreurs', qs: wrong.map(r => r.q), immediate: true });
   const rd = $('#r-defi'); if (rd) rd.onclick = () => shareChallenge(R);
+  const ri = $('#r-img'); if (ri) ri.onclick = () => shareImage(R);
   $('#r-again').onclick = () => go(R.kind === 'exam' ? 'examen' : S.recentCat ? 'theme-' + S.recentCat : 'entrainement');
   V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); window.scrollTo(0, 0);
   if (good) { confetti(true); confTimer = setTimeout(() => confetti(true), 500); } else if (R.kind === 'exam') fail(V().querySelector('.score'));
@@ -1209,15 +1214,23 @@ function checkBadges() {
 }
 function coursPage(arg = '') {
   if (/^\d+$/.test(arg)) return coursTheme(+arg);
-  const tab = ['fiches', 'lecons'].includes(arg) ? arg : '';
+  const tab = ['fiches', 'lecons', 'outils'].includes(arg) ? arg : '';
   const total = LESSONS.lessons.length, read = LESSONS.lessons.filter(isRead).length, nx = nextLesson();
   let body;
   if (!tab) body = parcoursHTML();
+  else if (tab === 'outils') body = `<div class="tiles stagger">
+      ${tile({ href: '#glossaire', i: 'book', g: 'violet', t: 'Glossaire', s: 'Les mots du code expliqués' })}
+      ${tile({ href: '#arret', i: 'timer', g: 'rose', t: 'Distance d’arrêt', s: 'Calcule selon ta vitesse' })}
+      ${tile({ href: '#cartes', i: 'layers', g: 'teal', t: 'Cartes panneaux', s: 'Retourne, retiens' })}
+      ${tile({ href: '#jeu', i: 'zap', g: 'gold', t: 'Panneaux en 60 s', s: S.signRecord ? 'Ton record : ' + S.signRecord : 'Bats ton record' })}
+      ${tile({ href: '#jour-j', i: 'check', g: 'sky', t: 'Le jour de l’examen', s: 'Quoi apporter, comment ça se passe' })}
+      ${tile({ href: '#resultat', i: 'star', g: 'pink', t: 'Mon résultat', s: S.examResult && S.examResult.ok ? 'Code obtenu' : 'Noter le résultat de ton code' })}
+    </div>`;
   else if (tab === 'fiches') body = `<div class="tiles stagger">${LESSONS.fiches.map((f, i) => tile({ href: '#fiche-' + f.slug, i: 'note', g: ['violet', 'teal', 'rose', 'amber', 'sky', 'pink', 'orange', 'gold'][i % 8], t: esc(f.title), s: esc(f.sub) })).join('')}</div>`;
   else body = `${nx ? `<section class="hero aurora" style="--g1:${cc(nx.c.id)};--g2:#8b5cf6;margin-bottom:12px"><span class="eyebrow"><span class="dot" style="background:${cc(nx.c.id)}"></span>${read ? 'Continuer' : 'Commencer'} · ${esc(nx.c.name)}</span><h2>${esc(nx.l.sub)}</h2><p>${esc(nx.l.intro)}</p><a class="btn pri" href="#lecon-${nx.c.id}-${nx.i}">Lire la leçon${ico('arrow', 'arr')}</a></section>` : `<div class="card" style="margin-bottom:12px"><h2>Toutes les leçons sont lues</h2><p class="muted small" style="margin:6px 0 0">Révise avec les fiches ou passe un examen blanc.</p></div>`}
     <div class="list stagger">${CATS.map(c => { const list = lessonsOf(c.id), r = list.filter(isRead).length; return row({ href: '#cours-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${r}/${list.length} leçons lues`, p: pct(r, list.length), r: pct(r, list.length) + ' %' }); }).join('')}</div>`;
-  V().innerHTML = `${header('Cours', tab === 'fiches' ? 'Les fiches pour réviser en quelques minutes.' : !tab ? 'Ton chemin vers l’examen, thème par thème.' : `${read}/${total} leçons lues · un cours par sous-thème, avec un mini-quiz.`, `<a class="btn" href="#panneaux">${ico('sign')}Panneaux</a>`)}
-  ${tabs('cours', tab, [['', 'Parcours'], ['lecons', 'Leçons'], ['fiches', 'Fiches']])}${body}`;
+  V().innerHTML = `${header('Cours', tab === 'fiches' ? 'Les fiches pour réviser en quelques minutes.' : tab === 'outils' ? 'Glossaire, calculs, jeux et préparation du jour J.' : !tab ? 'Ton chemin vers l’examen, thème par thème.' : `${read}/${total} leçons lues · un cours par sous-thème, avec un mini-quiz.`, `<a class="btn" href="#panneaux">${ico('sign')}Panneaux</a>`)}
+  ${tabs('cours', tab, [['', 'Parcours'], ['lecons', 'Leçons'], ['fiches', 'Fiches'], ['outils', 'Outils']])}${body}`;
   if (!tab) bindParcours();
 }
 function coursTheme(id) {
@@ -1440,8 +1453,8 @@ function progress(tab = '') {
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
   const sn = $('#sync-now'); if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = 'Synchronisation…'; await Cloud.push(); toast(Cloud.state === 'ok' ? 'Progression synchronisée' : 'Synchronisation impossible pour le moment'); route(); };
   const dl = $('#dl-media'); if (dl) dl.onclick = () => downloadMedia(dl, $('#dl-bar'));
-  const exd = $('#exd'); if (exd) exd.onchange = () => { S.examDate = exd.value || null; save(); route(); };
-  const exx = $('#exd-x'); if (exx) exx.onclick = () => { S.examDate = null; save(); route(); };
+  const exd = $('#exd'); if (exd) exd.onchange = () => { S.examDate = exd.value || null; save(); if (S.remind && S.remind.ep) Remind.rpc('push_set_exam', { p_endpoint: S.remind.ep, p_date: S.examDate }); route(); };
+  const exx = $('#exd-x'); if (exx) exx.onclick = () => { S.examDate = null; save(); if (S.remind && S.remind.ep) Remind.rpc('push_set_exam', { p_endpoint: S.remind.ep, p_date: null }); route(); };
   const trs = $('#tr-send'); if (trs) trs.onclick = sendTransfer;
   const trr = $('#tr-recv'); if (trr) trr.onclick = () => receiveTransfer();
   const rmh = $('#rm-h'); if (rmh) { chipGroup(rmh); rmh.addEventListener('change', () => Remind.setHour(+$('#rm-h .on').dataset.v)); }
@@ -1624,7 +1637,7 @@ const goalEff = () => { const e = examInfo(); return e ? e.goal : S.goal; };
 function examCountdown() {
   const e = examInfo(); if (!e) return '';
   const when = e.days === 0 ? 'C’est aujourd’hui' : e.days === 1 ? 'C’est demain' : `Dans ${e.days} jours`;
-  return `<a class="card exd" href="#progres-reglages"><span class="exdn"><b>${e.days === 0 ? 'J' : 'J-' + e.days}</b></span><span class="exdt"><b>${when} : examen du ${e.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</b><span>Objectif conseillé : ${e.goal} questions par jour${weakSubs(1).length ? ' · pense à revoir tes points faibles' : ''}</span></span></a>`;
+  return `<a class="card exd" href="#jour-j"><span class="exdn"><b>${e.days === 0 ? 'J' : 'J-' + e.days}</b></span><span class="exdt"><b>${when} : examen du ${e.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</b><span>Objectif conseillé : ${e.goal} questions par jour${weakSubs(1).length ? ' · pense à revoir tes points faibles' : ''}</span></span></a>`;
 }
 
 /* ===== Lecture à voix haute ===== */
@@ -1753,12 +1766,13 @@ function amisRender() {
     <div><h2 class="sec">Classement de la semaine</h2>
     <div class="list">${b.map((r, i) => `<div class="li static fr ${r.is_me ? 'me' : ''}" style="--c:${i === 0 ? '#eab308' : i === 1 ? '#a1a1aa' : i === 2 ? '#d97706' : 'var(--ink3)'}"><span class="lic">${i + 1}</span><span class="lit"><b>${esc(r.pseudo)}${r.is_me ? ' (toi)' : ''}</b><span>${r.week} question${r.week > 1 ? 's' : ''} cette semaine · ${r.streak} j de suite · ${r.rate} % de réussite${r.best_exam ? ` · meilleur examen ${r.best_exam}/40` : ''}</span></span><span class="lir">${ago(r.last_active)}</span>${r.is_me ? '' : `<button class="icon sm" data-unf="${r.user_id}" aria-label="Retirer ${esc(r.pseudo)} de mes amis">${ico('close')}</button>`}</div>`).join('')}</div>
     ${b.length <= 1 ? '<p class="muted small" style="margin-top:8px">Ajoute un ami avec son code, ou envoie-lui ton lien.</p>' : ''}</div>
-    <div class="card"><h2>Inviter un ami</h2><p class="muted small" style="margin:4px 0 12px">Ton code ami : <b class="fcode">${esc(me.friend_code)}</b></p><div class="row"><button class="btn pri" id="am-sh">${ico('share')}Envoyer mon lien</button><button class="btn ghost" id="am-cp">Copier</button></div></div>
+    <div class="card"><h2>Inviter un ami</h2><p class="muted small" style="margin:4px 0 12px">Ton code ami : <b class="fcode">${esc(me.friend_code)}</b>. Ton ami peut aussi scanner ce QR code.</p><div class="qr" id="am-qr" style="max-width:170px;margin:0 0 12px"></div><div class="row"><button class="btn pri" id="am-sh">${ico('share')}Envoyer mon lien</button><button class="btn ghost" id="am-cp">Copier</button></div></div>
     <div class="card"><h2>Ajouter un ami</h2><form id="am-add" class="row" style="margin-top:10px;flex-wrap:nowrap"><input class="inp" id="am-c" maxlength="6" placeholder="Code ami (6 caractères)" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase" required><button class="btn">Ajouter</button></form></div>
     <div class="card"><h2>Mon pseudo</h2><form id="am-ps" class="row" style="margin-top:10px;flex-wrap:nowrap"><input class="inp" id="am-p" maxlength="24" minlength="2" value="${esc(me.pseudo)}" required><button class="btn">Enregistrer</button></form></div>
   </div>`;
   $('#am-sh').onclick = async () => { const text = `Ajoute-moi sur Drivo pour qu’on compare nos révisions du code (mon code : ${me.friend_code})`; if (navigator.share) { try { await navigator.share({ title: 'Drivo', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } $('#am-cp').click(); };
   $('#am-cp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch (e) { toast(url); } };
+  loadScript('vendor/qrcode.js').then(() => { const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); const b = $('#am-qr'); if (b) b.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true }); }).catch(() => { });
   $('#am-add').onsubmit = e => { e.preventDefault(); location.hash = 'amis-' + $('#am-c').value.trim(); };
   $('#am-ps').onsubmit = async e => { e.preventDefault(); const v = $('#am-p').value.trim(); try { await Cloud.rpc('profile_set_pseudo', { p_pseudo: v }); S.pseudo = v; save(); toast('Pseudo enregistré'); amis(); } catch (err) { toast('Impossible d’enregistrer'); } };
   V().querySelectorAll('[data-unf]').forEach(x => x.onclick = () => dialog(`<h2>Retirer cet ami ?</h2><p class="muted small">Vous ne verrez plus vos scores respectifs.</p><div class="row" style="margin-top:16px"><button class="btn ghost" data-close>Annuler</button><button class="btn danger" id="unf-ok" style="flex:1">Retirer</button></div>`, d => d.querySelector('#unf-ok').onclick = async () => { closeDialog(); try { await Cloud.rpc('friend_remove', { p_user: x.dataset.unf }); amis(); } catch (e) { toast('Impossible pour le moment'); } }));
@@ -1900,6 +1914,7 @@ const ACH = [
   ['e40', 'star', 'Sans faute', 'Faire 40/40 à un examen blanc', () => S.exams.some(e => e.score === e.total && e.total >= 40), () => ''],
   ['th', 'cap', 'Parcours validé', 'Valider les 10 thèmes du parcours', () => CATS.length && CATS.every(c => themePath(c.id).done), () => `${CATS.filter(c => themePath(c.id).done).length}/${CATS.length}`],
   ['sg', 'sign', 'Œil de lynx', 'Maîtriser 50 panneaux en cartes mémo', () => cardsKnown() >= 50, () => `${Math.min(cardsKnown(), 50)}/50`],
+  ['code', 'check', 'Code obtenu', 'Réussir le vrai examen du code', () => !!(S.examResult && S.examResult.ok), () => ''],
   ['df', 'users', 'Champion', 'Gagner un défi contre un ami', () => (S.defiWins || 0) >= 1, () => ''],
 ];
 function checkAch(silent) {
@@ -1975,6 +1990,161 @@ function activityChart(rows) {
     </svg><div class="rlegend" style="margin:6px 0 0"><span><i class="gm"></i>Membres actifs</span><span><i class="as2"></i>Jour avec inscription</span></div></div>`;
 }
 
+/* ===== Glossaire ===== */
+const GLOSS = [
+  ['Agglomération', 'Espace où les immeubles bâtis sont rapprochés, dont l’entrée et la sortie sont signalées par des panneaux portant son nom. Vitesse limitée à 50 km/h, sauf indication contraire.'],
+  ['Chaussée', 'Partie de la route normalement utilisée pour la circulation des véhicules.'],
+  ['Voie de circulation', 'Subdivision de la chaussée assez large pour qu’une file de véhicules y circule.'],
+  ['Accotement', 'Partie de la route située au bord de la chaussée, qui n’est pas destinée à la circulation des véhicules.'],
+  ['Bande d’arrêt d’urgence', 'Partie de l’accotement, au bord de la chaussée, aménagée pour s’arrêter ou stationner seulement en cas de nécessité absolue.'],
+  ['Trottoir', 'Partie de la route réservée aux piétons, en général surélevée par rapport à la chaussée.'],
+  ['Intersection', 'Lieu où deux routes ou plus se croisent ou se rejoignent au même niveau.'],
+  ['Carrefour à sens giratoire', 'Carrefour avec un îlot central qu’on ne peut pas franchir, contourné par une chaussée à sens unique par la droite et annoncé par un panneau spécifique. On cède le passage aux véhicules déjà engagés, sauf signalisation contraire.'],
+  ['Piste cyclable', 'Chaussée réservée aux cycles à deux ou trois roues, séparée de celle des voitures.'],
+  ['Bande cyclable', 'Voie réservée aux cycles sur une chaussée qui comporte plusieurs voies, délimitée par un marquage.'],
+  ['Voie verte', 'Route réservée aux véhicules non motorisés, aux piétons et aux cavaliers.'],
+  ['Zone 30', 'Ensemble de rues où la vitesse est limitée à 30 km/h. Sauf indication contraire, les cyclistes peuvent y circuler dans les deux sens.'],
+  ['Zone de rencontre', 'Rues en agglomération partagées par tous les usagers. Les piétons peuvent marcher sur la chaussée et sont prioritaires ; la vitesse est limitée à 20 km/h.'],
+  ['Aire piétonne', 'Zone réservée aux piétons. Seuls certains véhicules autorisés peuvent y entrer, au pas, sans gêner les piétons.'],
+  ['Arrêt', 'Immobilisation courte du véhicule, le temps de faire monter ou descendre quelqu’un ou de charger, le conducteur restant au volant ou tout près pour repartir.'],
+  ['Stationnement', 'Immobilisation du véhicule en dehors des cas d’arrêt : le conducteur peut s’éloigner.'],
+  ['Distance de sécurité', 'Espace à garder avec le véhicule de devant. Repère : au moins 2 secondes, soit environ 2 traits de la bande d’arrêt d’urgence sur autoroute.'],
+  ['Distance d’arrêt', 'Distance parcourue entre le moment où l’on voit le danger et l’arrêt complet : distance parcourue pendant le temps de réaction + distance de freinage.'],
+  ['Temps de réaction', 'Temps entre la perception d’un danger et le début du freinage. On retient environ 1 seconde ; il s’allonge avec la fatigue, l’alcool, le téléphone.'],
+  ['Angle mort', 'Zone autour du véhicule que le conducteur ne voit pas dans ses rétroviseurs. On la contrôle en tournant la tête avant de changer de voie.'],
+  ['Ligne continue', 'Ligne blanche qu’il est interdit de franchir ou de chevaucher.'],
+  ['Ligne discontinue', 'Ligne blanche qu’on peut franchir, par exemple pour dépasser, si la manœuvre est sans danger.'],
+  ['Priorité à droite', 'Règle par défaut à une intersection sans signalisation : on laisse passer les véhicules qui arrivent par la droite.'],
+  ['Usagers vulnérables', 'Piétons, cyclistes, utilisateurs de trottinettes, motards : les moins protégés en cas de choc, à qui l’on doit une prudence particulière.'],
+  ['Aquaplaning', 'Perte d’adhérence quand une couche d’eau s’intercale entre les pneus et la route. On lâche l’accélérateur sans freiner brusquement et on tient le volant droit.'],
+];
+function glossaire() {
+  const draw = q => {
+    const n = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const list = GLOSS.filter(([t, d]) => !q || n(t + ' ' + d).includes(n(q))).sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+    $('#gl-l').innerHTML = list.map(([t, d]) => `<div class="card gl"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('') || '<p class="muted small">Aucun terme trouvé.</p>';
+  };
+  V().innerHTML = `${back('cours-outils', 'Outils')}${header('Glossaire', 'Les mots du code expliqués simplement.')}
+  <input class="inp" id="gl-q" placeholder="Chercher un mot (chaussée, giratoire…)" style="margin-bottom:12px" autocomplete="off">
+  <div class="gll stagger" id="gl-l"></div><p class="notice">Définitions simplifiées, rédigées d’après le Code de la route (article R110-2 notamment).</p>`;
+  draw(''); $('#gl-q').oninput = e => draw(e.target.value);
+}
+
+/* ===== Calculateur de distance d'arrêt (règles de calcul utilisées au code) ===== */
+function arret() {
+  let v = 50, wet = false;
+  const draw = () => {
+    const d = v / 10, react = Math.round(d * 3), dry = Math.round(d * d), stop = Math.round(wet ? dry * 1.5 : dry), brake = Math.max(0, stop - react), cars = Math.round(stop / 4.5);
+    const max = 260;
+    $('#ar-out').innerHTML = `<div class="grid g3 kpis"><div class="card kpi"><span>Temps de réaction (1 s)</span><b>${react}<small> m</small></b></div><div class="card kpi"><span>Freinage</span><b>${brake}<small> m</small></b></div><div class="card kpi"><span>Distance d’arrêt</span><b>${stop}<small> m</small></b></div></div>
+      <div class="card" style="margin-top:12px"><div class="arbar" role="img" aria-label="Distance de réaction ${react} mètres, freinage ${brake} mètres"><i class="r" style="width:${react / max * 100}%"></i><i class="f" style="width:${brake / max * 100}%"></i></div>
+      <div class="rlegend" style="margin:8px 0 0"><span><i class="ar1"></i>Réaction</span><span><i class="ar2"></i>Freinage</span></div>
+      <p class="small" style="margin:12px 0 0">Soit environ <b>${cars} longueurs de voiture</b>${stop >= 100 ? `, ou ${(stop / 100).toFixed(1).replace('.', ',')} terrain${stop >= 200 ? 's' : ''} de foot` : ''}.</p></div>`;
+    $('#ar-v').textContent = v + ' km/h';
+  };
+  V().innerHTML = `${back('cours-outils', 'Outils')}${header('Distance d’arrêt', 'Combien de mètres pour s’arrêter selon ta vitesse ?')}
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Vitesse</b><b id="ar-v"></b></div>
+    <input type="range" id="ar-r" min="30" max="130" step="10" value="50" aria-label="Vitesse en km/h" class="rng">
+    <div class="seg" id="ar-w" style="margin-top:14px"><button class="on" data-w="0">Route sèche</button><button data-w="1">Route mouillée</button></div></div>
+  <div id="ar-out" style="margin-top:12px"></div>
+  <div class="card" style="margin-top:12px"><h2>Les règles à retenir pour l’examen</h2><ul class="pfr">
+    <li>Distance parcourue en 1 seconde de réaction : chiffre des dizaines × 3 (à 50 km/h : 5 × 3 = 15 m).</li>
+    <li>Distance d’arrêt sur route sèche : chiffre des dizaines au carré (à 50 km/h : 5 × 5 = 25 m).</li>
+    <li>Sur route mouillée : distance d’arrêt sur route sèche + la moitié (à 50 km/h : 25 + 12,5 ≈ 38 m).</li></ul>
+    <p class="muted small" style="margin:10px 0 0">Ce sont des approximations pédagogiques. Fatigue, alcool, téléphone, pneus usés ou véhicule chargé allongent encore la distance.</p></div>`;
+  $('#ar-r').oninput = e => { v = +e.target.value; draw(); };
+  V().querySelectorAll('#ar-w button').forEach(b => b.onclick = () => { wet = b.dataset.w === '1'; V().querySelectorAll('#ar-w button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  draw();
+}
+
+/* ===== Jour de l'examen (infos vérifiées sur Service-Public, fiche F33694) ===== */
+function jourJ() {
+  const e = examInfo();
+  S.jj = S.jj || {};
+  const items = [['conv', 'Ma convocation (envoyée par le centre d’examen)'], ['id', 'Une pièce d’identité acceptée (liste sur Service-Public.fr)'], ['heure', 'L’adresse et l’heure du centre, avec de la marge pour arriver'], ['nuit', 'Une bonne nuit et un repas avant de partir']];
+  V().innerHTML = `${back('cours-outils', 'Outils')}${header('Le jour de l’examen', e ? `Ton examen : ${e.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}` : 'Ce qu’il faut savoir pour l’épreuve du code.')}
+  <div class="stagger" style="display:grid;gap:12px">
+    <div class="card"><h2>À emporter</h2><div class="list" style="margin-top:10px">${items.map(([k, t]) => `<button class="li jj ${S.jj[k] ? 'done' : ''}" data-jj="${k}" style="--c:${S.jj[k] ? 'var(--ok)' : 'var(--ink3)'}"><span class="lic">${S.jj[k] ? ico('check') : ''}</span><span class="lit"><b>${t}</b></span></button>`).join('')}</div></div>
+    <div class="card"><h2>L’épreuve</h2><ul class="pfr"><li>40 questions à choix multiples.</li><li>Il faut au moins 35 bonnes réponses pour réussir.</li><li>Certaines questions ont plusieurs bonnes réponses : il faut toutes les cocher.</li><li>Avant de commencer, tu présentes ta convocation et ton justificatif d’identité.</li></ul></div>
+    <div class="card"><h2>Après</h2><ul class="pfr"><li>Le résultat arrive par e-mail ou par courrier.</li><li>Le code reste valable 5 ans.</li><li>Le passage coûte 30 € ; en cas d’échec, il faut repayer pour le repasser.</li></ul></div>
+    <div class="row"><a class="btn pri" href="#faibles">${ico('flag')}Revoir mes points faibles</a><button class="btn" id="jj-ex">${ico('timer')}Examen en conditions réelles</button>${e && e.days <= 0 ? '<a class="btn" href="#resultat">Noter mon résultat</a>' : ''}</div>
+    <p class="notice">Informations vérifiées sur Service-Public.fr (fiche « Permis de conduire : comment passer le code ? »). Les règles peuvent évoluer : en cas de doute, fie-toi à ta convocation.</p>
+  </div>`;
+  V().querySelectorAll('[data-jj]').forEach(b => b.onclick = () => { S.jj[b.dataset.jj] = !S.jj[b.dataset.jj]; save(); jourJ(); });
+  $('#jj-ex').onclick = realExam;
+}
+function resultatPage() {
+  const r = S.examResult;
+  V().innerHTML = `${header('Mon résultat', 'Comment s’est passé ton examen du code ?')}
+  ${r && r.ok ? `<div class="card score"><div class="big" style="font-size:44px">Code obtenu</div><p class="muted">Bravo ! Enregistré le ${new Date(r.d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}. Prochaine étape : la conduite.</p><button class="btn ghost" id="rs-undo">Modifier</button></div>`
+    : `<div class="grid g2"><button class="card rsb ok" id="rs-ok">${ico('check')}<b>J’ai eu mon code</b><span class="muted small">Félicitations, on fête ça</span></button><button class="card rsb" id="rs-ko">${ico('repeat')}<b>Pas cette fois</b><span class="muted small">Je choisis une nouvelle date et je m’entraîne</span></button></div>`}`;
+  const ok = $('#rs-ok'); if (ok) ok.onclick = () => { S.examResult = { ok: true, d: Date.now() }; S.examDate = null; save(); checkAch(); confetti(true); resultatPage(); };
+  const ko = $('#rs-ko'); if (ko) ko.onclick = () => { S.examResult = { ok: false, d: Date.now() }; S.examDate = null; save(); toast('Courage : choisis ta nouvelle date dans les réglages'); go('progres-reglages'); };
+  const un = $('#rs-undo'); if (un) un.onclick = () => { S.examResult = null; save(); resultatPage(); };
+}
+
+/* ===== Jeu : un maximum de panneaux en 60 secondes ===== */
+function jeu() {
+  const keys = SIGN_KEYS().filter(k => !['Voyants'].includes(window.SIGN_INFO[k][0]));
+  V().innerHTML = `${back('cours-outils', 'Outils')}${header('Panneaux en 60 secondes', 'Reconnais le plus de panneaux possible avant la fin du chrono.')}
+  <section class="hero aurora" style="--g1:#14b8a6;--g2:#4f7cff"><span class="eyebrow"><span class="dot"></span>Ton record : ${S.signRecord || 0}</span><h2>Prêt ?</h2><p>Une bonne réponse = 1 point. Une erreur coûte 3 secondes.</p><button class="btn pri" id="jg-go">Jouer ${ico('arrow')}</button></section>`;
+  $('#jg-go').onclick = () => {
+    let score = 0, end = Date.now() + 60000, last = null, tid = 0;
+    const tick = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); const el = $('#jg-t'); if (el) el.textContent = s + ' s'; const b = $('#jg-b'); if (b) b.style.width = Math.max(0, (end - Date.now()) / 600) + '%'; if (s <= 0) over(); };
+    const over = () => {
+      clearInterval(tid); timerId = 0; const rec = score > (S.signRecord || 0); if (rec) S.signRecord = score; save();
+      if (rec && score > 0) confetti(true);
+      V().innerHTML = `${back('cours-outils', 'Outils')}${header('Panneaux en 60 secondes', '')}<div class="card score"><div class="muted" style="font-weight:600">${rec && score ? 'Nouveau record !' : 'Temps écoulé'}</div><div class="big">${score}<small> panneau${score > 1 ? 'x' : ''}</small></div><p class="muted">Record : ${S.signRecord || 0}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" id="jg-re">Rejouer</button><button class="btn" id="jg-sh">${ico('share')}Défier un ami</button></div></div>`;
+      $('#jg-re').onclick = jeu;
+      $('#jg-sh').onclick = async () => { const text = `J’ai reconnu ${score} panneaux en 60 secondes sur Drivo. Tu fais mieux ?`, url = location.origin + location.pathname + '#jeu'; if (navigator.share) { try { await navigator.share({ title: 'Drivo', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(text + ' ' + url); toast('Message copié'); } catch (e) { } };
+    };
+    const next = () => {
+      let k; do { k = keys[Math.floor(Math.random() * keys.length)]; } while (k === last); last = k;
+      const fam = window.SIGN_INFO[k][0], name = window.SIGN_INFO[k][1];
+      const pool = shuffle(keys.filter(x => x !== k && window.SIGN_INFO[x][1] !== name && window.SIGN_INFO[x][0] === fam)).slice(0, 3);
+      const opts = shuffle([k, ...(pool.length >= 3 ? pool : pool.concat(shuffle(keys.filter(x => x !== k && !pool.includes(x))).slice(0, 3 - pool.length)))]);
+      V().innerHTML = `<div class="jgh"><b id="jg-t">60 s</b><b>${score} pt${score > 1 ? 's' : ''}</b></div><div class="bar" style="--c:var(--ink);margin:8px 0 14px"><i id="jg-b" style="width:100%"></i></div>
+        <div class="jgsign ${isWide(k) ? 'wide' : ''}">${sg(k)}</div>
+        <div class="ans">${opts.map((o, i) => `<button class="a" data-o="${o}"><span class="k">${'ABCD'[i]}</span><span>${esc(window.SIGN_INFO[o][1])}</span></button>`).join('')}</div>`;
+      tick();
+      V().querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+        const good = b.dataset.o === k; b.classList.add(good ? 'good' : 'bad');
+        if (good) score++; else { end -= 3000; V().querySelector(`[data-o="${k}"]`).classList.add('good'); if (navigator.vibrate && !reduced) navigator.vibrate(60); }
+        V().querySelectorAll('[data-o]').forEach(x => x.disabled = true);
+        setTimeout(() => { if (Date.now() < end) next(); }, good ? 250 : 700);
+      });
+    };
+    clearInterval(timerId); tid = setInterval(tick, 200); timerId = tid; next();
+  };
+}
+
+/* ===== Résultat en image (format story 1080 × 1920) ===== */
+async function shareImage(R) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+  if (!x.roundRect) x.roundRect = function (a, b, w, h) { this.rect(a, b, w, h); };
+  const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, '#1b2350'); g.addColorStop(1, '#3b1d6e'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  const glow = x.createRadialGradient(900, 300, 50, 900, 300, 700); glow.addColorStop(0, 'rgba(139,92,246,.55)'); glow.addColorStop(1, 'rgba(139,92,246,0)'); x.fillStyle = glow; x.fillRect(0, 0, 1080, 1920);
+  const lg = x.createLinearGradient(120, 160, 260, 300); lg.addColorStop(0, '#4f7cff'); lg.addColorStop(1, '#8b5cf6'); x.fillStyle = lg;
+  x.beginPath(); x.roundRect(110, 150, 150, 150, 36); x.fill();
+  x.strokeStyle = '#fff'; x.lineWidth = 11; x.lineJoin = 'round'; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(185, 185); x.lineTo(232, 268); x.lineTo(138, 268); x.closePath(); x.stroke();
+  x.beginPath(); x.moveTo(185, 214); x.lineTo(185, 238); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(185, 254, 6, 0, 7); x.fill();
+  x.font = '800 72px Inter, system-ui, sans-serif'; x.fillText('Drivo', 290, 250);
+  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 46px Inter, system-ui, sans-serif'; x.fillText(R.kind === 'exam' ? 'Examen blanc du code' : 'Série du code de la route', 110, 560);
+  x.fillStyle = '#fff'; x.font = '800 300px Inter, system-ui, sans-serif'; x.fillText(String(R.score), 100, 880);
+  const w = x.measureText(String(R.score)).width; x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '700 120px Inter, system-ui, sans-serif'; x.fillText('/' + R.n, 120 + w, 880);
+  const ok = R.kind === 'exam' ? R.passed : R.score / R.n >= 0.8;
+  x.fillStyle = ok ? '#22c55e' : '#f59e0b'; x.beginPath(); x.roundRect(110, 960, ok ? 560 : 640, 110, 55); x.fill();
+  x.fillStyle = '#0b0b10'; x.font = '800 52px Inter, system-ui, sans-serif'; x.fillText(R.kind === 'exam' ? (ok ? 'Examen réussi' : 'Encore un effort') : `${Math.round(R.score / R.n * 100)} % de réussite`, 150, 1033);
+  x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '500 44px Inter, system-ui, sans-serif';
+  const sk = streak(); if (sk > 1) x.fillText(`${sk} jours de révision d’affilée`, 110, 1240); x.fillText(new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), 110, 1310);
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 40px Inter, system-ui, sans-serif'; x.fillText('Apprends le code gratuitement', 110, 1760); x.fillText(location.host, 110, 1820);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const file = new File([blob], 'drivo-resultat.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Mon résultat Drivo' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'drivo-resultat.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Image téléchargée');
+}
+
 /* ===== Boîte de dialogue & clavier ===== */
 function dialog(html, bind) {
   closeDialog();
@@ -2020,7 +2190,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 renderNav('accueil');
 /* Points d'accès pour les tests automatisés (tests/app.test.cjs) */
-window.__coderouteTest = { isRight, merge, record, seriesQs, def, INTERVALS, DAY, state: () => S, bank: () => Q, finish, b64u, byId: () => byId, save: () => save() };
+window.__coderouteTest = { isRight, merge, record, seriesQs, def, INTERVALS, DAY, state: () => S, bank: () => Q, finish, b64u, shareImage, byId: () => byId, save: () => save() };
 /* Outil de génération de public/series.json (scripts/freeze_series.cjs) */
 window.__coderouteSeriesDump = () => ({
   exam: Array.from({ length: SERIES.exam }, (_, i) => seriesCompute('exam', i + 1).map(q => q.id)),
