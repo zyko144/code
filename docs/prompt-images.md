@@ -1,4 +1,4 @@
-# Générer les images de CodeRoute avec ChatGPT
+# Générer les images de Drivo avec ChatGPT
 
 Deux listes prêtes à l'emploi, régénérées à chaque `python3 scripts/build.py` :
 

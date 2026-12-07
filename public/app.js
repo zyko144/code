@@ -1,8 +1,8 @@
 {
 /* ======================================================================
-   CodeRoute — application (vanilla JS, aucune étape de build)
+   Drivo — application (vanilla JS, aucune étape de build)
    ====================================================================== */
-const CFG = Object.assign({ appName: 'CodeRoute', supabaseUrl: '', supabaseKey: '' }, window.CODEROUTE_CONFIG || {});
+const CFG = Object.assign({ appName: 'Drivo', supabaseUrl: '', supabaseKey: '' }, window.CODEROUTE_CONFIG || {});
 const EXAM = { n: 40, minutes: 30, pass: 35 };
 const INTERVALS = [0, 1, 3, 7, 15, 30]; // jours (répétition espacée)
 const KEY = 'coderoute_v1';
@@ -118,7 +118,7 @@ const Remind = {
     S.remind = Object.assign({}, S.remind, { on: false }); save(); await this.writeState();
     try { const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) await reg.periodicSync.unregister('daily-reminder'); } catch (e) { }
   },
-  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('CodeRoute', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon.svg', tag: 'coderoute-test' }); } catch (e) { new Notification('CodeRoute', { body: 'Les rappels sont activés.' }); } }
+  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Drivo', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon.svg', tag: 'coderoute-test' }); } catch (e) { new Notification('Drivo', { body: 'Les rappels sont activés.' }); } }
 };
 let remindTimer = 0;
 
@@ -133,7 +133,7 @@ const Install = {
     this.deferred.prompt();
     const r = await this.deferred.userChoice.catch(() => ({}));
     this.deferred = null;
-    if (r.outcome === 'accepted') toast('CodeRoute est installée sur ton appareil');
+    if (r.outcome === 'accepted') toast('Drivo est installée sur ton appareil');
     route();
   }
 };
@@ -142,7 +142,7 @@ addEventListener('appinstalled', () => { Install.deferred = null; S.installHide 
 const loadScript = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
 function installBanner() {
   if (Install.standalone() || S.installHide) return '';
-  return `<div class="card instban"><span class="ibi">${ico('phone')}</span><span class="ibt"><b>Installe CodeRoute sur ton téléphone</b><span>Une icône sur l’écran d’accueil, plein écran, utilisable sans réseau. Gratuit, sans passer par un store.</span></span>
+  return `<div class="card instban"><span class="ibi">${ico('phone')}</span><span class="ibt"><b>Installe Drivo sur ton téléphone</b><span>Une icône sur l’écran d’accueil, plein écran, utilisable sans réseau. Gratuit, sans passer par un store.</span></span>
     <span class="iba"><button class="btn pri sm" id="ib-go">Installer</button><button class="btn ghost sm" id="ib-x">Plus tard</button></span></div>`;
 }
 function bindInstallBanner() {
@@ -153,10 +153,10 @@ function bindInstallBanner() {
 function installPage() {
   const url = location.origin + '/';
   const done = Install.standalone();
-  V().innerHTML = `${header('Installer l’appli', 'CodeRoute s’installe comme une vraie appli, directement depuis le site : pas d’App Store, pas de Play Store, pas de compte nécessaire.')}
+  V().innerHTML = `${header('Installer l’appli', 'Drivo s’installe comme une vraie appli, directement depuis le site : pas d’App Store, pas de Play Store, pas de compte nécessaire.')}
   <div class="stagger homestack">
-  ${done ? `<div class="card empty">${ico('check')}<div><b>C’est déjà installé.</b><br>Tu utilises CodeRoute depuis l’icône de ton écran d’accueil.</div></div>` : ''}
-  ${!done && Install.deferred ? `<section class="hero aurora" style="--g1:#4f7cff;--g2:#8b5cf6"><span class="eyebrow"><span class="dot"></span>Ton appareil est compatible</span><h2>Installer en un appui</h2><p>L’icône CodeRoute apparaîtra sur ton écran d’accueil.</p><div class="row"><button class="btn pri" id="in-go">Installer maintenant${ico('arrow', 'arr')}</button></div></section>` : ''}
+  ${done ? `<div class="card empty">${ico('check')}<div><b>C’est déjà installé.</b><br>Tu utilises Drivo depuis l’icône de ton écran d’accueil.</div></div>` : ''}
+  ${!done && Install.deferred ? `<section class="hero aurora" style="--g1:#4f7cff;--g2:#8b5cf6"><span class="eyebrow"><span class="dot"></span>Ton appareil est compatible</span><h2>Installer en un appui</h2><p>L’icône Drivo apparaîtra sur ton écran d’accueil.</p><div class="row"><button class="btn pri" id="in-go">Installer maintenant${ico('arrow', 'arr')}</button></div></section>` : ''}
   <div class="grid g2">
     <div class="card inst ${Install.android() ? 'me' : ''}"><h2>${ico('phone')}Android</h2><ol>
       <li>Ouvre le site dans <b>Chrome</b>.</li>
@@ -179,7 +179,7 @@ function installPage() {
   <p class="notice">Ta progression reste enregistrée sur ton appareil. Crée un compte (gratuit) pour la retrouver sur un autre téléphone.</p>
   </div>`;
   const ig = $('#in-go'); if (ig) ig.onclick = () => Install.run();
-  $('#sh-go').onclick = async () => { if (navigator.share) { try { await navigator.share({ title: 'CodeRoute', text: 'Apprends le Code de la route gratuitement avec CodeRoute', url }); } catch (e) { } } else { $('#sh-cp').click(); } };
+  $('#sh-go').onclick = async () => { if (navigator.share) { try { await navigator.share({ title: 'Drivo', text: 'Apprends le Code de la route gratuitement avec Drivo', url }); } catch (e) { } } else { $('#sh-cp').click(); } };
   $('#sh-cp').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch (e) { toast(url); } };
   loadScript('vendor/qrcode.js').then(() => {
     const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
@@ -196,7 +196,7 @@ function onboarding() {
     ['timer', 'Passe des examens blancs', '40 questions en conditions réelles, réussite à 35/40, avec l’option 20 secondes par question. Installe l’appli sur ton téléphone pour réviser partout.']
   ];
   let i = 0;
-  const box = document.createElement('div'); box.className = 'onb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Présentation de CodeRoute');
+  const box = document.createElement('div'); box.className = 'onb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Présentation de Drivo');
   document.body.appendChild(box);
   const close = () => { S.onboarded = true; save(); box.remove(); };
   const draw = () => {
@@ -234,7 +234,7 @@ async function downloadMedia(btn, bar) {
 /* ===== Appli installée : barre de titre personnalisée (Window Controls Overlay) ===== */
 (() => {
   const app = matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches || navigator.standalone === true;
-  if (app) document.title = 'CodeRoute';
+  if (app) document.title = 'Drivo';
   const b = id => document.getElementById(id);
   if (!b('wco')) return;
   b('wco-back').onclick = () => history.back();

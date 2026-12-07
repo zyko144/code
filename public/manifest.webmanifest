@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "CodeRoute — Code de la route gratuit",
-  "short_name": "CodeRoute",
+  "name": "Drivo — Code de la route gratuit",
+  "short_name": "Drivo",
   "description": "Apprends le Code de la route gratuitement : cours, séries, examens blancs.",
   "start_url": "/?source=app",
   "scope": "/",

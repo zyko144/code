@@ -1,11 +1,11 @@
-# CodeRoute — prompt de continuation
+# Drivo (ex-CodeRoute) — prompt de continuation
 
 > Ce fichier est lu au début de chaque session de travail sur ce dépôt.
 > Il décrit l'état réel du projet, les règles à respecter et la feuille de route pour en faire une application publiable.
 
 ## 1. Le produit
 
-CodeRoute (nom provisoire, modifiable dans `public/config.js`) est une plateforme **100 % gratuite** pour apprendre le Code de la route français et préparer l'examen théorique général (ETG).
+**Drivo** (nom choisi le 07/12/2026, anciennement CodeRoute ; affiché via `public/config.js`, `manifest.webmanifest`, `index.html`) est une plateforme **100 % gratuite** pour apprendre le Code de la route français et préparer l'examen théorique général (ETG).
 Modèles à suivre pour la logique et l'organisation : **Code Rousseau, Stych, En Voiture Simone**. Le contenu, le design et les visuels sont originaux : on ne copie jamais leurs questions, textes ni images.
 
 - En ligne : https://coderoute-silk.vercel.app (Vercel, projet `coderoute`, équipe `wsdf`). Chaque push sur `main` est mis en ligne automatiquement.
@@ -130,7 +130,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [ ] Compléter les mentions légales et la page confidentialité : les champs entre crochets ne doivent pas rester vides (éditeur, contact).
 - [ ] Relecture humaine de la banque, idéalement par un enseignant de la conduite. Ajouter un statut par question (`validation_status`) et n'utiliser dans les examens blancs que les questions vérifiées.
 - [ ] Vérifier et intégrer les images générées (§6).
-- [ ] Choisir le nom définitif (`config.js`, `manifest.webmanifest`, `index.html`) et un domaine.
+- [x] Nom choisi : **Drivo** (07/12/2026). Les clés techniques gardent l'ancien nom pour ne pas perdre la progression (`coderoute_v1`, `CODEROUTE_CONFIG`, caches `coderoute-*`) : ne pas les renommer. Reste : un domaine (l'URL est toujours coderoute-silk.vercel.app). Le logo du site (barre latérale, barre de titre) reprend l'icône de l'appli : triangle + point d'exclamation sur dégradé.
 
 **P1 : parité avec Code Rousseau / Stych / En Voiture Simone**
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
