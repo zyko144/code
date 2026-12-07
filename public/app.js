@@ -191,7 +191,7 @@ function bindInstallBanner() {
   $('#ib-x').onclick = () => { S.installHide = true; save(); route(); };
 }
 function installPage() {
-  const url = location.origin + '/';
+  const url = location.origin + '/site';
   const done = Install.standalone();
   V().innerHTML = `${header('Installer l’appli', 'Drivo s’installe comme une vraie appli, directement depuis le site : pas d’App Store, pas de Play Store, pas de compte nécessaire.')}
   <div class="stagger homestack">
