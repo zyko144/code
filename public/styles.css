@@ -573,13 +573,6 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .onbdots { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px } .onbdots span { width: 8px; height: 8px; border-radius: 99px; background: var(--line2); transition: width .25s } .onbdots span.on { width: 22px; background: var(--grad) }
 .onbc .btn { width: 100% }
 .onbskip { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink3); font: inherit; font-weight: 600; cursor: pointer }
-@media (max-width: 520px) {
-  .homekpis { grid-template-columns: 1fr; gap: 8px }
-  .homekpis .card { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 12px 14px }
-  .homekpis .card > span:first-child { font-size: 13px }
-  .homekpis .card b { grid-column: 2; grid-row: 1 / span 2; font-size: 20px !important }
-  .homekpis .card > :nth-child(n+3) { grid-column: 1 }
-}
 .syncline { display: inline-block; margin-top: 4px; font-weight: 600 } .syncline.ok { color: var(--ok) } .syncline.err { color: var(--ko) }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 :root[data-theme="light"] .exc h2, :root[data-theme="light"] .exc h3 { color: #3552d6 } :root[data-theme="light"] .trapc h2, :root[data-theme="light"] .trapc h3 { color: #9a5b00 }
@@ -594,3 +587,6 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .revi .rexp b { color: var(--ink2) }
 :root[data-theme="light"] .lessonlink { color: #3552d6 }
 .limg { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px; margin: 4px 0 18px; background: var(--card2) }
+.homestack { display: grid; gap: 16px } .homestack > .hero { margin-bottom: 0 }
+.homestack .instban { margin: 0 }
+.kstreak { display: block; margin-top: 6px; font-size: 11.5px; opacity: .8 }

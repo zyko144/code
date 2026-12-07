@@ -154,7 +154,7 @@ function installPage() {
   const url = location.origin + '/';
   const done = Install.standalone();
   V().innerHTML = `${header('Installer l’appli', 'CodeRoute s’installe comme une vraie appli, directement depuis le site : pas d’App Store, pas de Play Store, pas de compte nécessaire.')}
-  <div class="stagger">
+  <div class="stagger homestack">
   ${done ? `<div class="card empty">${ico('check')}<div><b>C’est déjà installé.</b><br>Tu utilises CodeRoute depuis l’icône de ton écran d’accueil.</div></div>` : ''}
   ${!done && Install.deferred ? `<section class="hero aurora" style="--g1:#4f7cff;--g2:#8b5cf6"><span class="eyebrow"><span class="dot"></span>Ton appareil est compatible</span><h2>Installer en un appui</h2><p>L’icône CodeRoute apparaîtra sur ton écran d’accueil.</p><div class="row"><button class="btn pri" id="in-go">Installer maintenant${ico('arrow', 'arr')}</button></div></section>` : ''}
   <div class="grid g2">
@@ -552,12 +552,17 @@ function home() {
   const h = new Date().getHours();
   V().innerHTML = `
   ${header(h < 18 ? 'Bonjour' : 'Bonsoir', new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }), '<button class="themebtn mob" aria-label="Changer de thème"></button>')}
-  <div class="stagger">
+  <div class="stagger homestack">
     <section class="hero aurora" style="--c:${ns.c};--g1:${ns.g ? GR[ns.g][0] : ns.c};--g2:${ns.g ? GR[ns.g][1] : '#8b5cf6'}">
       <span class="eyebrow"><span class="dot"></span>${ns.e}</span>
       <h2>${esc(ns.t)}</h2><p>${ns.s}</p>
       <div class="row"><button class="btn pri" id="ns-go">${ns.b}${ico('arrow', 'arr')}</button>${ns.k === 'resume' ? '<button class="btn ghost" id="drop">Abandonner</button>' : ''}</div>
     </section>
+    <div class="grid g3 kpis homekpis" >
+      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
+      <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
+      <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif du jour</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}<span class="kstreak">${plural(st, 'jour')} de suite</span></a>
+    </div>
     ${installBanner()}
     <div><h2 class="sec">Accès rapide</h2>
     <div class="tiles stagger">
@@ -568,11 +573,6 @@ function home() {
     </div></div>
     ${(() => { const r = toReview(); if (!r.weak.length) return ''; return `<div><div class="row" style="justify-content:space-between;align-items:flex-end"><h2 class="sec">À revoir en priorité</h2><a href="#progres-revoir" class="small" style="color:var(--ink2);margin-bottom:10px;text-decoration:none">Tout voir ›</a></div><div class="list">${r.weak.slice(0, 3).map(o => row({ href: '#progres-revoir', n: o.rate + '%', c: o.rate < 50 ? '#f43f5e' : '#f59e0b', t: esc(o.sub), s: esc(CATS.find(c => c.id === o.cat).name), p: o.rate })).join('')}</div></div>`; })()}
     ${lastScores()}
-    <div class="grid g3 kpis homekpis" style="margin-top:4px">
-      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
-      <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
-      <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif · ${plural(st, 'jour')} de suite</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}</a>
-    </div>
     <p class="notice">${Q.length} questions pédagogiques originales et gratuites. Elles ne sont pas des questions officielles de l’examen et ont été rédigées d’après la réglementation en vigueur au ${DB.version.split('-').reverse().join('/')}.</p>
   </div>`;
   $('#ns-go').onclick = () => ({ path: () => { location.hash = ns.href; }, resume: play, rev: () => go('revision'), exam: () => go('examen'), cat: () => newSession({ kind: 'train', title: CATS.find(c => c.id === ns.id).name, qs: randPick(Q.filter(q => q.cat === ns.id), 10), immediate: true, cat: ns.id }) })[ns.k]();
@@ -971,7 +971,7 @@ function revision() {
   const soon = days => Q.filter(q => { const a = S.att[q.id]; return a && a.due > now && a.due <= now + days * DAY && (a.box < 5 || a.lastOk === false); }).length;
   const row = (n, c, t, d) => n ? `<div class="li"><span class="lic" style="--c:${c}">${n}</span><span class="lit"><b>${t}</b><span>${d}</span></span></div>` : '';
   V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Révision du jour', 'Chaque question revient au bon moment pour que tu la retiennes : vite si tu l’as ratée, de plus en plus tard si tu la réussis.')}
-  <div class="stagger">
+  <div class="stagger homestack">
   <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="stat" style="flex:1"><b>${num(due.length)}</b><span>${due.length > 1 ? 'questions' : 'question'} à revoir aujourd’hui</span></div>
   <button class="btn pri" id="rv-go" ${due.length ? '' : 'disabled'}>Réviser ${Math.min(due.length, 30) || ''}</button></div>
   ${due.length ? `<div><h2 class="sec">Pourquoi ces questions aujourd’hui</h2><div class="list">
@@ -996,7 +996,7 @@ function erreurs() {
   const subs = Object.values(bySub).sort((x, y) => y.qs.length - x.qs.length);
   const st = { cat: 0, sort: 'recent' };
   V().innerHTML = `${back('entrainement-revisions', 'Révisions')}${header('Mes erreurs', 'Une question sort de la liste dès que tu y réponds juste.')}
-  <div class="stagger">
+  <div class="stagger homestack">
   <section class="hero aurora errhero" style="--g1:#f43f5e;--g2:#8b5cf6">
     <div class="ehs"><div><b data-count="${all.length}">${all.length}</b><span>à retravailler</span></div><div><b data-count="${tough.length}">${tough.length}</b><span>ratées plusieurs fois</span></div><div><b data-count="${fixedWeek}">${fixedWeek}</b><span>corrigées en 7 jours</span></div></div>
     <div class="row" style="margin-top:14px"><button class="btn pri" id="er-go">Réviser mes erreurs${ico('arrow', 'arr')}</button>${tough.length ? `<button class="btn ghost" id="er-tough">Les plus tenaces (${tough.length})</button>` : ''}</div>
