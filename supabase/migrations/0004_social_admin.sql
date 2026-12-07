@@ -170,3 +170,6 @@ revoke execute on function public.progress_summary(jsonb) from anon, authenticat
 grant execute on function public.profile_me(), public.profile_set_pseudo(text), public.friend_add(text), public.friend_remove(uuid), public.friends_board(),
   public.admin_is(), public.admin_members(), public.admin_reports(), public.admin_report_status(bigint, text) to authenticated;
 grant execute on function public.transfer_put(jsonb), public.transfer_take(text) to anon, authenticated;
+
+-- Exécutée le 07/12/2026. Droits admin (à lancer par le propriétaire) :
+-- insert into public.admins select id from auth.users where email = '<e-mail du propriétaire>' on conflict do nothing;
