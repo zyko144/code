@@ -23,6 +23,7 @@ const fmtDur = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + ' min
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ICON = {
+  mute: '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   volume: '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
@@ -866,7 +867,7 @@ function play() {
     <button class="icon" id="quit" aria-label="Quitter">${ico('close')}</button>
     <h1 class="sr-only">${esc(ss.title)}, question ${ss.idx + 1} sur ${n}</h1><div class="t"><b>${esc(ss.title)}</b><span>${catName !== ss.title ? `<span class="tag">${esc(catName)}</span>` : ''}<span>Question ${ss.idx + 1}/${n}</span></span></div>
     ${ss.limit ? `<div class="timer" id="tm" role="timer" aria-label="Temps restant"></div>` : ''}
-    <button class="icon" id="say" aria-label="Lire la question à voix haute">${ico('volume')}</button>
+    <button class="icon vbtn ${S.voice !== false ? 'von' : ''}" id="say" aria-pressed="${S.voice !== false}" aria-label="${S.voice !== false ? 'Couper la voix' : 'Activer la voix'}">${ico(S.voice !== false ? 'volume' : 'mute')}</button>
     <button class="icon ${isFav ? 'on' : ''}" id="fav" aria-label="Favori">${ico('star')}</button>
   </div>
   <div class="bar qprog" style="--c:var(--ink)"><i style="width:${(ss.idx + (checked || !linear && sel.length ? 1 : 0)) / n * 100}%"></i></div>
@@ -885,13 +886,18 @@ function play() {
   <p class="small qreport"><a href="#" id="report">Signaler une erreur dans cette question</a></p>`;
   if (fresh) window.scrollTo(0, 0);
   play.last = id;
+  // voix automatique : lit la question à l'affichage, puis la correction quand elle apparaît
+  if (S.voice !== false && Speech.ok()) {
+    if (fresh) { play.said = null; Speech.speak(Speech.question(q, ord, false), true); }
+    else if (checked && play.said !== id) { play.said = id; Speech.speak(`${ok ? 'Bonne réponse.' : 'Mauvaise réponse. Réponse attendue : ' + q.c.map(i => q.a[i]).join(', ') + '.'} ${q.e}`, true); }
+  }
 
   V().querySelectorAll('.a').forEach(b => b.onclick = () => {
     const i = +b.dataset.i, cur = ss.answers[id] || [];
     ss.answers[id] = cur.includes(i) ? cur.filter(x => x !== i) : q.c.length > 1 ? [...cur, i] : [i];
     save(); play();
   });
-  $('#say').onclick = () => Speech.speak(Speech.question(q, ord, checked));
+  $('#say').onclick = () => { S.voice = S.voice === false; save(); if (S.voice) { play.said = checked ? id : null; Speech.speak(Speech.question(q, ord, checked)); toast('Voix activée'); } else { Speech.stop(); toast('Voix coupée'); } const b = $('#say'); b.classList.toggle('von', S.voice); b.setAttribute('aria-pressed', S.voice); b.setAttribute('aria-label', S.voice ? 'Couper la voix' : 'Activer la voix'); b.innerHTML = ico(S.voice ? 'volume' : 'mute'); };
   $('#fav').onclick = () => { S.fav = isFav ? S.fav.filter(x => x !== id) : [...S.fav, id]; save(); play(); toast(isFav ? 'Retirée des favoris' : 'Ajoutée aux favoris'); };
   $('#quit').onclick = () => dialog(`<h2>Quitter la série ?</h2><p class="muted small">${ss.kind === 'exam' ? 'L’examen est conservé : tu pourras le reprendre depuis l’accueil (le chronomètre continue).' : 'Ta progression est conservée : tu pourras reprendre depuis l’accueil.'}</p><div class="row" style="margin-top:16px"><button class="btn ghost" data-close>Continuer</button><button class="btn pri" id="dq" style="flex:1">Quitter</button></div>`, d => d.querySelector('#dq').onclick = () => { closeDialog(); go('accueil'); });
   $('#report').onclick = e => { e.preventDefault(); report(q); };
@@ -1654,10 +1660,10 @@ const Speech = {
     parts.forEach(p => { p = p.trim(); if (!p) return; while (p.length > 180) { const i = p.lastIndexOf(' ', 180); out.push(p.slice(0, i > 0 ? i : 180)); p = p.slice(i > 0 ? i + 1 : 180); } out.push(p); });
     return out;
   },
-  speak(text) {
-    if (!this.ok()) return toast('La lecture vocale n’est pas disponible sur ce navigateur');
+  speak(text, auto) {
+    if (!this.ok()) { if (!auto) toast('La lecture vocale n’est pas disponible sur ce navigateur'); return; }
     const syn = speechSynthesis;
-    if ((syn.speaking || syn.pending) && this.last === text) { this.stop(); return; }
+    if (!auto && (syn.speaking || syn.pending) && this.last === text) { this.stop(); return; }
     if (syn.speaking || syn.pending) syn.cancel();
     try { if (syn.paused) syn.resume(); } catch (e) { }
     if (!this.voice) this.pick();
@@ -1672,12 +1678,12 @@ const Speech = {
     });
     this.keep.forEach(u => syn.speak(u));
     clearTimeout(this.chk);
-    this.chk = setTimeout(() => { if (this.last === text && !this.started && !syn.speaking) toast(/iphone|ipad/i.test(navigator.userAgent) ? 'Pas de son ? Désactive le mode silencieux et monte le volume' : 'Pas de son ? Monte le volume ou installe une voix française dans les réglages du téléphone'); }, 2500);
+    this.chk = setTimeout(() => { if (this.last === text && !this.started && !syn.speaking && !this.hinted) { this.hinted = true; toast(/iphone|ipad/i.test(navigator.userAgent) ? 'Pas de son ? Désactive le mode silencieux et monte le volume' : 'Pas de son ? Monte le volume ou installe une voix française dans les réglages du téléphone'); } }, 2500);
   },
   stop() { try { if (this.ok()) speechSynthesis.cancel(); } catch (e) { } this.last = ''; this.keep = []; clearTimeout(this.chk); },
   question(q, ord, withExp) {
     const ans = (ord || q.a.map((_, i) => i)).map((i, k) => `Réponse ${'ABCDEF'[k]} : ${q.a[i]}.`).join(' ');
-    return `${q.q} ${q.c.length > 1 ? 'Plusieurs réponses possibles.' : ''} ${ans}${withExp ? ` Bonne réponse : ${q.c.map(i => q.a[i]).join(', ')}. ${q.e}` : ''}`;
+    return `${q.q} ${ans}${q.c.length > 1 ? ' Attention : plusieurs réponses possibles.' : ''}${withExp ? ` Bonne réponse : ${q.c.map(i => q.a[i]).join(', ')}. ${q.e}` : ''}`;
   }
 };
 if (Speech.ok()) { Speech.pick(); try { speechSynthesis.onvoiceschanged = () => Speech.pick(); } catch (e) { } }

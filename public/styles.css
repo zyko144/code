@@ -713,3 +713,7 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 .jgh { display: flex; justify-content: space-between; font-size: 20px; font-variant-numeric: tabular-nums }
 .jgsign { width: 46%; max-width: 190px; margin: 6px auto 18px } .jgsign.wide { width: 86%; max-width: 360px }
 .jgsign svg, .jgsign img { width: 100%; height: auto; display: block }
+
+/* Bouton voix (couper / remettre) */
+.icon.vbtn.von { color: #8b9cff; border-color: color-mix(in srgb, #6d6cfb 55%, var(--line2)) }
+.icon.vbtn:not(.von) { color: var(--ink3) }
