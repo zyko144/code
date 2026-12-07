@@ -191,7 +191,7 @@ function bindInstallBanner() {
   $('#ib-x').onclick = () => { S.installHide = true; save(); route(); };
 }
 function installPage() {
-  const url = location.origin + '/site';
+  const url = location.origin + (location.host === 'drivo-code.vercel.app' ? '/' : '/site');
   const done = Install.standalone();
   V().innerHTML = `${header('Installer l’appli', 'Drivo s’installe comme une vraie appli, directement depuis le site : pas d’App Store, pas de Play Store, pas de compte nécessaire.')}
   <div class="stagger homestack">
@@ -1580,8 +1580,8 @@ function accountDialog() {
       msg.textContent = '…';
       let r;
       if (mode === 'in') r = await Cloud.sb.auth.signInWithPassword({ email: em, password: pw });
-      if (mode === 'up') r = await Cloud.sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin } });
-      if (mode === 'reset') r = await Cloud.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin });
+      if (mode === 'up') r = await Cloud.sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin + '/?source=app' } });
+      if (mode === 'reset') r = await Cloud.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/?source=app' });
       if (r.error) { msg.textContent = r.error.message; return; }
       if (mode === 'up' && !r.data.session) { msg.style.color = 'var(--ok)'; msg.textContent = 'Compte créé : confirme ton adresse via l’e-mail reçu.'; return; }
       if (mode === 'reset') { msg.style.color = 'var(--ok)'; msg.textContent = 'E-mail envoyé.'; return; }

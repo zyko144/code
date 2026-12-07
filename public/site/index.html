@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drivo — Le code de la route gratuit, dans ta poche</title>
 <meta name="description" content="Drivo est une appli gratuite pour réviser le code de la route : 1 493 questions, 115 leçons, 30 examens blancs, cartes panneaux et révision intelligente. À installer sur ton téléphone sans passer par un store.">
-<link rel="canonical" href="https://drivo-code.vercel.app/site">
+<link rel="canonical" href="https://drivo-code.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drivo — Le code de la route gratuit, dans ta poche">
 <meta property="og:description" content="1 493 questions, 115 leçons, 30 examens blancs. Gratuit, sans pub, à installer en un geste sur ton téléphone.">
-<meta property="og:url" content="https://drivo-code.vercel.app/site">
+<meta property="og:url" content="https://drivo-code.vercel.app/">
 <meta property="og:image" content="https://drivo-code.vercel.app/site/img/og.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,6 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="Drivo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>if (location.hash && location.hash.length > 1) location.replace('/?source=app' + location.hash);</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Drivo","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Application gratuite pour réviser le code de la route français.","inLanguage":"fr"}
 </script>
@@ -174,9 +175,9 @@ footer a { color: var(--ink2) }
 <body>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="/site" aria-label="Drivo, accueil"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>Drivo</a>
+    <a class="brand" href="/" aria-label="Drivo, accueil"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M12 9.5v4.2"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg></span>Drivo</a>
     <nav aria-label="Sections"><a href="#fonctions">Fonctionnalités</a><a href="#apercu">Aperçu</a><a href="#installer">Installer</a><a href="#faq">Questions</a></nav>
-    <a class="btn sm" href="/">Ouvrir l’appli</a>
+    <a class="btn sm" href="/?source=app">Ouvrir l’appli</a>
   </div>
 </header>
 
@@ -189,7 +190,7 @@ footer a { color: var(--ink2) }
       <p class="lead">Cours, séries, examens blancs et révision intelligente pour préparer l’examen du code. Drivo s’installe sur ton téléphone en un geste, sans passer par un store.</p>
       <div class="cta">
         <button class="btn pri" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-install-label>Installer sur mon téléphone</span></button>
-        <a class="btn" href="/">Essayer tout de suite</a>
+        <a class="btn" href="/?source=app">Essayer tout de suite</a>
       </div>
       <p class="small">Android, iPhone et ordinateur. Rien à télécharger depuis un store, utilisable hors connexion.</p>
       <div class="facts">
@@ -285,7 +286,7 @@ footer a { color: var(--ink2) }
       <details class="rv"><summary>Comment l’installer sur iPhone ?</summary><p>Ouvre ce site dans Safari, appuie sur le bouton Partager (le carré avec une flèche), puis sur « Sur l’écran d’accueil ». L’icône Drivo apparaît comme une appli.</p></details>
       <details class="rv"><summary>Les questions sont-elles les questions officielles de l’examen ?</summary><p>Non. Ce sont des questions pédagogiques originales, rédigées d’après la réglementation en vigueur, sur les 10 thèmes de l’examen théorique général. Elles ne sont pas des questions officielles.</p></details>
       <details class="rv"><summary>Ça marche sans connexion ?</summary><p>Oui : les questions, les cours et les séries restent disponibles hors connexion une fois l’appli ouverte. Tu peux aussi télécharger toutes les images depuis les réglages.</p></details>
-      <details class="rv"><summary>Et mes données ?</summary><p>Sans compte, rien ne quitte ton appareil. Avec un compte, ta progression est sauvegardée pour être synchronisée. Détails dans la <a href="/#confidentialite">politique de confidentialité</a>.</p></details>
+      <details class="rv"><summary>Et mes données ?</summary><p>Sans compte, rien ne quitte ton appareil. Avec un compte, ta progression est sauvegardée pour être synchronisée. Détails dans la <a href="/?source=app#confidentialite">politique de confidentialité</a>.</p></details>
     </div>
   </div>
 </section>
@@ -295,7 +296,7 @@ footer a { color: var(--ink2) }
     <div class="final rv">
       <h2>Prêt à attaquer le code ?</h2>
       <p>Installe Drivo maintenant et fais ta première série en deux minutes.</p>
-      <div class="cta" style="justify-content:center"><button class="btn pri" data-install><span data-install-label>Installer sur mon téléphone</span></button><a class="btn" href="/" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">Ouvrir dans le navigateur</a></div>
+      <div class="cta" style="justify-content:center"><button class="btn pri" data-install><span data-install-label>Installer sur mon téléphone</span></button><a class="btn" href="/?source=app" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">Ouvrir dans le navigateur</a></div>
     </div>
   </div>
 </section>
@@ -304,7 +305,7 @@ footer a { color: var(--ink2) }
 <footer>
   <div class="wrap">
     <span>© 2026 Drivo · Questions pédagogiques originales, non officielles.</span>
-    <span><a href="/#mentions">Mentions légales</a> · <a href="/#confidentialite">Confidentialité</a> · <a href="/">Ouvrir l’appli</a></span>
+    <span><a href="/?source=app#mentions">Mentions légales</a> · <a href="/?source=app#confidentialite">Confidentialité</a> · <a href="/?source=app">Ouvrir l’appli</a></span>
   </div>
 </footer>
 
@@ -320,8 +321,8 @@ footer a { color: var(--ink2) }
   const isAndroid = /android/i.test(ua);
   const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|chrome|android/i.test(ua);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const APP = location.origin + '/';
-  const SITE = location.origin + '/site';
+  const APP = location.origin + '/?source=app';
+  const SITE = location.origin + '/';
   let deferred = null;
 
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); };
