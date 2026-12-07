@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   const r = test ? await rpc('push_all', { p_secret: process.env.PUSH_SECRET }) : await rpc('push_due', { p_secret: process.env.PUSH_SECRET, p_hour: hour, p_day: day });
   if (!r.ok) return res.status(500).json({ error: await r.text() });
   const subs = await r.json();
-  const payload = JSON.stringify(test ? { title: 'Drivo', body: 'Notification de test : les rappels fonctionnent sur ton téléphone.', url: './?source=app#accueil' } : { title: 'Drivo', body: '2 minutes, 5 questions : ta révision express t’attend.', url: './?source=app#express' });
+  const payload = JSON.stringify(test ? { title: '', body: 'Notification de test : les rappels fonctionnent sur ton téléphone.', url: './?source=app#accueil' } : { title: '', body: '2 minutes, 5 questions : ta révision express t’attend.', url: './?source=app#express' });
   let sent = 0, gone = 0;
   await Promise.all(subs.map(async s => {
     try { await webpush.sendNotification(s.sub, payload, { TTL: 4 * 3600, urgency: 'normal' }); sent++; }
@@ -29,8 +29,8 @@ export default async function handler(req, res) {
   const extra = { veille: 0, lendemain: 0 };
   if (hour === 18 && !test) {
     const msgs = {
-      veille: { title: 'Drivo', body: 'Examen demain : relis tes points faibles et dors bien. Bonne chance !', url: './?source=app#faibles' },
-      lendemain: { title: 'Drivo', body: 'Alors, ce code ? Note ton résultat dans l’appli.', url: './?source=app#resultat' }
+      veille: { title: '', body: 'Examen demain : relis tes points faibles et dors bien. Bonne chance !', url: './?source=app#faibles' },
+      lendemain: { title: '', body: 'Alors, ce code ? Note ton résultat dans l’appli.', url: './?source=app#resultat' }
     };
     for (const kind of ['veille', 'lendemain']) {
       const rr = await rpc('push_exam_due', { p_secret: process.env.PUSH_SECRET, p_day: day, p_kind: kind });

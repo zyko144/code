@@ -1,5 +1,5 @@
 /* Service worker : met en cache l'application et les questions pour un usage hors connexion */
-const CACHE = 'coderoute-v40';
+const CACHE = 'coderoute-v41';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'sign-assets.js', 'signs.js', 'situations.js', 'sign-info.js', 'config.js', 'questions.json', 'lessons.json', 'series.json', 'icons/icon-192.png', 'vendor/qrcode.js', 'images/lessons/manifest.json', 'images/manifest.json', 'images/signs/manifest.json', 'images/illustrations.json', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'coderoute-state' && k !== 'coderoute-media').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -23,7 +23,7 @@ self.addEventListener('periodicsync', e => {
     if (st.day === day && st.practiced) return;
     if (st.lastNotified === day) return;
     const body = st.due > 0 ? `Ta révision du jour t’attend : ${st.due} question${st.due > 1 ? 's' : ''} à revoir.` : `Quelques minutes pour atteindre ton objectif de ${st.goal} questions ?`;
-    await self.registration.showNotification('Drivo', { body, icon: 'icons/icon.svg', badge: 'icons/icon.svg', tag: 'daily-reminder', data: { url: './#revision' } });
+    await self.registration.showNotification('', { body, icon: 'icons/icon.svg', badge: 'icons/icon.svg', tag: 'daily-reminder', data: { url: './#revision' } });
     st.lastNotified = day;
     try { await (await caches.open('coderoute-state')).put('/__state', new Response(JSON.stringify(st), { headers: { 'Content-Type': 'application/json' } })); } catch (err) { }
   })());
@@ -31,7 +31,7 @@ self.addEventListener('periodicsync', e => {
 /* Notification push envoyée par api/remind.js */
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Drivo', { body: d.body || 'Ta révision du jour t’attend.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'daily-reminder', data: { url: d.url || './?source=app#express' } }));
+  e.waitUntil(self.registration.showNotification(typeof d.title === 'string' ? d.title : '', { body: d.body || 'Ta révision du jour t’attend.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'daily-reminder', data: { url: d.url || './?source=app#express' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

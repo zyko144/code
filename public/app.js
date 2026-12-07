@@ -155,7 +155,7 @@ const Remind = {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
     await this.rpc('push_touch', { p_endpoint: r.ep, p_day: today() });
   },
-  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Drivo', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'coderoute-test' }); } catch (e) { } }
+  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'coderoute-test' }); } catch (e) { } }
 };
 function remindMsg(res) {
   return { ok: 'Rappels activés', offline: 'Rappels activés : ils seront enregistrés au retour du réseau', denied: 'Notifications refusées : autorise-les dans les réglages du téléphone', install: 'Sur iPhone, installe d’abord l’appli sur l’écran d’accueil', unsupported: 'Les notifications ne sont pas disponibles sur ce navigateur' }[res];
