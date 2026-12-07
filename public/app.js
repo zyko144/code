@@ -75,51 +75,80 @@ const GR = { violet: ['#4f7cff', '#8b5cf6'], teal: ['#14b8a6', '#38bdf8'], rose:
 const tile = o => `<${o.href ? 'a href="' + o.href + '"' : 'button'} class="tile aurora" ${o.id ? 'id="' + o.id + '"' : ''} ${o.data || ''} style="--g1:${GR[o.g][0]};--g2:${GR[o.g][1]}"><div class="tt"><span class="ti">${ico(o.i)}</span>${o.r != null ? `<span class="badge2">${o.r}</span>` : ''}</div><div><b>${o.t}</b>${o.s ? `<span class="s">${o.s}</span>` : ''}</div></${o.href ? 'a' : 'button'}>`;
 
 /* ===== Stockage local ===== */
-const def = () => ({ lessons: {}, lquiz: {}, badges: {}, fixed: {}, remind: { on: false, hour: 18 }, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
+const def = () => ({ lessons: {}, lquiz: {}, badges: {}, fixed: {}, remind: { on: true, hour: 18 }, sres: {}, att: {}, fav: [], exams: [], days: {}, time: 0, goal: 20, session: null, recentCat: null, series: 0, rev: 0 });
 let S;
 try { S = Object.assign(def(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = def(); }
 /* Les séries de thème sont passées de 20 à 10 questions : les anciens scores ne correspondent plus aux nouvelles séries */
 const dropOldTheme = st => { Object.keys(st.sres || {}).forEach(k => { if (k.startsWith('theme-') && st.sres[k].total !== 10) delete st.sres[k]; }); return st; };
 dropOldTheme(S);
+if (!S.remind || (!S.remind.on && !S.remind.set)) S.remind = Object.assign({ hour: 18 }, S.remind, { on: true }); // rappels activés par défaut
 function save() {
   S.rev = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
   Cloud.schedule();
-  if (S.remind && S.remind.on) { clearTimeout(remindTimer); remindTimer = setTimeout(() => Remind.writeState(), 1500); }
+  if (S.remind && S.remind.on) { clearTimeout(remindTimer); remindTimer = setTimeout(() => Remind.touch(), 1500); }
 }
 
 
-/* ===== Rappel quotidien (notification de l'appli installée) =====
-   Le service worker lit un petit état (jour travaillé, questions à revoir, heure choisie)
-   rangé dans le cache "coderoute-state" et affiche la notification via la synchronisation périodique. */
+/* ===== Rappel quotidien : vraies notifications push =====
+   L'appareil s'abonne (Web Push), l'abonnement est rangé dans Supabase via des fonctions sécurisées
+   (supabase/migrations/0003_push.sql) et api/remind.js (crons Vercel) envoie le rappel à l'heure choisie,
+   sauf si l'utilisateur a déjà révisé dans la journée (push_touch). */
+const VAPID = 'BPrghp9MyY42AICAQAXg8JsIMP-0aXokl_HJVnv9jRhb5GU0kbfMBhvmzz4nXjASYRLCT96Z0pwSTDl7n3ECrGc';
 const Remind = {
-  periodic: () => 'serviceWorker' in navigator && 'periodicSync' in (window.ServiceWorkerRegistration ? ServiceWorkerRegistration.prototype : {}),
   notif: () => 'Notification' in window,
+  push: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+  ios: () => /iphone|ipad|ipod/i.test(navigator.userAgent),
   standalone: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
-  async writeState() {
-    if (!('caches' in window)) return;
-    const r = S.remind || {};
-    const st = { on: !!r.on, hour: r.hour ?? 18, practiced: (S.days[today()] || 0) > 0, day: today(), due: DB ? dueList().length : 0, goal: S.goal };
-    try { const c = await caches.open('coderoute-state'); const prev = await c.match('/__state').then(r => r ? r.json() : {}).catch(() => ({})); if (prev.lastNotified) st.lastNotified = prev.lastNotified; await c.put('/__state', new Response(JSON.stringify(st), { headers: { 'Content-Type': 'application/json' } })); } catch (e) { }
+  perm: () => ('Notification' in window ? Notification.permission : 'unsupported'),
+  needsAsk() { return S.remind && S.remind.on && this.push() && this.perm() === 'default'; },
+  rpc(fn, body) {
+    if (!CFG.supabaseUrl || !CFG.supabaseKey) return Promise.resolve(null);
+    return fetch(CFG.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => null);
+  },
+  key() { const b = atob(VAPID.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - VAPID.length % 4) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); },
+  async subscribe() {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.key() });
+    const j = sub.toJSON();
+    const r = await this.rpc('push_upsert', { p_endpoint: j.endpoint, p_sub: j, p_hour: (S.remind || {}).hour ?? 18 });
+    S.remind = Object.assign({}, S.remind, { ep: j.endpoint, synced: today() });
+    if ((S.days[today()] || 0) > 0) await this.touch(true);
+    save();
+    return !!(r && r.ok);
   },
   async enable(hour) {
-    if (!this.notif()) return 'unsupported';
+    if (!this.push()) return this.ios() && !this.standalone() ? 'install' : 'unsupported';
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') return 'denied';
-    S.remind = { on: true, hour }; save(); await this.writeState();
-    try {
-      const reg = await navigator.serviceWorker.ready;
-      if (reg.periodicSync) { const st = await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => ({ state: 'granted' })); if (st.state === 'granted') await reg.periodicSync.register('daily-reminder', { minInterval: 6 * 3600e3 }); else return 'nosync'; }
-      else return 'nosync';
-    } catch (e) { return 'nosync'; }
-    return 'ok';
+    S.remind = Object.assign({}, S.remind, { on: true, set: true, hour: hour ?? (S.remind || {}).hour ?? 18 }); save();
+    try { return (await this.subscribe()) ? 'ok' : 'offline'; } catch (e) { return 'offline'; }
   },
   async disable() {
-    S.remind = Object.assign({}, S.remind, { on: false }); save(); await this.writeState();
-    try { const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) await reg.periodicSync.unregister('daily-reminder'); } catch (e) { }
+    S.remind = Object.assign({}, S.remind, { on: false, set: true }); save();
+    try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) { await this.rpc('push_delete', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } } catch (e) { }
   },
-  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Drivo', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon.svg', tag: 'coderoute-test' }); } catch (e) { new Notification('Drivo', { body: 'Les rappels sont activés.' }); } }
+  async setHour(h) { S.remind = Object.assign({}, S.remind, { hour: h, set: true }); save(); if (S.remind.on && this.perm() === 'granted') try { await this.subscribe(); } catch (e) { } },
+  // au lancement : renouvelle l'abonnement une fois par jour si tout est autorisé
+  async boot() {
+    if (!S.remind || !S.remind.on || !this.push() || this.perm() !== 'granted') return;
+    if (S.remind.synced === today() && S.remind.ep) return;
+    try { await this.subscribe(); } catch (e) { }
+  },
+  // déjà révisé aujourd'hui : pas de rappel ce soir
+  async touch(force) {
+    const r = S.remind || {};
+    if (!r.on || !r.ep || (S.days[today()] || 0) === 0 || (!force && r.touched === today())) return;
+    S.remind = Object.assign({}, r, { touched: today() });
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+    await this.rpc('push_touch', { p_endpoint: r.ep, p_day: today() });
+  },
+  async test() { try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Drivo', { body: 'Les rappels sont activés. À demain pour ta révision !', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'coderoute-test' }); } catch (e) { } }
 };
+function remindMsg(res) {
+  return { ok: 'Rappels activés', offline: 'Rappels activés : ils seront enregistrés au retour du réseau', denied: 'Notifications refusées : autorise-les dans les réglages du téléphone', install: 'Sur iPhone, installe d’abord l’appli sur l’écran d’accueil', unsupported: 'Les notifications ne sont pas disponibles sur ce navigateur' }[res];
+}
 let remindTimer = 0;
 
 /* ===== Installation de l'appli (PWA, sans store) ===== */
@@ -140,12 +169,18 @@ const Install = {
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); Install.deferred = e; if (/^#(accueil|installer|progres-reglages)?$/.test(location.hash)) route(); });
 addEventListener('appinstalled', () => { Install.deferred = null; S.installHide = true; save(); });
 const loadScript = src => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+function remindBanner() {
+  if (!Remind.needsAsk() || S.remindHide === today()) return '';
+  return `<div class="card instban"><span class="ibi">${ico('bell')}</span><span class="ibt"><b>Active les rappels de révision</b><span>Une notification par jour, seulement si tu n’as pas encore révisé.</span></span>
+    <span class="iba"><button class="btn pri sm" id="rb-go">Activer</button><button class="btn ghost sm" id="rb-x">Plus tard</button></span></div>`;
+}
 function installBanner() {
   if (Install.standalone() || S.installHide) return '';
   return `<div class="card instban"><span class="ibi">${ico('phone')}</span><span class="ibt"><b>Installe Drivo sur ton téléphone</b><span>Une icône sur l’écran d’accueil, plein écran, utilisable sans réseau. Gratuit, sans passer par un store.</span></span>
     <span class="iba"><button class="btn pri sm" id="ib-go">Installer</button><button class="btn ghost sm" id="ib-x">Plus tard</button></span></div>`;
 }
 function bindInstallBanner() {
+  const rb = $('#rb-go'); if (rb) { rb.onclick = async () => { const r = await Remind.enable(); toast(remindMsg(r)); if (r === 'ok') Remind.test(); route(); }; $('#rb-x').onclick = () => { S.remindHide = today(); save(); route(); }; }
   const g = $('#ib-go'); if (!g) return;
   g.onclick = () => Install.run();
   $('#ib-x').onclick = () => { S.installHide = true; save(); route(); };
@@ -205,7 +240,7 @@ function onboarding() {
       <div class="onbi">${ico(ic)}</div><h2>${t}</h2><p>${d}</p>
       <div class="onbdots">${slides.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('')}</div>
       <button class="btn pri" id="ob-n">${last ? 'C’est parti' : 'Suivant'}${ico('arrow', 'arr')}</button></div>`;
-    $('#ob-x').onclick = close; $('#ob-n').onclick = () => { if (last) close(); else { i++; draw(); } };
+    $('#ob-x').onclick = close; $('#ob-n').onclick = () => { if (last) { close(); if (Remind.needsAsk()) Remind.enable().then(r => { if (r === 'ok') toast('Rappels activés : on te préviendra pour réviser'); }); } else { i++; draw(); } };
     $('#ob-n').focus();
   };
   draw();
@@ -587,7 +622,7 @@ function home() {
       <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
       <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif du jour</span><b>${num(done)}<small> / ${S.goal}</small></b>${bar(pct(done, S.goal), `style="--c:${done >= S.goal ? 'var(--ok)' : 'var(--ink)'}"`)}<span class="kstreak">${plural(st, 'jour')} de suite</span></a>
     </div>
-    ${installBanner()}
+    ${remindBanner()}${installBanner()}
     <div><h2 class="sec">Accès rapide</h2>
     <div class="tiles stagger">
       ${tile({ href: '#examen', i: 'timer', g: 'violet', t: 'Examen blanc', s: '40 questions · 30 min' })}
@@ -1353,10 +1388,11 @@ function progress(tab = '') {
       <div class="card"><h2>Apparence</h2><p class="muted small" style="margin:4px 0 12px">Choisis le thème de l’application.</p><div class="seg" id="thm">${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([k, l]) => `<button data-t="${k}" class="${t === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="card"><h2>Objectif quotidien</h2><p class="muted small" style="margin:4px 0 12px">Nombre de questions à faire chaque jour.</p><div class="chips">${[10, 20, 30, 50].map(n => `<button class="chip ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n} par jour</button>`).join('')}</div></div>
       <a class="card li" href="#installer" style="text-decoration:none"><span class="lic" style="--c:#6d6cfb">${ico('phone')}</span><span class="lit"><b>Installer l’appli</b><span>${Install.standalone() ? 'Déjà installée sur cet appareil' : 'Sur ton téléphone, sans store · partager avec tes potes'}</span></span></a>
-      <div class="card"><h2>Rappel quotidien</h2><p class="muted small" style="margin:4px 0 12px">Une notification si tu n’as pas encore révisé dans la journée.</p>
-        <div class="toggle" style="margin:0"><span><b>Me rappeler de réviser</b><span class="muted small" id="rm-st">${S.remind && S.remind.on ? 'Activé' : 'Désactivé'}</span></span><button class="sw ${S.remind && S.remind.on ? 'on' : ''}" id="rm-sw" aria-label="Rappel quotidien"></button></div>
-        <div class="lbl">À partir de</div><div class="chips" id="rm-h">${[8, 12, 18, 20].map(h => `<button class="chip ${((S.remind || {}).hour ?? 18) === h ? 'on' : ''}" data-v="${h}">${h} h</button>`).join('')}</div>
-        <p class="muted small" style="margin:12px 0 0">${Remind.periodic() ? (Remind.standalone() ? 'Le téléphone choisit le moment exact : le rappel peut arriver un peu après l’heure choisie.' : 'Installe l’appli sur ton écran d’accueil pour recevoir les rappels.') : 'Sur cet appareil, les rappels automatiques ne sont pas encore pris en charge (ils marchent sur Android avec l’appli installée depuis Chrome). Ton objectif du jour reste affiché sur l’accueil.'}</p>
+      <div class="card"><h2>Rappel quotidien</h2><p class="muted small" style="margin:4px 0 12px">Une notification sur ton téléphone si tu n’as pas encore révisé dans la journée.</p>
+        <div class="toggle" style="margin:0"><span><b>Me rappeler de réviser</b><span class="muted small" id="rm-st">${!S.remind || !S.remind.on ? 'Désactivé' : Remind.perm() === 'granted' ? 'Activé' : Remind.perm() === 'denied' ? 'Notifications bloquées dans le navigateur' : 'Activé · autorisation à donner'}</span></span><button class="sw ${S.remind && S.remind.on ? 'on' : ''}" id="rm-sw" aria-label="Rappel quotidien"></button></div>
+        <div class="lbl">Heure du rappel</div><div class="chips" id="rm-h">${[8, 12, 18, 20].map(h => `<button class="chip ${((S.remind || {}).hour ?? 18) === h ? 'on' : ''}" data-v="${h}">${h} h</button>`).join('')}</div>
+        ${Remind.needsAsk() ? `<button class="btn primary" id="rm-ask" style="margin-top:12px">${ico('bell')}Autoriser les notifications</button>` : ''}
+        <p class="muted small" style="margin:12px 0 0">${!Remind.push() ? (Remind.ios() ? 'Sur iPhone, les notifications marchent une fois l’appli installée sur l’écran d’accueil (iOS 16.4 ou plus récent).' : 'Ce navigateur ne gère pas les notifications. Essaie avec Chrome, ou installe l’appli.') : 'Le rappel arrive vers l’heure choisie (heure de Paris), un peu plus tard parfois. Rien n’est envoyé les jours où tu as déjà révisé.'}</p>
       </div>
       <div class="card"><h2>Compte</h2><p class="muted small" style="margin:4px 0 12px">${Cloud.user ? 'Connecté : ' + esc(Cloud.user.email) + `<br><span class="syncline ${Cloud.state}">${{ ok: Cloud.last ? 'Synchronisé à ' + new Date(Cloud.last).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : 'Synchronisé', wait: 'Synchronisation en cours…', offline: 'Hors connexion : tes réponses seront envoyées au retour du réseau', err: 'Erreur de synchronisation, nouvel essai automatique' }[Cloud.state] || ''}</span>` : Cloud.enabled() ? 'Crée un compte gratuit pour sauvegarder ta progression et la retrouver sur tous tes appareils.' : 'Mode invité : ta progression reste sur cet appareil.'}</p>${Cloud.enabled() ? `<div class="row"><button class="btn" id="mac2">${ico('user')}${Cloud.user ? 'Gérer mon compte' : 'Se connecter / créer un compte'}</button>${Cloud.user ? `<button class="btn ghost" id="sync-now">Synchroniser maintenant</button>` : ''}</div>` : ''}</div>
       <div class="card"><h2>Réviser sans réseau</h2><p class="muted small" style="margin:4px 0 12px">Les questions et les cours marchent déjà hors connexion. Télécharge aussi toutes les images (environ 15 Mo) pour les avoir dans le métro ou en avion.</p><button class="btn" id="dl-media">${S.mediaOk ? 'Mettre à jour les images téléchargées' : 'Télécharger les images'}</button><div class="bar" id="dl-bar" style="display:none;margin-top:10px"><i style="width:0%"></i></div></div>
@@ -1379,13 +1415,12 @@ function progress(tab = '') {
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
   const sn = $('#sync-now'); if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = 'Synchronisation…'; await Cloud.push(); toast(Cloud.state === 'ok' ? 'Progression synchronisée' : 'Synchronisation impossible pour le moment'); route(); };
   const dl = $('#dl-media'); if (dl) dl.onclick = () => downloadMedia(dl, $('#dl-bar'));
-  const rmh = $('#rm-h'); if (rmh) { chipGroup(rmh); rmh.addEventListener('change', () => { S.remind = Object.assign({ on: false }, S.remind, { hour: +$('#rm-h .on').dataset.v }); save(); Remind.writeState(); }); }
+  const rmh = $('#rm-h'); if (rmh) { chipGroup(rmh); rmh.addEventListener('change', () => Remind.setHour(+$('#rm-h .on').dataset.v)); }
+  const rma = $('#rm-ask'); if (rma) rma.onclick = async () => { const res = await Remind.enable(); toast(remindMsg(res)); if (res === 'ok') Remind.test(); route(); };
   const rms = $('#rm-sw'); if (rms) rms.onclick = async () => {
     if (S.remind && S.remind.on) { await Remind.disable(); toast('Rappel désactivé'); return route(); }
     const res = await Remind.enable(+$('#rm-h .on').dataset.v);
-    if (res === 'unsupported') toast('Les notifications ne sont pas disponibles sur ce navigateur');
-    else if (res === 'denied') toast('Notifications refusées : autorise-les dans les réglages du navigateur');
-    else { Remind.test(); toast(res === 'ok' ? 'Rappel activé' : 'Rappel activé : installe l’appli pour le recevoir automatiquement'); }
+    toast(remindMsg(res)); if (res === 'ok') Remind.test();
     route();
   };
   const mac = $('#mac'); if (mac) mac.onclick = accountDialog;
@@ -1531,7 +1566,25 @@ document.title = CFG.appName + ' — Code de la route gratuit';
 document.addEventListener('click', e => { if (e.target.closest('.themebtn')) { Theme.toggle(); } });
 Theme.apply();
 document.querySelectorAll('.appname').forEach(e => e.textContent = CFG.appName);
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { try { navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { } }
+/* Mises à jour : le service worker est revérifié à chaque retour dans l'appli ; quand une nouvelle
+   version est en place, la page se recharge au prochain changement de page (jamais au milieu d'une question). */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  try {
+    const hadCtrl = !!navigator.serviceWorker.controller; let pendingReload = false;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const check = () => reg.update().catch(() => { });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      setInterval(check, 30 * 60e3);
+    }).catch(() => { });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadCtrl || pendingReload) return; pendingReload = true;
+      const go = () => { try { sessionStorage.setItem('drivo_updated', '1'); } catch (e) { } location.reload(); };
+      const busy = () => location.hash === '#jouer' || location.hash.startsWith('#examen-q');
+      if (!busy()) go(); else window.addEventListener('hashchange', () => { if (!busy()) go(); });
+    });
+    try { if (sessionStorage.getItem('drivo_updated')) { sessionStorage.removeItem('drivo_updated'); setTimeout(() => toast('Drivo a été mis à jour'), 800); } } catch (e) { }
+  } catch (e) { }
+}
 renderNav('accueil');
 /* Points d'accès pour les tests automatisés (tests/app.test.cjs) */
 window.__coderouteTest = { isRight, merge, record, seriesQs, def, INTERVALS, DAY, state: () => S, bank: () => Q };
@@ -1541,5 +1594,5 @@ window.__coderouteSeriesDump = () => ({
   mix: Array.from({ length: SERIES.mix }, (_, i) => seriesCompute('mix', i + 1).map(q => q.id)),
   theme: Object.fromEntries(CATS.map(c => [c.id, Array.from({ length: SERIES.theme }, (_, i) => seriesCompute('theme', i + 1, c.id).map(q => q.id))]))
 });
-loadData().then(() => { if (S.remind && S.remind.on) Remind.writeState(); onboarding(); });
+loadData().then(() => { Remind.boot(); onboarding(); });
 }

@@ -1,5 +1,5 @@
 /* Service worker : met en cache l'application et les questions pour un usage hors connexion */
-const CACHE = 'coderoute-v28';
+const CACHE = 'coderoute-v29';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'sign-assets.js', 'signs.js', 'situations.js', 'sign-info.js', 'config.js', 'questions.json', 'lessons.json', 'series.json', 'icons/icon-192.png', 'vendor/qrcode.js', 'images/lessons/manifest.json', 'images/manifest.json', 'images/signs/manifest.json', 'images/illustrations.json', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'coderoute-state' && k !== 'coderoute-media').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -27,6 +27,11 @@ self.addEventListener('periodicsync', e => {
     st.lastNotified = day;
     try { await (await caches.open('coderoute-state')).put('/__state', new Response(JSON.stringify(st), { headers: { 'Content-Type': 'application/json' } })); } catch (err) { }
   })());
+});
+/* Notification push envoyée par api/remind.js */
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Drivo', { body: d.body || 'Ta révision du jour t’attend.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'daily-reminder', data: { url: d.url || './#revision' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
