@@ -296,6 +296,7 @@ async function loadData() {
   }
   Q = DB.questions; CATS = DB.categories;
   Q.forEach(q => byId[q.id] = q);
+  loadOverrides();
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   const [les, ph, sf, il, fx, li] = await Promise.all([get('lessons.json'), get('images/manifest.json'), get('images/signs/manifest.json'), get('images/illustrations.json'), get('series.json'), get('images/lessons/manifest.json')]);
   if (li) li.forEach(f => LESSON_IMGS.add(f));
@@ -500,7 +501,7 @@ const NAV = [
   ['Suivi', [['progres', 'Mes progrès', 'chart'], ['amis', 'Amis', 'users']]],
 ];
 const BNAV = [['accueil', 'Accueil', 'home'], ['cours', 'Cours', 'cap'], ['entrainement', 'S’entraîner', 'book'], ['examen', 'Examens', 'timer'], ['progres', 'Progrès', 'chart']];
-const PARENT = { faibles: 'entrainement', express: '', defi: '', amis: 'progres', admin: 'progres', transfert: 'progres', lecon: 'cours', fiche: 'cours', panneaux: 'cours', theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
+const PARENT = { pieges: 'entrainement', cartes: 'cours', faibles: 'entrainement', express: '', defi: '', amis: 'progres', admin: 'progres', transfert: 'progres', lecon: 'cours', fiche: 'cours', panneaux: 'cours', theme: 'entrainement', revision: 'entrainement', erreurs: 'entrainement', favoris: 'entrainement', jouer: '', bilan: '' };
 function renderNav(cur) {
   const side = cur in PARENT && PARENT[cur] && !['revision', 'erreurs', 'favoris', 'panneaux'].includes(cur) ? PARENT[cur] : cur;
   $('#sidenav').innerHTML = '<div class="pill" id="pill"></div>' + (Cloud.admin ? [...NAV, ['Admin', [['admin', 'Espace admin', 'shield']]]] : NAV).map(([sec, items]) => (sec ? `<div class="navsec">${sec}</div>` : '') + items.map(([k, t, i, cnt]) => {
@@ -530,11 +531,12 @@ function route() {
   let [v, arg] = h.split(/-(.+)/);
   if (v === 'themes') v = 'entrainement';
   if (v === 'stats') v = 'progres';
-  const views = { accueil: home, cours: () => coursPage(arg), lecon: () => lessonPage(arg), fiche: () => fichePage(arg), entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), installer: installPage, revision, erreurs, favoris, express, faibles, defi: () => defiPage(arg), transfert: () => transfertPage(arg), amis: () => amis(arg), admin: () => adminPage(arg), jouer: () => S.session ? play() : home() };
+  const views = { accueil: home, cours: () => coursPage(arg), lecon: () => lessonPage(arg), fiche: () => fichePage(arg), entrainement: () => train(arg), theme: () => theme(+arg), examen: () => examSetup(arg), panneaux: () => signsPage(arg), progres: () => progress(arg), confidentialite: () => legal('conf'), mentions: () => legal('ment'), installer: installPage, revision, erreurs, favoris, express, faibles, pieges, cartes, defi: () => defiPage(arg), transfert: () => transfertPage(arg), amis: () => amis(arg), admin: () => adminPage(arg), jouer: () => S.session ? play() : home() };
   if (!views[v]) v = 'accueil';
   V().style.removeProperty('--c');
   renderNav(v);
   views[v]();
+  try { const ta = V().querySelector('.tabs a.on'); if (ta) ta.parentNode.scrollLeft = ta.offsetLeft - 24; } catch (e) { }
   try { const h = V().querySelector('h1'); const wp = document.getElementById('wco-page'); if (wp) wp.textContent = h ? h.textContent.trim() : ''; } catch (e) { }
   Theme.apply();
   if (v !== 'jouer') { V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); }
@@ -625,7 +627,7 @@ function home() {
       <div class="row"><button class="btn pri" id="ns-go">${ns.b}${ico('arrow', 'arr')}</button>${ns.k === 'resume' ? '<button class="btn ghost" id="drop">Abandonner</button>' : ''}</div>
     </section>
     <div class="grid g3 kpis homekpis" >
-      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}</a>
+      <a class="card kpi aurora" href="#progres" style="--g1:#4f7cff;--g2:#8b5cf6"><span>Progression</span><b>${num(prog, '%')}</b>${bar(prog, 'style="--c:var(--ink)"')}<span class="kstreak">${g.seen}/${Q.length} vues</span></a>
       <a class="card kpi aurora" href="#progres-pret" style="--g1:#8b5cf6;--g2:#ec4899"><span>Niveau</span><b class="lvl">${rd.level}</b><div class="steps">${LEVELS.map((l, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('')}</div></a>
       <a class="card kpi aurora" href="#progres-reglages" style="--g1:#f59e0b;--g2:#f97316"><span>Objectif du jour</span><b>${num(done)}<small> / ${goalEff()}</small></b>${bar(pct(done, goalEff()), `style="--c:${done >= goalEff() ? 'var(--ok)' : 'var(--ink)'}"`)}<span class="kstreak">${plural(st, 'jour')} de suite</span></a>
     </div>
@@ -670,6 +672,9 @@ function train(tab = '') {
   if (tab === 'modes') body = `<div class="tiles stagger">
       ${tile({ id: 'm-img', i: 'image', g: 'pink', t: 'Questions en images', s: 'Panneaux, situations, voyants' })}
       ${tile({ id: 'm-rand', i: 'shuffle', g: 'sky', t: 'Série aléatoire', s: '20 questions mélangées' })}
+      ${tile({ href: '#pieges', i: 'flag', g: 'rose', t: 'Questions pièges', s: 'Les plus ratées par les membres' })}
+      ${tile({ href: '#express', i: 'zap', g: 'gold', t: 'Révision express', s: '5 questions · 2 minutes' })}
+      ${tile({ href: '#cartes', i: 'sign', g: 'teal', t: 'Cartes panneaux', s: 'Retourne la carte, retiens le panneau' })}
     </div>`;
   V().innerHTML = `${header('S’entraîner', { '': 'Les 10 thèmes de l’examen théorique général.', series: 'Entraîne-toi sur des séries complètes de 40 questions.', revisions: 'Retravaille ce que tu maîtrises mal.', modes: 'Des séries mélangées pour varier.' }[tab])}
   ${tabs('entrainement', tab, [['', 'Thèmes'], ['series', 'Séries de 40'], ['revisions', 'Révisions'], ['modes', 'Modes']])}${body}`;
@@ -747,6 +752,7 @@ function examSetup(arg) {
     <div class="toggle"><span><b>Mode officiel</b><span class="muted small">Aucune correction avant la fin (recommandé)</span></span><button class="sw on" id="e-off" aria-label="Mode officiel"></button></div>
     <div class="toggle"><span><b>20 secondes par question</b><span class="muted small">Comme le jour J : passage automatique, sans retour en arrière</span></span><button class="sw ${S.perQ ? 'on' : ''}" id="e-pq" aria-label="20 secondes par question"></button></div>
     <button class="btn pri full" style="margin-top:14px" id="e-go">Examen aléatoire${ico('arrow', 'arr')}</button>
+    <button class="btn full" style="margin-top:10px" id="e-real">${ico('timer')}Conditions réelles : 20 s par question</button>
     <p class="muted small" style="margin:12px 0 0">Comme à l’examen, la plupart des questions sont des situations ou des questions à plusieurs réponses. L’examen aléatoire tire 40 questions au hasard, 4 par thème. Les examens numérotés ont toujours les mêmes questions : idéal pour suivre tes progrès.</p>
   </section>
   <div class="grid g3 kpis" style="margin-top:12px">
@@ -763,6 +769,7 @@ function examSetup(arg) {
   const sw = $('#e-off'), pq = $('#e-pq'); sw.onclick = () => sw.classList.toggle('on');
   pq.onclick = () => { pq.classList.toggle('on'); S.perQ = pq.classList.contains('on'); if (S.perQ) sw.classList.add('on'); save(); };
   const perQ = () => pq.classList.contains('on') ? 20000 : 0;
+  $('#e-real').onclick = realExam;
   $('#e-go').onclick = () => newSession({ kind: 'exam', title: 'Examen blanc aléatoire', qs: pickExam(), immediate: !sw.classList.contains('on'), limit: EXAM.minutes * 6e4, perQ: perQ() });
   V().querySelectorAll('.sn').forEach(b => b.onclick = () => startSeries('exam', +b.dataset.n, null, !sw.classList.contains('on'), perQ()));
   mountChart('ch2', [['exam']]);
@@ -787,7 +794,7 @@ function signsPage(fam) {
   const slug = f => f.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, '-').replace(/-$/, '');
   const cur = fams.find(f => slug(f) === fam) || fams[0];
   const keys = Object.keys(info).filter(k => info[k][0] === cur && window.SIGNS[k]);
-  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
+  V().innerHTML = `${header('Panneaux', 'Les panneaux, feux et voyants classés par famille.', `<div class="row"><a class="btn pri" href="#cartes">${ico('layers')}Cartes mémo</a><button class="btn" id="sg-q1">${ico('image')}Quel est ce panneau ?</button><button class="btn" id="sg-q2">${ico('sign')}Retrouve le panneau</button></div>`)}
   <div class="tabs">${fams.map(f => `<a href="#panneaux-${slug(f)}" class="${f === cur ? 'on' : ''}">${f}</a>`).join('')}</div>
   <div class="signs stagger">${keys.map(k => `<button class="sgn ${isWide(k) ? 'wide' : ''}" data-k="${k}">${sg(k)}<span>${esc(info[k][1])}</span></button>`).join('')}</div>`;
   V().querySelectorAll('.sgn').forEach(b => b.onclick = () => {
@@ -976,8 +983,9 @@ function finish(timeout) {
   let passed = null;
   if (ss.kind === 'exam') { passed = score >= EXAM.pass; S.exams.push({ d: Date.now(), score, total: n, dur, passed, cats, title: ss.title, items: res.map(r => [r.q.id, r.sel]), qt: ss.ids.map(id => Math.round(((ss.qt || {})[id] || 0) / 1000)) }); }
   if (ss.key) { S.sres = S.sres || {}; const r = S.sres[ss.key] || { best: 0, n: 0, total: n }; S.sres[ss.key] = { best: Math.max(r.best, score), last: score, n: r.n + 1, total: n, d: Date.now() }; }
+  if (ss.challenge && score > ss.challenge.s) S.defiWins = (S.defiWins || 0) + 1;
   checkBadges();
-  S.series++; S.session = null; save();
+  S.series++; S.session = null; save(); checkAch();
   renderResult({ title: ss.title, kind: ss.kind, res, score, n, dur, passed, cats, timeout, ch: ss.challenge });
 }
 function renderResult(R) {
@@ -1355,7 +1363,7 @@ function toReview() {
 
 /* ===== Progrès ===== */
 function progress(tab = '') {
-  if (!['', 'revoir', 'themes', 'pret', 'reglages'].includes(tab)) tab = '';
+  if (!['', 'revoir', 'themes', 'pret', 'badges', 'reglages'].includes(tab)) tab = '';
   const g = globalStats(), rd = readiness();
   let body = '';
   if (!tab) {
@@ -1416,6 +1424,7 @@ function progress(tab = '') {
       <p class="small muted"><a href="#confidentialite" style="color:inherit">Confidentialité</a> · <a href="#mentions" style="color:inherit">Mentions légales</a> · Banque de questions version ${DB.version.split('-').reverse().join('/')}</p>
     </div>`;
   }
+  if (tab === 'badges') body = badgesHTML();
   if (tab === 'themes') body = `<div class="list stagger">${CATS.map(c => { const s = catStats(c.id); return row({ href: '#theme-' + c.id, n: c.id, c: cc(c.id), t: esc(c.name), s: `${s.mastered} maîtrisées · ${s.seen}/${s.total} vues`, p: pct(s.mastered, s.total), r: s.attempts ? s.rate + ' %' : '—' }); }).join('')}</div><p class="muted small" style="margin-top:10px">Barre : questions maîtrisées · pourcentage : taux de réussite.</p>`;
   if (tab === 'pret') {
     const li = LEVELS.indexOf(rd.level);
@@ -1426,7 +1435,7 @@ function progress(tab = '') {
     <p class="notice">Indicateur explicable, fondé uniquement sur tes résultats réels. Il ne garantit pas la réussite à l’examen.</p></div>`;
   }
   V().innerHTML = `${header('Mes progrès', Cloud.user ? 'Synchronisés avec ton compte.' : 'Enregistrés sur cet appareil. Crée un compte pour les retrouver partout.', Cloud.enabled() ? `<button class="btn" id="mac">${ico('user')}${Cloud.user ? 'Mon compte' : 'Se connecter'}</button>` : '')}
-  ${tabs('progres', tab, [['', 'Résumé'], ['revoir', 'À revoir'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['reglages', 'Réglages']])}${body}`;
+  ${tabs('progres', tab, [['', 'Résumé'], ['revoir', 'À revoir'], ['themes', 'Thèmes'], ['pret', 'Suis-je prêt ?'], ['badges', 'Badges'], ['reglages', 'Réglages']])}${body}`;
   if (!tab) mountChart('ch1', [['exam'], ['series'], ['day']]);
   V().querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); route(); });
   const sn = $('#sync-now'); if (sn) sn.onclick = async () => { sn.disabled = true; sn.textContent = 'Synchronisation…'; await Cloud.push(); toast(Cloud.state === 'ok' ? 'Progression synchronisée' : 'Synchronisation impossible pour le moment'); route(); };
@@ -1760,12 +1769,13 @@ const Admin = { members: null, reports: null, sort: 'recent', q: '' };
 const REASON_LBL = { wrong_answer: 'Mauvaise réponse', unclear: 'Pas clair', image: 'Image', outdated: 'Règle dépassée', typo: 'Faute', other: 'Autre' };
 const fmtD = t => t ? new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 function adminPage(tab) {
-  tab = tab === 'signalements' ? 'signalements' : '';
+  tab = ['signalements', 'questions'].includes(tab) ? tab : '';
   if (!Cloud.user || !Cloud.admin) { V().innerHTML = `${header('Espace admin', '')}<div class="card empty">${ico('lock')}<div>Accès réservé à l’administrateur.${Cloud.user ? '' : ' Connecte-toi avec ton compte.'}</div></div>`; return; }
-  V().innerHTML = `${header('Espace admin', 'Membres, scores et signalements. Visible seulement par toi.')}${tabs('admin', tab, [['', 'Membres'], ['signalements', 'Signalements']])}<div id="adm"><div class="loader"><div class="spin"></div><div>Chargement…</div></div></div>`;
+  V().innerHTML = `${header('Espace admin', 'Membres, scores et signalements. Visible seulement par toi.')}${tabs('admin', tab, [['', 'Membres'], ['questions', 'Questions'], ['signalements', 'Signalements']])}<div id="adm"><div class="loader"><div class="spin"></div><div>Chargement…</div></div></div>`;
   (async () => {
     try {
-      if (tab === '') { Admin.members = await Cloud.rpc('admin_members'); adminMembers(); }
+      if (tab === '') { const [m, a] = await Promise.all([Cloud.rpc('admin_members'), Cloud.rpc('admin_activity', { p_days: 30 }).catch(() => null)]); Admin.members = m; Admin.activity = a; adminMembers(); }
+      else if (tab === 'questions') { await loadQStats(); adminQuestions(); }
       else { Admin.reports = await Cloud.rpc('admin_reports'); adminReports(); }
     } catch (e) { const el = $('#adm'); if (el) el.innerHTML = `<div class="card empty">${ico('close')}<div>Chargement impossible : ${esc(e.message || 'erreur')}</div></div>`; }
   })();
@@ -1775,7 +1785,7 @@ function adminMembers() {
   const all = Admin.members || [], q = Admin.q.toLowerCase();
   const sorters = { recent: (a, b) => new Date(b.last_active || b.created_at) - new Date(a.last_active || a.created_at), seen: (a, b) => b.seen - a.seen, rate: (a, b) => b.rate - a.rate, week: (a, b) => b.week - a.week };
   const list = all.filter(m => !q || (m.email || '').toLowerCase().includes(q) || (m.pseudo || '').toLowerCase().includes(q)).sort(sorters[Admin.sort]);
-  el.innerHTML = `<div class="grid g4 stagger" style="margin-bottom:12px">
+  el.innerHTML = `${activityChart(Admin.activity)}<div class="grid g4 stagger" style="margin-bottom:12px">
       <div class="card stat"><b>${num(all.length)}</b><span>membres</span></div>
       <div class="card stat"><b>${num(all.filter(m => m.today_n > 0).length)}</b><span>actifs aujourd’hui</span></div>
       <div class="card stat"><b>${num(all.filter(m => m.week > 0).length)}</b><span>actifs cette semaine</span></div>
@@ -1795,8 +1805,174 @@ function adminReports() {
   el.innerHTML = r.length ? `<div class="list">${r.map(x => { const q = byId[x.question_id]; return `<div class="card adm"><div class="admh"><b>${esc(x.question_id)} · ${REASON_LBL[x.reason] || esc(x.reason)}</b><span class="muted small">${fmtD(x.created_at)}${x.email ? ' · ' + esc(x.email) : ''}</span></div>
     ${q ? `<p class="small" style="margin:6px 0 4px">${esc(q.q)}</p><p class="muted small" style="margin:0">Bonne réponse : ${q.c.map(i => esc(q.a[i])).join(' · ')}</p>` : '<p class="muted small">Question introuvable dans la banque actuelle.</p>'}
     ${x.message ? `<div class="tip" style="margin-top:8px">${esc(x.message)}</div>` : ''}
-    <div class="chips" style="margin-top:10px">${Object.entries(st).map(([k, t]) => `<button class="chip ${x.status === k ? 'on' : ''}" data-rid="${x.id}" data-rs="${k}">${t}</button>`).join('')}</div></div>`; }).join('')}</div>` : `<div class="card empty">${ico('check')}<div>Aucun signalement pour l’instant.</div></div>`;
+    <div class="chips" style="margin-top:10px">${Object.entries(st).map(([k, t]) => `<button class="chip ${x.status === k ? 'on' : ''}" data-rid="${x.id}" data-rs="${k}">${t}</button>`).join('')}</div>${q ? `<button class="btn ghost" data-edit="${x.question_id}" style="margin-top:8px">${ico('note')}Modifier la question</button>` : ''}</div>`; }).join('')}</div>` : `<div class="card empty">${ico('check')}<div>Aucun signalement pour l’instant.</div></div>`;
+  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editQuestion(b.dataset.edit, adminReports));
   el.querySelectorAll('[data-rid]').forEach(b => b.onclick = async () => { try { await Cloud.rpc('admin_report_status', { p_id: +b.dataset.rid, p_status: b.dataset.rs }); const x = Admin.reports.find(y => y.id === +b.dataset.rid); if (x) x.status = b.dataset.rs; adminReports(); toast('Statut mis à jour'); } catch (e) { toast('Impossible de modifier'); } });
+}
+
+/* ===== Corrections de questions faites depuis l'espace admin ===== */
+const ORIG = {};
+function applyOverrides(list) {
+  (list || []).forEach(o => {
+    const q = byId[o.id]; if (!q || !Array.isArray(o.a) || !Array.isArray(o.c)) return;
+    if (!ORIG[o.id]) ORIG[o.id] = { q: q.q, a: q.a.slice(), c: q.c.slice(), e: q.e, tip: q.tip };
+    Object.assign(q, { q: o.q, a: o.a, c: o.c, e: o.e, tip: o.tip || undefined, edited: true });
+  });
+}
+async function loadOverrides() {
+  try { applyOverrides(JSON.parse(localStorage.getItem('drivo_ovr') || '[]')); } catch (e) { }
+  if (!CFG.supabaseUrl) return;
+  try {
+    const r = await fetch(CFG.supabaseUrl + '/rest/v1/question_overrides?select=id,q,a,c,e,tip', { headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey } });
+    if (!r.ok) return; const list = await r.json();
+    Object.keys(ORIG).forEach(id => { if (!list.find(o => o.id === id)) { Object.assign(byId[id], ORIG[id], { edited: false }); delete ORIG[id]; } });
+    applyOverrides(list); try { localStorage.setItem('drivo_ovr', JSON.stringify(list)); } catch (e) { }
+  } catch (e) { }
+}
+
+/* ===== Examen en conditions réelles : 20 s par question, pas de retour, résultat à la fin ===== */
+function realExam() {
+  const box = document.createElement('div'); box.className = 'onb cdown'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = `<div class="card" style="text-align:center;max-width:420px"><h2>Examen en conditions réelles</h2><p class="muted small" style="margin:8px 0 0">40 questions · 20 secondes chacune · pas de retour en arrière · résultat à la fin. Il faut ${EXAM.pass}/40.</p><div class="cdn" id="cdn" aria-live="assertive">3</div><button class="btn ghost" id="cd-x">Annuler</button></div>`;
+  document.body.appendChild(box);
+  let n = 3; const t = setInterval(() => { n--; const el = box.querySelector('#cdn'); if (n > 0) { el.textContent = n; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } else { clearInterval(t); box.remove(); newSession({ kind: 'exam', title: 'Examen en conditions réelles', qs: pickExam(), immediate: false, limit: EXAM.minutes * 6e4, perQ: 20000 }); } }, 1000);
+  box.querySelector('#cd-x').onclick = () => { clearInterval(t); box.remove(); };
+}
+
+/* ===== Questions pièges : celles que les membres ratent le plus ===== */
+let QSTATS = null;
+async function loadQStats() { if (QSTATS) return QSTATS; try { QSTATS = {}; (await rpcAnon('question_stats', {})).forEach(r => QSTATS[r.id] = r); } catch (e) { QSTATS = null; } return QSTATS; }
+async function pieges() {
+  V().innerHTML = `${header('Questions pièges', 'Les questions les plus ratées par les membres de Drivo.')}<div class="loader"><div class="spin"></div><div>Calcul des questions les plus ratées…</div></div>`;
+  const st = await loadQStats();
+  if (!location.hash.startsWith('#pieges')) return;
+  const hard = st ? Q.filter(q => st[q.id] && st[q.id].n >= 3 && st[q.id].ko / st[q.id].n >= 0.3).sort((a, b) => st[b.id].ko / st[b.id].n - st[a.id].ko / st[a.id].n).slice(0, 40) : [];
+  const fill = hard.length < 20 ? shuffle(Q.filter(q => q.diff === 3 && !hard.includes(q) && !(S.att[q.id] && S.att[q.id].box >= 3))).slice(0, 20 - hard.length) : [];
+  const qs = shuffle([...hard.slice(0, 20), ...fill]);
+  V().innerHTML = `${header('Questions pièges', 'Les questions les plus ratées par les membres de Drivo.')}
+  <section class="hero aurora" style="--g1:#f43f5e;--g2:#8b5cf6"><span class="eyebrow"><span class="dot"></span>${qs.length} questions · correction immédiate</span>
+    <h2>Celles qui font tomber tout le monde</h2>
+    <p>${hard.length ? `${hard.length} question${hard.length > 1 ? 's' : ''} ratée${hard.length > 1 ? 's' : ''} par au moins 30 % des membres (sur 3 réponses minimum)${fill.length ? `, complétées${fill.length > 1 ? '' : ''} par ${fill.length} question${fill.length > 1 ? 's' : ''} difficile${fill.length > 1 ? 's' : ''} que tu ne maîtrises pas encore` : ''}.` : 'Pas encore assez de réponses des membres : la série est faite de questions difficiles que tu ne maîtrises pas encore. Elle s’affinera avec le temps.'}</p>
+    <button class="btn pri" id="pg-go">Lancer la série ${ico('arrow')}</button></section>`;
+  $('#pg-go').onclick = () => newSession({ kind: 'train', title: 'Questions pièges', qs, immediate: true });
+}
+
+/* ===== Cartes mémo des panneaux ===== */
+const SIGN_KEYS = () => Object.keys(window.SIGN_INFO).filter(k => window.SIGNS[k]);
+const cardsKnown = () => SIGN_KEYS().filter(k => S.cards && S.cards[k] && S.cards[k].box >= 2).length;
+function cartes() {
+  S.cards = S.cards || {};
+  const keys = SIGN_KEYS(), score = k => (S.cards[k] ? S.cards[k].box * 10 + (Date.now() - S.cards[k].last < DAY ? 5 : 0) : -1) + Math.random() * 3;
+  const deck = keys.slice().sort((a, b) => score(a) - score(b)).slice(0, 20);
+  let i = 0, flipped = false, known = 0;
+  const draw = () => {
+    if (i >= deck.length) {
+      checkAch();
+      V().innerHTML = `${back('panneaux', 'Panneaux')}${header('Cartes mémo', '')}<div class="card score"><div class="muted" style="font-weight:600">Session terminée</div><div class="big">${known}<small> / ${deck.length}</small></div><p class="muted">Panneaux connus dans cette session. Au total : ${cardsKnown()}/${keys.length} panneaux maîtrisés.</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn pri" id="cd-again">Nouvelle session</button><a class="btn ghost" href="#panneaux">Panneaux</a></div></div>`;
+      $('#cd-again').onclick = cartes; return;
+    }
+    const k = deck[i], [fam, name, mean] = window.SIGN_INFO[k];
+    V().innerHTML = `${back('panneaux', 'Panneaux')}${header('Cartes mémo', `Carte ${i + 1}/${deck.length} · ${cardsKnown()}/${keys.length} panneaux maîtrisés`)}
+    <div class="bar" style="--c:var(--ink);margin-bottom:14px"><i style="width:${i / deck.length * 100}%"></i></div>
+    <button class="fcard ${flipped ? 'flip' : ''}" id="fc" aria-label="${flipped ? esc(name) : 'Retourner la carte'}"><span class="fin">
+      <span class="ff"><span class="fsg ${isWide(k) ? 'wide' : ''}">${sg(k)}</span><span class="muted small">Touche pour voir la réponse</span></span>
+      <span class="fb"><span class="tag">${esc(fam)}</span><b>${esc(name)}</b>${mean ? `<span class="muted">${esc(mean)}</span>` : ''}</span></span></button>
+    <div class="row fcbtn" style="${flipped ? '' : 'visibility:hidden'}"><button class="btn" id="fc-no">${ico('repeat')}À revoir</button><button class="btn pri" id="fc-ok">${ico('check')}Je savais</button></div>`;
+    $('#fc').onclick = () => { flipped = !flipped; draw(); };
+    const ans = ok => { const c = S.cards[k] || { box: 0 }; S.cards[k] = { box: ok ? Math.min(5, c.box + 1) : 0, last: Date.now() }; if (ok) known++; i++; flipped = false; save(); draw(); };
+    const no = $('#fc-no'), yes = $('#fc-ok'); if (flipped) { no.onclick = () => ans(false); yes.onclick = () => ans(true); }
+  };
+  draw();
+}
+
+/* ===== Badges ===== */
+const answered = () => Object.values(S.att).reduce((s, a) => s + (a.n || 0), 0);
+const ACH = [
+  ['q100', 'zap', 'Lancé', '100 réponses données', () => answered() >= 100, () => `${Math.min(answered(), 100)}/100`],
+  ['q500', 'zap', 'Assidu', '500 réponses données', () => answered() >= 500, () => `${Math.min(answered(), 500)}/500`],
+  ['q1000', 'zap', 'Infatigable', '1 000 réponses données', () => answered() >= 1000, () => `${Math.min(answered(), 1000)}/1000`],
+  ['all', 'layers', 'Tour complet', 'Voir toutes les questions de la banque', () => globalStats().seen >= Q.length, () => `${globalStats().seen}/${Q.length}`],
+  ['s3', 'flag', 'Régulier', '3 jours de suite', () => streak() >= 3, () => `${Math.min(streak(), 3)}/3`],
+  ['s7', 'flag', 'Une semaine', '7 jours de suite', () => streak() >= 7, () => `${Math.min(streak(), 7)}/7`],
+  ['s30', 'flag', 'Un mois', '30 jours de suite', () => streak() >= 30, () => `${Math.min(streak(), 30)}/30`],
+  ['e1', 'timer', 'Premier succès', 'Réussir un examen blanc', () => S.exams.some(e => e.passed), () => ''],
+  ['e5', 'timer', 'Confirmé', 'Réussir 5 examens blancs', () => S.exams.filter(e => e.passed).length >= 5, () => `${Math.min(S.exams.filter(e => e.passed).length, 5)}/5`],
+  ['e40', 'star', 'Sans faute', 'Faire 40/40 à un examen blanc', () => S.exams.some(e => e.score === e.total && e.total >= 40), () => ''],
+  ['th', 'cap', 'Parcours validé', 'Valider les 10 thèmes du parcours', () => CATS.length && CATS.every(c => themePath(c.id).done), () => `${CATS.filter(c => themePath(c.id).done).length}/${CATS.length}`],
+  ['sg', 'sign', 'Œil de lynx', 'Maîtriser 50 panneaux en cartes mémo', () => cardsKnown() >= 50, () => `${Math.min(cardsKnown(), 50)}/50`],
+  ['df', 'users', 'Champion', 'Gagner un défi contre un ami', () => (S.defiWins || 0) >= 1, () => ''],
+];
+function checkAch(silent) {
+  S.ach = S.ach || {};
+  const fresh = ACH.filter(([k, , , , ok]) => !S.ach[k] && ok());
+  if (!fresh.length) return;
+  fresh.forEach(([k]) => S.ach[k] = Date.now()); save();
+  if (!silent) setTimeout(() => toast(fresh.length === 1 ? `Badge débloqué : ${fresh[0][2]}` : `${fresh.length} badges débloqués`), 900);
+}
+function badgesHTML() {
+  S.ach = S.ach || {};
+  const n = ACH.filter(([k]) => S.ach[k]).length;
+  return `<p class="muted small" style="margin:0 0 12px">${n}/${ACH.length} badges débloqués</p><div class="achs stagger">${ACH.map(([k, i, t, d, , pr]) => { const on = S.ach[k]; const p = on ? '' : pr(); return `<div class="card ach ${on ? 'on' : ''}"><span class="achi">${ico(on ? i : 'lock')}</span><b>${t}</b><span class="muted small">${d}</span><span class="small achp">${on ? 'Débloqué le ' + new Date(on).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : p || 'À débloquer'}</span></div>`; }).join('')}</div>`;
+}
+
+/* ===== Admin : modifier une question ===== */
+function editQuestion(id, after) {
+  const q = byId[id]; if (!q) return toast('Question introuvable');
+  let ans = q.a.map((t, i) => ({ t, ok: q.c.includes(i) }));
+  const draw = () => dialog(`<h2>Modifier ${esc(id)}</h2><p class="muted small">${q.edited ? 'Déjà corrigée depuis l’admin.' : 'Version d’origine.'} La correction s’applique à tous les membres dès le prochain chargement.</p>
+    <form id="eq" style="display:grid;gap:10px;margin-top:12px">
+      <label class="lbl" for="eq-q">Énoncé</label><textarea class="inp ta" id="eq-q" rows="3" required>${esc(q.q)}</textarea>
+      <div class="lbl">Réponses (coche les bonnes)</div>
+      ${ans.map((a, i) => `<div class="row eqa" style="flex-wrap:nowrap"><label class="eqc"><input type="checkbox" data-ok="${i}" ${a.ok ? 'checked' : ''} aria-label="Bonne réponse ${i + 1}"></label><input class="inp" data-t="${i}" value="${esc(a.t)}" required>${ans.length > 2 ? `<button type="button" class="icon sm" data-del="${i}" aria-label="Supprimer la réponse ${i + 1}">${ico('close')}</button>` : ''}</div>`).join('')}
+      ${ans.length < 6 ? '<button type="button" class="btn ghost" id="eq-add">Ajouter une réponse</button>' : ''}
+      <label class="lbl" for="eq-e">Explication</label><textarea class="inp ta" id="eq-e" rows="4" required>${esc(q.e)}</textarea>
+      <label class="lbl" for="eq-t">Astuce (facultatif)</label><input class="inp" id="eq-t" value="${esc(q.tip || '')}">
+      <p class="small" id="eq-m" style="margin:0;min-height:18px;color:var(--warn)"></p>
+      <div class="row">${q.edited ? '<button type="button" class="btn ghost" id="eq-r">Rétablir l’original</button>' : ''}<button type="button" class="btn ghost" data-close>Annuler</button><button class="btn pri" style="flex:1">Enregistrer</button></div>
+    </form>`, d => {
+    const sync = () => { ans = ans.map((a, i) => ({ t: d.querySelector(`[data-t="${i}"]`).value, ok: d.querySelector(`[data-ok="${i}"]`).checked })); };
+    const keep = () => ({ q: d.querySelector('#eq-q').value, e: d.querySelector('#eq-e').value, t: d.querySelector('#eq-t').value });
+    const redraw = () => { const k = keep(); draw(); const d2 = $('#dlg'); d2.querySelector('#eq-q').value = k.q; d2.querySelector('#eq-e').value = k.e; d2.querySelector('#eq-t').value = k.t; };
+    const add = d.querySelector('#eq-add'); if (add) add.onclick = () => { sync(); ans.push({ t: '', ok: false }); redraw(); };
+    d.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { sync(); ans.splice(+b.dataset.del, 1); redraw(); });
+    const rs = d.querySelector('#eq-r'); if (rs) rs.onclick = async () => { try { await Cloud.rpc('admin_question_reset', { p_id: id }); if (ORIG[id]) { Object.assign(q, ORIG[id], { edited: false }); delete ORIG[id]; } closeDialog(); toast('Question rétablie'); after && after(); } catch (e) { d.querySelector('#eq-m').textContent = 'Impossible : ' + (e.message || 'erreur'); } };
+    d.querySelector('#eq').onsubmit = async e => {
+      e.preventDefault(); sync(); const m = d.querySelector('#eq-m'), k = keep();
+      const a = ans.map(x => x.t.trim()), c = ans.map((x, i) => x.ok ? i : -1).filter(i => i >= 0);
+      if (a.some(x => !x)) return m.textContent = 'Une réponse est vide.';
+      if (!c.length) return m.textContent = 'Coche au moins une bonne réponse.';
+      if (c.length === a.length) return m.textContent = 'Toutes les réponses ne peuvent pas être justes.';
+      m.textContent = '…';
+      try {
+        await Cloud.rpc('admin_question_save', { p_id: id, p_q: k.q.trim(), p_a: a, p_c: c, p_e: k.e.trim(), p_tip: k.t.trim() });
+        applyOverrides([{ id, q: k.q.trim(), a, c, e: k.e.trim(), tip: k.t.trim() }]);
+        closeDialog(); toast('Question corrigée pour tout le monde'); after && after();
+      } catch (err) { m.textContent = 'Enregistrement impossible : ' + (err.message || 'erreur'); }
+    };
+  });
+  draw();
+}
+function adminQuestions() {
+  const el = $('#adm'); if (!el) return;
+  const st = QSTATS || {}, q = (Admin.qq || '').trim().toLowerCase();
+  const rate = x => st[x.id] && st[x.id].n ? Math.round(100 * st[x.id].ko / st[x.id].n) : -1;
+  let list = q ? Q.filter(x => x.id.toLowerCase() === q || x.q.toLowerCase().includes(q)) : Q.filter(x => st[x.id] && st[x.id].n >= 2).sort((a, b) => rate(b) - rate(a));
+  list = list.slice(0, 40);
+  el.innerHTML = `<div class="row" style="margin-bottom:12px"><input class="inp" id="aqq" placeholder="Rechercher par numéro (Q0123) ou par mot" value="${esc(Admin.qq || '')}" style="flex:1;min-width:200px"></div>
+    <p class="muted small" style="margin:0 0 10px">${q ? `${list.length} résultat${list.length > 1 ? 's' : ''}` : 'Les questions les plus ratées par les membres (2 réponses minimum). Une question ratée par presque tout le monde est souvent mal formulée.'}</p>
+    <div class="list">${list.map(x => `<div class="card adm"><div class="admh"><b>${esc(x.id)}${x.edited ? ' · corrigée' : ''}</b><span class="muted small">${st[x.id] ? `${st[x.id].n} réponse${st[x.id].n > 1 ? 's' : ''} · ${rate(x)} % ratées` : 'pas encore de réponse'}</span></div><p class="small" style="margin:6px 0 4px">${esc(x.q)}</p><p class="muted small" style="margin:0">Bonne réponse : ${x.c.map(i => esc(x.a[i])).join(' · ')}</p><button class="btn ghost" data-edit="${x.id}" style="margin-top:8px">${ico('note')}Modifier</button></div>`).join('') || '<p class="muted small">Aucune question.</p>'}</div>`;
+  const i = $('#aqq'); let tm = 0; i.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { Admin.qq = i.value; const pos = i.selectionStart; adminQuestions(); const j = $('#aqq'); j.focus(); j.setSelectionRange(pos, pos); }, 250); };
+  el.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editQuestion(b.dataset.edit, adminQuestions));
+}
+function activityChart(rows) {
+  if (!rows || !rows.length) return '';
+  const W = 600, H = 150, max = Math.max(1, ...rows.map(r => r.actives)), bw = W / rows.length;
+  const tot = rows.reduce((s, r) => s + r.questions, 0), su = rows.reduce((s, r) => s + r.signups, 0);
+  return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Activité sur 30 jours</h2><span class="muted small">${num(tot)} questions · ${su} inscription${su > 1 ? 's' : ''}</span></div>
+    <svg viewBox="0 0 ${W} ${H + 18}" class="actc" role="img" aria-label="Membres actifs par jour sur 30 jours">
+      ${rows.map((r, i) => { const h = r.actives / max * (H - 10); return `<rect x="${i * bw + 2}" y="${H - h}" width="${bw - 4}" height="${Math.max(h, 1)}" rx="3" class="ab"><title>${new Date(r.day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} : ${r.actives} actif${r.actives > 1 ? 's' : ''}, ${r.questions} questions, ${r.signups} inscription${r.signups > 1 ? 's' : ''}</title></rect>${r.signups ? `<circle cx="${i * bw + bw / 2}" cy="${H - h - 8}" r="4" class="as"/>` : ''}`; }).join('')}
+      <text x="0" y="${H + 15}" class="at">${new Date(rows[0].day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</text><text x="${W}" y="${H + 15}" class="at" text-anchor="end">aujourd’hui</text>
+    </svg><div class="rlegend" style="margin:6px 0 0"><span><i class="gm"></i>Membres actifs</span><span><i class="as2"></i>Jour avec inscription</span></div></div>`;
 }
 
 /* ===== Boîte de dialogue & clavier ===== */
@@ -1851,5 +2027,5 @@ window.__coderouteSeriesDump = () => ({
   mix: Array.from({ length: SERIES.mix }, (_, i) => seriesCompute('mix', i + 1).map(q => q.id)),
   theme: Object.fromEntries(CATS.map(c => [c.id, Array.from({ length: SERIES.theme }, (_, i) => seriesCompute('theme', i + 1, c.id).map(q => q.id))]))
 });
-loadData().then(() => { Remind.boot(); onboarding(); });
+loadData().then(() => { if (DB) checkAch(true); Remind.boot(); onboarding(); });
 }

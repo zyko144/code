@@ -114,7 +114,7 @@ main { padding: clamp(18px, 3.4vw, 44px); padding-bottom: 120px; max-width: 1060
 .sel, .inp { width: 100%; min-height: 46px; border-radius: 11px; background: var(--bg2); color: var(--ink); border: 1px solid var(--line2); padding: 0 14px; font: inherit; font-size: 16px; transition: border-color .2s }
 .sel:focus, .inp:focus { border-color: var(--ink2); outline: none }
 .tabs { position: relative; display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; scrollbar-width: none }
-.tabs a { position: relative; padding: 10px 0 12px; color: var(--ink3); text-decoration: none; font-weight: 600; font-size: 14.5px; white-space: nowrap; transition: color .2s }
+.tabs a { position: relative; padding: 10px 0 12px; color: var(--ink3); text-decoration: none; font-weight: 600; font-size: 14.5px; white-space: nowrap; flex: none; transition: color .2s }
 .tabs a:hover { color: var(--ink2) }
 .tabs a.on { color: var(--ink) }
 .tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); border-radius: 2px; animation: grow .35s var(--ease) }
@@ -663,3 +663,34 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
   .pfn { background: #000 !important }
   .muted, .sub { color: #333 !important }
 }
+
+/* Compte à rebours examen réel */
+.cdn { font-size: 76px; font-weight: 800; margin: 18px 0; background: linear-gradient(135deg, #4f7cff, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent }
+.cdn.pop { animation: cdpop .5s var(--ease) }
+@keyframes cdpop { from { transform: scale(1.5); opacity: 0 } to { transform: none; opacity: 1 } }
+/* Cartes mémo */
+.fcard { display: block; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 4/3; perspective: 1200px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit }
+.fin { position: relative; display: block; width: 100%; height: 100%; transition: transform .5s var(--ease); transform-style: preserve-3d }
+.fcard.flip .fin { transform: rotateY(180deg) }
+.ff, .fb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line2); backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center }
+.fb { transform: rotateY(180deg); background: linear-gradient(160deg, color-mix(in srgb, #4f7cff 16%, var(--card)), color-mix(in srgb, #8b5cf6 16%, var(--card))) }
+.fb b { font-size: 22px }
+.fsg { width: 46%; max-width: 170px } .fsg.wide { width: 80%; max-width: 320px }
+.fsg svg, .fsg img { width: 100%; height: auto; display: block }
+.fcbtn { justify-content: center; margin-top: 16px } .fcbtn .btn { min-width: 150px }
+@media (prefers-reduced-motion: reduce) { .fin { transition: none } }
+/* Badges */
+.achs { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px }
+.ach { display: grid; gap: 4px; align-content: start; opacity: .6 }
+.ach.on { opacity: 1; border-color: color-mix(in srgb, #8b5cf6 50%, var(--line)) }
+.achi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg2); color: var(--ink3); margin-bottom: 6px }
+.ach.on .achi { background: linear-gradient(135deg, #4f7cff, #8b5cf6); color: #fff }
+.achi svg { width: 22px; height: 22px }
+.achp { color: var(--ink2); margin-top: 4px }
+/* Admin */
+.actc { width: 100%; height: auto; margin-top: 10px }
+.actc .ab { fill: #6d6cfb } .actc .as { fill: #f59e0b } .actc .at { fill: var(--ink3); font-size: 12px }
+.rlegend i.as2 { background: #f59e0b; border-radius: 50% }
+.ta { min-height: 80px; padding: 10px 14px; resize: vertical; line-height: 1.45 }
+.eqc { display: grid; place-items: center; width: 44px; height: 46px; flex: none }
+.eqc input { width: 22px; height: 22px; accent-color: #6d6cfb }
