@@ -114,7 +114,8 @@ Q Cyclistes|2|Une bande cyclable longe la chaussée à ma droite. Je peux :
 + La franchir pour tourner à droite, après avoir vérifié qu'aucun cycliste n'arrive
 - M'y arrêter quelques instants
 - Y stationner si c'est rapide
-E Une bande cyclable est réservée aux vélos. Je la traverse pour tourner, en cédant le passage aux cyclistes.
++ La franchir pour accéder à une propriété, en cédant le passage aux cyclistes
+E Une bande cyclable est réservée aux vélos. Je la traverse pour tourner, en cédant le passage aux cyclistes. Je peux aussi la couper pour entrer dans une propriété, après avoir laissé passer les cyclistes.
 
 Q Cyclistes|2|Un cycliste roule au milieu de sa voie avant un rétrécissement. Il a le droit de le faire :
 + Oui, pour éviter d'être dépassé dangereusement
@@ -294,7 +295,8 @@ Q Routes en agglomération|2|Une rue est équipée de coussins berlinois (platea
 + Ralentir pour les franchir
 - Les éviter en roulant à cheval sur le trottoir
 - Accélérer pour les franchir vite
-E Ces ralentisseurs incitent à réduire la vitesse. Je les franchis lentement, sans monter sur le trottoir.
++ Les franchir bien droit, sans monter sur le trottoir
+E Ces ralentisseurs incitent à réduire la vitesse. Je les franchis lentement, sans monter sur le trottoir. Je reste dans ma voie en les franchissant.
 
 Q Routes hors agglomération|2|Sur une route à double sens sans séparateur central, hors agglomération, la vitesse maximale par défaut est :
 + 80 km/h, sauf panneau qui fixe une autre limite
@@ -307,8 +309,9 @@ Q Routes hors agglomération|2|Je circule de nuit sur une route sans éclairage 
 + Quand je ne risque d'éblouir personne
 - Tout le temps
 - Seulement en agglomération
++ Hors agglomération, sur une route sans véhicule devant ni en face
 I sc_nuit
-E Les feux de route éclairent loin mais éblouissent. Je repasse en feux de croisement dès que je croise ou suis un véhicule.
+E Les feux de route éclairent loin mais éblouissent. Je repasse en feux de croisement dès que je croise ou suis un véhicule. Les feux de route sont utiles quand la route est dégagée.
 
 Q Autoroutes|2|À l'entrée d'une autoroute, je vois ce panneau. Il interdit :
 + Les piétons
@@ -321,7 +324,8 @@ Q Autoroutes|2|Sur autoroute, je ressens de la fatigue. Je dois :
 + M'arrêter sur une aire de repos
 - M'arrêter sur la bande d'arrêt d'urgence pour dormir
 - Ouvrir la fenêtre et continuer
-E La bande d'arrêt d'urgence est réservée aux urgences. Je prends la prochaine aire pour me reposer.
++ Faire une pause d'au moins un quart d'heure
+E La bande d'arrêt d'urgence est réservée aux urgences. Je prends la prochaine aire pour me reposer. La pause doit être assez longue pour récupérer.
 
 Q Autoroutes|2|Pour quitter l'autoroute, je dois :
 + Me placer sur la voie de droite à temps
@@ -342,9 +346,10 @@ Q Virages|2|À l'approche d'un virage serré, je dois :
 + Ralentir avant d'entrer dans le virage
 - Freiner fort au milieu du virage
 - Accélérer pour sortir plus vite
++ Regarder loin vers la sortie du virage
 I virage_d
 P Route de campagne avec un virage serré à droite, panneau de virage dangereux
-E Je ralentis avant le virage, en ligne droite. Freiner en courbe peut déséquilibrer la voiture.
+E Je ralentis avant le virage, en ligne droite. Freiner en courbe peut déséquilibrer la voiture. Le regard guide la trajectoire.
 
 Q Virages|2|Dans un virage à gauche sans visibilité, je me place :
 + À droite de ma voie
@@ -481,8 +486,9 @@ Q Chaussées glissantes|2|En automne, des feuilles mortes recouvrent la route. J
 + Ralentir car elles rendent la chaussée glissante
 - Garder ma vitesse
 - Freiner fort dessus
++ Éviter les freinages brusques
 P Route forestière en automne recouverte de feuilles mortes mouillées
-E Les feuilles mouillées sont aussi glissantes que du verglas par endroits. Je ralentis et j'anticipe mes freinages.
+E Les feuilles mouillées sont aussi glissantes que du verglas par endroits. Je ralentis et j'anticipe mes freinages. Sur des feuilles mouillées, un freinage brusque fait glisser.
 
 Q Chaussées glissantes|2|Le verglas se forme en priorité :
 + Sur les ponts

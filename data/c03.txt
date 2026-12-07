@@ -121,7 +121,8 @@ Q Autoroutes|2|J'ai manqué ma sortie d'autoroute. Je dois :
 + Prendre la sortie suivante
 - Faire marche arrière sur la bande d'arrêt d'urgence
 - Faire demi-tour par le terre-plein
-E La marche arrière et le demi-tour sont interdits sur autoroute ; on prend simplement la sortie suivante.
++ Rester sur l'autoroute en gardant ma trajectoire
+E La marche arrière et le demi-tour sont interdits sur autoroute ; on prend simplement la sortie suivante. Je continue normalement jusqu'à la sortie suivante.
 
 Q Autoroutes|3|Sur autoroute, les bornes d'appel d'urgence sont espacées d'environ :
 + 2 km
@@ -180,7 +181,8 @@ Q Virages|2|Dans un virage, je dois réduire ma vitesse :
 + Avant d'entrer dans le virage
 - Au milieu du virage
 - À la sortie du virage
-E On ralentit avant le virage, en ligne droite. Freiner dans le virage peut faire perdre l'adhérence.
++ En rétrogradant si nécessaire avant le virage
+E On ralentit avant le virage, en ligne droite. Freiner dans le virage peut faire perdre l'adhérence. Rétrograder avant le virage permet de garder le contrôle avec le frein moteur.
 
 Q Virages|2|Dans un virage à droite sans visibilité, je me place :
 + Sur la droite de ma voie
@@ -212,14 +214,16 @@ Q Pentes|2|Dans une longue descente, je dois :
 + Utiliser le frein moteur en rétrogradant
 - Rouler au point mort pour économiser
 - Freiner en continu avec la pédale
++ Freiner par intermittence si nécessaire
 I descente
-E Le frein moteur évite de surchauffer les freins. Rouler au point mort est dangereux et n'économise pas de carburant.
+E Le frein moteur évite de surchauffer les freins. Rouler au point mort est dangereux et n'économise pas de carburant. Des freinages courts complètent le frein moteur sans faire chauffer les freins.
 
 Q Pentes|3|Freiner en permanence dans une longue descente peut provoquer :
 + L'échauffement des freins et une perte d'efficacité
 - Une meilleure adhérence
 - Une baisse de la consommation de carburant
-E Les freins surchauffés perdent de leur efficacité : c'est le phénomène de « fading ».
++ Un allongement de la distance de freinage
+E Les freins surchauffés perdent de leur efficacité : c'est le phénomène de « fading ». Des freins trop chauds freinent moins bien.
 
 Q Pentes|2|Sur une route de montagne étroite, quand le croisement est impossible, en principe :
 + Le véhicule qui descend doit manœuvrer pour laisser passer celui qui monte
@@ -266,7 +270,8 @@ Q Conditions météorologiques|3|En dépassant un poids lourd par vent latéral,
 + D'être déporté au moment où je sors de la zone abritée par le camion
 - D'être aspiré vers le haut
 - D'avoir une meilleure tenue de route
-E Le camion crée un abri ; en sortant de cette zone, le vent frappe brusquement le véhicule.
++ De devoir corriger ma trajectoire au volant
+E Le camion crée un abri ; en sortant de cette zone, le vent frappe brusquement le véhicule. Je tiens fermement le volant pour corriger l'écart.
 
 Q Pluie|2|L'aquaplaning se produit quand :
 + Une couche d'eau empêche les pneus d'être en contact avec la route
@@ -421,7 +426,8 @@ Q Visibilité|2|Le soleil rasant face à moi m'éblouit. Je dois :
 + Baisser le pare-soleil et ralentir
 - Accélérer pour sortir de la zone
 - Fermer un œil
-E Le soleil rasant réduit fortement la visibilité : on se protège et on adapte sa vitesse.
++ Augmenter ma distance de sécurité
+E Le soleil rasant réduit fortement la visibilité : on se protège et on adapte sa vitesse. Ébloui, je vois moins bien : plus de distance me laisse le temps de réagir.
 
 Q Chaussées glissantes|2|Les feuilles mortes sur la chaussée :
 + Peuvent la rendre glissante
@@ -446,7 +452,8 @@ Q Chaussées glissantes|2|Je roule sur des gravillons. Je dois :
 + Ralentir et éviter les mouvements brusques
 - Accélérer pour passer vite
 - Freiner fortement
-E Les gravillons réduisent l'adhérence et peuvent être projetés sur les autres véhicules.
++ Augmenter mes distances de sécurité
+E Les gravillons réduisent l'adhérence et peuvent être projetés sur les autres véhicules. Les gravillons peuvent être projetés et allongent le freinage.
 
 Q Zones dangereuses|1|Ce panneau annonce :
 + Des chutes de pierres possibles
@@ -480,14 +487,16 @@ Q Zones dangereuses|2|À un passage à niveau, les feux rouges clignotent. Je do
 + M'arrêter
 - Passer rapidement avant le train
 - Klaxonner et passer
++ Attendre que les feux s'éteignent avant de repartir
 I feu_pn
-E Le feu rouge clignotant au passage à niveau impose l'arrêt absolu : un train approche.
+E Le feu rouge clignotant au passage à niveau impose l'arrêt absolu : un train approche. Je repars seulement quand les feux sont éteints et les barrières levées.
 
 Q Zones dangereuses|3|Mon véhicule tombe en panne sur un passage à niveau. Je dois en priorité :
 + Faire évacuer tous les occupants
 - Rester dans le véhicule en attendant le train
 - Chercher la cause de la panne
-E Évacuer immédiatement, s'éloigner des voies, puis alerter avec le téléphone d'urgence s'il existe ou le 112.
++ Prévenir les secours ou utiliser le téléphone du passage à niveau
+E Évacuer immédiatement, s'éloigner des voies, puis alerter avec le téléphone d'urgence s'il existe ou le 112. Après l'évacuation, j'alerte pour que les trains soient arrêtés.
 
 Q Zones dangereuses|2|Je ne m'engage sur un passage à niveau que si :
 + Je suis sûr de pouvoir le dégager immédiatement

@@ -33,7 +33,8 @@ Q Ceinture de sécurité|2|Un passager arrière non attaché lors d'un choc fron
 + Être projeté vers l'avant et blesser les occupants avant
 - Rester immobile
 - Être protégé par la ceinture du conducteur
-E Un passager non attaché devient un projectile très dangereux pour les autres occupants.
++ Être éjecté du véhicule
+E Un passager non attaché devient un projectile très dangereux pour les autres occupants. Sans ceinture, un passager peut être projeté hors de la voiture.
 
 Q Ceinture de sécurité|3|Le prétensionneur de ceinture :
 + Tend la ceinture au moment du choc pour mieux retenir l'occupant
@@ -87,7 +88,8 @@ Q Airbags|3|Après le déploiement d'un airbag, il faut :
 + Faire remplacer le système par un professionnel
 - Le replier soi-même
 - Rouler sans rien faire
-E Un airbag ne sert qu'une fois : le module doit être remplacé.
++ Ne plus rouler sans airbag réparé
+E Un airbag ne sert qu'une fois : le module doit être remplacé. Tant que le système n'est pas remplacé, il ne protège plus.
 
 Q Appuie-têtes|2|L'appuie-tête est bien réglé quand :
 + Son sommet est au niveau du haut de la tête
@@ -123,7 +125,8 @@ Q Sièges enfants|2|Les sièges enfants « dos à la route » sont recommandés 
 + Ils protègent mieux la tête et le cou en cas de choc frontal
 - Ils permettent de surveiller la route
 - Ils sont plus faciles à installer
-E La tête d'un bébé est lourde et sa nuque fragile : la position dos à la route répartit mieux les forces.
++ Ils répartissent les efforts sur tout le dos
+E La tête d'un bébé est lourde et sa nuque fragile : la position dos à la route répartit mieux les forces. Dos à la route, le choc est absorbé par le dos et le siège.
 
 Q Sièges enfants|3|La norme R129 (i-Size) prévoit que l'enfant voyage dos à la route au minimum :
 + Jusqu'à 15 mois
@@ -135,7 +138,8 @@ Q Sièges enfants|2|Le système de fixation Isofix permet :
 + De fixer le siège enfant directement à la structure du véhicule
 - De fixer les bagages
 - De régler la hauteur de l'appuie-tête
-E L'Isofix réduit les erreurs d'installation des sièges enfants.
++ De limiter les erreurs d'installation du siège
+E L'Isofix réduit les erreurs d'installation des sièges enfants. Les points d'ancrage Isofix rendent l'installation plus simple et plus sûre.
 
 Q Sièges enfants|2|Un siège enfant d'occasion :
 + Doit être vérifié : un siège ayant subi un accident doit être remplacé
@@ -147,7 +151,8 @@ Q Sièges enfants|2|Le rehausseur permet :
 + De placer correctement la ceinture adulte sur l'enfant
 - De surélever l'enfant pour qu'il voie la route uniquement
 - De remplacer la ceinture de sécurité
-E Le rehausseur positionne la ceinture sur le bassin et l'épaule de l'enfant.
++ D'éviter que la ceinture passe sur le cou
+E Le rehausseur positionne la ceinture sur le bassin et l'épaule de l'enfant. Bien placée, la ceinture passe sur l'épaule et sur les hanches.
 
 Q Sièges enfants|3|Qui est responsable de l'utilisation d'un dispositif de retenue pour un enfant ?
 + Le conducteur
@@ -172,8 +177,9 @@ Q ESP|3|L'ESP permet :
 + De limiter le sous-virage et le survirage
 - De rouler plus vite dans les virages sans risque
 - De supprimer tout risque de dérapage
++ De corriger une perte de trajectoire en freinant certaines roues
 I v_esp
-E L'ESP limite les dérapages mais ne repousse pas les limites physiques de l'adhérence.
+E L'ESP limite les dérapages mais ne repousse pas les limites physiques de l'adhérence. L'ESP agit roue par roue pour stabiliser la voiture.
 
 Q ESP|2|Depuis 2014, l'ESP est :
 + Obligatoire sur les voitures neuves vendues dans l'Union européenne
@@ -272,7 +278,8 @@ Q Triangle de présignalisation|2|Avant de poser le triangle, je dois :
 + Enfiler le gilet de haute visibilité
 - Éteindre les feux de détresse
 - Retirer la clé et partir chercher de l'aide
-E On allume les feux de détresse, on enfile le gilet, puis on pose le triangle si c'est possible sans danger.
++ Allumer les feux de détresse
+E On allume les feux de détresse, on enfile le gilet, puis on pose le triangle si c'est possible sans danger. Les feux de détresse signalent le véhicule pendant la pose du triangle.
 
 Q Équipements de protection|1|Le casque est obligatoire :
 + Pour les conducteurs et passagers de deux-roues motorisés
@@ -320,8 +327,9 @@ Q Airbags|2|Le voyant d'airbag reste allumé en roulant. Je dois :
 + Faire vérifier rapidement le système
 - Ignorer le voyant
 - Désactiver l'airbag moi-même
++ Rouler en sachant que l'airbag peut ne pas se déclencher
 I v_airbag
-E Les airbags pourraient ne pas se déclencher en cas de choc.
+E Les airbags pourraient ne pas se déclencher en cas de choc. Jusqu'à la réparation, l'airbag peut ne pas fonctionner.
 
 Q Sièges enfants|2|Un bébé peut-il voyager dans les bras d'un adulte ?
 + Non, il doit être dans un siège adapté
@@ -435,7 +443,8 @@ Q Aides à la conduite|2|Un véhicule équipé d'aides à la conduite me permet 
 + Bénéficier d'une assistance, en gardant les mains sur le volant
 - Lâcher le volant sur autoroute
 - Dormir pendant les longs trajets
-E Sur les véhicules commercialisés au grand public, le conducteur doit garder le contrôle permanent.
++ Rester attentif à la route
+E Sur les véhicules commercialisés au grand public, le conducteur doit garder le contrôle permanent. Les aides assistent le conducteur, qui reste responsable.
 
 Q Équipements de protection|2|Les vêtements clairs ou réfléchissants pour les piétons la nuit :
 + Les rendent plus visibles

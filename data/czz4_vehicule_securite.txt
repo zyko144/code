@@ -143,7 +143,8 @@ Q Pneumatiques|2|Une hernie (bosse) apparaît sur le flanc d'un pneu. Je dois :
 + Le faire remplacer rapidement
 - Continuer à rouler normalement
 - Le dégonfler un peu
-E Une hernie indique une rupture de la structure interne : le pneu peut éclater.
++ Éviter de rouler vite en attendant le remplacement
+E Une hernie indique une rupture de la structure interne : le pneu peut éclater. Une hernie peut provoquer l'éclatement du pneu.
 
 Q Pneumatiques|2|Un pneu éclate à vive allure. Je dois :
 + Tenir fermement le volant
@@ -162,7 +163,8 @@ Q Pression des pneus|2|Quand je transporte une lourde charge, je dois :
 + Adapter la pression des pneus selon les indications du constructeur
 - Dégonfler les pneus pour plus d'adhérence
 - Rouler sans tenir compte de la charge
-E Les pressions recommandées en charge sont indiquées sur une étiquette (portière, trappe à carburant) ou dans le carnet.
++ Charger correctement et répartir le poids
+E Les pressions recommandées en charge sont indiquées sur une étiquette (portière, trappe à carburant) ou dans le carnet. Une charge mal répartie déséquilibre le véhicule.
 
 Q Freinage|2|Le voyant rouge de freinage s'allume en roulant, frein à main desserré. Je dois :
 + M'arrêter dès que possible en sécurité
@@ -181,19 +183,22 @@ Q Freinage|2|La pédale de frein devient molle et s'enfonce plus que d'habitude.
 + Un problème dans le circuit de freinage
 - Que les pneus sont trop gonflés
 - Que le réservoir est presque vide
-E Une pédale molle peut signaler une fuite ou de l'air dans le circuit. Il faut faire contrôler le véhicule rapidement.
++ Un niveau de liquide de frein trop bas
+E Une pédale molle peut signaler une fuite ou de l'air dans le circuit. Il faut faire contrôler le véhicule rapidement. Un niveau bas peut indiquer une fuite ou une usure importante.
 
 Q ABS|2|En freinage d'urgence avec ABS, je dois :
 + Appuyer fort sur la pédale et maintenir la pression
 - Pomper sur la pédale
 - Relâcher la pédale dès qu'elle vibre
-E L'ABS régule lui-même. Je freine fort sans relâcher, même si la pédale vibre.
++ Garder le volant en main pour éviter l'obstacle
+E L'ABS régule lui-même. Je freine fort sans relâcher, même si la pédale vibre. L'ABS permet de diriger la voiture pendant le freinage.
 
 Q Direction|2|Le volant tremble à partir d'une certaine vitesse. Cela peut venir :
 + D'un mauvais équilibrage des roues
 - D'un niveau d'huile trop élevé
 - D'un réservoir trop plein
-E Des vibrations dans le volant signalent souvent un défaut d'équilibrage ou une roue abîmée.
++ D'une roue abîmée
+E Des vibrations dans le volant signalent souvent un défaut d'équilibrage ou une roue abîmée. Une jante ou un pneu abîmé peut aussi faire vibrer le volant.
 
 Q Direction|2|La voiture tire d'un côté quand je roule en ligne droite. Cela peut venir :
 + D'une mauvaise pression d'un pneu
@@ -224,7 +229,8 @@ Q Éclairage|2|Un feu stop arrière ne fonctionne plus. Cela peut provoquer :
 + Une collision par l'arrière
 - Aucun risque si l'autre feu stop fonctionne
 - Une consommation plus élevée
-E Un feu stop en panne réduit l'avertissement donné aux suiveurs. Il doit être remplacé rapidement.
++ Une mauvaise information des conducteurs qui me suivent
+E Un feu stop en panne réduit l'avertissement donné aux suiveurs. Il doit être remplacé rapidement. Ils ne voient pas bien que je freine.
 
 Q Voyants du tableau de bord|2|Un voyant rouge s'allume en roulant. En général :
 + Je dois m'arrêter le plus vite possible en sécurité
@@ -250,8 +256,9 @@ Q Voyants du tableau de bord|2|Le voyant de batterie reste allumé en roulant. I
 + Un problème de charge de la batterie
 - Que le réservoir est presque vide
 - Un problème de climatisation
++ Un défaut de l'alternateur
 I v_batterie
-E Ce voyant indique souvent un défaut de l'alternateur ou de la courroie. La voiture risque de s'arrêter.
+E Ce voyant indique souvent un défaut de l'alternateur ou de la courroie. La voiture risque de s'arrêter. L'alternateur recharge la batterie pendant que le moteur tourne.
 
 Q Voyants du tableau de bord|2|Le voyant ABS reste allumé après le démarrage. Cela signifie :
 + Que l'ABS est peut-être hors service mais que le freinage normal fonctionne
@@ -346,8 +353,9 @@ Q Airbags|2|J'installe un siège enfant dos à la route sur le siège passager a
 + Désactiver l'airbag frontal passager
 - Laisser l'airbag activé
 - Placer l'enfant sur mes genoux
++ Bien fixer le siège selon la notice
 I v_airbag
-E Un airbag qui se déclenche devant un siège dos à la route peut gravement blesser l'enfant.
+E Un airbag qui se déclenche devant un siège dos à la route peut gravement blesser l'enfant. Un siège mal fixé ne protège pas l'enfant.
 
 Q Sièges enfants|2|Un enfant de moins de 10 ans peut voyager à l'avant :
 + S'il n'y a pas de siège arrière
@@ -402,7 +410,8 @@ Q Gilet de sécurité|2|Je dois porter mon gilet :
 + Avant de sortir de ma voiture immobilisée sur la chaussée ou l'accotement après une panne ou un accident
 - Seulement sur autoroute
 - Seulement de nuit
-E Le gilet me rend visible de jour comme de nuit lors d'un arrêt d'urgence.
++ Avant de poser le triangle de présignalisation
+E Le gilet me rend visible de jour comme de nuit lors d'un arrêt d'urgence. Je mets le gilet avant toute sortie du véhicule, triangle compris.
 
 Q Triangle de présignalisation|2|Sur autoroute, si le placer met ma vie en danger :
 + Je ne pose pas le triangle

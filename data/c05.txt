@@ -33,7 +33,8 @@ Q Signalisation|3|Un agent de la circulation me fait signe de passer alors que l
 + Obéir à l'agent
 - Respecter le feu rouge
 - Attendre que le feu passe au vert
-E Les injonctions des agents priment sur les feux et les panneaux.
++ Passer prudemment en vérifiant les autres usagers
+E Les injonctions des agents priment sur les feux et les panneaux. J'obéis à l'agent tout en restant prudent.
 
 Q Signalisation|2|Ce panneau signifie :
 + Sens interdit à tout véhicule
@@ -207,7 +208,8 @@ Q Priorité à droite|3|Je sors d'un parking de supermarché pour m'engager sur 
 + Céder le passage à tous les usagers de la route
 - Appliquer la priorité à droite
 - Passer car je suis à droite des véhicules qui arrivent à gauche
-E Celui qui sort d'un accès privé, d'un parking ou d'un chemin de terre n'est jamais prioritaire.
++ Attendre que la voie soit libre pour m'engager
+E Celui qui sort d'un accès privé, d'un parking ou d'un chemin de terre n'est jamais prioritaire. Je m'engage seulement quand personne n'arrive.
 
 Q Priorité à droite|2|J'arrive à une intersection en même temps que trois autres véhicules, sans signalisation. Le principe est :
 + De s'entendre et de passer prudemment, chacun cédant à droite
@@ -254,8 +256,9 @@ Q Stop|2|Au stop, je dois m'arrêter :
 + Même si aucun véhicule n'arrive
 - Seulement si un véhicule arrive
 - Seulement la nuit
++ À la ligne d'arrêt
 I stop
-E L'arrêt au stop est obligatoire en toutes circonstances, roues immobiles.
+E L'arrêt au stop est obligatoire en toutes circonstances, roues immobiles. L'arrêt se fait à la limite de la chaussée, au niveau de la ligne.
 
 Q Stop|2|Au stop, je m'arrête :
 + À la ligne d'arrêt
@@ -295,15 +298,17 @@ Q Feux tricolores|2|Le feu est vert mais l'intersection est encombrée. Je dois 
 + Attendre avant de m'engager
 - M'engager quand même
 - Klaxonner pour libérer le passage
++ Rester derrière la ligne d'effet du feu
 I feu_vert
-E Il est interdit de s'engager dans une intersection si l'on risque d'y être immobilisé et de bloquer la circulation transversale.
+E Il est interdit de s'engager dans une intersection si l'on risque d'y être immobilisé et de bloquer la circulation transversale. J'attends avant la ligne pour ne pas bloquer le carrefour.
 
 Q Feux tricolores|2|Au feu vert, je tourne à gauche. Je dois :
 + Céder le passage aux véhicules venant en face qui vont tout droit ou tournent à droite
 - Passer en priorité
 - Passer avant les véhicules d'en face
++ Céder aussi le passage aux piétons de la rue où je m'engage
 I sc_tourne_gauche
-E En tournant à gauche, on cède le passage aux véhicules venant en sens inverse et aux piétons.
+E En tournant à gauche, on cède le passage aux véhicules venant en sens inverse et aux piétons. Les piétons qui traversent la rue où je tourne sont prioritaires.
 
 Q Feux tricolores|3|Un feu rouge clignotant (hors passage à niveau, à la sortie de caserne de pompiers par exemple) signifie :
 + Arrêt absolu
@@ -335,8 +340,9 @@ Q Intersections|2|Dans un carrefour à sens giratoire signalé par un cédez-le-
 + Céder le passage aux véhicules circulant déjà sur l'anneau
 - Avoir la priorité en entrant
 - Klaxonner avant d'entrer
++ M'engager quand la voie est libre à gauche
 I sc_rondpoint
-E La plupart des giratoires sont signalés par un cédez-le-passage : les véhicules sur l'anneau sont prioritaires.
+E La plupart des giratoires sont signalés par un cédez-le-passage : les véhicules sur l'anneau sont prioritaires. Je m'insère dans un espace libre sur l'anneau.
 
 Q Intersections|2|Dans un rond-point, j'utilise le clignotant :
 + À droite avant de sortir
@@ -388,7 +394,8 @@ Q Dépassements|2|Pendant que je suis dépassé, je dois :
 + Serrer à droite et ne pas accélérer
 - Accélérer
 - Me déporter à gauche
-E Le véhicule dépassé doit faciliter la manœuvre en serrant à droite et sans augmenter sa vitesse.
++ Garder une vitesse stable
+E Le véhicule dépassé doit faciliter la manœuvre en serrant à droite et sans augmenter sa vitesse. Ne pas accélérer permet au dépassement de se terminer rapidement.
 
 Q Dépassements|3|Il est interdit de dépasser :
 + À l'approche d'un sommet de côte sans visibilité
@@ -408,7 +415,8 @@ Q Croisements|2|Sur une route étroite, un véhicule arrive en face. Je dois :
 + Serrer à droite et ralentir, voire m'arrêter
 - Rester au milieu
 - Accélérer pour passer en premier
-E Lors d'un croisement difficile, chacun serre sa droite autant que nécessaire.
++ Rester bien à droite de la chaussée
+E Lors d'un croisement difficile, chacun serre sa droite autant que nécessaire. Serrer à droite laisse de la place au véhicule d'en face.
 
 Q Croisements|3|Sur une route étroite, en principe, quel véhicule doit faciliter le passage ?
 + Le véhicule le moins encombrant devant un véhicule lourd ou un ensemble
@@ -514,7 +522,8 @@ Q Distances de sécurité|2|Un véhicule s'insère entre moi et le véhicule qui
 + Ralentir pour recréer une distance de sécurité suffisante
 - Garder ma vitesse
 - Klaxonner
-E Il faut reconstituer un intervalle de 2 secondes au moins.
++ Lever le pied de l'accélérateur
+E Il faut reconstituer un intervalle de 2 secondes au moins. Lever le pied permet de reprendre de la distance.
 
 Q Distances de sécurité|2|Le non-respect des distances de sécurité est sanctionné par :
 + 135 € et 3 points
@@ -544,8 +553,9 @@ Q Circulation sur autoroute|2|Sur autoroute, la bande d'arrêt d'urgence peut ê
 + En cas de panne ou de malaise
 - Pour téléphoner
 - Pour dépasser
++ En cas d'accident
 I sc_autoroute
-E La BAU est réservée aux arrêts d'urgence, aux secours et aux usages signalés.
+E La BAU est réservée aux arrêts d'urgence, aux secours et aux usages signalés. La bande d'arrêt d'urgence sert aussi à s'arrêter après un accident.
 
 Q Circulation sur autoroute|3|Sur autoroute, les véhicules suivants sont interdits :
 + Les piétons

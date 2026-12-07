@@ -3,8 +3,9 @@ Q Piétons|1|Un piéton s'engage sur le passage piéton devant moi. Je dois :
 + M'arrêter pour le laisser traverser
 - Klaxonner pour qu'il se dépêche
 - Passer derrière lui sans ralentir
++ Attendre qu'il ait fini de traverser avant de repartir
 I sc_pieton
-E Le piéton engagé ou manifestant clairement son intention de traverser est prioritaire. Refuser la priorité coûte 6 points.
+E Le piéton engagé ou manifestant clairement son intention de traverser est prioritaire. Refuser la priorité coûte 6 points. Je repars seulement quand le piéton est en sécurité.
 
 Q Piétons|2|Un piéton attend au bord du trottoir en regardant la route, devant un passage piéton. Je dois :
 + M'arrêter pour le laisser traverser
@@ -31,13 +32,15 @@ Q Piétons|2|Un piéton traverse en dehors d'un passage piéton. Je dois :
 + Le laisser traverser et adapter ma conduite
 - Accélérer car il est en tort
 - Klaxonner et continuer
-E Même en dehors d'un passage, le conducteur doit faire preuve de prudence et ne jamais mettre un piéton en danger.
++ Ralentir
+E Même en dehors d'un passage, le conducteur doit faire preuve de prudence et ne jamais mettre un piéton en danger. Je ralentis pour le laisser traverser sans danger.
 
 Q Piétons|2|Je tourne à droite et un piéton traverse la rue dans laquelle je m'engage. Je dois :
 + Lui céder le passage
 - Passer avant lui car je tourne
 - Klaxonner pour qu'il se dépêche
-E En tournant, le conducteur doit céder le passage aux piétons qui traversent la chaussée dans laquelle il s'engage.
++ Attendre qu'il ait terminé de traverser
+E En tournant, le conducteur doit céder le passage aux piétons qui traversent la chaussée dans laquelle il s'engage. Je ne m'engage qu'une fois le piéton passé.
 
 Q Piétons|3|Pour dépasser un piéton marchant au bord de la route hors agglomération, l'écart latéral minimal est de :
 + 1,50 m
@@ -75,7 +78,8 @@ Q Enfants|2|Un ballon traverse la route devant moi. Je dois :
 + Ralentir et m'attendre à voir surgir un enfant
 - Continuer sans changer ma vitesse
 - Accélérer pour éviter le ballon
-E Un enfant risque de courir après le ballon sans regarder : il faut anticiper.
++ Me préparer à m'arrêter
+E Un enfant risque de courir après le ballon sans regarder : il faut anticiper. Un enfant peut courir derrière le ballon sans regarder.
 
 Q Enfants|2|Les enfants sont des usagers vulnérables car :
 + Ils sont petits et peu visibles
@@ -88,7 +92,8 @@ Q Enfants|2|Près d'un car scolaire à l'arrêt avec ses feux de détresse allum
 + Ralentir fortement et redoubler de prudence
 - Klaxonner pour prévenir les enfants
 - Le dépasser rapidement
-E Des enfants peuvent traverser devant ou derrière le car. Les feux de détresse signalent la montée ou la descente d'élèves.
++ Surveiller les enfants qui traversent
+E Des enfants peuvent traverser devant ou derrière le car. Les feux de détresse signalent la montée ou la descente d'élèves. Des enfants peuvent traverser devant ou derrière le car.
 
 Q Enfants|3|Un enfant à vélo de moins de 12 ans doit porter :
 + Un casque attaché, qu'il soit conducteur ou passager
@@ -182,7 +187,8 @@ Q Motocyclistes|2|Une moto arrive en face, je veux tourner à gauche. Je dois :
 + Évaluer sa vitesse avec prudence car elle est souvent sous-estimée
 - Tourner car une moto peut toujours freiner
 - Tourner en accélérant fortement
-E La silhouette étroite d'une moto fait souvent sous-estimer sa vitesse et sa distance.
++ Le laisser passer avant de tourner
+E La silhouette étroite d'une moto fait souvent sous-estimer sa vitesse et sa distance. Je cède le passage à la moto qui arrive en face.
 
 Q Motocyclistes|2|Les gants pour les motocyclistes sont :
 + Obligatoires
@@ -199,7 +205,8 @@ Q Motocyclistes|2|Avant de changer de file dans un embouteillage, je dois être 
 + Aux deux-roues qui peuvent circuler entre les files
 - Uniquement aux voitures
 - Aux piétons sur le trottoir uniquement
-E Les motos peuvent circuler entre les files : on contrôle rétroviseurs et angle mort avant de déboîter.
++ Contrôler mes rétroviseurs et mon angle mort
+E Les motos peuvent circuler entre les files : on contrôle rétroviseurs et angle mort avant de déboîter. Les contrôles permettent de repérer un deux-roues entre les files.
 
 Q Trottinettes|2|Une trottinette électrique ne doit pas dépasser :
 + 25 km/h
@@ -240,7 +247,8 @@ Q Personnes âgées|2|Une personne âgée commence à traverser lentement au feu
 + Attendre qu'elle ait fini de traverser
 - Klaxonner
 - La contourner
-E Un piéton engagé doit pouvoir terminer sa traversée en sécurité.
++ Ne pas la presser en klaxonnant
+E Un piéton engagé doit pouvoir terminer sa traversée en sécurité. Klaxonner peut la surprendre et la mettre en danger.
 
 Q Personnes à mobilité réduite|2|Une personne avec une canne blanche s'apprête à traverser. Cela signifie :
 + Qu'elle est aveugle ou malvoyante
@@ -257,13 +265,15 @@ Q Personnes à mobilité réduite|3|Un fauteuil roulant électrique circule sur 
 + Le dépasser prudemment avec un écart suffisant
 - Klaxonner pour qu'il monte sur le trottoir
 - Le suivre en restant collé
-E Les personnes en fauteuil peuvent utiliser la chaussée quand le trottoir est inaccessible ; on les dépasse avec prudence.
++ Ralentir avant de le dépasser
+E Les personnes en fauteuil peuvent utiliser la chaussée quand le trottoir est inaccessible ; on les dépasse avec prudence. Je ralentis pour le dépasser en sécurité.
 
 Q Véhicules prioritaires|1|Un véhicule de pompiers arrive derrière moi avec sirène et feux bleus. Je dois :
 + Faciliter son passage en me rangeant
 - Accélérer pour rester devant
 - M'arrêter au milieu de la voie
-E Les véhicules d'intérêt général prioritaires (pompiers, police, SAMU) doivent pouvoir passer : on se range dès que possible.
++ Éviter tout freinage brusque
+E Les véhicules d'intérêt général prioritaires (pompiers, police, SAMU) doivent pouvoir passer : on se range dès que possible. Je me range sans manœuvre brusque pour ne pas provoquer d'accident.
 
 Q Véhicules prioritaires|2|Les véhicules d'intérêt général prioritaires utilisent :
 + Des feux bleus et un avertisseur spécial à deux tons
@@ -275,7 +285,8 @@ Q Véhicules prioritaires|2|Un véhicule avec un gyrophare orange (dépanneuse, 
 + Signale un danger ou une gêne, mais n'est pas prioritaire
 - Est toujours prioritaire
 - Doit être dépassé immédiatement
-E Le feu spécial orange avertit d'un véhicule lent, encombrant ou en intervention. Il demande de la prudence.
++ Impose de ralentir et de redoubler de prudence
+E Le feu spécial orange avertit d'un véhicule lent, encombrant ou en intervention. Il demande de la prudence. Je ralentis et je le dépasse seulement si c'est sans danger.
 
 Q Véhicules prioritaires|3|Sur autoroute, en cas de bouchon, le bon réflexe recommandé est de :
 + Laisser un couloir de circulation entre les voies pour les secours
@@ -293,15 +304,17 @@ Q Transports en commun|2|En agglomération, un bus signale son intention de quit
 + Ralentir et le laisser partir
 - Accélérer pour passer avant
 - Klaxonner pour qu'il attende
++ Lui laisser la place de s'insérer
 I sc_bus
-E En agglomération, les conducteurs doivent faciliter le départ des véhicules de transport en commun qui quittent leur arrêt.
+E En agglomération, les conducteurs doivent faciliter le départ des véhicules de transport en commun qui quittent leur arrêt. En agglomération, je facilite le départ des bus.
 
 Q Transports en commun|2|Un bus est arrêté à un arrêt. Je dois me méfier :
 + Des piétons qui peuvent traverser devant le bus
 - Uniquement du bus lui-même
 - Des véhicules qui me suivent uniquement
++ Des voyageurs qui descendent du bus
 I sc_bus
-E Des passagers descendus peuvent traverser en sortant devant le bus, masqués par celui-ci.
+E Des passagers descendus peuvent traverser en sortant devant le bus, masqués par celui-ci. Les voyageurs qui descendent peuvent traverser sans regarder.
 
 Q Transports en commun|2|Une voie réservée aux bus est généralement signalée par :
 + Un marquage au sol « BUS » et un panneau spécifique
@@ -325,19 +338,22 @@ Q Véhicules agricoles|2|Un tracteur agricole roule lentement devant moi. Je doi
 + Rester patient et dépasser seulement si la visibilité et la place le permettent
 - Le dépasser immédiatement, même en virage
 - Klaxonner pour qu'il se range
-E Les engins agricoles sont lents et larges : on dépasse avec prudence, uniquement si la visibilité est suffisante.
++ Garder une distance suffisante derrière lui
+E Les engins agricoles sont lents et larges : on dépasse avec prudence, uniquement si la visibilité est suffisante. Un engin agricole peut tourner ou freiner sans prévenir.
 
 Q Véhicules agricoles|3|Un engin agricole peut avoir une largeur importante. Lors d'un croisement sur route étroite, je dois :
 + Ralentir et serrer à droite, voire m'arrêter
 - Garder ma position au milieu
 - Accélérer pour passer avant lui
-E Les engins agricoles peuvent dépasser 2,55 m de large : il faut faciliter le croisement.
++ Anticiper en observant loin devant
+E Les engins agricoles peuvent dépasser 2,55 m de large : il faut faciliter le croisement. Repérer tôt l'engin permet de trouver un endroit pour se croiser.
 
 Q Véhicules agricoles|2|De la boue est présente sur la chaussée près d'une exploitation agricole. Je dois :
 + Ralentir car la chaussée peut être glissante
 - Accélérer pour éviter de m'enliser
 - Freiner brusquement dessus
-E La boue réduit l'adhérence et peut provoquer un dérapage.
++ Éviter les freinages brusques
+E La boue réduit l'adhérence et peut provoquer un dérapage. Sur une chaussée glissante, les gestes brusques font déraper.
 
 Q Véhicules de livraison|2|Un véhicule de livraison est arrêté en double file. Avant de le contourner :
 + Je vérifie qu'aucun piéton ne surgit devant lui
@@ -349,7 +365,8 @@ Q Véhicules de livraison|2|Un poids lourd tourne à droite à une intersection.
 + Se déporter vers la gauche avant de tourner
 - Tourner sans aucune manœuvre
 - Tourner en se plaçant tout à droite
-E Les poids lourds se déportent pour tourner : il ne faut pas se placer à leur droite.
++ Empiéter sur la voie voisine
+E Les poids lourds se déportent pour tourner : il ne faut pas se placer à leur droite. Pour tourner, un poids lourd a besoin de beaucoup de place.
 
 Q Véhicules de livraison|2|Les zones rouges autour d'un poids lourd représentent :
 + Ses angles morts
@@ -406,7 +423,8 @@ Q Piétons|2|Le passage piéton se trouve juste après une intersection. Pendant
 + Garder une vitesse faible pour pouvoir m'arrêter
 - Accélérer en sortie de virage
 - Klaxonner pour avertir les piétons
-E En tournant, on rencontre souvent un passage piéton : il faut rester à faible vitesse.
++ Regarder si des piétons s'apprêtent à traverser
+E En tournant, on rencontre souvent un passage piéton : il faut rester à faible vitesse. J'observe les trottoirs pour anticiper les traversées.
 
 Q Transports en commun|2|Je peux circuler sur une voie réservée aux bus :
 - Toujours, si elle est vide
@@ -430,14 +448,16 @@ Q Usagers vulnérables|2|Dans un rond-point, un cycliste roule devant moi. Je do
 + Rester derrière lui jusqu'à ce que le dépassement soit sûr
 - Le dépasser dans l'anneau en le serrant
 - Le dépasser par la droite
-E Dépasser un cycliste dans un rond-point est dangereux : il peut changer de trajectoire pour sortir.
++ Garder une distance suffisante
+E Dépasser un cycliste dans un rond-point est dangereux : il peut changer de trajectoire pour sortir. Je reste à bonne distance du cycliste dans l'anneau.
 
 Q Enfants|2|Je circule près d'une école à l'heure de la sortie des classes. Je dois :
 + Rouler lentement et être prêt à m'arrêter
 - Klaxonner pour avertir
 - Passer vite pour libérer la rue
++ Surveiller les enfants entre les voitures garées
 I enfants
-E Les enfants peuvent surgir entre les voitures : vitesse réduite et vigilance maximale.
+E Les enfants peuvent surgir entre les voitures : vitesse réduite et vigilance maximale. Les enfants sont difficiles à voir entre les voitures.
 
 Q Piétons|3|Un piéton me voit-il toujours quand je le vois ?
 + Non, il peut ne pas me voir (capuche, téléphone, éblouissement)
@@ -448,13 +468,15 @@ Q Piétons|2|Des piétons sortent d'un bus scolaire hors agglomération. Je dois
 + Ralentir fortement et être prêt à m'arrêter
 - Klaxonner pour qu'ils restent sur le bord
 - Les dépasser rapidement
-E Les enfants peuvent traverser de manière imprévisible à la descente du car.
++ Me méfier des enfants qui traversent
+E Les enfants peuvent traverser de manière imprévisible à la descente du car. Des enfants peuvent traverser devant ou derrière le car.
 
 Q Piétons|3|Un piéton traverse au feu rouge pour les piétons alors que mon feu est vert. Je dois :
 + Le laisser traverser en sécurité
 - Passer car j'ai le feu vert
 - Klaxonner et continuer
-E Même en tort, un piéton doit être protégé : le conducteur ne doit jamais le mettre en danger.
++ Ne pas klaxonner
+E Même en tort, un piéton doit être protégé : le conducteur ne doit jamais le mettre en danger. Klaxonner risque de surprendre le piéton au milieu de la chaussée.
 
 Q Cyclistes|2|Un cycliste tend le bras gauche. Il indique :
 + Son intention de tourner à gauche
@@ -466,7 +488,8 @@ Q Cyclistes|2|Un cycliste circule sur une bande cyclable à ma droite et je tour
 + Le laisser passer avant de tourner
 - Tourner devant lui
 - Accélérer pour tourner avant lui
-E Il faut contrôler son rétroviseur et son angle mort, puis céder le passage au cycliste.
++ Contrôler mon angle mort droit
+E Il faut contrôler son rétroviseur et son angle mort, puis céder le passage au cycliste. Le contrôle de l'angle mort permet de voir le cycliste qui arrive.
 
 Q Motocyclistes|2|Par temps de pluie, un motard :
 + Peut avoir une adhérence réduite et freiner plus tard
@@ -484,13 +507,15 @@ Q Véhicules prioritaires|2|Un véhicule de secours arrive en sens inverse avec 
 + Serrer à droite et ralentir, voire m'arrêter
 - Continuer normalement
 - Lui faire des appels de phares
-E On facilite toujours le passage des véhicules prioritaires.
++ Me préparer à m'arrêter si l'espace manque
+E On facilite toujours le passage des véhicules prioritaires. S'arrêter permet de laisser passer le véhicule de secours.
 
 Q Véhicules agricoles|2|Un tracteur s'apprête à tourner à gauche vers un champ. Je dois :
 + Ne pas le dépasser et attendre qu'il ait tourné
 - Le dépasser par la gauche rapidement
 - Le dépasser par la droite
-E Le dépasser au moment où il tourne pourrait provoquer une collision.
++ Rester à bonne distance derrière lui
+E Le dépasser au moment où il tourne pourrait provoquer une collision. Il a besoin d'espace pour tourner.
 
 Q Transports en commun|2|Un tramway approche d'une intersection non équipée de feux. Je dois :
 + Le laisser passer
@@ -502,16 +527,19 @@ Q Usagers vulnérables|3|Dans un virage hors agglomération, je rattrape un grou
 + Attendre une portion de route avec une bonne visibilité pour dépasser
 - Dépasser dans le virage en klaxonnant
 - Les suivre en klaxonnant
-E Le dépassement d'un groupe demande de la distance et de la visibilité.
++ Laisser au moins 1,50 m d'écart en les dépassant
+E Le dépassement d'un groupe demande de la distance et de la visibilité. Hors agglomération, l'écart minimal est de 1,50 m.
 
 Q Personnes à mobilité réduite|2|Une personne en fauteuil roulant traverse lentement. Je dois :
 + Patienter sans klaxonner
 - La contourner au plus près
 - Klaxonner pour qu'elle accélère
-E Elle doit pouvoir traverser en toute sécurité.
++ Attendre qu'elle soit sur le trottoir avant de repartir
+E Elle doit pouvoir traverser en toute sécurité. Je repars une fois la traversée terminée.
 
 Q Enfants|3|Des enfants jouent au bord du trottoir. Je dois :
 + Ralentir et me tenir prêt à freiner
 - Garder ma vitesse
 - Klaxonner pour qu'ils s'écartent
-E Un enfant peut se précipiter sur la chaussée à tout moment.
++ Me préparer à m'écarter
+E Un enfant peut se précipiter sur la chaussée à tout moment. Un enfant peut descendre sur la chaussée sans prévenir.

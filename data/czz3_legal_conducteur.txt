@@ -276,7 +276,8 @@ Q Vision|2|Mon permis porte la mention de port de verres correcteurs. Je dois :
 + Toujours conduire avec mes lunettes ou lentilles
 - Les mettre seulement la nuit
 - Les avoir seulement dans la boîte à gants
-E La mention sur le permis rend la correction obligatoire à chaque fois que je conduis.
++ Respecter cette mention même pour un trajet très court
+E La mention sur le permis rend la correction obligatoire à chaque fois que je conduis. La mention s'applique à chaque trajet, quelle que soit sa durée.
 
 Q Vision|2|La nuit, la vision :
 + Est moins bonne pour évaluer les distances

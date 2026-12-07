@@ -539,7 +539,8 @@ Q Circulation sur autoroute|2|Sur autoroute, je dois quitter la voie de gauche :
 + Dès que j'ai fini mon dépassement et que je peux me rabattre
 - Seulement si un véhicule me fait des appels de phares
 - Seulement à la sortie de l'autoroute
-E La règle est de circuler sur la voie la plus à droite possible et de ne garder la voie de gauche que pour dépasser.
++ Mettre mon clignotant droit pour me rabattre
+E La règle est de circuler sur la voie la plus à droite possible et de ne garder la voie de gauche que pour dépasser. Je signale mon changement de voie.
 
 Q Voies réservées|2|Une voie est marquée « BUS » au sol. Je peux l'utiliser :
 - Pour aller plus vite dans les embouteillages

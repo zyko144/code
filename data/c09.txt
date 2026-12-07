@@ -21,7 +21,8 @@ Q Écoconduite|2|Au feu rouge qui vient de passer au rouge loin devant moi, je d
 + Lever le pied tôt et utiliser le frein moteur
 - Garder ma vitesse et freiner au dernier moment
 - Accélérer pour passer avant le prochain feu
-E Anticiper permet de rouler en décélération sans consommer et parfois de ne pas s'arrêter complètement.
++ Anticiper pour éviter de m'arrêter complètement
+E Anticiper permet de rouler en décélération sans consommer et parfois de ne pas s'arrêter complètement. En arrivant doucement, le feu peut repasser au vert.
 
 Q Écoconduite|2|En décélération, une vitesse engagée et le pied levé, un moteur moderne à injection consomme :
 + Pratiquement rien
@@ -45,7 +46,8 @@ Q Consommation|2|Rouler à 120 km/h au lieu de 130 km/h sur autoroute permet :
 + De réduire sa consommation
 - D'augmenter sa consommation
 - D'user plus vite les pneus
-E La consommation croît fortement avec la vitesse : 10 km/h de moins économise du carburant pour une perte de temps faible.
++ De réduire ses émissions de CO2
+E La consommation croît fortement avec la vitesse : 10 km/h de moins économise du carburant pour une perte de temps faible. Moins de carburant brûlé, c'est moins de CO2.
 
 Q Consommation|2|La climatisation :
 + Augmente la consommation de carburant
@@ -226,7 +228,8 @@ Q Conduite économique|2|Préparer son itinéraire avant de partir permet :
 + D'éviter les détours et donc d'économiser du carburant
 - De rouler plus vite
 - De ne jamais faire de pause
-E Un itinéraire préparé évite les kilomètres inutiles.
++ D'éviter le stress lié aux erreurs de route
+E Un itinéraire préparé évite les kilomètres inutiles. Un itinéraire préparé rend la conduite plus sereine.
 
 Q Conduite économique|2|Rouler en sous-régime (régime moteur trop bas) :
 + Fatigue le moteur et n'est pas économique
@@ -320,13 +323,15 @@ Q Comportement responsable|2|Le respect des limitations de vitesse permet aussi 
 + De réduire les émissions polluantes et le bruit
 - D'augmenter la consommation
 - De rouler plus vite en ville
-E Rouler moins vite réduit consommation, bruit et pollution.
++ De réduire la gravité des accidents
+E Rouler moins vite réduit consommation, bruit et pollution. Plus la vitesse est basse, moins les chocs sont graves.
 
 Q Comportement responsable|3|L'usage du véhicule peut être combiné avec :
 + Les transports en commun (parkings relais)
 - Rien d'autre
 - Le stationnement sur les trottoirs
-E Les parkings relais permettent de laisser sa voiture en périphérie et de terminer en transport en commun.
++ Le vélo ou la marche pour la fin du trajet
+E Les parkings relais permettent de laisser sa voiture en périphérie et de terminer en transport en commun. Combiner les modes de transport réduit la pollution et les embouteillages.
 
 Q Écoconduite|2|Accélérer fortement au démarrage :
 + Augmente la consommation sans gain de temps significatif
@@ -338,7 +343,8 @@ Q Écoconduite|3|Une conduite anticipée permet aussi :
 + De réduire l'usure des freins et des pneus
 - D'user plus vite le moteur
 - D'augmenter la consommation
-E Moins de freinages et d'accélérations : moins d'usure et moins de dépenses.
++ De réduire la consommation
+E Moins de freinages et d'accélérations : moins d'usure et moins de dépenses. Anticiper évite les freinages et accélérations inutiles.
 
 Q Consommation|3|Un pare-brise dégivré par le moteur au ralenti pendant 15 minutes :
 + Consomme inutilement et est interdit
@@ -350,7 +356,8 @@ Q Pollution|2|Les deux-roues motorisés anciens (2 temps) sont :
 + Souvent très polluants
 - Non polluants
 - Plus propres que les voitures électriques
-E Les moteurs deux-temps anciens émettent beaucoup d'hydrocarbures imbrûlés.
++ Souvent bruyants
+E Les moteurs deux-temps anciens émettent beaucoup d'hydrocarbures imbrûlés. Les moteurs 2 temps anciens polluent et font beaucoup de bruit.
 
 Q Véhicules électriques|2|Les voies réservées aux véhicules à très faibles émissions peuvent être signalées par :
 + Un panneau et un marquage spécifiques
@@ -392,7 +399,8 @@ Q Entretien écologique|2|Un niveau d'huile trop bas peut :
 + Endommager le moteur
 - Améliorer le rendement
 - Réduire la consommation
-E Un manque d'huile use le moteur et peut entraîner une casse.
++ Faire chauffer le moteur
+E Un manque d'huile use le moteur et peut entraîner une casse. Sans assez d'huile, les pièces frottent et chauffent.
 
 Q Pollution|2|Laisser tourner le moteur pendant que j'attends un passager :
 + Pollue inutilement
@@ -488,7 +496,8 @@ Q Comportement responsable|2|Le « bruit routier » peut :
 + Nuire à la santé des riverains
 - Être sans conséquence
 - Améliorer le sommeil
-E L'exposition prolongée au bruit perturbe le sommeil et augmente le stress.
++ Provoquer du stress et de la fatigue
+E L'exposition prolongée au bruit perturbe le sommeil et augmente le stress. Le bruit routier gêne le repos et la concentration.
 
 Q Réduction de la consommation|3|À 90 km/h, rouler à 80 km/h :
 + Réduit la consommation

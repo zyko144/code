@@ -72,7 +72,8 @@ Q Stationnement|3|En zone bleue, pour stationner, je dois :
 + Placer un disque de stationnement indiquant mon heure d'arrivée
 - Payer au parcmètre
 - Laisser mes feux de détresse allumés
-E La zone bleue limite la durée de stationnement gratuit : le disque européen indique l'heure d'arrivée.
++ Respecter la durée maximale indiquée
+E La zone bleue limite la durée de stationnement gratuit : le disque européen indique l'heure d'arrivée. La zone bleue limite la durée du stationnement.
 
 Q Stationnement|2|Un stationnement en double file est :
 + Interdit et gênant
@@ -106,7 +107,8 @@ Q Stationnement interdit|2|La mise en fourrière peut être ordonnée :
 + En cas de stationnement gênant ou dangereux
 - Uniquement si le véhicule est volé
 - Seulement la nuit
-E Les véhicules en stationnement gênant, dangereux ou abusif peuvent être enlevés.
++ En cas de stationnement abusif
+E Les véhicules en stationnement gênant, dangereux ou abusif peuvent être enlevés. Un véhicule stationné plus de 7 jours au même endroit peut être enlevé.
 
 Q Stationnement interdit|3|Stationner au-delà de la durée autorisée en zone payante entraîne :
 + Un forfait post-stationnement fixé par la commune
@@ -130,8 +132,9 @@ Q Ouverture des portières|1|Avant d'ouvrir ma portière côté circulation, je 
 + Vérifier dans le rétroviseur et tourner la tête
 - Ouvrir rapidement pour gêner le moins possible
 - Klaxonner avant d'ouvrir
++ Ouvrir doucement, de préférence avec la main droite
 I sc_portiere
-E Une portière ouverte sans contrôle peut heurter un cycliste ou un motard.
+E Une portière ouverte sans contrôle peut heurter un cycliste ou un motard. Ouvrir avec la main opposée fait pivoter et voir l'angle mort.
 
 Q Ouverture des portières|2|La technique de « l'ouverture à la hollandaise » consiste à :
 + Ouvrir la portière avec la main opposée, ce qui fait pivoter le buste et la tête vers l'arrière
@@ -169,7 +172,8 @@ Q Vérification des angles morts|2|En quittant mon stationnement, je dois :
 + Céder le passage aux véhicules qui circulent
 - Avoir la priorité car j'ai mis mon clignotant
 - Klaxonner pour m'insérer
-E Le clignotant ne donne aucune priorité : on s'insère quand la voie est libre.
++ Mettre mon clignotant
+E Le clignotant ne donne aucune priorité : on s'insère quand la voie est libre. Je signale mon intention avant de quitter mon stationnement.
 
 Q Vérification des angles morts|2|L'angle mort d'une voiture se situe :
 + De chaque côté, légèrement en arrière du conducteur
@@ -188,7 +192,8 @@ Q Sécurisation du véhicule|2|Je m'absente 2 minutes pour acheter du pain. Je p
 - La clé sur le contact moteur allumé
 + Aucun objet de valeur visible et le véhicule verrouillé
 - Les vitres ouvertes pour aérer
-E Laisser le moteur tourner sans surveillance est interdit et facilite les vols.
++ Le frein de stationnement serré et le moteur coupé
+E Laisser le moteur tourner sans surveillance est interdit et facilite les vols. Je sécurise la voiture même pour une courte absence.
 
 Q Sécurisation du véhicule|2|Laisser un enfant seul dans une voiture en plein soleil :
 + Est très dangereux, même quelques minutes
@@ -251,7 +256,8 @@ Q Protection des passagers|2|En cas de panne, je dois enfiler mon gilet de haute
 + Avant de sortir du véhicule
 - Après avoir posé le triangle
 - Uniquement de nuit
-E Le gilet doit être enfilé avant de sortir et doit donc être accessible depuis le poste de conduite.
++ Rejoindre ensuite un endroit protégé, hors de la chaussée
+E Le gilet doit être enfilé avant de sortir et doit donc être accessible depuis le poste de conduite. Après être sorti, je me mets en sécurité.
 
 Q Protection des passagers|2|Le gilet de haute visibilité doit être rangé :
 + À portée de main du conducteur, sans sortir du véhicule
@@ -275,7 +281,8 @@ Q Précautions avant de quitter son véhicule|1|Lorsque je suis immobilisé en p
 + Les feux de détresse
 - Les feux de route
 - Les feux de brouillard avant
-E Les feux de détresse signalent le danger aux autres usagers.
++ Mettre mon gilet avant de sortir
+E Les feux de détresse signalent le danger aux autres usagers. Le gilet me rend visible si je dois sortir.
 
 Q Précautions avant de quitter son véhicule|2|Je m'arrête sur l'accotement pour une panne. Je dois :
 + Mettre les feux de détresse
@@ -300,7 +307,8 @@ Q Précautions avant de quitter son véhicule|3|J'ai un accident léger dans un 
 + Laisser mes coordonnées ou prévenir les autorités
 - Partir sans rien dire
 - Attendre seulement 2 minutes puis partir
-E Partir sans prévenir après avoir causé un dommage constitue un délit de fuite.
++ Prévenir mon assurance
+E Partir sans prévenir après avoir causé un dommage constitue un délit de fuite. Je déclare le sinistre à mon assureur.
 
 Q Arrêt|2|L'arrêt est interdit :
 + Sur les passages piétons
@@ -318,7 +326,8 @@ Q Arrêt|2|Je m'arrête quelques instants en agglomération. Je dois :
 + Me garer sur le côté droit, sans gêner
 - M'arrêter en pleine voie
 - M'arrêter en double file avec les feux de détresse
-E Même un arrêt bref doit se faire sans gêner ni mettre en danger les autres usagers.
++ Rester à proximité du véhicule
+E Même un arrêt bref doit se faire sans gêner ni mettre en danger les autres usagers. Lors d'un arrêt, le conducteur reste au volant ou à proximité.
 
 Q Stationnement|3|Un stationnement unilatéral alterné semi-mensuel signifie que :
 + Le côté autorisé change à date fixe au cours du mois
@@ -342,7 +351,8 @@ Q Stationnement|2|Pour sortir d'un parking en marche arrière, je dois :
 + Manœuvrer lentement en surveillant piétons et véhicules
 - Reculer rapidement
 - Klaxonner en continu
-E La visibilité est réduite en marche arrière : on manœuvre lentement et on se méfie des piétons, surtout des enfants.
++ Regarder derrière moi en tournant la tête
+E La visibilité est réduite en marche arrière : on manœuvre lentement et on se méfie des piétons, surtout des enfants. Le contrôle visuel direct complète les rétroviseurs et les capteurs.
 
 Q Sécurisation du véhicule|2|Je quitte ma voiture électrique en charge sur la voie publique. Je dois :
 + Vérifier que le câble ne gêne pas les piétons
@@ -366,7 +376,8 @@ Q Protection des passagers|2|En stationnement le long d'un trottoir, un enfant v
 + Le faire sortir côté trottoir
 - Le laisser sortir s'il regarde bien
 - Le laisser sortir pendant que je redémarre
-E Le côté trottoir est toujours plus sûr.
++ Activer la sécurité enfants des portes arrière
+E Le côté trottoir est toujours plus sûr. Le verrou empêche l'enfant d'ouvrir la portière côté route.
 
 Q Vérification des angles morts|3|Un « contrôle de l'angle mort » se fait :
 + En tournant brièvement la tête sur le côté
@@ -402,8 +413,9 @@ Q Ouverture des portières|3|En stationnement, je vois un cycliste approcher dan
 + Attendre qu'il soit passé avant d'ouvrir
 - Ouvrir légèrement pour le prévenir
 - Klaxonner pour qu'il s'écarte
++ Regarder à nouveau avant d'ouvrir
 I sc_portiere
-E Même une ouverture partielle peut faire chuter le cycliste.
+E Même une ouverture partielle peut faire chuter le cycliste. Un autre usager peut suivre le cycliste.
 
 Q Arrêt|1|Je dois m'arrêter pour laisser descendre un passager sur une route à forte circulation. Je dois :
 + Choisir un endroit où l'arrêt est autorisé et sécurisé
@@ -439,7 +451,8 @@ Q Précautions avant de quitter son véhicule|3|Mon véhicule tombe en panne dan
 + Allumer les feux de détresse, couper le moteur et rejoindre un abri ou une issue de secours
 - Rester dans le véhicule moteur allumé
 - Faire marche arrière jusqu'à l'entrée du tunnel
-E En tunnel, on se met à l'abri (niche de sécurité, issue de secours) et on alerte avec les postes d'appel.
++ Rejoindre à pied l'abri ou l'issue de secours la plus proche
+E En tunnel, on se met à l'abri (niche de sécurité, issue de secours) et on alerte avec les postes d'appel. Dans un tunnel, je rejoins les issues de secours signalées.
 
 Q Stationnement interdit|2|Stationner sur une place de livraison en dehors des horaires autorisés pour les autres véhicules est :
 + Interdit pendant les horaires réservés
@@ -498,7 +511,8 @@ Q Arrêt|2|Je m'arrête pour charger des courses devant un commerce. Je dois :
 + Choisir un emplacement où l'arrêt est autorisé
 - M'arrêter sur la piste cyclable
 - M'arrêter sur le passage piéton
-E Même pour un chargement rapide, l'arrêt sur une piste cyclable est interdit.
++ Couper le moteur pendant le chargement
+E Même pour un chargement rapide, l'arrêt sur une piste cyclable est interdit. Un arrêt moteur tournant consomme et pollue inutilement.
 
 Q Protection des passagers|2|En cas de panne, les passagers attendent les secours :
 + Hors du véhicule, en lieu sûr, quand le véhicule est sur la chaussée

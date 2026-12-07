@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f0f10">
-<meta name="description" content="Apprendre le Code de la route gratuitement : plus de 800 questions, examens blancs, révisions et statistiques.">
+<meta name="description" content="Apprendre le Code de la route gratuitement : près de 1 500 questions, examens blancs, révisions et statistiques.">
 <title>CodeRoute — Code de la route gratuit</title>
 <meta property="og:title" content="CodeRoute — Code de la route gratuit">
-<meta property="og:description" content="Plus de 800 questions, examens blancs, révisions et suivi de progression. 100 % gratuit.">
+<meta property="og:description" content="Près de 1 500 questions, examens blancs, révisions et suivi de progression. 100 % gratuit.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <script>try{var t=JSON.parse(localStorage.getItem('coderoute_theme')||'"auto"');if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CodeRoute">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -23,12 +28,12 @@
     <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3 21.5 19.5H2.5Z"/></svg></span><span class="appname">CodeRoute</span><button class="themebtn" id="themebtn" aria-label="Changer de thème"></button></div>
     <nav class="nav" id="sidenav"></nav>
     <div class="acct" id="acct"></div>
-    <div class="foot-links"><a href="#confidentialite">Confidentialité</a><a href="#mentions">Mentions légales</a></div>
+    <a href="#installer" class="instlink">Installer l’appli</a><div class="foot-links"><a href="#confidentialite">Confidentialité</a><a href="#mentions">Mentions légales</a></div>
   </aside>
   <main id="view"><div class="loader"><div class="spin"></div><div>Chargement des questions…</div></div></main>
 </div>
 <nav class="bnav" id="bnav"></nav>
-<canvas id="confetti"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <script src="config.js"></script>
 <script src="sign-assets.js"></script>
 <script src="signs.js"></script>

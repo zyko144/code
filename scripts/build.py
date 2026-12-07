@@ -187,3 +187,20 @@ if _os.path.exists("public/series.json"):
     if _bad:
         sys.exit(f"ERREUR series.json : {len(_bad)} ids inconnus (ex. {_bad[:5]}). Ne supprime pas de questions, ou régénère avec scripts/freeze_series.cjs")
     print(f"OK -> series.json vérifié ({len(_fx['exam'])} examens, {len(_fx['mix'])} séries de 40, {sum(len(t) for t in _fx['theme'].values())} séries de thème)")
+
+# Images des leçons : une ligne par leçon dans images-lecons-a-generer.csv (prompt prêt à coller)
+import csv as _csv, unicodedata as _ud, re as _re
+def _slug(t):
+    t = _ud.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return _re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+_STYLE = ("Illustration pédagogique au format 16:9 (1280x720), style photo réaliste lumineux, "
+          "en France (conduite à droite, plaques et panneaux français). "
+          "Aucun texte lisible, aucune marque, aucun logo, aucune personne reconnaissable.")
+with open("images-lecons-a-generer.csv", "w", encoding="utf-8", newline="") as _f:
+    _w = _csv.writer(_f)
+    _w.writerow(["fichier", "theme", "lecon", "prompt"])
+    for _l in lessons:
+        _scene = (_l.get("ex") or [_l.get("intro", "")])[0]
+        _w.writerow([f"c{_l['cat']:02d}-{_slug(_l['sub'])}.webp", _l["cat"], _l["sub"],
+                     f"{_STYLE} Thème : {_l['sub']}. Scène à montrer : {_scene} L'image doit illustrer la règle suivante sans l'écrire : {_l.get('sum', '')}"])
+print(f"OK -> images-lecons-a-generer.csv ({len(lessons)} leçons)")

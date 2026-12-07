@@ -1,10 +1,25 @@
 {
+  "id": "/",
   "name": "CodeRoute — Code de la route gratuit",
   "short_name": "CodeRoute",
-  "start_url": "/",
+  "description": "Apprends le Code de la route gratuitement : cours, séries, examens blancs.",
+  "start_url": "/?source=app",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f0f10",
   "theme_color": "#0f0f10",
   "lang": "fr",
-  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Examen blanc", "url": "/#examen", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Révision du jour", "url": "/#revision", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes erreurs", "url": "/#erreurs", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

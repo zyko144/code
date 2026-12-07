@@ -120,7 +120,8 @@ Q Freinage|2|Après avoir roulé dans une grande flaque d'eau profonde, je dois 
 + Freiner légèrement à plusieurs reprises pour sécher les freins
 - Accélérer fortement
 - Rouler au point mort quelques kilomètres
-E Des freins mouillés perdent temporairement de leur efficacité.
++ Rouler doucement quelques instants
+E Des freins mouillés perdent temporairement de leur efficacité. Rouler doucement en freinant légèrement sèche les freins.
 
 Q ABS|1|L'ABS permet :
 + D'éviter le blocage des roues lors d'un freinage d'urgence
@@ -132,7 +133,8 @@ Q ABS|2|Avec l'ABS, en cas de freinage d'urgence, je dois :
 + Appuyer fortement et maintenir la pression sur la pédale
 - Pomper sur la pédale
 - Relâcher la pédale dès qu'elle vibre
-E Avec ABS, on freine fort et on maintient l'appui : le système régule seul. Des vibrations dans la pédale sont normales.
++ Diriger la voiture pour éviter l'obstacle
+E Avec ABS, on freine fort et on maintient l'appui : le système régule seul. Des vibrations dans la pédale sont normales. L'ABS permet de garder la direction pendant le freinage.
 
 Q ABS|2|Le voyant ABS orange reste allumé en roulant. Cela signifie :
 + Que l'ABS ne fonctionne plus mais que le freinage classique reste assuré
@@ -157,7 +159,8 @@ Q Direction|2|Le véhicule tire d'un côté en ligne droite. Cela peut indiquer 
 + Un défaut de parallélisme ou une pression de pneus inégale
 - Une batterie faible
 - Un réservoir trop plein
-E Il faut vérifier la pression des pneus puis faire contrôler la géométrie (parallélisme).
++ Un problème de freinage d'un côté
+E Il faut vérifier la pression des pneus puis faire contrôler la géométrie (parallélisme). Un frein qui accroche peut aussi faire tirer la voiture.
 
 Q Direction|2|La direction assistée tombe en panne. Je peux :
 + Diriger le véhicule, mais avec beaucoup plus d'effort
@@ -377,7 +380,8 @@ Q Amortisseurs|3|Les amortisseurs usés augmentent le risque :
 + D'aquaplaning et de perte d'adhérence
 - De panne de batterie
 - De panne d'éclairage
-E Avec des amortisseurs usés, les pneus perdent plus facilement le contact avec la chaussée.
++ D'une distance de freinage plus longue
+E Avec des amortisseurs usés, les pneus perdent plus facilement le contact avec la chaussée. Des amortisseurs usés font perdre le contact des roues avec la route.
 
 Q Batterie|2|Une batterie faible se manifeste souvent par :
 + Un démarrage difficile, surtout par temps froid
@@ -449,15 +453,17 @@ Q Voyants du tableau de bord|3|Le voyant de pression d'huile s'allume en roulant
 + M'arrêter dès que possible et couper le moteur
 - Continuer jusqu'à destination
 - Rajouter du lave-glace et repartir
++ Faire contrôler le moteur avant de repartir
 I v_huile
-E Continuer à rouler sans pression d'huile peut détruire le moteur.
+E Continuer à rouler sans pression d'huile peut détruire le moteur. Sans pression d'huile, le moteur risque de casser.
 
 Q Voyants du tableau de bord|2|Le voyant de température s'allume. Je dois :
 + M'arrêter et laisser refroidir le moteur
 - Ouvrir le bouchon du radiateur immédiatement
 - Accélérer pour refroidir le moteur
++ Couper le moteur une fois arrêté en sécurité
 I v_temp
-E On attend le refroidissement avant de vérifier le niveau du liquide.
+E On attend le refroidissement avant de vérifier le niveau du liquide. Moteur coupé, il refroidit plus vite et risque moins de casser.
 
 Q Entretien|2|Les pneus, les freins et l'éclairage doivent être vérifiés :
 + Régulièrement par le conducteur
@@ -481,7 +487,8 @@ Q Direction|1|Un pneu crevé à l'avant en roulant entraîne :
 + Un déport du véhicule du côté du pneu crevé
 - Aucun effet
 - Une meilleure tenue de route
-E Il faut tenir fermement le volant, relâcher l'accélérateur et ralentir progressivement.
++ Une perte de contrôle si je freine brusquement
+E Il faut tenir fermement le volant, relâcher l'accélérateur et ralentir progressivement. Je tiens le volant et je ralentis sans freiner fort.
 
 Q Pneumatiques|2|Les pneus doivent être contrôlés visuellement :
 + Régulièrement, pour détecter coupures, hernies et usure

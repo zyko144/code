@@ -82,10 +82,18 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Analyse des 5 derniers examens (page Examens) : temps par question (`exam.qt`, en secondes, plafonné à 180 s), erreurs fréquentes par sous-thème avec lien vers la leçon.
 - Rappel quotidien (Progrès › Réglages) : `S.remind`, état copié dans le cache `coderoute-state`, notification envoyée par `sw.js` via la synchronisation périodique (Android + appli installée seulement). Pas de serveur de notifications push pour l'instant.
 - Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
+- Installation sans store (PWA) : icônes PNG (`public/icons/`, générées depuis `icon.svg` et `maskable.svg`), page `#installer` (Android, iPhone, ordinateur, QR code via `public/vendor/qrcode.js`, partage), bannière sur l'accueil (masquable, `S.installHide`), bouton natif via `beforeinstallprompt`.
+- Premier lancement : 3 écrans de présentation (`onboarding()`, `S.onboarded`), seulement si aucune réponse enregistrée.
+- Révision du jour : explique pourquoi chaque question revient (ratées, à consolider, à ancrer) et annonce les révisions de demain et de la semaine.
+- Hors connexion : questions, cours et séries en cache ; bouton « Télécharger les images » (Réglages) qui remplit le cache `coderoute-media`. Le service worker s'enregistre aussi sur localhost pour les tests.
+- Compte : statut « Synchronisé à HH:MM » et bouton « Synchroniser maintenant » dans Réglages.
+- Images des leçons : `images-lecons-a-generer.csv` (généré par le build), fichiers `public/images/lessons/c05-priorite-a-droite.webp` + `manifest.json`. Guide ChatGPT : `docs/prompt-images.md`.
 - Mode invité (localStorage `coderoute_v1`). Avec un compte Supabase, la progression est synchronisée dans `user_progress`, et la fusion avec la progression locale se fait toujours après confirmation.
 - Effets : confettis si juste, tremblement + flash rouge + vibration si faux, transitions, compteurs animés. Tout est coupé si `prefers-reduced-motion` est activé.
 
 - Illustrations : une question « Dans cette situation » ne doit pas recevoir une scène générique qui contredit l'énoncé. Corriger via `scripts/illustration-overrides.json` (scène plus juste ou `{"svg": "sc_…"}`) ; `scripts/check_illustrations.cjs` exige un visuel pour chaque question.
+
+- Les 84 situations illustrées du propriétaire (`data/situations-illustrees.json`, `scripts/build_situations.cjs`) sont protégées par une empreinte : ne pas modifier leurs questions ni `public/signs.js` sans nouvelle inspection visuelle.
 
 ## 4. Règles de qualité (non négociables)
 
@@ -127,15 +135,15 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.
 - [x] Table `question_reports` (migration 0002, exécutée le 06/12/2026) + bouton « Signaler » (questions et corrections). Insertion seule pour anon/authenticated, aucune lecture depuis l'appli : les signalements se lisent dans Supabase › Table Editor. File d'attente locale `S.pendingReports` si hors connexion.
 - [ ] Espace admin protégé (rôle admin dans Supabase) : liste, recherche, édition, statuts (brouillon → à vérifier → vérifiée → publiée → à corriger → archivée), import et export JSON, détection des doublons proches.
-- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 06/12/2026 : 1 493 questions après suppression de 72 doublons (dont `data/czz1…czz7`, triés après `cz_scenes_verifiees.txt`), 18 % à plusieurs réponses. 1 283 questions ont 3 choix ; celles qui restent à 2 choix sont des oui/non ou les situations illustrées du propriétaire. Tout nouveau fichier doit se trier après `czz7_multi.txt` (ex. `czz8_…`). Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
-- [ ] Hors connexion : bouton « Télécharger ce thème » (cache des photos du thème) et file d'attente de synchronisation visible.
+- [ ] Atteindre 1 500 questions avec au moins 30 % de questions à plusieurs réponses. État au 07/12/2026 : 30 % de questions à plusieurs réponses (450/1 493), objectif atteint en ajoutant une 2e bonne réponse vérifiée à 183 questions existantes. 1 493 questions après suppression de 72 doublons (dont `data/czz1…czz7`, triés après `cz_scenes_verifiees.txt`), 18 % à plusieurs réponses. 1 283 questions ont 3 choix ; celles qui restent à 2 choix sont des oui/non ou les situations illustrées du propriétaire. Tout nouveau fichier doit se trier après `czz7_multi.txt` (ex. `czz8_…`). Les nouvelles situations ont une ligne P : photos à générer dans `images-a-generer.csv`.
+- [x] Hors connexion : bouton « Télécharger les images » et statut de synchronisation visible (testé : série complète jouée sans réseau).
 - [x] Historique détaillé d'un examen (revoir ses réponses d'un ancien examen).
 
 **P2 : finitions et croissance**
-- [ ] Tests automatisés (`node --test`) : correction stricte, contenu fixe des séries, 4 questions par thème, répétition espacée, fusion des progressions.
+- [x] Tests automatisés : `NODE_PATH=$(npm root -g) node --test tests/app.test.cjs` (Playwright global). Correction stricte, cohérence de la banque, séries figées, 4 par thème, répétition espacée, fusion des progressions, examen 35/40.
 - [ ] Page d'accueil publique pour le référencement (présentation, FAQ), images Open Graph, sitemap.
 - [ ] Mesure d'audience respectueuse de la vie privée (Vercel Web Analytics), sans cookies publicitaires.
-- [ ] Audit d'accessibilité (lecteur d'écran, contrastes du thème clair).
+- [x] Audit d'accessibilité axe-core le 07/12/2026 : 0 violation sur 17 pages dans les deux thèmes (couleurs `--ok-t`, `--ko-t`, `--warn-t` pour les textes). Reste : test réel avec un lecteur d'écran.
 - [ ] Migration éventuelle vers Next.js si l'admin et les cours l'exigent. Garder les mêmes ids et le même format de données.
 
 ## 8. Commandes utiles

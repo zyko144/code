@@ -344,7 +344,8 @@ Q Responsabilité du conducteur|2|Un radar automatique flashe mon véhicule mais
 + Désigner le conducteur réel
 - Payer et perdre les points moi-même obligatoirement
 - Ne rien faire
-E Le titulaire du certificat d'immatriculation peut désigner le conducteur. Pour une personne morale, la désignation est obligatoire.
++ Le faire dans le délai indiqué sur l'avis de contravention
+E Le titulaire du certificat d'immatriculation peut désigner le conducteur. Pour une personne morale, la désignation est obligatoire. La désignation se fait dans le délai indiqué sur l'avis, en ligne ou par courrier.
 
 Q Responsabilité du conducteur|3|En cas d'accident, le constat amiable :
 + Sert à décrire les circonstances pour les assureurs

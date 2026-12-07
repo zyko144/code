@@ -54,7 +54,8 @@ Q Alcool au volant|2|Le lendemain d'une soirée arrosée, je peux :
 + Encore avoir de l'alcool dans le sang
 - Toujours conduire sans risque après une nuit de sommeil
 - Conduire dès le réveil car le café élimine l'alcool
-E Le sommeil n'accélère pas l'élimination. Après une forte consommation, l'alcoolémie peut rester au-dessus du seuil le matin.
++ Avoir encore des réflexes diminués
+E Le sommeil n'accélère pas l'élimination. Après une forte consommation, l'alcoolémie peut rester au-dessus du seuil le matin. La fatigue et l'alcool résiduel peuvent encore réduire la vigilance le lendemain.
 
 Q Alcool au volant|2|Le seuil de 0,2 g/L s'applique aussi :
 + Aux conducteurs de transport en commun
@@ -151,7 +152,8 @@ Q Somnolence|2|Je sens que je somnole. Je dois :
 + M'arrêter dans un endroit sûr et faire une sieste de 15 à 20 minutes
 - Rouler plus vite pour arriver plus tôt
 - Mâcher un chewing-gum et continuer
-E Une courte sieste de 15 à 20 minutes est la meilleure réponse à la somnolence.
++ Laisser le volant à un passager reposé s'il a le permis
+E Une courte sieste de 15 à 20 minutes est la meilleure réponse à la somnolence. Confier le volant à quelqu'un de reposé est aussi une bonne solution.
 
 Q Somnolence|3|Sur autoroute, une part importante des accidents mortels est liée à :
 + La somnolence et la fatigue
@@ -325,7 +327,8 @@ Q Concentration|2|Une conversation animée avec les passagers peut :
 + Réduire ma concentration
 - Améliorer mes réflexes
 - Diminuer mon temps de réaction
-E Une discussion intense mobilise l'attention. Il faut savoir la mettre en pause dans les situations complexes.
++ Détourner mon regard de la route
+E Une discussion intense mobilise l'attention. Il faut savoir la mettre en pause dans les situations complexes. Se tourner vers les passagers fait quitter la route des yeux.
 
 Q Concentration|1|Pour rester concentré pendant un long trajet, je dois :
 + Faire des pauses régulières
@@ -344,7 +347,8 @@ Q Comportements dangereux|2|Un conducteur me dépasse de manière agressive. Je 
 + Garder mon calme et faciliter son dépassement
 - Accélérer pour l'empêcher de passer
 - Lui faire des appels de phares répétés
-E Il ne faut jamais entrer dans une logique de conflit : on facilite le dépassement en serrant à droite et en n'accélérant pas.
++ Rester sur ma voie sans accélérer
+E Il ne faut jamais entrer dans une logique de conflit : on facilite le dépassement en serrant à droite et en n'accélérant pas. Ne pas accélérer et garder sa trajectoire facilite un dépassement sûr.
 
 Q Comportements dangereux|3|Les rodéos motorisés sur la voie publique sont :
 + Un délit
@@ -447,7 +451,8 @@ Q Médicaments|2|Si un médicament me rend somnolent, je dois :
 + Éviter de conduire et demander conseil à mon médecin ou pharmacien
 - Boire un café et prendre la route
 - Conduire seulement la nuit
-E Le médecin peut adapter le traitement ou conseiller d'autres moments de prise.
++ Lire la notice et regarder le pictogramme sur la boîte
+E Le médecin peut adapter le traitement ou conseiller d'autres moments de prise. Le pictogramme et la notice indiquent le niveau de risque pour la conduite.
 
 Q Stupéfiants|3|Les effets du cannabis sur la conduite peuvent durer :
 + Plusieurs heures après la consommation
