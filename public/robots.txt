@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://coderoute-silk.vercel.app/sitemap.xml
+Sitemap: https://drivo-code.vercel.app/sitemap.xml

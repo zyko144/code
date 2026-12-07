@@ -8,7 +8,7 @@
 **Drivo** (nom choisi le 07/12/2026, anciennement CodeRoute ; affiché via `public/config.js`, `manifest.webmanifest`, `index.html`) est une plateforme **100 % gratuite** pour apprendre le Code de la route français et préparer l'examen théorique général (ETG).
 Modèles à suivre pour la logique et l'organisation : **Code Rousseau, Stych, En Voiture Simone**. Le contenu, le design et les visuels sont originaux : on ne copie jamais leurs questions, textes ni images.
 
-- En ligne : https://coderoute-silk.vercel.app (Vercel, projet `coderoute`, équipe `wsdf`). Chaque push sur `main` est mis en ligne automatiquement.
+- En ligne : **https://drivo-code.vercel.app** (site de présentation : `/site`). Vercel, projet `drivo` (ex-`coderoute`), équipe `wsdf`. L'ancienne adresse https://coderoute-silk.vercel.app marche toujours (ne pas la rediriger : la progression invitée est liée à l'adresse). `drivo.vercel.app` et `drivo-app.vercel.app` appartiennent à d'autres. Chaque push sur `main` est mis en ligne automatiquement.
 - Dépôt : `zyko144/code`.
 - Base de données : Supabase, projet `mumzklxcyeycpzzlngdr`. Ce projet est **sur un autre compte** que celui relié à Claude : les outils MCP Supabase n'y ont pas accès. Le SQL doit être exécuté par le propriétaire dans le SQL Editor.
 
@@ -96,7 +96,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Site de présentation `public/site/index.html` (servi sur `/site`, 07/12/2026) : page autonome (CSS/JS intégrés), maquette de smartphone en CSS (`.dev` : cadre titane, Dynamic Island, boutons, barre d'état ; aucun logo ni nom de marque), vraies captures de l'appli dans `public/site/img/*.webp` (à régénérer quand l'interface change), image de partage `site/img/og.png` (1200×630). Bouton « Installer » : invite native (`beforeinstallprompt`) sur Android/ordinateur, sinon étapes iPhone (Safari) ou Android, QR code sur ordinateur. Chiffres affichés réels (1 493 questions, 115 leçons, 30 examens, 85 panneaux) : les mettre à jour si la banque change. `robots.txt`, `sitemap.xml`. Les liens de partage de l'appli (#installer) pointent vers `/site`.
 - Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
 - Installation sans store (PWA) : icônes PNG (`public/icons/`, générées depuis `icon.svg` et `maskable.svg`), page `#installer` (Android, iPhone, ordinateur, QR code via `public/vendor/qrcode.js`, partage), bannière sur l'accueil (masquable, `S.installHide`), bouton natif via `beforeinstallprompt`.
-- Appli installée sur ordinateur : `display_override: window-controls-overlay` dans le manifeste, barre de titre maison `#wco` (nom, page courante, Retour, Suivant, Accueil, Actualiser ; les boutons système réduire/agrandir/fermer restent à droite), barres de défilement masquées en mode appli, titre de fenêtre « CodeRoute ».
+- Appli installée sur ordinateur : `display_override: window-controls-overlay` dans le manifeste, barre de titre maison `#wco` (nom, page courante, Retour, Suivant, Accueil, Actualiser ; les boutons système réduire/agrandir/fermer restent à droite), barres de défilement masquées en mode appli, titre de fenêtre « Drivo ».
 - Premier lancement : 3 écrans de présentation (`onboarding()`, `S.onboarded`), seulement si aucune réponse enregistrée.
 - Révision du jour : explique pourquoi chaque question revient (ratées, à consolider, à ancrer) et annonce les révisions de demain et de la semaine.
 - Hors connexion : questions, cours et séries en cache ; bouton « Télécharger les images » (Réglages) qui remplit le cache `coderoute-media`. Le service worker s'enregistre aussi sur localhost pour les tests.
@@ -123,7 +123,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 ## 5. État Supabase (à faire par le propriétaire si ce n'est pas encore fait)
 
 1. SQL Editor : exécuter `supabase/migrations/0001_init.sql`, puis `supabase/seed.sql`.
-2. Authentication › URL Configuration : *Site URL* et *Redirect URLs* = `https://coderoute-silk.vercel.app`.
+2. Authentication › URL Configuration : *Site URL* = `https://drivo-code.vercel.app`, *Redirect URLs* = les deux adresses (drivo-code et coderoute-silk).
 3. Vérifier ensuite la synchronisation : créer un compte, répondre à 3 questions, se connecter sur un autre navigateur.
 
 ## 6. Images générées par IA : procédure de vérification
@@ -143,7 +143,7 @@ Pour chaque image reçue, regarder l'image elle-même (outil Read) et vérifier 
 - [ ] Compléter les mentions légales et la page confidentialité : les champs entre crochets ne doivent pas rester vides (éditeur, contact).
 - [ ] Relecture humaine de la banque, idéalement par un enseignant de la conduite. Ajouter un statut par question (`validation_status`) et n'utiliser dans les examens blancs que les questions vérifiées.
 - [ ] Vérifier et intégrer les images générées (§6).
-- [x] Nom choisi : **Drivo** (07/12/2026). Les clés techniques gardent l'ancien nom pour ne pas perdre la progression (`coderoute_v1`, `CODEROUTE_CONFIG`, caches `coderoute-*`) : ne pas les renommer. Reste : un domaine (l'URL est toujours coderoute-silk.vercel.app). Le logo du site (barre latérale, barre de titre) reprend l'icône de l'appli : triangle + point d'exclamation sur dégradé.
+- [x] Nom choisi : **Drivo** (07/12/2026). Les clés techniques gardent l'ancien nom pour ne pas perdre la progression (`coderoute_v1`, `CODEROUTE_CONFIG`, caches `coderoute-*`) : ne pas les renommer. Adresse : drivo-code.vercel.app (07/12/2026) ; reste éventuellement un vrai domaine. Le logo du site (barre latérale, barre de titre) reprend l'icône de l'appli : triangle + point d'exclamation sur dégradé.
 
 **P1 : parité avec Code Rousseau / Stych / En Voiture Simone**
 - [x] **Cours et fiches de révision** : 115 leçons (une par sous-thème) dans `data/lessons/l01…l10.txt`, 10 fiches dans `data/fiches.txt`, générés dans `public/lessons.json`. Chaque nouveau sous-thème de question doit avoir sa leçon (le build le vérifie). À enrichir : schémas dédiés par leçon.

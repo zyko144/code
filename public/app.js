@@ -1642,22 +1642,45 @@ function examCountdown() {
 
 /* ===== Lecture à voix haute ===== */
 const Speech = {
-  ok: () => 'speechSynthesis' in window,
+  ok: () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+  voice: null, keep: [], last: '', started: false,
+  pick() {
+    const vs = speechSynthesis.getVoices() || [];
+    this.voice = vs.find(v => /^fr[-_]FR/i.test(v.lang) && v.localService) || vs.find(v => /^fr[-_]FR/i.test(v.lang)) || vs.find(v => /^fr/i.test(v.lang)) || null;
+  },
+  // découpe en phrases courtes : certains navigateurs coupent ou ignorent les textes longs
+  chunks(text) {
+    const parts = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]*/g) || [text], out = [];
+    parts.forEach(p => { p = p.trim(); if (!p) return; while (p.length > 180) { const i = p.lastIndexOf(' ', 180); out.push(p.slice(0, i > 0 ? i : 180)); p = p.slice(i > 0 ? i + 1 : 180); } out.push(p); });
+    return out;
+  },
   speak(text) {
     if (!this.ok()) return toast('La lecture vocale n’est pas disponible sur ce navigateur');
-    if (speechSynthesis.speaking) { speechSynthesis.cancel(); if (this.last === text) { this.last = ''; return; } }
-    this.last = text;
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = 1;
-    const v = speechSynthesis.getVoices().find(x => /^fr(-FR)?/i.test(x.lang)); if (v) u.voice = v;
-    u.onend = () => { this.last = ''; };
-    speechSynthesis.speak(u);
+    const syn = speechSynthesis;
+    if ((syn.speaking || syn.pending) && this.last === text) { this.stop(); return; }
+    if (syn.speaking || syn.pending) syn.cancel();
+    try { if (syn.paused) syn.resume(); } catch (e) { }
+    if (!this.voice) this.pick();
+    this.last = text; this.started = false;
+    this.keep = this.chunks(text).map((t, i, all) => {
+      const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 1; u.pitch = 1; u.volume = 1;
+      if (this.voice) u.voice = this.voice;
+      u.onstart = () => { this.started = true; };
+      if (i === all.length - 1) u.onend = () => { this.last = ''; this.keep = []; };
+      u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { this.last = ''; toast('Lecture vocale impossible sur cet appareil'); } };
+      return u;
+    });
+    this.keep.forEach(u => syn.speak(u));
+    clearTimeout(this.chk);
+    this.chk = setTimeout(() => { if (this.last === text && !this.started && !syn.speaking) toast(/iphone|ipad/i.test(navigator.userAgent) ? 'Pas de son ? Désactive le mode silencieux et monte le volume' : 'Pas de son ? Monte le volume ou installe une voix française dans les réglages du téléphone'); }, 2500);
   },
-  stop() { try { if (this.ok()) speechSynthesis.cancel(); } catch (e) { } this.last = ''; },
+  stop() { try { if (this.ok()) speechSynthesis.cancel(); } catch (e) { } this.last = ''; this.keep = []; clearTimeout(this.chk); },
   question(q, ord, withExp) {
     const ans = (ord || q.a.map((_, i) => i)).map((i, k) => `Réponse ${'ABCDEF'[k]} : ${q.a[i]}.`).join(' ');
     return `${q.q} ${q.c.length > 1 ? 'Plusieurs réponses possibles.' : ''} ${ans}${withExp ? ` Bonne réponse : ${q.c.map(i => q.a[i]).join(', ')}. ${q.e}` : ''}`;
   }
 };
+if (Speech.ok()) { Speech.pick(); try { speechSynthesis.onvoiceschanged = () => Speech.pick(); } catch (e) { } }
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b && byId[b.dataset.say]) { e.preventDefault(); Speech.speak(Speech.question(byId[b.dataset.say], null, true)); } });
 
 /* ===== Défi entre amis : un lien qui contient les mêmes questions et le score à battre ===== */
