@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drivo — Le code de la route gratuit, dans ta poche</title>
 <meta name="description" content="Drivo est une appli gratuite pour réviser le code de la route : 1 493 questions, 115 leçons, 30 examens blancs, cartes panneaux et révision intelligente. À installer sur ton téléphone sans passer par un store.">
-<link rel="canonical" href="https://drivo-code.vercel.app/">
+<link rel="canonical" href="https://drivo-code.vercel.app/site">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drivo — Le code de la route gratuit, dans ta poche">
 <meta property="og:description" content="1 493 questions, 115 leçons, 30 examens blancs. Gratuit, sans pub, à installer en un geste sur ton téléphone.">
-<meta property="og:url" content="https://drivo-code.vercel.app/">
+<meta property="og:url" content="https://drivo-code.vercel.app/site">
 <meta property="og:image" content="https://drivo-code.vercel.app/site/img/og.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -322,7 +322,7 @@ footer a { color: var(--ink2) }
   const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|chrome|android/i.test(ua);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const APP = location.origin + '/?source=app';
-  const SITE = location.origin + '/';
+  const SITE = location.origin + '/site';
   let deferred = null;
 
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); };

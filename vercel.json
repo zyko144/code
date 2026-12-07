@@ -57,23 +57,5 @@
       "path": "/api/remind?h=20",
       "schedule": "0 19 * * *"
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "drivo-code.vercel.app"
-        }
-      ],
-      "missing": [
-        {
-          "type": "query",
-          "key": "source"
-        }
-      ],
-      "destination": "/site/index.html"
-    }
   ]
 }
