@@ -230,6 +230,18 @@ async function downloadMedia(btn, bar) {
   toast(fail ? `${list.length - fail} images téléchargées, ${fail} en échec : réessaie avec une meilleure connexion` : `${list.length} images disponibles hors connexion`);
   route();
 }
+
+/* ===== Appli installée : barre de titre personnalisée (Window Controls Overlay) ===== */
+(() => {
+  const app = matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+  if (app) document.title = 'CodeRoute';
+  const b = id => document.getElementById(id);
+  if (!b('wco')) return;
+  b('wco-back').onclick = () => history.back();
+  b('wco-fwd').onclick = () => history.forward();
+  b('wco-home').onclick = () => { location.hash = '#accueil'; };
+  b('wco-reload').onclick = () => location.reload();
+})();
 let LESSONS = { lessons: [], fiches: [] };
 let DB = null, Q = [], byId = {}, CATS = [], PHOTOS = new Set(), ILLUSTRATIONS = {}, FIXED = null, LESSON_IMGS = new Set();
 
@@ -483,6 +495,7 @@ function route() {
   V().style.removeProperty('--c');
   renderNav(v);
   views[v]();
+  try { const h = V().querySelector('h1'); const wp = document.getElementById('wco-page'); if (wp) wp.textContent = h ? h.textContent.trim() : ''; } catch (e) { }
   Theme.apply();
   if (v !== 'jouer') { V().classList.remove('enter'); void V().offsetWidth; V().classList.add('enter'); animate(); }
   window.scrollTo(0, 0);

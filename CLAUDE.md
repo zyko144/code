@@ -83,6 +83,7 @@ Le build refuse : moins de 2 réponses, aucune bonne réponse, toutes les répon
 - Rappel quotidien (Progrès › Réglages) : `S.remind`, état copié dans le cache `coderoute-state`, notification envoyée par `sw.js` via la synchronisation périodique (Android + appli installée seulement). Pas de serveur de notifications push pour l'instant.
 - Chaque examen enregistre ses questions et réponses : il peut être revu depuis Examens › Mes résultats (`#examen-r<timestamp>`).
 - Installation sans store (PWA) : icônes PNG (`public/icons/`, générées depuis `icon.svg` et `maskable.svg`), page `#installer` (Android, iPhone, ordinateur, QR code via `public/vendor/qrcode.js`, partage), bannière sur l'accueil (masquable, `S.installHide`), bouton natif via `beforeinstallprompt`.
+- Appli installée sur ordinateur : `display_override: window-controls-overlay` dans le manifeste, barre de titre maison `#wco` (nom, page courante, Retour, Suivant, Accueil, Actualiser ; les boutons système réduire/agrandir/fermer restent à droite), barres de défilement masquées en mode appli, titre de fenêtre « CodeRoute ».
 - Premier lancement : 3 écrans de présentation (`onboarding()`, `S.onboarded`), seulement si aucune réponse enregistrée.
 - Révision du jour : explique pourquoi chaque question revient (ratées, à consolider, à ancrer) et annonce les révisions de demain et de la semaine.
 - Hors connexion : questions, cours et séries en cache ; bouton « Télécharger les images » (Réglages) qui remplit le cache `coderoute-media`. Le service worker s'enregistre aussi sur localhost pour les tests.
