@@ -135,7 +135,12 @@ const Remind = {
     S.remind = Object.assign({}, S.remind, { on: false, set: true }); save();
     try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) { await this.rpc('push_delete', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } } catch (e) { }
   },
-  async setHour(h) { S.remind = Object.assign({}, S.remind, { hour: h, set: true }); save(); if (S.remind.on && this.perm() === 'granted') try { await this.subscribe(); } catch (e) { } },
+  async setHour(h) {
+    S.remind = Object.assign({}, S.remind, { hour: h, set: true }); save();
+    if (!S.remind.on) return toast(`Heure enregistrée : ${h} h (active le rappel pour le recevoir)`);
+    if (this.perm() !== 'granted') return toast(this.push() ? 'Autorise d’abord les notifications pour recevoir le rappel' : (this.ios() && !this.standalone() ? 'Sur iPhone, règle l’heure dans l’appli installée' : 'Notifications indisponibles sur ce navigateur'));
+    try { toast((await this.subscribe()) ? `Rappel enregistré pour ${h} h` : 'Pas de connexion : réessaie plus tard'); } catch (e) { toast('Enregistrement impossible, réessaie'); }
+  },
   // au lancement : renouvelle l'abonnement une fois par jour si tout est autorisé
   async boot() {
     if (!S.remind || !S.remind.on || !this.push() || this.perm() !== 'granted') return;
