@@ -622,3 +622,44 @@ body { background: radial-gradient(1000px 520px at 100% -10%, rgba(79, 124, 255,
 }
 .lessonphoto { margin: 20px 0; overflow: hidden; border-radius: 16px; background: var(--card) }
 .lessonphoto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain }
+
+/* Points faibles */
+.pf h2 { margin: 6px 0 0 }
+.pfh { display: flex; gap: 14px; align-items: flex-start }
+.pfn { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, #4f7cff, #8b5cf6); color: #fff }
+.pfr { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5 }
+.pft { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 12%, transparent); font-size: 14px; line-height: 1.5 }
+.pft b { color: var(--warn-t); margin-right: 4px }
+/* Compte à rebours examen */
+.exd { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit }
+.exdn { flex: none; min-width: 64px; height: 56px; padding: 0 10px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #4f7cff, #8b5cf6); color: #fff; font-size: 20px }
+.exdt { display: grid; gap: 3px; min-width: 0 }
+.exdt span { color: var(--ink2); font-size: 14px }
+/* Défi */
+.chb { display: grid; gap: 4px; text-align: center; margin-bottom: 12px; border-color: var(--line2) }
+.chb b { font-size: 20px }
+.chb.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--card)) }
+.chb.ko { border-color: var(--ko); background: color-mix(in srgb, var(--ko) 8%, var(--card)) }
+.chb span { color: var(--ink2) }
+/* Transfert */
+.tcode { margin: 16px 0 0; text-align: center; font-size: 34px; font-weight: 800; letter-spacing: .14em; font-variant-numeric: tabular-nums }
+/* Amis */
+.fr.me { border-color: color-mix(in srgb, #8b5cf6 55%, var(--line)); background: color-mix(in srgb, #8b5cf6 9%, var(--card)) }
+.fr .icon.sm { width: 44px; height: 44px; flex: none }
+.fcode { font-size: 17px; letter-spacing: .12em; color: var(--ink) }
+/* Admin */
+.adm { padding: 16px }
+.admh { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline }
+.admh .muted { overflow-wrap: anywhere }
+.admk { display: flex; flex-wrap: wrap; gap: 6px }
+.admk span { font-size: 13px; color: var(--ink2); padding: 5px 9px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--line) }
+.admk b { color: var(--ink) }
+/* Impression (fiche points faibles) */
+@media print {
+  .side, .bnav, .wco, .noprint, .toast, #confetti, .instban { display: none !important }
+  body { background: #fff !important; color: #000 }
+  main { padding: 0 !important; max-width: none }
+  .card { break-inside: avoid; border: 1px solid #ccc !important; background: #fff !important; box-shadow: none !important; color: #000 }
+  .pfn { background: #000 !important }
+  .muted, .sub { color: #333 !important }
+}

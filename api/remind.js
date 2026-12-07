@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   const r = await rpc('push_due', { p_secret: process.env.PUSH_SECRET, p_hour: hour, p_day: day });
   if (!r.ok) return res.status(500).json({ error: await r.text() });
   const subs = await r.json();
-  const payload = JSON.stringify({ title: 'Drivo', body: 'Ta révision du jour t’attend : quelques minutes suffisent pour garder le rythme.', url: './#revision' });
+  const payload = JSON.stringify({ title: 'Drivo', body: '2 minutes, 5 questions : ta révision express t’attend.', url: './#express' });
   let sent = 0, gone = 0;
   await Promise.all(subs.map(async s => {
     try { await webpush.sendNotification(s.sub, payload, { TTL: 4 * 3600, urgency: 'normal' }); sent++; }
